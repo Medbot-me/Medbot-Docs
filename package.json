@@ -3,7 +3,8 @@
     "dev": "next",
     "build": "next build",
     "start": "next start",
-    "postbuild": "pagefind --site .next/server/app --output-path public/_pagefind"
+    "postbuild": "pagefind --site .next/server/app --output-path public/_pagefind",
+    "opennext:build": "open-next build --streaming && node scripts/dereference-open-next.mjs ."
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",
@@ -19,6 +20,7 @@
     "tailwindcss": "^4.1.17"
   },
   "devDependencies": {
+    "@opennextjs/aws": "4.1.11",
     "@types/node": "^24.10.1",
     "@types/react": "^19.2.7",
     "pagefind": "^1.4.0",

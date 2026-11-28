@@ -1,2 +1,4 @@
 allowBuilds:
+  # @opennextjs/aws bundles the server function with esbuild.
+  esbuild: true
   sharp: true
