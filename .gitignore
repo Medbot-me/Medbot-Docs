@@ -30,6 +30,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# OpenNext build output (deployed to AWS by Medbot-me/Medbot-Deploy)
+.open-next/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

@@ -1,0 +1,45 @@
+# Deploys docs.medbot.me: on every push to main, starts Medbot-Deploy's
+# "Deploy docs" workflow for this commit, which builds the site with OpenNext
+# (`pnpm opennext:build`) and applies it to AWS (Lambda, S3, CloudFront).
+# Production only; there is no staging docs site. See Medbot-Deploy
+# docs/runbooks/cutover-from-vercel.md, "Docs".
+#
+# Needs the Medbot Deployer app's DEPLOYER_APP_ID (variable) and
+# DEPLOYER_APP_PRIVATE_KEY (secret) in this repository.
+name: Deploy dispatch
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-dispatch
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  dispatch:
+    name: Dispatch to Medbot-Deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/create-github-app-token@v3
+        id: token
+        with:
+          app-id: ${{ vars.DEPLOYER_APP_ID }}
+          private-key: ${{ secrets.DEPLOYER_APP_PRIVATE_KEY }}
+          owner: Medbot-me
+          repositories: Medbot-Deploy
+
+      - name: Send repository_dispatch
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+        run: |
+          set -euo pipefail
+          jq -n --arg sha "$GITHUB_SHA" --arg actor "$GITHUB_ACTOR" \
+            '{event_type: "deploy-docs", client_payload: {sha: $sha, actor: $actor}}' \
+          | gh api repos/Medbot-me/Medbot-Deploy/dispatches --input -
+          echo "Dispatched docs at $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
