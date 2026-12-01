@@ -7,10 +7,10 @@ Terms used across the CMS documentation, each with one meaning. Where a term is 
 | **Organization** | A clinic's account: its staff, locations, and patients. The screen spells it **Organisation**. A person's role is set per organization. |
 | **Clinic location** | One physical site of an organization, with its rooms. Every care service has its own clinic location. Locations and rooms are kept in [Organisation Settings](/cms/administration/settings). |
 | **Default clinic** | The one care service whose location is the organisation's default. The first service created becomes it; a Clinic Admin changes it in [Organisation Settings](/cms/administration/settings). |
-| **Org Level** | Working in the CMS with no care service set: the organisation's own pages, such as its **Patients**, pharmacy, billing and claims. Chosen from the switcher, or with **Back to Org Level**. |
+| **Org Level** | Working in the CMS with no care service set: the organisation's own pages, such as its **Patients** (patient list and appointments), billing and claims. The queue, roster, results and pharmacy are each service's. Chosen from the switcher, or with **Back to Org Level**. |
 | **Member** | A person's place in one organization in one role. Someone with two roles in the same organization, such as Doctor and Clinic Admin, has two memberships. |
 | **Role** | Clinic Admin, Receptionist, Doctor, Nurse, Patient service associate, or Allied health professional, held per organization. A person can hold more than one role in an organization and works as one at a time, switching from the sidebar switcher or the **Working as** menu. See [Roles & Permissions](/cms/roles-and-permissions) and [Switching role](/cms/administration/switching#switching-role). |
-| **Home tab** | The half of the sidebar where the CMS opens: the current care service, the open patient, and the organisation's patients, staff, roster, results, agents, pharmacy, billing and claims. A patient's chart opens here. See [Home and AI](/cms/overview#home-and-ai). |
+| **Home tab** | The half of the sidebar where the CMS opens: the current care service (with its queue, roster, results and pharmacy), the open patient, and the organisation's patients, staff, agents, billing and claims. A patient's chart opens here. See [Home and AI](/cms/overview#home-and-ai). |
 | **AI tab** | The half of the sidebar with the Home assistant and your saved chats (and **Platform admin** for Medbot platform administrators). See [Home and AI](/cms/overview#home-and-ai). |
 | **Care service** | A programme of care the organisation runs, with its own patients, queue, session, staff and referrals. Its pages sit at the top of the Home tab. See [Services](/cms/services). |
 | **Workstation** | A care service's **Patients** page and every role's home in it, with the queue, patient list, appointments, referrals and session as tabs. See [Workstation](/cms/services/workstation). |
@@ -79,6 +79,15 @@ Terms used across the CMS documentation, each with one meaning. Where a term is 
 | **Verify (downtime entry)** | The author confirming in the recovery inbox that an uploaded entry is an accurate record of care, within 72 hours. See [Recovery After an Outage](/cms/downtime/recovery). |
 | **Break-glass guest** | A colleague let in on a downtime laptop by someone signed in, view only, for up to 12 hours. |
 | **Outage** | Medbot's record of one period of downtime for the organisation. Ended by a doctor or Clinic Admin, and **reconciled** once everything it affected is dealt with. See [Outages](/cms/downtime/recovery#outages). |
+| **Service admin** | A member appointed to administer one care service only, in the service's **Service admins** settings. Not the same as an organisation admin. See [Service admins](/cms/roles-and-permissions#service-admins). |
+| **Laboratory** | A care service in the Laboratory mode of care, which works specimens from a worklist instead of patients from a queue. See [Laboratory](/cms/laboratory). |
+| **Lab permission** | A permission held in one lab, such as **Perform tests** or **Verify reports**, set by its lab admin. Separate from clinic roles. See [Lab permissions](/cms/laboratory#lab-permissions). |
+| **Lab ID** | A specimen's number in the lab, given when its label is first printed at check-in, with the lab's prefix. See [The label](/cms/laboratory/check-in-and-receipt#the-label). |
+| **Worklist** | A lab's list of specimens and where each test stands. See [The worklist](/cms/laboratory/bench#the-worklist). |
+| **Witness point** | A lab step a second person must witness, such as receipt or a test's procedure. See [Witnessing](/cms/laboratory/witnessing). |
+| **Signing PIN** | A lab staff member's PIN that confirms one action, such as a witness, a verification or a correction, and grants no other access. |
+| **Outbox** | Verified lab reports waiting for a person to release them to the referring clinics. See [The Outbox](/cms/laboratory/reports-and-release#the-outbox). |
+| **QC / EQA sample** | A specimen tested for quality control or external quality assessment. Its reports are never released. |
 
 ## Related
 

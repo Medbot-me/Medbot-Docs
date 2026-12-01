@@ -13,13 +13,25 @@ The mobile app is not publicly available yet. There is no store listing. Your Me
 1. Open the app. The screen says **Sign in to Medbot** and asks you to use the same account as the web app.
 2. Tap **Continue with Google** at the top of the screen, which opens a browser sheet and returns you to the app. Or, below it, enter your **Email** and **Password** and tap **Sign in**.
 
-The app does not offer sign-in with an email code. If you have forgotten your password, sign in on the web with an email code instead.
+If you have [two-step verification](/docs/advanced#two-step-verification) on, a password sign-in then asks for the code from your authenticator app, or an emailed code (**Email me a code**), or one of your backup codes. Turn on **Trust this device for 30 days** to skip this step on the phone for 30 days; signing out keeps that.
+
+The app does not sign in with an email code or a passkey. After several wrong passwords it asks you to confirm you are not a robot, and after 10 it pauses password sign-in for 15 minutes, as on the web: see [After wrong passwords](/docs/getting-started#after-wrong-passwords).
+
+If your email is not verified yet, signing in shows **Check your email**: enter the code Medbot emailed you and tap **Verify and sign in**.
+
+### Forgot your password
+
+1. Tap **Forgot password?** on the sign-in screen.
+2. **Reset your password**: enter your **Email** and tap **Email me a code**.
+3. Enter the **Code**, a **New password** and **Confirm new password**, then tap **Set new password**.
+
+You are signed in, or asked for your two-step verification first. **Back to sign in** leaves without changing anything.
 
 ### Creating an account in the app
 
-New to Medbot? Tap **Create an account** under the sign-in form. **Create your Medbot account** asks for your **Full name**, **Email**, **Password** (at least 8 characters) and **Confirm password**; tap **Create account** and you are signed in. The setup steps described in [Getting started](/docs/getting-started#onboarding) are on the web.
+New to Medbot? Tap **Create an account** under the sign-in form. **Create your Medbot account** asks for your **Full name**, **Email**, **Password** (at least 8 characters) and **Confirm password**. Tap **Create account**, then enter the code Medbot emailed you under **Check your email** and tap **Verify and sign in**. The setup steps described in [Getting started](/docs/getting-started#onboarding) are on the web.
 
-Your email does not need to be verified to use the app. Until it is, Home shows a **Verify your email** card: "Enter the code we sent to &lt;email&gt;. Verifying lets you join organisations that invite you." Enter the 6-digit code and tap **Verify email**, or **Send a new code**; **Not now** hides the card.
+An account whose email was not verified before verification became required may still see a **Verify your email** card on Home. Enter the 6-digit code and tap **Verify email**, or **Send a new code**; **Not now** hides the card.
 
 ## Tabs
 
@@ -37,6 +49,7 @@ The tab bar at the bottom has:
 - **Templates**
 - **Clinical Resources**
 - **Datasets**, which opens in the web
+- **Send feedback**: feedback, questions, complaints or ideas, including **Something's not working**. See [Send feedback](/docs/advanced#send-feedback). Screenshots can be added only on the web and desktop.
 - **Notifications**
 - **Sign out**
 
@@ -62,8 +75,9 @@ These are not in the mobile app yet:
 - Running a workflow on dataset patients
 - Background runs
 - Datasets (**More** opens them in the web)
-- Settings, AI usage and My account
-- Report a problem and Contact support
+- Settings, AI usage and My account, including passkeys and setting up two-step verification
+- Report a problem with screenshots, and Contact support
+- Product tours
 - Organisation features, which are in [Medbot CMS](/docs/getting-started/organisations#getting-to-medbot-cms)
 
 ## Clinical photos

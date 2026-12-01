@@ -2,7 +2,9 @@ import { ImageZoom } from "nextra/components";
 
 # Patient Agent
 
-The patient agent is an AI agent that enrolled patients chat with **in the patient portal**, in their own time. In the portal it appears as "&lt;Service&gt; assistant". It only ever **replies** to a message the patient sent. It never starts a conversation on its own.
+The patient agent is an AI agent that enrolled patients chat with **in the patient portal**, in their own time. In the portal it appears as "&lt;Service&gt; assistant". When the patient opens its chat, it can wait for them to write first, introduce itself and its purpose, or send an opening message you wrote, with options the patient can tap (set under **Patient chat** in the [agent's settings](/cms/services/agents#creating-an-agent)). After that it only ever **replies** to a message the patient sent. It never starts a conversation on its own.
+
+Its replies stream into the portal as they are written. They can show lists and bold text, offer options to tap above the input, and show pictures from the service's content library or the YouTube videos you listed for it.
 
 SMS, WhatsApp and email do not carry the conversation. They only tell a patient that something is waiting in the portal (see [Patient Notifications](/cms/services/patient-notifications)). If a patient replies to one of those messages, they get an automatic reply that points them to the portal, and their message lands in the Inbox for the care team.
 
@@ -11,7 +13,7 @@ SMS, WhatsApp and email do not carry the conversation. They only tell a patient 
 | Capability | What the patient can do | What the agent may do on its own |
 | --- | --- | --- |
 | **Appointments** | Ask for a new appointment, move an existing one, cancel one, ask when their next one is | Read the patient's own appointments; book or move one directly into an open slot on a care team member's published availability; cancel outright |
-| **Health education** | Ask questions about their condition, an upcoming procedure, pre-procedure preparation, or medication they were given | Answer from the service's own content library and the patient's own context only, showing a picture from the library when one helps; hand off anything outside that scope |
+| **Health education** | Ask questions about their condition, an upcoming procedure, pre-procedure preparation, or medication they were given | Answer only from the materials ticked for the agent and the patient's own context, showing a picture or video when one helps, or walking the patient through a library document section by section; hand off anything outside that scope |
 | **Symptom triage** | Report a new or changed symptom between consults | Classify urgency; on a red flag, immediately redirect to emergency services and escalate to whoever covers the escalation role |
 | **Education & counselling** | Go through a counselling or education protocol, step by step | Take consent, walk through the protocol from the content library, and record what the patient understood or agreed (with the **Education & counselling sessions** tool) |
 | **Full encounter** | Need a longer conversation than chat allows | Send a link to a full [AI encounter](/cms/services/encounters) on the patient portal (with the **Hand over for a full encounter** tool) |
@@ -116,7 +118,8 @@ If no one was actively covering the configured escalation role at the time, the 
 Before patients use the agent (or after editing it), use **Preview chat** from that agent's row on the Agents page:
 
 1. Pick a real cohort patient to test against. The preview uses their actual context in this service.
-2. Type messages as if you were that patient and see the agent's replies in a sandbox chat window.
+2. The preview looks like the patient portal. The agent opens as it will for patients, with its introduction or opening message and the options to tap. An agent set to wait for the patient says so: send a message as the patient to start.
+3. Type messages as if you were that patient, or tap an option, and watch the replies stream in, with any pictures, videos or document walk-through the agent uses.
 
 **Nothing in a preview is sent to the patient or saved to their message history** — appointment bookings and escalations run in a simulated dry-run mode only.
 

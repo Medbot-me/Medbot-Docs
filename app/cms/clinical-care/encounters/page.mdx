@@ -67,7 +67,7 @@ Vitals, notes, orders, order sets and vaccination orders attach to the patient's
 
 ### Encounters and the queue
 
-A doctor who selects **Start consultation** on the [Reception Queue](/cms/front-desk/reception-queue), or a nurse who selects **Start nurse visit** on a [nurse-led visit](/cms/front-desk/reception-queue#nurse-led-visits), lands on **Encounters** for that exact queue appointment. The dialog then says "Create a new encounter for this patient's visit in today's queue." The new encounter is linked to that appointment, and the queue row moves to **Consultation**.
+A doctor or nurse who selects **Start consult** on the service's [Workstation board](/cms/services/workstation#the-board) opens the consult for that exact visit, and the consult's encounter is linked to its queue appointment. A video visit's encounter is recorded as virtual. If two people start the same consult at once, one consult note is kept, and the other person is taken to it.
 
 An encounter started from the chart without going through the queue is still linked to the patient's visit if they are checked in on the queue and their visit is not finished. If they are not checked in, the encounter is not linked to any appointment and does not appear on the queue.
 
@@ -81,7 +81,7 @@ The encounter records who leads the visit:
 
 A doctor who opens a visit someone else started is added to it as having seen the patient. That makes a nurse-led visit doctor-led.
 
-Visits from the queue finish when the doctor, or the lead nurse of a nurse-led visit, selects **Complete visit**. The chart has no control to finish an encounter.
+Visits from the queue finish from the Workstation: **End consult** and **Finish visit** in the [visit panel](/cms/services/workstation#the-visit-panel). The chart has no control to finish an encounter.
 
 <ImageZoom src="/images/cms/encounters/04-encounters-page.png" alt="The Encounters page with a table of encounters and the Orders card" />
 _The Encounters page_

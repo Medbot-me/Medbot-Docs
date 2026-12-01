@@ -8,7 +8,7 @@ The page works on the organisation named in its own URL rather than the one you 
 
 The settings open as a window over the page you were on, with a searchable menu of sections down the side and one section shown at a time; edits in one section survive while you look at another. **Open as a page** opens the same menu as the full page at the address above, and on a phone the menu comes first, then the section. A link such as `#integrations` opens the matching section. The sections are described below. In a [physician family organisation](/cms/administration/physician-family-organisation), **Integrations**, **Join code** and **Seed data** are not shown. In a [demo organisation](/cms/services/demo-services#your-demo-organisation), **Join code** and **Seed data** are not shown either, because a demo organisation takes no real people.
 
-Your own name and appearance are not here: they are under **Settings** in your account menu (see [Getting Started](/cms/getting-started#4-your-name-and-appearance)). Which AI providers and regions the organisation's AI may use is on its own page, [AI Policy](/cms/administration/ai-policy).
+Your own name and appearance are not here: they are under **Settings** in your account menu (see [Getting Started](/cms/getting-started#4-your-settings)). Which AI providers and regions the organisation's AI may use is on its own page, [AI Policy](/cms/administration/ai-policy).
 
 ## General
 
@@ -94,6 +94,15 @@ The full flow around this code is described in [Join an Organisation](/cms/admin
 ## Queue
 
 Organisation-wide defaults for the queue, shown when the page is for the organisation you are signed in to. **Requeue places** (1 to 20) is how many ready patients a requeued patient goes behind, **Keep remarks for (months)** (1 to 48) is how long staff remarks on the queue and their edit history are kept before they are deleted. A service can set its own requeue places in its Workstation settings, and a doctor their own in Settings. See [Reception Queue](/cms/front-desk/reception-queue).
+
+## One patient at a time
+
+The clinic's default for [Work on one patient at a time](/cms/clinical-care/patient-records#working-on-one-patient-at-a-time):
+
+- **Work on one patient at a time, by default**: off unless you turn it on. "Each person can still turn it on or off for themselves in their own settings; their choice is kept. Front-desk work never asks to switch: booking, billing, registration, contact edits, scanning and check-in."
+- **Release a held patient after**: 15, 30 or 60 minutes (30 by default) without keyboard or mouse activity, so the next patient opens without a switch.
+
+Changes to both are written to the organisation's audit log.
 
 ## Plan
 

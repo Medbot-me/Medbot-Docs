@@ -2,7 +2,7 @@ import { ImageZoom } from "nextra/components";
 
 # Service Agents
 
-Service agents are AI agents you author for one service, on its **Agents** page (`/services/<service>/agents`, under the service's name in the sidebar, for Clinic Admins). An agent is never a person: it works for, or alongside, the care team, and it always receives the [service context](/cms/services/context-and-content), the relevant care team and patient context, the tools you give it, and any subagents you link to it.
+Service agents are AI agents you author for one service, on its **Agents** page (`/services/<service>/agents`, under the service's name in the sidebar, for Clinic Admins, Doctors and Nurses). The page has three tabs: **Agents**, **Agent runs** and **Daily agent schedules**. An agent is never a person: it works for, or alongside, the care team, and it always receives the [service context](/cms/services/context-and-content), the relevant care team and patient context, the tools you give it, and any subagents you link to it.
 
 ## Audiences
 
@@ -44,6 +44,11 @@ In the **Agent** section:
 - **MCP tools** (Staff and Onboarding) or **Patient agent tools** (Patient): what the agent may call while it runs. The list depends on the audience (below).
 - **Description**: a short summary of what it does.
 - **Agent markdown**: its instructions, in markdown.
+
+A patient-facing agent, and the **Health education** and **Financial counselling** agents, also have:
+
+- **Purpose** and **Materials**: what the agent is for, and the items of the service's [AI content library](/cms/services/context-and-content) it may use. Tick the documents and pictures it may read, search, show or walk a patient through; it uses nothing else. A health education or financial counselling session staff start with this agent from a patient's row uses exactly these materials, so every patient gets the same.
+- **Patient chat**: how its chat looks in the patient portal. Under **When it opens**, choose **Wait for the patient to write first**, **The agent writes its own introduction** or **Send the message I write** (the **Opening message**, sent exactly as written). Where a nurse reviews the agent's replies first, the agent cannot write its own opening, so the opening message is sent instead. **Options under the opening message** are replies the patient can tap, for example "Tell me more about cataract surgery". Under **Pictures and videos**, add YouTube videos with a **YouTube link** and a **Title**, so the agent knows what each shows.
 
 To delete an agent, click **Delete agent** on its row and confirm in **Delete agent?**.
 
@@ -116,9 +121,9 @@ A patient agent has no Run button, since it only ever replies to a patient. It h
 
 ## Runs and schedules
 
-Above the agent list on the Agents page:
+The Agents page's other two tabs:
 
-- **Agent runs**: every run against this service's cohort, manual or scheduled.
+- **Agent runs**: every run against this service's cohort, manual or scheduled. A run in which every patient failed shows as failed, and can be run again.
 - **Daily agent schedules**: every active daily schedule, with its agent and time. Cancel one here.
 
 ## Service agents and the Agents library

@@ -33,6 +33,11 @@ A red flag goes to the clinic's inbox as an alert, as before. See [Where portal 
 
 After the emergency reply, the patient may be offered a history taking session about that warning sign (never for self-harm). If they complete it and send it to your clinic, it arrives in the same clinic inbox as a patient message headed "[AI encounter shared by the patient]". A note names the warning sign and says the patient was told to call emergency services or go to an emergency department, followed by the patient's summary and the full structured history. It is not a concern and does not appear under **Patient concerns**. See [Record what happened for your doctor](/patient/ask-medbot#record-what-happened-for-your-doctor).
 
+Two kinds of message are handled differently:
+
+- **Thoughts of harming someone else** alert no clinic. The patient sees crisis lines and may choose to tell their linked clinics, and only then is their message sent to you. See [Crisis lines](/patient/mood-diary#crisis-lines).
+- **A note in a patient's women's health log** that reads as an emergency alerts only the services of clinics the patient shares that log with, and no clinic if the log is not shared. A pattern the patient chooses to share from their log's checks arrives as a concern, with the patient's answers to its questions. See [Women's Health](/patient/womens-health#pattern-checks).
+
 ## Patient concerns
 
 **Patient concerns** (`/concerns`, under **Patients** in the sidebar) is the doctors' and nurses' inbox for concerns from patients' chats. Doctors and nurses also get an email when one arrives. The email holds nothing of the concern.
@@ -64,6 +69,10 @@ The **Shared by patient** tab on a patient's chart shows what that patient share
 - **Forwarded concerns**, as in the inbox. With none: "No open concerns for this patient."
 - **Chats**, at the level the patient chose. Each chat shows its summary and topics. Select **Open the chat** to read it, if the patient shared chats and not only summaries. Each message says whether the patient, a caregiver (with their relationship) or **Medbot (AI)** wrote it. When the patient shares no chats with your clinic, the section reads only **Not shared**. A chat the patient kept out does not appear.
 - **Scanned results**, each marked **Scanned result**. Values the patient added or changed are marked **Added by patient** or **Changed by patient, read as** the value first read from the paper. Select **View the original** or **Open the PDF** to see the document.
+- **Women's health log**, when the patient shares their [period log](/patient/womens-health) with your clinic. It is read only: **Periods**, each with its rough amount band and each logged day; a **Cycle summary** with cycle and period length and the predicted next period; **Raised checks** (marked **Patient says a doctor checked** when the patient said so); and **Screening** status. **Ovulation signs and pregnancy planning** appear only when the patient included them. Every estimate is a rough, rule-based estimate from what the patient logged, not a diagnosis. After the patient stops sharing, you see only the date they stopped.
+- **Mood diary entries**: entries from the patient's private [mood diary](/patient/mood-diary) that they shared with your clinic, one at a time. Each shows the mood, feelings, sleep and the patient's own words, exactly as the patient saw it before sharing, and **From Medbot's check-in** when Medbot drafted it. Entries are read live and are not copied into the clinic's records. When the patient stops sharing an entry, it disappears.
+
+Every read of the women's health log or a diary entry is recorded in the audit log. Only doctors and nurses can read them.
 
 You only ever see messages from the date the patient's current choice started. If the patient lowers or withdraws their choice, the tab stops showing what it no longer covers.
 
@@ -111,7 +120,7 @@ Your clinic's answers are served to your patients first. Medbot's clinical team 
 
 ## Answer reports
 
-**Answer reports** lists answers your patients reported. It is a section of the **Queue** tab of the organisation's **Patients** page, for doctors and nurses (`/patients/queue#answer-reports`; the old `/answer-reports` address opens it). Each shows the reason (**Wrong**, **Could be unsafe**, **Confusing** or **Something else**), how the answer was made (**From the record**, **Approved answer**, **General information** or **Fixed text**), the question and answer, **What the patient added**, and any **Checks that replaced a model answer**. Select **Open the chart** to go to the patient.
+**Answer reports** lists answers your patients reported. It is the **Answer reports** tab of the organisation's **Patients** page (`/patients/answer-reports`; the old `/answer-reports` address opens it). Each shows the reason (**Wrong**, **Could be unsafe**, **Confusing** or **Something else**), how the answer was made (**From the record**, **Approved answer**, **General information** or **Fixed text**), the question and answer, **What the patient added**, and any **Checks that replaced a model answer**. Select **Open the chart** to go to the patient.
 
 Write **What was done** and select **Close report**.
 

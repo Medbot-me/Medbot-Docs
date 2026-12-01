@@ -16,8 +16,11 @@ The sign-in and registration pages fill the screen. Beside the form, a panel say
 
 Select **Set up your clinic**, or **Create an account** under "New to Medbot?" on the sign-in page. **Create your Medbot CMS account** (`/sign-up`) says "Invited by a clinic? Use the email address the invitation was sent to."
 
-1. Select **Continue with Google**, if your deployment offers it, or fill in **Full name**, **Email**, **Password** and **Confirm password** (at least 8 characters).
-2. Select **Create account**. You are signed in at once, and Medbot emails you a code to verify your address (see [Confirm your email](#confirm-your-email)).
+1. Select **Continue with Google**, if your deployment offers it, or fill in **Given name**, **Family name**, **Email**, **Password** and **Confirm password** (at least 8 characters).
+2. Select **Create account**. Medbot emails you a 6-digit code: "We will email you a code to verify it before you sign in."
+3. Enter the code and select **Verify and continue**. You are then signed in with the password you just chose.
+
+An account made with Google arrives verified and needs no code. Registering with an address that already has an account sends nothing and says the same, so sign in instead.
 
 If you were invited, the invitation email opens this form with your email address already filled in. A Medbot account made in the Medbot app or Medbot Health works here too: sign in with it instead.
 
@@ -25,24 +28,41 @@ If you were invited, the invitation email opens this form with your email addres
 
 The **Sign in to Medbot CMS** page (`/login`) offers these ways in:
 
-- **Continue with Google**, as a button at the top of the page, if your deployment offers it. Below it, after "or", are the two tabs.
-- **Password** (the default tab). Enter your **Email** and **Password** and select **Sign in**.
-- **Email code**. Enter your **Email** and select **Email me a code**: "If an account uses this address, we sent it a code." Enter the 6-digit code from the email and select **Continue**. **Send a new code** sends another, and **Use a different address** goes back. A code signs in an existing account only; it does not create one.
+- **Continue with Google**, if your deployment offers it.
+- **Sign in with a passkey**, in a browser that can use passkeys: your fingerprint, face or device PIN instead of a password. The **Email** field also suggests your saved passkeys. Add a passkey first, from [Settings](#4-your-settings) once signed in.
+- **Email** and **Password**, then **Sign in**. If you turned on [two-step verification](#two-step-verification), Medbot then asks for your code.
+
+There is no sign-in by emailed or texted code any more. To get back into an account, use **Forgot password?**.
 
 If you see "This account has been disabled. Contact your administrator.", you no longer have an active role in any organisation. Ask your Clinic Admin.
 
+#### Forgot password?
+
+1. Select **Forgot password?** and enter the email on your account: "We will email you a code to set a new password."
+2. Enter the 6-digit code, then a **New password** and **Confirm new password**, and select **Set new password**.
+
+You are then signed in, or asked for your second step if two-step verification is on. Resetting your password signs your account out everywhere else. An address with no account is sent nothing and sees the same message, so nobody learns which addresses have accounts.
+
+#### Wrong passwords
+
+Wrong passwords are counted for the account, wherever they are typed. After 5 in a row, the next try asks you to confirm you are not a robot first. After 10, password sign-in pauses for 15 minutes ("Too many wrong passwords. Try again in 15 minutes, or reset your password.") and Medbot emails the account's owner. Google, a passkey and **Forgot password?** still work while it is paused, and a right password or a reset clears the count.
+
+#### Two-step verification
+
+Two-step verification adds a second step after your password. Turn it on under **Security** in [Settings](#4-your-settings): with an authenticator app (6-digit codes; you also get backup codes, each usable once) or with codes sent to your email. When signing in, tick **Trust this device for 30 days** to skip the step on that device. **Use a backup code** helps when you do not have your phone. Signing in with Google or a passkey does not ask for it: a passkey is already two steps.
+
 ### Confirm your email
 
-Clinics recognise staff by email, so joining an organisation (claiming an invitation or requesting access with a join code) and creating one both need a verified address. Confirming it is the last part of signing in: an account that is not verified yet, on its way to the first-sign-in screens or `/organisations/new`, is shown **Confirm your email** (`/verify-email`) in the sign-in frame: "One last step to sign in. Healthcare organisations recognise staff by email, so confirm that &lt;your email&gt; is yours."
+Every account must verify its email address before it can sign in. Clinics recognise staff by email, and any invitation sent to the address is claimed the moment it is verified, in any Medbot app.
 
-1. Select **Email me a code**, or **I already have a code** if you have the one sent when you registered.
-2. Enter the 6-digit code and select **Verify and continue**. **Send a new code** sends another, and **Back** returns to the first step.
+- **When you register**, the code step follows **Create account**.
+- **Signing in to an account that is not verified yet** is refused with "Verify your email to sign in. We emailed you a code." Enter the code from that email and select **Verify and continue**: Medbot then signs you in with the password you typed. **Send a new code** sends another.
 
-You then go on to the page you were heading for. Any invitation sent to that address is claimed the moment it is verified, in any Medbot app.
+The code only verifies your address; it never signs anyone in by itself.
 
 Where your Medbot deployment sends them, a welcome email follows within a few minutes of joining: one for Medbot CMS, naming a few of its headline features with links to these docs. You get one per product you join, and only in your first week in it.
 
-Until you verify, an amber banner at the top of the CMS also says "**Verify your email.** We sent a code to &lt;your email&gt;. Verifying it lets you join organisations that invited you." Select **Enter code**, type the code and select **Verify email**.
+Accounts that had not verified their address were signed out when verification became required, so each verifies at its next sign-in.
 
 ## 2. Choose your organisation and service
 
@@ -73,13 +93,16 @@ A join code that matches an invitation for your address links you straight away 
 
 ### The welcome screen
 
-When you sign in again, the welcome screen shows **Welcome back** and **Choose the organisation and role to continue as.** Each organisation you belong to appears once, as a card with its name and the role you will enter it as.
+When you sign in again, the welcome screen (`/welcome`) says **Welcome back**: "Choose the organisation, role and service to sign in to." Your last organisation is already selected and marked **Last used**.
 
-1. Select **Enter as** followed by your role on the card, for example **Enter as Receptionist**.
-2. If the organisation has more than one care service you can open, **Where are you working today?** (`/choose-service`) asks which one: "Choose a service, and the CMS opens on the home page for your role there. Org Level has the queue, billing, claims and pharmacy, with no service in context." The service you used last is selected and marked **Last used**. Select **Open &lt;service&gt;**, or **Open Org Level**.
-3. The CMS opens on your home page in that service (see [Your home page](#your-home-page)). With one service the choice is skipped; with none, the CMS opens on the organisation's **Patients** page.
+1. Choose the organisation.
+2. If you hold more than one role there, for example Clinic Admin and Doctor, choose one under **Sign in as**. Each role shows what it opens. No role is chosen for you, and the button reads **Choose a role to sign in** until you pick one. With one role there is no such step.
+3. Choose the service to work in. Each lists what it opens on for your role, and **Org Level** is "No service. Patients, billing and claims". Only the services your role can open are listed: a doctor who is not on a service's staff does not see it.
+4. Select **Sign in to &lt;service&gt; as &lt;role&gt;**.
 
-The welcome screen has **Join with code**, **Create organisation**, **Manage organisations**, and **Sign out**. The service screen has **Switch organisation**. You see the welcome screen once each time you sign in. To change organisation, service or role later, see [Choosing & Switching](/cms/administration/switching).
+The CMS opens on your home page in that service (see [Your home page](#your-home-page)), in the role you chose, not the one you used last. "You can switch role at any time from the top bar, and organisation or service from the sidebar."
+
+**Create or join another healthcare organisation** is under the list, and **Sign out** at the top. You see the welcome screen once each time you sign in. To change organisation, service or role later, see [Choosing & Switching](/cms/administration/switching).
 
 > **Note:** You work as one role at a time. If you belong to two organisations, you can be a Doctor in one and a Nurse in the other. If you hold more than one role in the same organisation, for example Doctor and Clinic Admin, you enter as one of them and switch from the sidebar switcher or the **Working as** menu (see step 3).
 
@@ -87,7 +110,7 @@ The welcome screen has **Join with code**, **Create organisation**, **Manage org
 
 Every role opens a service on its **Workstation**, shown in the sidebar as **Patients**: today's queue, then the service's other patients, with tabs for the rest of the service's work, such as its appointments and referrals. See [Workstation](/cms/services/workstation). The service pages themselves are described in [Services](/cms/services).
 
-With no service set (Org Level), the CMS opens on the organisation's **Patients** page: today's queue across every service. See [Reception Queue](/cms/front-desk/reception-queue).
+With no service set (Org Level), the CMS opens on the organisation's **Patients** page, on its **Patient list**. The organisation has no queue of its own: each service runs its own on its Workstation. See [Reception Queue](/cms/front-desk/reception-queue).
 
 ## 3. Learn the sidebar
 
@@ -95,7 +118,7 @@ At the top of the sidebar is the **switcher**: the organisation's name and, unde
 
 Under the switcher, two tabs split the CMS:
 
-- **Home**: the clinic's work. Inside a care service, **Back to Org Level** ("Workstation, billing, claims, pharmacy") comes first, then the service's own pages: **Patients** (your home page), **Overview**, **Workstation**, **Staff**, **Roster**, **Agents** and **AI content library**, as your role allows. At Org Level, the organisation's name heads the organisation's pages: **Patients**, **Staff**, **Roster**, **Results**, **Agents**, **AI content library** and **Templates**. A Clinic Admin opens the organisation's [settings](/cms/administration/settings) from the gear beside its name. Under **Admin** follow the **Pharmacy**, **Billing** and **Claims** sections, which open and close.
+- **Home**: the clinic's work. Inside a care service, **Back to Org Level** comes first, then the service's own pages: **Patients** (your home page), **Overview**, **Staff**, **Roster**, **Results**, **Pharmacy** (which opens and closes), **Agents** and **AI content library**, as your role allows. At Org Level, the organisation's name heads the organisation's pages: **Patients**, **Staff**, **Agents**, **AI content library** and **Templates**. A Clinic Admin opens the organisation's [settings](/cms/administration/settings) from the gear beside its name. Under **Admin** follow the **Billing** and **Claims** sections, which open and close.
 - **AI**: the assistant (**New chat**) and your saved **Chats**. See [Home Assistant](/cms/home-assistant). Medbot platform admins also find **Platform admin** here.
 
 Both tabs have **Search**, which also runs commands: see [Search](/cms/overview#search). A patient you have open shows as a card under it. The bell at the top of the screen is [Notifications](/cms/notifications): your pings, your services' tasks and patient messages, and, for the front desk, the clinic inbox.
@@ -105,42 +128,62 @@ You only see items your role may use:
 | Tab and group | Clinic Admin | Receptionist | Doctor | Nurse |
 | --- | --- | --- | --- | --- |
 | AI: New chat, Chats | Yes | Yes | Yes | Yes |
-| Home › Org Level: Patients, Results, Agents, Templates | Yes | Yes | Yes | Yes |
-| Home › Org Level: Roster | Yes | Yes | Yes | Yes |
+| Home › Org Level: Patients, Agents, Templates | Yes | Yes | Yes | Yes |
 | Home › Org Level: AI content library | Yes | No | Yes | Yes |
 | Home › Org Level: Staff, settings (the gear) | Yes | No | No | No |
-| Home › Admin › Pharmacy: Formulary, Inventory, Stock, Order sets | Yes | No | Yes | Yes |
-| Home › Admin › Pharmacy: Medication safety | Yes | No | No | No |
-| Home › Admin › Pharmacy: Dosing rules | Yes | No | Yes | No |
-| Home › Admin › Pharmacy: Dose overrides | Yes | No | No | No |
+| Home › service: Roster, Results | Yes | Yes | Yes | Yes |
+| Home › service › Pharmacy: Formulary, Inventory, Stock, Order sets | Yes | No | Yes | Yes |
+| Home › service › Pharmacy: Medication safety | Yes | No | No | No |
+| Home › service › Pharmacy: Dosing rules | Yes | No | Yes | No |
+| Home › service › Pharmacy: Dose overrides | Yes | No | No | No |
 | Home › Admin › Billing: Billing, Catalog | Yes | Yes | No | No |
 | Home › Admin › Billing: Billable services, Devices & substances | Yes | No | Yes | Yes |
 | Home › Admin › Claims: Claims (Singapore) | Yes | Yes | Yes | No |
 | AI › Platform: Platform admin (the [platform admin panel](/cms/administration/platform-administration)) | Medbot platform admins and superadmins only, whatever their clinic role | | | |
 
-The organisation's **Patients** page has tabs: **Queue**, **Patient list** and **Appointments**, each for the roles that may open it. Doctors and nurses find **Answer reports** under their queue. A Patient service associate and an Allied health professional see **Patients**, **Results**, **Agents** and **Templates**.
+The organisation's **Patients** page has tabs: **Patient list**, **Appointments** and **Answer reports**, each for the roles that may open it. A Patient service associate and an Allied health professional see **Patients**, **Agents** and **Templates**, and a service's **Results**.
 
 **Claims → Reports** shows to the roles that work on at least one of the organisation's reports; see [Reports](/cms/smartcms/reports). Downtime devices, Downtime recovery and System status are linked from **Downtime and status** in the organisation's [Settings](/cms/administration/settings); other roles open Downtime recovery with its command in Search.
 
 On a phone the **Home** and **AI** tabs sit under the top bar, and a bar at the bottom holds **Patients** (or **New chat**), **Search** and **More**.
 
-At the bottom of the sidebar you see your name, which opens your account menu.
+At the bottom of the sidebar are **Documentation**, which opens the docs page for the screen you are on in a new tab, and your name, which opens your account menu: **Settings**, the theme, **Preferences**, **Send feedback**, **Take the tour** (where your deployment has tours), **Contact support** and **Sign out**.
 
 If you hold more than one role in the organisation, a rounded **Working as** button at the right of the top bar shows the role you are working as. Open it and choose another role to switch; the sidebar and every page then follow that role. See [Switching role](/cms/administration/switching#switching-role). If your deployment is a test environment, a strip at the top of the screen reads **STAGING** and says the data is test data only.
 
 For what each role can do on each page, see [Roles & Permissions](/cms/roles-and-permissions).
 
-## 4. Your name and appearance
+## 4. Your settings
 
-Open **Settings** from your account menu. Both sections apply to you only and do not change anything for other staff. Settings for the whole clinic are in [Organisation Settings](/cms/administration/settings).
+Open **Settings** from your account menu. Its sections apply to you only and do not change anything for other staff. Settings for the whole clinic are in [Organisation Settings](/cms/administration/settings).
 
-- **Profile**: your **Full name**, "How your name appears on organisations you create or join." Change it and select **Save name** ("Name saved"). If your account has no name yet, the section says "Your account has no name yet. Add one so organisations you create or join can show it."
+- **Profile**: your given and family name, as organisations you create or join show it.
+- **Security**:
+  - **Passkeys**: "Sign in with your fingerprint, face or device PIN instead of a password." Select **Add a passkey**, optionally give it a name (for example "Work laptop"), and confirm with your device. Each passkey can be renamed or removed. Adding one needs a sign-in in the last 24 hours, and a passkey that does not ask for your device's unlock is refused.
+  - **Two-step verification**: off by default ("Off. Your password alone signs you in."). **Turn on** and choose **Set up an authenticator app** (scan the QR code or enter the key, enter a code, then save your backup codes and tick **I have saved these codes**), or codes sent to your email. Turning it on or off, and new backup codes, ask for your password; an account with no password (Google only) needs a sign-in in the last day instead.
+- **Patient safety**: **Work on one patient at a time**. See [Working on one patient at a time](/cms/clinical-care/patient-records#working-on-one-patient-at-a-time)."
 - **Queue** (doctors and nurses only): **Requeue places**, how far back your own patients go when you requeue a called patient who did not come. Turn on **Use my own number**, enter 1 to 20 and select **Save**. With it off, your patients follow the service's number or the organisation's. See [When a called patient does not come](/cms/front-desk/reception-queue#when-a-called-patient-does-not-come).
 - **Appearance**: how the CMS looks for you.
 
 **Preferences** in the account menu holds your **Keyboard shortcuts** for search, commands and Find patient. See [Keyboard shortcuts](/cms/overview#keyboard-shortcuts).
 
 The account menu also has **Contact support**, which opens Medbot's [support page](/docs/plans-and-billing#contact-support) in a new tab.
+
+### Sending feedback
+
+**Send feedback** in the account menu opens a form over the screen you are on, and sends your message to Medbot with the organisation you are working in.
+
+1. Under **What's this about?** choose **Feedback**, **Enquiry**, **Complaint**, **Suggestion**, **Comment** or **Something's not working**. A problem also asks what kind of problem it is and how much it is getting in your way.
+2. Write your message. Please don't include patient details or NRIC numbers.
+3. For a problem, you can add screenshots (PNG, JPEG or WebP, up to 10 MB). Tick "My screenshots show no patient names, records or other personal details." before sending.
+4. To hear back, tick **Reply to me about this message** and say how: email, phone call or WhatsApp. Unticked, Medbot reads your message but keeps no contact details and cannot reply.
+5. Select **Send message**.
+
+The form attaches where you were (the screen, with record numbers masked, the app version, language and device); **See what's attached** shows exactly what. **Include recent error messages** adds the last few errors the app showed you: tick it only if none of them names a patient. You get a reference starting `FB-` to quote if you follow up.
+
+### Taking the tour
+
+Where your Medbot deployment has product tours turned on, the CMS offers a short tour the first time you open a service's Workstation or the organisation's Patients page: a welcome in the corner, then marks on the switcher, the **AI** tab, **Search**, **Notifications** and your **Patients** page, and a finish card with next steps for your role. **Learn more** on a step opens its docs page. The tour never opens by itself on clinical, kiosk, display or sign-in screens, and is offered automatically at most twice. **Take the tour** in the account menu starts it again at any time.
 
 ## 5. If you cannot open a page
 

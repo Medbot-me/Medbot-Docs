@@ -36,18 +36,15 @@ Each rule shows **Matched N times**. Remove one with **Remove this rule**.
 
 ## The Pre-visit board
 
-In an Outpatient or Hybrid service, the Workstation's **AI encounters** tab ends with **History taking before the visit**, the board of who has been offered a history. Switch between **Today** and **Tomorrow**.
+In an Outpatient or Hybrid service, pre-visit histories are listed with the service's other AI encounters on the Workstation's **AI encounters** tab: set **Kind** to **History taking** to see only them. See [The AI encounters tab](/cms/services/workstation#the-ai-encounters-tab). Filter **Needs attention** by **Red flag** or **Unsigned draft note** to find the histories to act on first.
 
-Tiles count **Offered**, **Sent**, **Red flags to acknowledge** (red when there are any) and **Not started**. Filter by **All**, **Red flag**, **Not started** or **Unsigned drafts**.
+A history's **Status** follows it from offered to finished: not started, in progress, finished and sent, added to the consult, cancelled or expired. A red-flag badge shows the rule that matched and whether it is not acknowledged, acknowledged, resolved, or the patient chose not to alert.
 
-The table shows **Time**, **Patient** and **Pre-visit history**, which is one of: **Not started**, **In progress**, **Finished, not sent**, **Sent · unsigned**, **Added to consult**, **Cancelled**, **Not finished** or **Discarded**. A red-flag badge shows the rule that matched and whether it is not acknowledged, acknowledged, resolved, or the patient chose not to alert.
-
-Row actions:
+History-taking rows keep their actions:
 
 - **Open note** (once the patient has sent it).
-- **Offer at kiosk**, which adds the history to the kiosk for that patient ("Offered at kiosk" afterwards).
-
-<ImageZoom src="/images/docs/services/pre-visit-and-escalations/01-pre-visit-board.png" alt="The Pre-visit board for today with the Offered, Sent, Red flags to acknowledge and Not started tiles and one pre-visit history that was sent but not signed" />
+- **Offer at kiosk**, which adds the history to the service's kiosks for that patient.
+- **Cancel**, for one the patient has not finished.
 
 ### Reading the note
 
@@ -69,7 +66,9 @@ Click **Save**.
 
 ### The Escalations inbox
 
-The Workstation's **Escalations** tab (available in every mode of care) has two lists: **From patients** (with a count) and **Closed** (the last 30 days). Each item shows the patient, whether they are known to this clinic or new to it, whether the concern is **In scope** or outside the service's scope, and your reply promise ("Reply by …", or "Reply overdue since …").
+The Workstation's **Escalations** tab (available in every mode of care) starts with **Tasks to resolve**: "What the service's agents and sessions handed to the care team: escalations, reviews after a session and other follow-ups." Each task can be taken and resolved from there, as in [Notifications](/cms/notifications). "Nothing to resolve." shows when there are none. A task assigned to a role also reaches the organisation's Clinic Admins.
+
+Below it, **Concerns patients shared** has two lists: **From patients** (with a count) and **Closed** (the last 30 days). Each item shows the patient, whether they are known to this clinic or new to it, whether the concern is **In scope** or outside the service's scope, and your reply promise ("Reply by …", or "Reply overdue since …").
 
 Open an item to see a timeline: the patient consented and sent it from Ask Medbot, anything they added, who took it, and the outcome. If the patient withdraws it, the item says not to contact them about this concern.
 

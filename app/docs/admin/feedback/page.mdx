@@ -1,0 +1,60 @@
+# Feedback Inbox
+
+> **For Medbot platform administrators only.** Every Medbot app can send feedback or report a problem. Platform administrators work those messages in a **Feedback** inbox in each admin console. For what senders see, read [Send feedback](/docs/advanced#send-feedback) and [Report a problem](/docs/advanced#report-a-problem).
+
+## Which inbox a message lands in
+
+Each message is kept in the console for the app it was sent from, and each inbox shows only its own:
+
+| Inbox | Messages from |
+| --- | --- |
+| **Feedback** in the Admin Panel here (`/admin/feedback`), the web console | The Medbot app on the web, the desktop app, the mobile app, and the medbot.me contact form for AI and general topics |
+| **Feedback** in the [platform admin panel in Medbot CMS](/cms/administration/platform-administration), the CMS console | Medbot CMS, the patient portal and patient mobile app, and the medbot.me contact form for CMS and Medbot Health topics |
+
+**Move to CMS console** (or **Move to web console**) on a message sends it to the other inbox. Every action on a message, from notes to replies to GitHub, works only in the inbox that holds it.
+
+Each message is also emailed to its team inbox: problem reports to Medbot support, account, billing, care, privacy and partnership topics to their own inboxes, and everything else to the general inbox. When the sender agreed to be contacted, replying to that email reaches them, and the email links to the message in its console.
+
+**Feedback** replaced **Bug Reports**. Every earlier bug report was copied in as a problem report, keeping its date, organisation, status, note and screenshot, with replies off because its reporter never agreed to be contacted. Old **Bug Reports** links open the inbox filtered to problems, and an old report's number is found by searching `BR-` and the number.
+
+## The list
+
+The sidebar's **Feedback** item shows how many open messages are assigned to you. The **Overview** shows a **Problem reports** total, the latest problem reports and **View all problem reports**.
+
+- **Tabs** group messages by status: **To do** (new, open and waiting; where the inbox opens), **New**, **Open**, **Waiting**, **Replied**, **Closed**, **Spam** and **All**. Their counts follow the filters.
+- **Assigned to**: **Assigned to me** (the starting view for admins), **Unassigned** or **Anyone**.
+- **Filters** for kind (feedback, enquiry, complaint, suggestion, comment or problem), impact (**Blocking**, **Disruptive**, **Minor**), resolution, GitHub issue (**Has a GitHub issue**, **No GitHub issue**), topic, source (medbot.me, web app, desktop app, mobile app, and in the CMS console Medbot CMS and the patient apps) and organisation.
+- **Search** finds a reference (`FB-…`, or an old `BR-…`), a sender or words in the message.
+- **Sort**: **Newest first** or **Blocking first**.
+
+## Working a message
+
+A message shows who sent it (with their reply choice and contact details when they agreed to be contacted), **Where they were** (screen, path with record numbers masked, app version, language and time zone, window and browser), any recent errors they chose to include, and its screenshots. A problem report also shows its kind of problem and its impact.
+
+- **Status**: change it from the list at the top. **Take it** assigns an unassigned message to you (a new one becomes open).
+- **Assign**: any platform administrator can assign a message to any other, with an optional note ("Anything they should know before they pick it up"), or **Unassign** it. The new and the previous assignee are emailed.
+- **Replies**: only when the sender agreed to be contacted. Otherwise the message says "Replies are off: no consent." and no contact details were kept. Start a reply by email, WhatsApp or phone call. The draft is shared: your teammates can see and edit it, and **Load their version** picks up a teammate's newer copy. **Send email** or **Send WhatsApp** sends it; a phone call, or a WhatsApp chat started from the WhatsApp app, is recorded as **Done outside Medbot**.
+- **Notes**: team notes, which the sender never sees. `@mention` a teammate to email them.
+- **Activity**: everything that happened to the message, and by whom.
+
+### Resolving a problem report
+
+A problem report needs a resolution before it can be closed: **Fixed**, **Won't fix**, **Duplicate**, **Can't reproduce** or **Not a bug**. Choose one and select **Save resolution**, or **Save and close**. For **Fixed**, add **Fixed in version** (for example 1.42.0); when the sender agreed to be contacted, the message then offers **Draft the reply**, a prefilled "Thanks for reporting this. It is fixed in version …".
+
+### GitHub issues
+
+Each administrator files GitHub issues as themselves, through the **Medbot Feedback** GitHub App, which can only read and write issues on the Medbot repository.
+
+1. Select **Connect GitHub** in the inbox header and authorise the app on GitHub. Your connection shows **Can file**, or why not, with **Check again**. **Disconnect** removes it, and a superadmin also sees and can disconnect every administrator's connection.
+2. On a message, select **Create GitHub issue**. The draft leaves out the sender's details: edit the **Title** and **Description**, choose whether to **Include the message text**, and check the preview of exactly what will be filed.
+3. Select **Create issue**. The issue is labelled `feedback` and its console, and the message shows who filed it.
+
+Issue states are refreshed every hour, and the assignee is emailed when an issue closes.
+
+### Spam, deleting and exporting
+
+- Mark a message **Spam** with its status to take it out of the queue. Spam is deleted after 30 days, and every other message 24 months after it was sent.
+- **Delete** asks "Delete FB-…?" first: "This permanently removes the message, its screenshots, its notes, its replies and its activity, for everyone in the team. It can't be undone." Select **Delete for good**, or close or mark it as spam to keep it.
+- **Export as CSV** (or JSON), with replies and notes, downloads every message matching the filters. It is for superadmins only, and each export is written to the platform audit log with its filters and number of rows.
+
+Both platform roles, admin and superadmin, can work the inbox, delete messages and connect GitHub.

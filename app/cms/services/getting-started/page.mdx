@@ -35,6 +35,8 @@ When someone sets up a new organisation, or a demo organisation, in the first-si
 
 The service starts as a draft. A real organisation then goes on to its team step; a demo organisation opens on Home.
 
+This step can also make a **laboratory**: a **Basic service** with the **Laboratory** care setting, or the **IVF Andrology Laboratory** template. A laboratory asks for its label code and your staff code and role in the lab, and is created with **Create laboratory**. It is offered where lab management is switched on (a demo organisation switches it on with its first lab). See [Create a laboratory service](/cms/laboratory/setup#create-a-laboratory-service).
+
 ## 2. Walk through the setup wizard
 
 The wizard has four steps, shown as a list you can jump between freely, each with a one-line status such as "Just you so far" or "Using defaults". Medbot has filled in a working default for each, so you can publish at any point and come back; select **Finish later** to leave. Only the service's owner (or a Medbot platform administrator) can open the wizard. A service made from a template is further along: its wizard says the template filled in how the service runs and its patient agent, and what is left is the staff and the patients.
@@ -94,6 +96,7 @@ Clinic Admins open the service's settings from the gear beside its name in the s
 | --- | --- |
 | **General** | The name, specialty, setting and mode of care (the owner edits them), and the service's **Clinic location**. |
 | **Queue and sessions** | For an Outpatient or Hybrid service: **Run a queue**, the queue prefix, when the session starts and closes, how new patients are shared among doctors, and **Self check-in**. See [Queue and sessions settings](/cms/services/workstation#queue-and-sessions-settings). |
+| **Service admins** | "People who administer this service only, not the rest of the organisation." **Appoint a service admin** from the organisation's staff, or **Revoke** one with a reason. Shown only to organisation admins and the service's own admins. See [Service admins](/cms/roles-and-permissions#service-admins). |
 | **Patient agent** | The assistant enrolled patients talk to in the patient portal, and which of its messages wait for staff. See [Patient Agent](/cms/services/patient-agent). |
 | **Education and counselling** | What the patient agent teaches and explains, from the AI content library. See [AI Encounters](/cms/services/encounters#settings). |
 | **Pre-visit history** | The questions patients answer before a booked visit, and the warning signs checked on every answer. See [Pre-visit History & Escalations](/cms/services/pre-visit-and-escalations). |

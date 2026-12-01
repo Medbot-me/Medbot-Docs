@@ -4,7 +4,7 @@ import { ImageZoom } from "nextra/components";
 
 ## Settings
 
-Open **Settings** from the gear in the account menu at the bottom of the sidebar, or go to [medbot.me/settings](https://www.medbot.me/settings). The page has four tabs:
+Open **Settings** from the gear in the account menu at the bottom of the sidebar, or go to [medbot.me/settings](https://www.medbot.me/settings). The page has five tabs:
 
 | Tab | What it holds |
 | --- | --- |
@@ -12,6 +12,7 @@ Open **Settings** from the gear in the account menu at the bottom of the sidebar
 | **Appearance** | Light or dark theme. You can also switch from **Theme** in the account menu. |
 | **Autocompleting with AI** | Settings for [autocomplete](/docs/workspace/editor#autocomplete). |
 | **Refining with AI** | Settings for [text refining](/docs/workspace/editor#text-refining). |
+| **Security** | [Passkeys](#passkeys) and [two-step verification](#two-step-verification). Only on the web: the desktop and mobile apps do not have this tab. |
 
 Platform administrators also see an **Admin Panel** button at the top right. See [Platform administration](/docs/admin).
 
@@ -52,16 +53,65 @@ The **My Account** tab lets you manage the personal and professional information
 | Occupation      | Indicate your current professional occupation.              |
 | Practice / Clinic | Provide or update your practice or clinic.                |
 
+### Passkeys
+
+A passkey signs you in with your fingerprint, face or device PIN instead of a password. Your device or password manager keeps it, and it works only on Medbot. Signing in with a passkey does not ask for two-step verification: a passkey is already two steps.
+
+1. Open **Settings → Security**.
+2. Under **Passkeys**, optionally type a **Name (optional)**, for example "Work laptop", to tell your passkeys apart. Without one, the passkey is named after its password manager when your device says which, or "Passkey".
+3. Select **Add a passkey**. While your device asks for its unlock, the button says **Waiting for your device…**. Then: "Passkey added. You can use it the next time you sign in."
+
+Each passkey shows when it was added, and **Synced across your devices** when your password manager syncs it. **Rename** changes its name; **Remove** asks first ("It will no longer sign you in. Also delete it from your password manager if you no longer need it.") and **Remove passkey** goes ahead.
+
+Adding a passkey needs a sign-in from the last day. Otherwise Medbot says "For your security, sign out and sign in again, then add the passkey." A passkey must ask for your device's unlock, so a security key with no PIN set is refused. A browser that cannot use passkeys says "This browser cannot use passkeys. Try an up-to-date Chrome, Safari, Edge or Firefox."
+
+### Two-step verification
+
+Two-step verification asks for a code after your password. It applies only when you sign in with your password: signing in with Google, Apple or a passkey does not ask for it. It is off until you turn it on, and the card says which way it is on:
+
+| Status | Meaning |
+| --- | --- |
+| "Off. Your password alone signs you in." | No second step. |
+| "On, with an authenticator app." | A code from an app such as Google Authenticator, Microsoft Authenticator or 1Password. You can also get a code sent to you when signing in. |
+| "On, with codes sent to your email (or phone)." | A 6-digit code is emailed to you each time, and lasts 5 minutes. |
+
+If your account has a password, every change asks for it first under **Your password** ("Needed to change these settings."). An account with no password (Google or Apple only) must have signed in within the last day instead: otherwise Medbot says "For your security, sign out and sign in again, then change two-step verification."
+
+**Set up an authenticator app:**
+
+1. Under **Two-step verification**, enter your password and select **Set up an authenticator app**.
+2. **1. Scan this with your authenticator app**: scan the QR code, or type in the key shown under "Can't scan? Enter this key instead:".
+3. **2. Save your backup codes**: ten codes, each signing you in once if you lose your phone. They are shown only now: **Copy** or **Download** them.
+4. **3. Enter the 6-digit code from the app**, then **Turn on**.
+
+**Get codes by email or text instead** turns it on with emailed codes, with no app to set up.
+
+With an authenticator app on, **New backup codes** replaces your backup codes (the old ones stop working); save them and select **I have saved these codes**. **Turn off** turns two-step verification off.
+
+When signing in, **Trust this device for 30 days** skips the second step on that browser for 30 days. See [Two-step verification](/docs/getting-started#two-step-verification) in Getting Started for the sign-in step. If you lose both your authenticator and your backup codes, ask [Medbot support](/docs/plans-and-billing#contact-support) to turn it off for you.
+
+## Send feedback
+
+Choose **Send feedback** in the account menu to send the Medbot team feedback, a question, a complaint or an idea. It opens over the screen you are on, in the Medbot app on the web and in the [desktop app](/docs/desktop-and-mobile/desktop); in the [mobile app](/docs/desktop-and-mobile/mobile) it is under **More**. "A person on the Medbot team reads every message."
+
+1. Under **What's this about?**, choose **Feedback**, **Enquiry**, **Complaint**, **Suggestion**, **Comment** or **Something's not working**. A line under the choice says what each is for.
+2. Optionally pick a **Topic**, such as **My account or signing in**, **Billing and payments** or **Privacy and my personal data**. Each topic goes to the right team's inbox.
+3. Write your **Message**, 10 to 5,000 characters. Please don't include patient details or NRIC numbers.
+4. To hear back, tick **Reply to me about this message**, then choose **How should we reply?**: **Email**, **Phone call**, **WhatsApp** or **Any**, with the details for it. Your name and email are filled in from your account. Without the tick, Medbot stores no contact details and cannot reply: "We'll read your message, but we won't be able to reply unless you tick the box."
+5. Select **Send message**.
+
+**See what's attached** shows exactly what goes with your words to help the team: the screen and page you were on (with record numbers left out), the app version, your language and time zone, your browser and window size. Never what was on the screen. The last few error messages the app showed you go too only if you tick **Include recent error messages**; an error can name a patient, so include them only if none does.
+
+When it is sent, "Thanks, we've got your message" shows your reference (it starts **FB-**): keep it if you need to follow up. **Send another message** starts again.
+
 ## Report a problem
 
-Choose **Report a problem** in the account menu to tell the Medbot team about a problem. The page is the same in the Medbot app on the web and in the [desktop app](/docs/desktop-and-mobile/desktop).
+**Report a problem** in the account menu opens the same form as a page of its own (`/report`), with **Something's not working** already chosen. Choosing **Something's not working** in **Send feedback** gives the same questions.
 
-1. Choose the kind of problem: **Something isn’t working**, **Something looks wrong**, **I can’t find something** or **Something else**.
-2. Under **What happened**, describe it.
-3. Under **How much is it getting in your way**, choose **Blocking** ("I can’t carry on"), **Slowing me down** ("There’s a way round it", the starting choice) or **Minor** ("Just letting you know").
-4. Optionally add a screenshot, a PNG, JPEG or WebP image under 10 MB. Pick one, paste an image anywhere in the form, or drop it on the screenshot area.
-5. Select **Send report**. Ctrl or ⌘ and Enter sends it too.
+1. **What kind of problem?**: **Something isn't working**, **Something looks wrong**, **I can't find something** or **Something else**.
+2. **How much is it getting in your way?**: **I can't carry on**, **It's slowing me down** or **It's minor**.
+3. Describe what you were trying to do, and what happened instead.
+4. Optionally add up to 4 screenshots, PNG, JPEG or WebP, up to 10 MB each. Before any can be added, tick "My screenshots show no patient names, records or other personal details." Pick them with **Add a screenshot**, paste them or drop them on the form.
+5. Select **Send message**.
 
-The form shows what goes with your words under **Sent with your report**: the page you opened it from, your browser and screen size, and your account email, which the team replies to. A screenshot is sent only if you add one. Each report is emailed to Medbot support and reaches platform administrators, who triage it. See [Billing & Support](/docs/admin/billing-and-support#bug-reports).
-
-After sending, the page shows a **Reference**, the **Type**, the impact and the status, **Received**. Select **Report another problem** to send another.
+What is attached, and how replies work, are the same as for [Send feedback](#send-feedback). Problem reports are emailed to Medbot support and worked by platform administrators in the [Feedback inbox](/docs/admin/feedback).

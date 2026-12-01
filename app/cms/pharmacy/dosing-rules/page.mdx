@@ -1,6 +1,6 @@
 # Dosing Rules
 
-A dosing rule holds the limits for dosing one oral liquid medicine by the patient's weight, for example paracetamol syrup. When a rule is published and names a formulary product, the [prescribing form](/cms/clinical-care/prescribing#oral-liquids-dosed-by-weight) works the dose out from the patient's weight and holds the order to the rule. A medicine with no published rule is prescribed as usual. Rules belong to the clinic. Find them at **Pharmacy → Dosing rules** (`/dosing-rules`).
+A dosing rule holds the limits for dosing one oral liquid medicine by the patient's weight, for example paracetamol syrup. When a rule is published and names a formulary product, the [prescribing form](/cms/clinical-care/prescribing#oral-liquids-dosed-by-weight) works the dose out from the patient's weight and holds the order to the rule. A medicine with no published rule is prescribed as usual. Each service has its own rules. Find them under the service's name in the sidebar at **Pharmacy → Dosing rules** (`/services/<service>/dosing-rules`), and the **Dose overrides** log at **Pharmacy → Dose overrides**. The old address `/dosing-rules` opens the same page in the service the CMS is set to, or the service picker (**Where are you working today?**) when none is set. A rule written before rules belonged to services applies to every service.
 
 ## Who can do this
 
@@ -67,7 +67,7 @@ When the clinic publishes a newer version of a rule you adapted, your version **
 
 ## The dose overrides log
 
-**Pharmacy → Dose overrides** (`/reports/dose-overrides`, Clinic Admins only) is meant to list every time a prescriber went past a dosing rule: the patient and weight, the dose prescribed, the range it was checked against, which limit it passed, the reason, the prescriber and the rule version. Entries cannot be edited or deleted. Overrides given while prescribing are not saved to this log yet, so for now it reads "No dose overrides recorded yet." The reasons are on each order.
+**Pharmacy → Dose overrides** under the service's name (`/services/<service>/reports/dose-overrides`, Clinic Admins only) is meant to list every time a prescriber went past a dosing rule: the patient and weight, the dose prescribed, the range it was checked against, which limit it passed, the reason, the prescriber and the rule version. Entries cannot be edited or deleted. Overrides given while prescribing are not saved to this log yet, so for now it reads "No dose overrides recorded yet." The reasons are on each order.
 
 ## Related
 

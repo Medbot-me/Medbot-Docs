@@ -1,6 +1,14 @@
 # Formulary
 
-The formulary is the clinic's list of medications. Find it at **Pharmacy → Formulary** (`/formulary`). Each entry is a medication from RxNorm, the standard US drug naming system, so prescribing and stock use the same names and codes.
+The formulary is a service's list of medications. Find it under the service's name in the sidebar at **Pharmacy → Formulary** (`/services/<service>/formulary`). The old address `/formulary` opens the same page in the service the CMS is set to, or the service picker (**Where are you working today?**) when none is set. Each entry is a medication from RxNorm, the standard US drug naming system, so prescribing and stock use the same names and codes.
+
+## The organisation's catalogue and each service's formulary
+
+A medication is defined once for the whole organisation, with its name, codes and price. Each service then picks the medications it carries, and its formulary lists only those. Prescribing in a service searches only its formulary, and signing a medicine the service does not carry sends it as an external prescription, to be dispensed elsewhere.
+
+- **Add from organisation catalogue** lists the organisation's medications this service does not carry yet. Choose one to add it. The medication itself is unchanged.
+- Adding a new medication from RxNorm adds it to the organisation's catalogue and to this service. If the organisation already has it, Medbot says so: use **Add from organisation catalogue** instead.
+- **Remove from this service**, in a row's menu, takes the medication off this service's formulary. Other services that carry it keep it.
 
 Each medication also records its active ingredients and ATC classes. Allergy and duplicate checks use them to recognize a medication. See [Ingredients and ATC classes](#ingredients-and-atc-classes).
 

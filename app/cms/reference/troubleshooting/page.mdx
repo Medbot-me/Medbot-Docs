@@ -4,15 +4,23 @@ Common questions and what to do next. If a control is missing or disabled, it is
 
 ## I was invited but cannot see the organisation
 
-An invitation is claimed only once your email address is verified. If the **Verify your email** banner is at the top of the screen, select **Enter code** and enter the code Medbot emailed you (or **Send a new code**). The organisation appears once it is verified. Make sure you registered with the address the invitation was sent to. See [Join an Organisation](/cms/administration/join-an-organisation#route-1-the-admin-invites-you-by-email).
+An invitation is claimed only once your email address is verified. Every account verifies its address before it can sign in, so if you signed in you are verified: check you registered with the address the invitation was sent to, and sign out and in again. The organisation appears once that address is verified. Make sure you registered with the address the invitation was sent to. See [Join an Organisation](/cms/administration/join-an-organisation#route-1-the-admin-invites-you-by-email).
 
-## An email code does not arrive, or says no account uses the address
+## I cannot sign in with an email code
 
-Email codes sign in existing accounts only. If you have no Medbot account yet, select **Create an account** (or **Set up your clinic**) and register first. See [Getting Started](/cms/getting-started#new-to-medbot).
+Signing in with an emailed or texted code is no longer offered ("Signing in with a code is not available. Sign in with your password, a passkey or Google."). Sign in with your password, a passkey or Google. If you have forgotten your password, select **Forgot password?**. If you have no Medbot account yet, select **Create an account** (or **Set up your clinic**) and register first. See [Getting Started](/cms/getting-started#signing-in).
+
+## Sign-in asks me to confirm I am not a robot, or says to try again in 15 minutes
+
+After 5 wrong passwords in a row the next try needs the robot check, and after 10 password sign-in pauses for 15 minutes. Wait, or select **Forgot password?** to set a new one; a passkey or Google still signs you in. See [Wrong passwords](/cms/getting-started#wrong-passwords).
+
+## I lost my authenticator app
+
+Select **Use a backup code** at the two-step step and enter one of the backup codes you saved, or **Send me a code instead**. Then set two-step verification up again in **Settings → Security**. If you have neither, contact Medbot support.
 
 ## I signed in but landed on a "choose your organization" screen
 
-You choose an organization once per sign-in session, even if you belong to only one. Select **Enter as** on the one you want to work in. See [Choosing & Switching](/cms/administration/switching).
+You choose an organization once per sign-in session, even if you belong to only one. Choose it, the role if you hold several there, and the service, then select **Sign in**. See [Choosing & Switching](/cms/administration/switching).
 
 ## I have two roles but can only do one role's work
 
@@ -24,9 +32,9 @@ What you can do depends on your role in the current organization. For example, o
 
 ## A page I used is missing from the sidebar
 
-The sidebar shows one tab at a time. The clinic's work, including the queue, appointments, patients, staff, the roster, results, billing, claims and pharmacy, is in the **Home** tab; the assistant is in the **AI** tab. Inside a care service the **Home** tab shows that service's pages: select **Back to Org Level** for the organisation's. The queue and appointments are tabs of **Patients** (`/patients/queue`, `/patients/appointments`), and a service's session is a tab of its Workstation. Tasks, pings and the clinic inbox are in [Notifications](/cms/notifications), under the bell. Or use **Search** (⌘K or Ctrl+K) and type the page's name, or a command. See [Staff App Overview](/cms/overview#the-sidebar) and [Getting Started](/cms/getting-started#3-learn-the-sidebar).
+The sidebar shows one tab at a time. The clinic's work, including the queue, appointments, patients, staff, the roster, results, billing, claims and pharmacy, is in the **Home** tab; the assistant is in the **AI** tab. The queue, roster, results and pharmacy are each service's own: choose the service in the sidebar switcher, and they are under its name. Its queue and session are tabs of its Workstation (**Patients**). Select **Back to Org Level** for the organisation's own pages, where **Patients** has the patient list, appointments (`/patients/appointments`) and answer reports. Tasks, pings and the clinic inbox are in [Notifications](/cms/notifications), under the bell. Or use **Search** (⌘K or Ctrl+K) and type the page's name, or a command. See [Staff App Overview](/cms/overview#the-sidebar) and [Getting Started](/cms/getting-started#3-learn-the-sidebar).
 
-Old addresses keep working: `/queue` and `/workstation` open the organisation's Patients queue, `/appointments` its Appointments tab, `/session` the Session tab of your service, `/tasks` and `/services/inbox` Notifications, and `/roster/attendance` the roster's Attendance tab.
+Old addresses keep working: `/queue`, `/patients/queue`, `/workstation`, `/roster`, `/results` and the pharmacy pages open the same page in the service the CMS is set to (or ask which service first), `/appointments` opens the organisation's Appointments tab, `/session` the Session tab of your service, `/tasks` and `/services/inbox` Notifications, and `/roster/attendance` the service roster's Attendance tab.
 
 Downtime devices, downtime recovery and system status are not in the sidebar: Clinic Admins open them from the **Downtime and status** section of [Organisation Settings](/cms/administration/settings#downtime-and-status). Billable services moved from `/services` to **Billing → Billable services** (`/billable-services`); `/services` is now the organisation's [care services](/cms/services).
 
@@ -44,7 +52,7 @@ The Home assistant always runs on the organisation's default model, which a Clin
 
 ## The reception queue is empty
 
-Check the **Service** list at the top of the [Reception Queue](/cms/front-desk/reception-queue): it may be narrowed to one service. A service's session opens when someone starts it on the service's [Session tab](/cms/services/workstation#the-session-tab), or at its first check-in. A service set not to start by itself keeps check-in closed until the session is started.
+Each service has its own queue, on its Workstation's **Queue** tab: check the sidebar switcher shows the service you meant. See [Reception Queue](/cms/front-desk/reception-queue). A service's session opens when someone starts it on the service's [Session tab](/cms/services/workstation#the-session-tab), or at its first check-in. A service set not to start by itself keeps check-in closed until the session is started.
 
 ## A patient checked in but has no doctor
 
