@@ -17,17 +17,17 @@ Sections marked (superadmin) are shown to superadmins only.
 
 | Group | Section | What it is for |
 | --- | --- | --- |
-| Platform | **Overview** | Totals for users, agents and bug reports, and agent usage. |
+| Platform | **Overview** | Totals for users, agents and problem reports, the latest problem reports, and agent usage. |
 | | **User Management** (superadmin) | Users, their roles, their credits (**Top up credits**) and **Usage**. See [AI Usage & Credits](/docs/ai-usage#for-administrators) and [Changing a role](#changing-a-platform-role). |
 | | **Identity Cleanup** (superadmin) | Platform tool for cleaning up user identities. |
 | | **Teams** | Every research team, for support. See [Teams](#teams). |
 | Accounts | **Billing accounts** (superadmin) | Who pays, and on which plan. See [Billing & Support](/docs/admin/billing-and-support#billing-accounts). |
 | AI & content | **Templates**, **Tools**, **Agents** | Shared templates, tools and agents. |
-| | **Models**, **Audio Models**, **Realtime Models** | Which AI models are available to everyone. The platform administrator chooses these; users pick from what is listed. Models that can read images show an **Images** badge. The default audio or realtime model cannot be deleted: set another model as the default first. Each page checks prices against the providers' published ones: see [Checking model prices](#checking-model-prices). On **Models**, **Use for food search** chooses the model for the food nutrition web search: see [The food search model](#the-food-search-model). |
+| | **Models**, **Audio Models**, **Realtime Models** | Which AI models are available to everyone. The platform administrator chooses these; users pick from what is listed. Language models run through the Vercel AI Gateway or AWS Bedrock: the direct OpenAI provider is retired (OpenAI models are reached through the gateway), and Claude Haiku 5.5 on the gateway became the platform default. Models that can read images show an **Images** badge. The default audio or realtime model cannot be deleted: set another model as the default first. Each page checks prices against the providers' published ones: see [Checking model prices](#checking-model-prices). On **Models**, **Use for food search** chooses the model for the food nutrition web search: see [The food search model](#the-food-search-model). |
 | | **Vision Tasks** | Which model reads photos and files for each image task, such as health-log photos and uploaded documents. See [Vision Tasks](/docs/admin/vision-tasks). |
 | | **Care Context Prompts**, **Sample Notes** | Prompts and sample notes used by care features. |
 | Support | **Support Requests** | Requests sent from **Contact support**. See [Billing & Support](/docs/admin/billing-and-support#support-requests). |
-| | **Bug Reports** | Reports sent with **Report a problem**, with triage statuses. See [Billing & Support](/docs/admin/billing-and-support#bug-reports). |
+| | **Feedback** | Feedback and problem reports sent from the Medbot app on the web, the desktop and mobile apps and medbot.me, with a count of those assigned to you. See [Feedback Inbox](/docs/admin/feedback). |
 
 Patient channels, caregiver access, organisations, services, the directory, referral requests, claims and physician verifications are in the [platform admin panel in Medbot CMS](/cms/administration/platform-administration). The old addresses for them in the Medbot app redirect there. An organisation's **Features** card, for per-organisation switches, is on its page in that panel: see [Billing & Support](/docs/admin/billing-and-support#organisation-features).
 
@@ -53,7 +53,7 @@ The role rules are the ones people in the team meet: a team always keeps at leas
 
 ## Checking model prices
 
-A model is billed at a price an admin sets by hand, in US dollars per million tokens (per minute for audio and realtime models). To catch a price that has drifted, the **Models**, **Audio Models** and **Realtime Models** pages compare each model's price with the provider's public price list. Medbot reads Vercel AI Gateway's list for models billed through the gateway and for OpenAI models (OpenAI publishes no price feed of its own), and AWS's price list for models billed through Bedrock.
+A model is billed at a price an admin sets by hand, in US dollars per million tokens (per minute for audio and realtime models). To catch a price that has drifted, the **Models**, **Audio Models** and **Realtime Models** pages compare each model's price with the provider's public price list. Medbot reads Vercel AI Gateway's list for models billed through the gateway (an OpenAI model on the gateway is compared with OpenAI's list price, since OpenAI publishes no price feed of its own), and AWS's price list for models billed through Bedrock.
 
 - A **Published prices** summary sits above the list. Its headline says how many models are billed at a price that differs from the published one, or that all of them match. **Check again** reads the lists again. Each differing model has a **Review** button, and a fold-out lists models that have no published price to compare.
 - In **Change price** (or **Set price**) the **Published price** panel shows what the provider lists, where it was read from, a link to the provider's pricing page and any caveats. **Use published price** copies the numbers into the form.
@@ -65,7 +65,7 @@ Nothing is saved on its own: a price changes only when you select **Save price**
 
 Actions that cannot be undone ask first, naming what goes and what happens next. Select **Cancel** or **Go back** to keep things as they are.
 
-- **Deleting** a shared template, tool or agent, a sample note, an audio or realtime model, or a bug report, for example "Delete &lt;name&gt;?": "The tool is removed for good. This cannot be undone." A deleted bug report goes with its screenshot; to keep it on record, mark it resolved instead.
+- **Deleting** a shared template, tool or agent, a sample note, or an audio or realtime model, for example "Delete &lt;name&gt;?": "The tool is removed for good. This cannot be undone." Deleting a feedback message is described in [Feedback Inbox](/docs/admin/feedback#spam-deleting-and-exporting).
 - **Resetting a care context prompt**: "Reset this prompt to the default?" The custom prompt and model choice for the slot are discarded and the shipped prompt is used.
 - **Billing and organisation features**: starting an invoiced subscription, changing its seats, attaching a clinic and switching an organisation feature off. See [Billing & Support](/docs/admin/billing-and-support).
 - **Taking over** a referral request another admin holds. See [Referral Requests](/docs/admin/referral-requests).
