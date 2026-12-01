@@ -2,13 +2,15 @@ import { ImageZoom } from "nextra/components";
 
 # Reception Queue
 
-The reception queue is today's list of booked and checked-in patients across the organisation. Find it at **Patients** (`/patients/queue`) in the **Home** tab, under the organisation's name: the **Queue** tab of the organisation's Patients page, beside **Patient list** and [Appointments](/cms/front-desk/appointments). The old addresses `/queue` and `/workstation` open it. Receptionists, Patient service associates and Clinic Admins run it. Doctors and nurses see a shorter view of their own work, and an Allied health professional sees the whole queue read-only. Each [service](/cms/services) keeps its own queue at its own clinic location and numbers its own tickets. This page shows every service's queue, and you can narrow it to one. A service's own queue is on its [Workstation](/cms/services/workstation).
+The reception queue is a service's list of today's booked and checked-in patients. Only a [service](/cms/services) has a queue: each one keeps its own at its own clinic location and numbers its own tickets. The organisation has no queue of its own. Find it on the service's [Workstation](/cms/services/workstation): **Patients**, the first item under the service's name in the sidebar, opens on the **Queue** tab (`/services/<service>/workstation`). Receptionists, Patient service associates and Clinic Admins run it there. Doctors and nurses work the same patients from the [Workstation board](/cms/services/workstation#the-board), and an Allied health professional sees the whole queue read-only.
+
+The old addresses `/queue`, `/patients/queue` and `/workstation` open the Queue tab of the service the CMS is set to. With no service set, they open the service picker (**Where are you working today?**) first. To run another service's queue, switch service from the sidebar: see [Choosing & Switching](/cms/administration/switching).
 
 ## Who can do this
 
 | Task | Clinic Admin | Receptionist | Doctor | Nurse |
 | --- | --- | --- | --- | --- |
-| See today's queue | Yes | Yes | Own patients | Yes |
+| See today's queue | Yes | Yes | On the Workstation board | On the Workstation board |
 | Check a patient in | Yes | Yes | No | No |
 | Add a walk-in to the queue | Yes | Yes | No | No |
 | Scan a clinic card and check the patient in | Yes | Yes | No | Yes |
@@ -22,17 +24,16 @@ The reception queue is today's list of booked and checked-in patients across the
 | Assign or change the doctor | Yes | Yes | No | No |
 | Change who leads a visit | Yes | No | No | No |
 | Cancel an appointment, mark a no-show, or reopen | Yes | Yes | No | No |
-| Start an AI encounter for the patient | No | No | Yes | Nurse-led visits they lead |
-| Complete the visit and send the outcome | No | No | Yes | Nurse-led visits they lead |
+| Start an AI encounter or finish the visit, from the [Workstation](/cms/services/workstation#the-visit-panel) | No | No | Yes | Nurse-led visits they lead |
 | See the CHAS badge and select **Verify now** (Singapore) | Yes | Yes | Yes | Yes |
 
 A Patient service associate does the front desk's work on this page, as a Receptionist does, and runs a service's [session](/cms/services/workstation#the-session-tab) too. An Allied health professional sees every patient at the location, with sex, age, status and the Missed Queue, but has no check-in, calling, routing or payment controls. They can add remarks.
 
-Doctors see only the patients assigned to them. Nurses see every patient at the location and open the vitals form from their own view. Doctors and nurses do not see the **Bill** column or any payments. The **Start AI encounter** and **Complete visit** buttons appear on a doctor's row only after a consultation has been started for that appointment. A nurse sees them only on a [nurse-led visit](#nurse-led-visits) that has been started.
+Doctors and nurses do not see this table. They work the queue from the Workstation board, which has no **Bill** column or payments: see [What the doctor and nurse see](#what-the-doctor-and-nurse-see).
 
 ## Reading the queue
 
-When the organisation has more than one service with a queue, the **Service** list above the table narrows the board to one service, or shows **All services**. Each service's session, staff on duty, rooms and check-in code are on its Workstation's **Session** tab: see [Session tab](/cms/services/workstation#the-session-tab). Checking in a service's first patient of the day opens its session if nobody has.
+The table shows the service's own queue. The service's session, staff on duty, rooms and check-in code are on its Workstation's **Session** tab: see [Session tab](/cms/services/workstation#the-session-tab). Checking in a service's first patient of the day opens its session if nobody has.
 
 The table lists patients in this order:
 
@@ -64,12 +65,11 @@ Four filters narrow the list: the location, the doctor (**All doctors**, **Unass
 
 ## Checking a patient in
 
-1. Optionally narrow the board to one service with the **Service** list.
-2. Find the patient's row and select **Check in**, or scan their [clinic card](#scanning-a-clinic-card).
+Find the patient's row and select **Check in**, or scan their [clinic card](#scanning-a-clinic-card).
 
 A message such as "Kamala Perera checked in" appears, with the ticket number and the doctor, for example "Ticket DIA001 · Marcus Lim". The row now shows the ticket and the status **Waiting**, and a **Give the patient their number** window opens (see [Giving the patient their number](#giving-the-patient-their-number)).
 
-Check-in records the arrival time and gives the patient a queue ticket from the location's open session, in the queue of the patient's service. The service is the one the appointment was booked into, or the patient's only clinic service. If check-in cannot tell, a window asks **Which service is &lt;patient&gt; here for?** Choose one. Check-in then assigns the next doctor of that service who is on duty and takes check-ins on its [Session tab](/cms/services/workstation#the-session-tab). Doctors take turns, and each service rotates among its own doctors. If no doctor takes check-ins, the patient still gets a ticket but no doctor. Checking in a patient who already has a ticket keeps the same ticket and does not move the rotation on. A visit booked to a nurse is [nurse-led](#nurse-led-visits): it keeps that nurse, no doctor is assigned, and the rotation does not move on.
+Check-in records the arrival time and gives the patient a queue ticket from the service's open session. Check-in then assigns the next doctor of that service who is on duty and takes check-ins on its [Session tab](/cms/services/workstation#the-session-tab). Doctors take turns, and each service rotates among its own doctors. If no doctor takes check-ins, the patient still gets a ticket but no doctor. Checking in a patient who already has a ticket keeps the same ticket and does not move the rotation on. A visit booked to a nurse is [nurse-led](#nurse-led-visits): it keeps that nurse, no doctor is assigned, and the rotation does not move on.
 
 Check-in has no time window. A patient booked for later in the day can be checked in as soon as they arrive.
 
@@ -94,9 +94,8 @@ Select **Add to queue** above the table for a patient who arrived without an app
 
 1. Scan their clinic card into the field at the top ("Scan the card, or type its code"), or search for the patient by name or NRIC. A patient already in today's queue is greyed out. If they are not registered yet, choose **Register new patient**.
 2. Choose the **Visit type**: **Walk-in** (joins the end of the queue) or **Urgent** (seen next, flagged **Urgent**, for patients who cannot wait). **Send to** starts on **Nurse** for a walk-in and **Doctor** for an urgent case.
-3. When the board shows every service, choose the **Service** the patient is here for. The walk-in joins that service's queue.
-4. Optionally enter a **Reason for visit**, choose the **Clinician** (**Next in rotation** or a doctor) and **Send to** a stage: **Nurse**, **Doctor**, **Investigations** or **Dispensary**.
-5. Select **Add to queue** (**Add as urgent** for an urgent case).
+3. Optionally enter a **Reason for visit**, choose the **Clinician** (**Next in rotation** or a doctor) and **Send to** a stage: **Nurse**, **Doctor**, **Investigations** or **Dispensary**.
+4. Select **Add to queue** (**Add as urgent** for an urgent case).
 
 The patient is checked in with a ticket straight away, and the ticket window opens. A patient who is already in today's queue is not added a second time.
 
@@ -144,7 +143,7 @@ Once a patient has been called and has not come to the room, their row offers **
 
 Only patients ready to be seen count when places are counted: those at the nurse, away for investigations or at the dispensary are skipped. Places are counted among the patients of the same service who wait for the same doctor, or the whole service queue when the visit has no doctor.
 
-How many places a requeue moves a patient back is set in this order: the doctor's own number, then the service's number, then the clinic's. The clinic's number is 3 until a Clinic Admin changes it under **Queue** in [Organisation Settings](/cms/administration/settings#queue). A service can set its own in its Workstation settings, and a doctor or nurse sets their own under **Settings** in their account menu: see [Getting Started](/cms/getting-started#4-your-name-and-appearance).
+How many places a requeue moves a patient back is set in this order: the doctor's own number, then the service's number, then the clinic's. The clinic's number is 3 until a Clinic Admin changes it under **Queue** in [Organisation Settings](/cms/administration/settings#queue). A service can set its own in its Workstation settings, and a doctor or nurse sets their own under **Settings** in their account menu: see [Getting Started](/cms/getting-started#4-your-settings).
 
 ### The Missed Queue
 
@@ -172,7 +171,7 @@ Use the doctor menu on the row to change the doctor. A doctor chosen by hand sho
 
 The **Workflow** list on a checked-in row shows where the patient is, or **Not yet routed**, and moves them through the clinic: **Nurse**, **Doctor**, **Investigations**, **Dispensary**, **Completed**.
 
-Marking a visit **Completed** closes it, so only a Clinic Admin sees **Completed** in the menu. A receptionist routes the patient between the other stages, and the doctor, or the lead nurse of a nurse-led visit, closes the visit with **Complete visit**. The nurse's own view shows a patient routed to the nurse as **Vitals now**, and a patient routed on to the doctor as **Ready for doctor**.
+Marking a visit **Completed** closes it, so only a Clinic Admin sees **Completed** in the menu. A receptionist routes the patient between the other stages, and the doctor, or the lead nurse of a nurse-led visit, finishes the visit from the [Workstation](/cms/services/workstation#the-visit-panel).
 
 ## Taking payment
 
@@ -264,15 +263,23 @@ Finishing a patient's last step in the Workstation finishes the visit: it takes 
 
 ## What the doctor and nurse see
 
-A doctor opens **Today's Patients**. Each row has **Start consultation**, which opens the patient's chart at **Encounters** for that appointment, or **Continue consultation** once one has started. For a patient who has checked in, **Start consultation** starts the encounter itself, once per visit, and shows a spinner while it works. The encounter is linked to that exact queue appointment, which moves the row to **Consultation** and shows **Complete visit**. A patient who has not checked in yet, or an organisation that asks for a care category, opens the **Start Encounter** dialog instead, which says "Create a new encounter for this patient's visit in today's queue." If the visit already has an open encounter, Medbot reuses it rather than starting a second. A finished visit's row shows **Review** instead. An encounter started later from that chart is not added to the finished visit. It goes to the patient's open visit in the queue, if they have one. See [Encounters & Clinical Notes](/cms/clinical-care/encounters). A nurse opens **Today's Queue**, and the **Vitals** button on each row opens the vitals form. See [Vitals](/cms/clinical-care/vitals). On a nurse-led visit the button reads **Start nurse visit**, then **Continue nurse visit**, and **Review** once the visit is finished. It opens the patient's chart at **Encounters** for that appointment, in the same way as a doctor's **Start consultation**. Neither role can check patients in or change the doctor. Each can call a room for the patients they lead, and use **Did not come**, the [Missed Queue](#the-missed-queue) and **Remarks** on them.
+Doctors and nurses open the same service's **Patients** page, and its **Queue** tab shows them the [Workstation board](/cms/services/workstation#the-board) rather than this table. The old **Today's Patients** and **Today's Queue** views are gone. From the board a doctor or nurse:
+
+- chooses **My room** and the step they are running (**I am running**), so the patients waiting for them come first
+- calls a patient (**Call**, **Call again**), and uses **Did not come** and the [Missed Queue](#the-missed-queue) for the patients they lead
+- selects **Start consult** to open the consult, or **Open visit** for the visit panel, where they start steps, add next steps and finish the visit
+- adds **Remarks**
+- joins a video visit: its row is badged **Video**, and once the patient has joined or been checked in, **Join** opens the video room (`/teleconsult/<appointment>`)
+
+Neither role can check patients in, take payment or change the doctor. See [Workstation](/cms/services/workstation#the-queue-tab).
 
 ## Nurse-led visits
 
 A visit booked to a nurse is nurse-led. See [Appointments](/cms/front-desk/appointments#nurse-led-visits). It stays in the queue with that nurse as its clinician, and no doctor is rotated onto it.
 
-- **The lead nurse starts it** with **Start nurse visit**, and closes it with **Complete visit**, as a doctor would.
-- **Whether a visit is nurse-led follows who took part.** If a doctor sees the patient, for example by opening the visit's encounter, signing an order or writing a note, the visit becomes doctor-led, and the nurse's row no longer offers **Complete visit**.
-- **Who can close it.** The lead nurse or any doctor closes a nurse-led visit, and a Clinic Admin can close any visit. Other nurses cannot. On another nurse's visit, **Complete visit** is greyed out with "Led by &lt;name&gt;. Only the lead nurse or a doctor can close this visit." A nurse who tries to close a doctor-led visit is refused with "This visit is led by a doctor. A nurse closes only a visit that she leads; ask the doctor or an administrator to close it."
+- **The lead nurse runs it** from the [Workstation board](/cms/services/workstation#the-board), and finishes it, as a doctor would.
+- **Whether a visit is nurse-led follows who took part.** If a doctor sees the patient, for example by opening the visit's encounter, signing an order or writing a note, the visit becomes doctor-led, and the nurse can no longer close it.
+- **Who can close it.** The lead nurse or any doctor closes a nurse-led visit, and a Clinic Admin can close any visit. Other nurses cannot. On another nurse's visit, closing it is greyed out with "Led by &lt;name&gt;. Only the lead nurse or a doctor can close this visit." A nurse who tries to close a doctor-led visit is refused with "This visit is led by a doctor. A nurse closes only a visit that she leads; ask the doctor or an administrator to close it."
 - **Marking it Completed on the board** follows the same rule. Only a Clinic Admin sees **Completed** in the **Workflow** list, and a receptionist cannot mark a visit completed.
 
 In Singapore organisations, a scheme claim for a nurse-led visit is held for an administrator to review. See [Claims Workflow](/cms/smartcms/claims).
@@ -288,26 +295,12 @@ A Clinic Admin can hand an open visit to another doctor or nurse, for example wh
 
 The new lead is the one who can close the visit. **Change lead** is greyed out when no other doctor or nurse works at the location.
 
-## Starting an AI encounter and completing the visit
+## Starting an AI encounter and finishing the visit
 
-Once a doctor has started a consultation for an appointment, two buttons appear on that row. On a nurse-led visit, they appear for the lead nurse once the nurse visit has started.
+Clinicians do this from the Workstation, not from the reception table:
 
-**Start AI encounter** offers the patient an AI encounter for this visit, one the assistant leads. Choose **Health education** or **Financial counselling**, and the **Start AI encounter** window opens. Add a **Reason, shown to the patient** and send the link. The row then shows a badge with the encounter type. The patient starts it from the portal, and does not need to be enrolled in a service. This is the same window as everywhere else: see [Starting an AI encounter](/cms/clinical-care/encounters#starting-an-ai-encounter). See also [Patient Portal](/cms/clinical-care/patient-portal).
-
-**Complete visit** finishes the visit and sends the outcome to the patient.
-
-1. Select **Complete visit**.
-2. Optionally select **Generate draft** to have the assistant propose the text from the visit. Check and edit everything it writes.
-3. Write the **Findings** in words the patient can read.
-4. Under **Medicines started**, select **Add** and enter the medicine name and the dose and instructions.
-5. Under **Next steps**, select **Add**, then choose **Follow-up appointment**, **Advice**, or **Test result** and describe what the patient should do. Any AI encounter you started already appears as an **AI session** step.
-6. Turn on **Also notify the patient by SMS** if you want a text message as well.
-7. Select **Send to patient**.
-
-<ImageZoom src="/images/cms/reception-queue/06-complete-visit.png" alt="The Complete visit panel with findings, one medicine, and two next steps filled in, and the Send to patient button at the bottom" />
-_The Complete visit panel_
-
-The outcome goes to the patient's portal, and the row leaves the active list. Sending the outcome cannot be undone from the queue, so read it through first.
+- **AI encounters.** A step the patient can do with the AI assistant has **Start AI encounter** in the visit panel, and the patient list's rows offer it too. See [Starting an AI encounter](/cms/clinical-care/encounters#starting-an-ai-encounter).
+- **Finishing.** **End consult** proposes the next steps from the note, and **Finish visit** in the visit panel takes the patient's number off the queue and the waiting-room screen and shows them their visit summary. See [The visit panel](/cms/services/workstation#the-visit-panel) and [Ending the consult](/cms/services/workstation#ending-the-consult).
 
 ## Related
 

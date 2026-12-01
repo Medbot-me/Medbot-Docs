@@ -119,6 +119,26 @@ A **Services** card lists the patient's services, each with **Open**. **Allergie
 <ImageZoom src="/images/cms/patient-records/04-chart-overview.png" alt="A patient chart overview with demographics, contact, address, identifiers, consent, vitals and clinical notes cards" />
 _A patient chart overview_
 
+## Working on one patient at a time
+
+**Work on one patient at a time** is an optional patient-safety setting. While it is on, this browser holds one patient for clinical work: their chart, notes, orders, documentation, consult and Workstation patient view. Every tab and window of the browser shares the hold, so a tab left open on an earlier patient cannot write to the wrong chart. A second browser or private window has its own.
+
+Each person turns it on or off under **Settings → Patient safety** in their account menu. A Clinic Admin sets the clinic's default, off unless changed, in [Organisation Settings](/cms/administration/settings#one-patient-at-a-time). Your own choice overrides the default for every clinic you work at; **Use clinic default** follows the clinic again.
+
+Front-desk work is never held: booking, billing, registration, contact edits, scanning, check-in and the queue. Nor are lists and inboxes, such as worklists, results, tasks and notifications, until you open a patient from them.
+
+### Switching patient
+
+- **Picking another patient** from a list (the patient list, Search, Find patient, the Workstation board and its video **Join**, a service's patient list, appointments, **Open chart** from a worklist, inbox or notification) switches at once. A message says "Now working on &lt;patient&gt;" with **Undo** for 10 seconds. If the first patient's visit is still open, the message says so, with a link back. Unsaved drafts for the first patient, in any tab, are saved to them first, and the message says how many.
+- **When it is not clear you meant to switch**, **Switch patient?** asks first, with the patient's name, age, sex and masked NRIC, and **Stay** chosen. This happens after Back or Forward, a pasted link or bookmark, a new tab, or a link inside the first patient's record, and when a step for the first patient is under way: an open dialog or order, signing, typing in the last few seconds, or photos not yet sent. If a draft cannot be saved, you are not switched.
+- **A tab still showing the earlier patient** is covered, and **Switch back** takes that patient again (saving drafts first, as a switch does). The address `/switch-patient` is where a page opened for another patient sends you to choose.
+
+The patient you hold shows as a chip in the top bar. Its menu has **Go to record**, **Finish with patient**, which releases them, and **Patient safety settings**. A patient is also released after the clinic's idle time with no keyboard or mouse activity, and when you turn the setting off. Medbot itself refuses a write to a patient this browser does not hold, so a stale tab cannot change another chart even if the page did not catch it.
+
+A receptionist who opens a patient while the browser holds someone else lands on the chart's **Details** page (contact and demographics) instead of the clinical record.
+
+The [Home assistant](/cms/home-assistant) follows the hold too: it answers about a single patient's summary or results only for the patient you hold, and an AI chat about one patient, such as a note's or a consult's, works only while you hold that patient.
+
 ## The problem list
 
 The **Problem list** section of a chart (`/patients/<id>/problems`) is the clinic's list of the patient's problems. It stays on this clinic's chart for the patient's future visits.

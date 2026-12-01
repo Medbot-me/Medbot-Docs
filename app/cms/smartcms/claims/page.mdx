@@ -19,7 +19,7 @@ The claim types Medbot handles are:
 | Step | What happens | Who does it |
 | --- | --- | --- |
 | 1. **Check-in** | The patient is checked in at the reception queue. Medbot verifies their CHAS card on the first check-in of the day. | Clinic Admin or Receptionist checks the patient in. Every clinic role sees the CHAS badge and can select **Verify now**. |
-| 2. **Start the consultation** | The doctor selects **Start consultation** on **Today's Patients**, which creates the encounter for the visit. A claim needs it: the diagnoses, the bill and every claim belong to this encounter. | Doctor. A Clinic Admin or Nurse can also start an encounter from the patient chart. |
+| 2. **Start the consultation** | The doctor selects **Start consult** on the service's [Workstation](/cms/services/workstation#the-board), which creates the encounter for the visit. A claim needs it: the diagnoses, the bill and every claim belong to this encounter. | Doctor. A Clinic Admin or Nurse can also start an encounter from the patient chart. |
 | 3. **Code the diagnoses** | The visit's diagnoses are coded in ICD-10-AM on the encounter and saved. | Doctor or Clinic Admin. |
 | 4. **Order screenings and record vaccinations** | Only for a visit that claims them: a Screen for Life screening is ordered, a developmental screening (CDS) is recorded, or a vaccination is recorded with its SDD product. | Screen for Life: Clinic Admin, Doctor or Nurse. CDS: Clinic Admin or Doctor. |
 | 5. **Bill the visit** | The charges are added and the invoice is generated for the visit, with what to claim: CHAS, subsidies and Medisave. For Medisave, the payer and their consent are checked first. | Clinic Admin or Receptionist. |

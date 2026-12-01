@@ -163,8 +163,8 @@ A Doctor sees only the patients assigned to them in the queue; a Nurse sees ever
 | [Call a patient, use Did not come, return a patient from the Missed Queue](/cms/front-desk/reception-queue#when-a-called-patient-does-not-come) | Yes | Yes | Own patients | Nurse-led visits they lead |
 | [Record that a patient left before finishing](/cms/front-desk/reception-queue#when-a-patient-leaves) | Yes | Yes | No | No |
 | [Add or edit a queue remark](/cms/front-desk/reception-queue#remarks) | Yes | Yes | Yes | Yes |
-| [Start an AI encounter from the queue](/cms/front-desk/reception-queue#starting-an-ai-encounter-and-completing-the-visit) | No | No | Yes | Nurse-led visits they lead |
-| [Complete the visit and send the outcome](/cms/front-desk/reception-queue#starting-an-ai-encounter-and-completing-the-visit) | No | No | Yes | Nurse-led visits they lead |
+| [Start an AI encounter from the queue](/cms/front-desk/reception-queue#starting-an-ai-encounter-and-finishing-the-visit) | No | No | Yes | Nurse-led visits they lead |
+| [Complete the visit and send the outcome](/cms/front-desk/reception-queue#starting-an-ai-encounter-and-finishing-the-visit) | No | No | Yes | Nurse-led visits they lead |
 | [Start, close or reopen a service's session](/cms/services/workstation#the-session-tab) | Yes | Yes | View only | View only |
 | [Put staff on or off duty, and choose who takes check-ins](/cms/services/workstation#the-session-tab) | Yes | Yes | No | No |
 | [Give a clinician a room, or mark a room unavailable](/cms/services/workstation#the-session-tab) | Yes | Yes | Own room | Own room |
@@ -231,6 +231,8 @@ The **Patient Care Summary** button is in the patient header for a Doctor only, 
 
 ## Pharmacy and inventory
 
+Each service has its own pharmacy pages: its formulary (chosen from the organisation's catalogue), stock lots, order sets, dosing rules and safety report. The roles below apply in every service you can open.
+
 | Task | Clinic Admin | Receptionist | Doctor | Nurse |
 | --- | --- | --- | --- | --- |
 | [Search and view medications](/cms/pharmacy/formulary) | Yes | No | View only | View only |
@@ -260,6 +262,10 @@ The **Patient Care Summary** button is in the patient header for a Doctor only, 
 | [Change the public profile, or see where the organisation's data lives](/cms/administration/settings#public-profile) | Yes | No | No | No |
 | [Switch between your own roles](/cms/administration/switching#switching-role) | Yes | Yes | Yes | Yes |
 | [Preview another role's view](/cms/administration/switching#previewing-another-role) | Yes | No | No | No |
+| [Set the clinic's default for working on one patient at a time](/cms/administration/settings#one-patient-at-a-time) | Yes | No | No | No |
+| [Turn on working on one patient at a time for yourself](/cms/clinical-care/patient-records#working-on-one-patient-at-a-time) | Yes | Yes | Yes | Yes |
+| [Add a passkey or turn on two-step verification for your own account](/cms/getting-started#4-your-settings) | Yes | Yes | Yes | Yes |
+| [Send feedback or report a problem](/cms/getting-started#sending-feedback) | Yes | Yes | Yes | Yes |
 
 Switching role is open to anyone who holds more than one active role in the organisation. A preview changes only the sidebar, search and the home page: what the Clinic Admin can do, and who their changes are recorded as, stay their own.
 

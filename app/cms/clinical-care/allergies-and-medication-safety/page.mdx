@@ -1,6 +1,6 @@
 # Allergies & Medication Safety
 
-Record a patient's drug allergies on the **Allergies** card at the top of the chart **Overview** (`/patients/[id]`). When your clinic prescribes in Medbot, every prescription is checked against those allergies. A prescription that matches an allergy cannot be signed until the prescriber changes it or overrides the alert with a reason. Clinic Admins can see how alerts are answered at **Pharmacy → Medication safety** (`/reports/medication-safety`).
+Record a patient's drug allergies on the **Allergies** card at the top of the chart **Overview** (`/patients/[id]`). When your clinic prescribes in Medbot, every prescription is checked against those allergies. A prescription that matches an allergy cannot be signed until the prescriber changes it or overrides the alert with a reason. Clinic Admins can see how alerts are answered, service by service, at **Pharmacy → Medication safety** under the service's name in the sidebar (`/services/<service>/reports/medication-safety`).
 
 ## Who can do this
 
@@ -144,7 +144,7 @@ A signed prescription with an overridden alert shows an **Allergy alert overridd
 
 ## Medication safety report
 
-Clinic Admins open **Pharmacy → Medication safety** (`/reports/medication-safety`) to see how allergy alerts are answered. Other roles see "This action requires one of the following roles: admin."
+Clinic Admins open **Pharmacy → Medication safety** under the service's name (`/services/<service>/reports/medication-safety`) to see how allergy alerts are answered in that service, and which of its formulary's medications the safety checks cover. The old address `/reports/medication-safety` opens it in the service the CMS is set to. Other roles see "This action requires one of the following roles: admin."
 
 The report covers the last 90 days. To change the period, set **From** and **To** and select **Apply**. Select **Last 90 days** to go back. A period can be up to 366 days. An alert is counted once it has an outcome, so alerts on drafts that are still open are left out.
 

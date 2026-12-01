@@ -4,7 +4,9 @@ A **kiosk**, the self check-in kiosk, is a clinic device, such as a tablet in th
 
 Who does what: a member of staff signs in on the device and sets it up. After that, patients use it without signing in to anything.
 
-The kiosk is part of Medbot CMS. Kiosk addresses (`/kiosk/...`) are unchanged from when it was in the Medbot web app, and old links and QR codes to the web app's kiosk redirect to the CMS.
+The kiosk is part of Medbot CMS. Kiosk addresses (`/kiosk/...`) are unchanged from when it was in the Medbot web app, and old links and QR codes to the web app's kiosk redirect to the CMS. `/kiosk` itself is a short page that explains the kiosk and links to the staff sign-in.
+
+Kiosk screens show only the kiosk, never the staff app around it, so a patient cannot reach staff navigation, search or notifications from the device.
 
 ## Set up a kiosk
 
@@ -17,7 +19,19 @@ The kiosk is part of Medbot CMS. Kiosk addresses (`/kiosk/...`) are unchanged fr
    - **5 - Session ends**: when you sign out, or at this time today.
 3. Click **Start kiosk session**.
 
-A service only offers a session at the kiosk if you turned it on. For a pre-visit history, turn on **Offer it at the clinic kiosk on the day** (see [Pre-visit History & Escalations](/cms/services/pre-visit-and-escalations#offering-a-pre-visit-history)). Sessions that staff arrange for a patient's visit also appear.
+A service only offers a session at the kiosk if you turned it on. For a pre-visit history, turn on **Offer it at the clinic kiosk on the day** (see [Pre-visit History & Escalations](/cms/services/pre-visit-and-escalations#offering-a-pre-visit-history)). Sessions that staff arrange for a patient's visit, and sessions staff [send to the kiosk](#sending-a-session-to-the-kiosk), also appear.
+
+## Sending a session to the kiosk
+
+Staff can send a patient's AI session, such as health education or financial counselling, to the service's kiosks, for the patient to do there:
+
+1. From the patient's row on the Workstation's **Patient list**, or from their visit, select **Start AI encounter** and choose the kind of session.
+2. Under how the patient takes it, choose **At a clinic kiosk**: "The patient signs in at one of this service's kiosks and picks it there."
+3. Send it.
+
+**Sent to the kiosk** confirms that the session is waiting at the service's kiosks for the next 12 hours, and lists what to tell the patient: tap **Start a session**, enter the last 4 characters of their NRIC or FIN and their date of birth, then pick the session and agree to start. If no kiosk is open for the service, it says so and links to **Kiosk setup**, so you can open one before the patient goes to it.
+
+A session the patient had already started in the clinic, and not finished, moves to the kiosk rather than being refused. From the Workstation's [AI encounters tab](/cms/services/workstation#the-ai-encounters-tab), a pre-visit history can also be offered at the kiosk with **Offer at kiosk**.
 
 ## What patients see
 
@@ -41,9 +55,11 @@ Whichever way they checked in, the kiosk then says "You're registered, &lt;first
 
 ### Starting a session
 
-On **Start a session** the patient first enters their particulars to see the sessions their doctor arranged (the last four characters of their ID). They click **Find my sessions**, check "Matched: &lt;name&gt;", choose a session, then answer by typing or speaking (**Type** or **Speak**). **Ask for a staff member** is always available.
+On **Start a session** the patient picks a language, then enters the last 4 characters of their NRIC or FIN and their date of birth to see the sessions arranged or sent for them. They click **Find my sessions**, check "Matched: &lt;name&gt;", choose a session, then answer by typing or speaking (**Type** or **Speak**). **Ask for a staff member** is always available.
 
-When the session is done, the kiosk shows "This kiosk session has ended".
+During the session the agent's replies are formatted (lists and bold text), options to tap appear above the input, and the agent can show the service's pictures from its [AI content library](/cms/services/context-and-content) and play videos. Videos play in a sandboxed player that cannot leave the kiosk.
+
+When the patient has finished, the session closes without raising an escalation, and the kiosk shows the session's closing summary before "This kiosk session has ended".
 
 ## Ending a kiosk session
 

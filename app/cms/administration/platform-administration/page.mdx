@@ -17,6 +17,7 @@ Both roles open every screen. The difference is who decides:
 | What | Admin | Superadmin |
 | --- | --- | --- |
 | Overview, requests, system status, service notices, audit log | Full | Full, and **Export as CSV** of the audit log |
+| Feedback inbox: assign, reply, resolve, file GitHub issues, delete | Yes | Yes, and export as CSV or JSON |
 | Record services, caregiver search and revocation, referral requests | Work and decide | Work and decide |
 | Organisation claims and physician verifications | View and prepare | Decide |
 | Organisations, services, directory | View | View |
@@ -27,11 +28,35 @@ Items that need a superadmin carry a **Superadmin** badge, and an admin sees **E
 
 ## Platform
 
-- **Overview** (`/admin`): the number of organisations (active and offboarded), open requests with how long the oldest has waited, how many active organisations have no patient records store, and the platform's status. **Needs attention** lists the oldest requests, and **Recent admin activity** the latest changes.
+- **Overview** (`/admin`): the number of organisations (active and offboarded), open requests with how long the oldest has waited, **Open problems** in the [Feedback inbox](#feedback-inbox), how many active organisations have no patient records store, and the platform's status. **Needs attention** lists the oldest requests, and **Recent admin activity** the latest changes.
 - **Requests** (`/admin/requests`): one queue, oldest first, over **Organisation claims**, **Physician verifications**, **Record services** and **Referral requests**. Filter it by kind. A row opens that request's own page, where it is decided.
-- **Bug reports** (`/admin/bug-reports`): bug reports sent from the patient portal and the web app, triaged here. Filter by status and organisation, and set a status and note on each. See [Billing & Support](/docs/admin/billing-and-support#bug-reports) for the statuses.
+- **Feedback** (`/admin/feedback`): feedback and problem reports from Medbot CMS and the patient apps. See [Feedback inbox](#feedback-inbox). It replaces **Bug reports**: old `/admin/bug-reports` links open the inbox filtered to problems.
 - **System status** (`/admin/status`): the platform's components with their status and response time, each active organisation's **Patient records store** (**Ready**, or **Not set up** with organisations lacking one listed first), and service notices. See [Service notices](#service-notices).
 - **Audit log** (`/admin/audit`): "Every platform change and every support access session, across all organisations. Entries cannot be edited or deleted." Filter by **Everyone**, **Platform admins** or **Medbot**, and by period, or search by person, change or organisation. Each entry has the person, a summary and the reason they gave. Patient identifiers are never shown: what a person opened during a support session is in the organisation's own [audit log](/cms/clinical-care/patient-records#audit-log), which its Clinic Admins read.
+
+## Feedback inbox
+
+Every Medbot app has a way to send feedback or report a problem. Staff send it from **Send feedback** in the CMS account menu: see [Sending feedback](/cms/getting-started#sending-feedback). Messages from Medbot CMS, the patient portal and the patient mobile app come to this inbox, **Feedback** (`/admin/feedback`). Messages from the Medbot web, desktop and mobile apps go to the web console's own inbox: see the [Admin Panel](/docs/admin). Old bug reports were copied in as problem reports, and an old `BR-` reference still finds its report in search.
+
+Each kind of message is also emailed to its team's inbox: problem reports to support, account, billing, care, privacy and partnership topics to their own inboxes, and everything else to the general one.
+
+### Working the inbox
+
+- **Tabs** by status (new, open, waiting, replied, closed and spam), with counts that follow the filters. **Assigned to me** is where an admin starts, and the **Feedback** sidebar item shows how many are theirs.
+- **Filters** for kind, impact, resolution, GitHub issue, topic, source and organisation; search, including `BR-` references; and a **Blocking first** sort.
+- **Assign** a message to any platform admin, with an optional note. The new and the previous assignee are emailed.
+- **Move to web console** sends a message that belongs to the other inbox there.
+
+Open a message for its thread: the sender's details and where they were in the app, screenshots (shown through links that last an hour), the reply, team notes with `@mentions` (those mentioned are emailed), and an activity log.
+
+- **Reply** by email, WhatsApp or phone call, from a draft the team edits together. Replies are possible only when the sender ticked the box agreeing to be contacted. Otherwise the thread says "Replies are off: no consent." and no contact details were kept.
+- **Resolution**: closing a problem report needs one: fixed, won't fix, duplicate, can't reproduce or not a bug. **Fixed in version** offers a prefilled reply to a sender who agreed to be contacted.
+- **Delete** removes a message for good, after a confirmation. Messages are deleted by themselves 24 months after they were sent, and spam after 30 days.
+- **Export** as CSV or JSON is for superadmins only, and each export is written to the audit log with its filters and row count.
+
+### GitHub issues
+
+Each platform admin connects their own GitHub account with **Connect GitHub**, through the Medbot Feedback GitHub App. **Create GitHub issue** then opens a draft without the sender's details. Edit it, **Preview** exactly what will be filed, and **Create issue**: it is filed under your own GitHub name, labelled `feedback` and `console:cms`, and the thread shows "Filed by @&lt;login&gt;". Issue states are checked every hour, and the assignee is emailed when an issue closes. **Disconnect** removes your connection.
 
 ## Organisations
 

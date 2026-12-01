@@ -1,6 +1,8 @@
 # Inventory & Stock
 
-Inventory tracks what is physically on hand: each lot's batch, quantity, location, and expiry. Stock gives a one-page overview of every stocked item. Find them at **Pharmacy → Inventory** (`/inventory`) and **Pharmacy → Stock** (`/stock`). Stocked items are medications from the [Formulary](/cms/pharmacy/formulary) and devices and substances from [Services & Consumables](/cms/billing/services-and-consumables).
+Inventory tracks what is physically on hand: each lot's batch, quantity, location, and expiry. Stock gives a one-page overview of every stocked item. Each service keeps its own: find them under the service's name in the sidebar at **Pharmacy → Inventory** (`/services/<service>/inventory`) and **Pharmacy → Stock** (`/services/<service>/stock`). The old addresses `/inventory` and `/stock` open the same pages in the service the CMS is set to, or the service picker (**Where are you working today?**) when none is set.
+
+The stocked items themselves are the organisation's, defined once, but each lot and each reorder threshold belongs to one service. Dispensing and stock availability in a service draw only on that service's lots. Stocked items are medications from the [Formulary](/cms/pharmacy/formulary) and devices and substances from [Services & Consumables](/cms/billing/services-and-consumables).
 
 ## Who can do this
 

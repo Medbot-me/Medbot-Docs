@@ -19,7 +19,7 @@ Which tabs a service has depends on its **Mode of care** and on whether it runs 
 
 A service with IVF cycles turned on also has a **Cycles** tab: see [IVF Cycles](/cms/services/ivf-cycles). **Escalations** is described in [Pre-visit History & Escalations](/cms/services/pre-visit-and-escalations), **Health plans** in [Health Plans](/cms/services/health-plans), **Appointments** in [Appointments](/cms/services/appointments) and **Referrals** in [Referrals](/cms/services/referrals). For the census, rounds and caseload see [Modes of Care](/cms/services/modes-of-care).
 
-The first tab is where the page opens. Older addresses for the service's queue, appointments, referrals and patients open the matching tab.
+The first tab is where the page opens. Older addresses for the service's queue, appointments, referrals and patients open the matching tab. The organisation's old queue and Workstation addresses (`/queue`, `/patients/queue`, `/workstation`) open the Queue tab of the service the CMS is set to, or the service picker (**Where are you working today?**) when none is set: the organisation has no queue of its own.
 
 ## How the queue works
 
@@ -62,12 +62,12 @@ The board refreshes itself every few seconds, and shows how fresh it is. **Refre
 | **I am running** | Choose the step you are running today, for example **Running Vitals**. Patients waiting for it are marked **Waiting for you** and listed first, and a line says how many are waiting. **Not running a step** turns it off. |
 | **My room** | Choose the room you are working in. The room today's session gives you is chosen for you. |
 
-Click the **Queue** or **Appointment** column header to sort.
+Click the **Queue** or **Appointment** column header to sort. The board fits its card from a 1280-pixel window up. Below the widest screens, the **AI encounters** and **Progress** columns start hidden: turn them on from the **View** menu. Row actions wrap rather than run off the card, and remarks stay visible.
 
 | Column | Shows |
 | --- | --- |
 | **Queue** | The patient's queue number. |
-| **Patient** | Name, with sex and age under it, the masked ID and a **Demo** chip for demo patients. |
+| **Patient** | Name, with sex and age under it, the masked ID, a **Demo** chip for demo patients and a **Video** badge for a video visit. |
 | **Remarks** | The front desk's remarks for the visit. |
 | **Appointment** | The booked time. |
 | **Notifications** | An **Urgent** or **Acknowledged** escalation, and unanswered portal **Message**s. |
@@ -85,7 +85,8 @@ Row actions:
 - **Mark arrived** checks in a patient who is booked but not yet here.
 - **Add to service** enrols a patient from the queue into this service's cohort.
 - **Call** (then **Call again**) calls the patient to your room. Choose **My room** first, otherwise the button explains "Choose "My room" above to call patients to it".
-- **Start consult** opens the consult, and also calls the patient in when you have chosen **My room**.
+- **Start consult** opens the consult, and also calls the patient in when you have chosen **My room**. If two people start the same consult at once, only one consult note is kept: the other is opened on the consult that won.
+- **Join**, on a video visit whose patient has joined or been checked in, opens the video room (`/teleconsult/<appointment>`). It is how a clinician enters a video visit. A video visit's consult is recorded as a virtual encounter.
 - **Open visit** opens the visit panel. The row's menu also has **View patient**, which opens the [patient's page in the service](/cms/services/patients#a-patients-page).
 
 **Call**, **Did not come** and **Return to queue** follow one rule, here and at the front desk: the front desk may move anyone; a doctor or nurse may move a patient whose visit they lead (a doctor also one booked with them), or any patient of a service they work on whom nobody leads. Allied health may move no one. A patient who was called and did not come goes to the **Missed Queue**, where a clinician returns only the patients they lead; calling a missed patient also returns them to the queue.
@@ -107,12 +108,15 @@ Row actions:
 
 **Patient list** lists the service's patients, laid out like the organisation's [Patient list](/cms/clinical-care/patient-records#finding-a-patient): search by name, NRIC, phone or date of birth, a status filter, **View** to choose the columns, and the columns **Patient**, **Contact**, **Birth Date**, **Gender**, **Pending tasks**, **Latest AI encounter** and **Status**.
 
-Each row offers what your role can do from here:
+Each row has one split button. Its main part does your role's most likely action: **Start Encounter** for a clinician, otherwise **Add to queue**, **Book appointment** or **View patient**. The chevron lists the rest of what your role can do from here:
 
-- **In today's queue**, or **Add to queue** (for the front desk, in a service that runs a queue)
+- encounter options, and **Start AI encounter** (see [Starting an encounter from the Workstation](#starting-an-encounter-from-the-workstation))
+- **Add to queue** (for the front desk, in a service that runs a queue), or **In today's queue**
 - **Book appointment**
-- **Start AI encounter** and **Start Encounter** (see [Starting an encounter from the Workstation](#starting-an-encounter-from-the-workstation))
-- in the row's menu, **View patient** and **Remove from service**
+- **View patient** and **Edit patient details** (the patient's contact details)
+- **Remove from service**
+
+Selecting the row itself opens the patient.
 
 **Add patient** finds a patient in the organisation, or registers a new one, and adds them to the service. See [Adding a patient to the service](/cms/services/patients#adding-a-patient-to-the-service).
 
@@ -152,11 +156,19 @@ Under the session is **Patient steps**: the service's catalogue of the steps a v
 
 ## The AI encounters tab
 
-**AI encounters** gathers the AI encounters of the service's visits:
+**AI encounters** is one table of every AI encounter the service started: history taking before the visit, health education and financial counselling.
 
-- **Today's visits**: patients in today's queue with an AI encounter, and its state.
-- Health education and financial counselling: those **Open**, and those **Ended, last 30 days**, with **Patient**, **Encounter**, **Status** and **Started**. "No health education or financial counselling is open. Start one from a patient in the Patient list or the queue."
-- **History taking before the visit**: the pre-visit history board, for today or tomorrow. See [Pre-visit History & Escalations](/cms/services/pre-visit-and-escalations).
+| Control | Options |
+| --- | --- |
+| Search | "Search patient or reason" |
+| **Today** / **All** | Today's encounters, or every one |
+| **Kind** | **All kinds**, **History taking**, **Health education** or **Financial counselling** |
+| **Status** | **Any status**, **Open**, **Completed** or **Cancelled or expired** |
+| **Needs attention** | **Anything**, **Red flag** or **Unsigned draft note** |
+
+The columns are **Patient**, **Encounter**, **Status**, **Started** and **Last activity**. Select a column header to sort, and move between pages at the foot of the table. The search, filters, sort and page stay in the page's address, so a link to it opens the same view. With nothing to show it says "No AI encounters yet. Start one from a patient's row."
+
+History-taking rows keep their actions: **Open note** once the patient has sent it, **Offer at kiosk** (see [Kiosk Self-Service](/cms/services/kiosk#sending-a-session-to-the-kiosk)) and **Cancel**. See [Pre-visit History & Escalations](/cms/services/pre-visit-and-escalations).
 
 ## The clinical consult
 

@@ -2,7 +2,7 @@ import { ImageZoom } from "nextra/components";
 
 # Orders & Order Sets
 
-Orders record the services, consumables and medications requested for a patient during a visit. Order sets are saved bundles you apply to an encounter in one step. Orders live in the **Orders** card on a patient's **Encounters** page. Order sets live at **Pharmacy → Order sets** (`/order-sets`).
+Orders record the services, consumables and medications requested for a patient during a visit. Order sets are saved bundles you apply to an encounter in one step. Orders live in the **Orders** card on a patient's **Encounters** page. Order sets belong to a service: find them under the service's name in the sidebar at **Pharmacy → Order sets** (`/services/<service>/order-sets`). The old address `/order-sets` opens the same page in the service the CMS is set to, or the service picker (**Where are you working today?**) when none is set. An order set made before order sets belonged to services is offered in every service.
 
 ## Who can do this
 

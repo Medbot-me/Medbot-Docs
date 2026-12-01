@@ -2,7 +2,7 @@ import { ImageZoom } from "nextra/components";
 
 # Rostering
 
-The roster is the clinic's staff schedule. Find it at **Roster** (`/roster`) in the **Home** tab, under the organisation's name. A care service has its own **Roster** too, in the service's sidebar, which shows only that service's shifts and the shared front desk. Receptionists and Clinic Admins build and change the week, and only a Clinic Admin can publish it. Everyone else sees their own week.
+The roster is each care service's staff schedule. Find it at **Roster** under the service's name in the sidebar (`/services/<service>/roster`). It shows the service's own shifts and the shared front desk. The organisation has no roster of its own: the old address `/roster` opens the Roster of the service the CMS is set to, or the service picker when none is set. Receptionists and Clinic Admins build and change the week, and only a Clinic Admin can publish it. Everyone else sees their own week.
 
 ## Who can do this
 
@@ -21,9 +21,9 @@ Patient service associates and Allied health professionals do not have the roste
 
 ## The roster workspace
 
-A Receptionist or Clinic Admin opens the roster on a row of tabs: **Overview**, **Issues**, **Sessions**, **Rules**, **Staff**, **Attendance** (Clinic Admin only) and **Time off**. **Issues** shows how many problems the week has, and **Time off** how many requests are waiting. A link to `/roster?tab=attendance` (or another tab's name) opens that tab.
+A Receptionist or Clinic Admin opens the roster on a row of tabs: **Overview**, **Issues**, **Sessions**, **Rules**, **Staff**, **Attendance** (Clinic Admin only) and **Time off**. **Issues** shows how many problems the week has, and **Time off** how many requests are waiting. A link to the roster with `?tab=attendance` (or another tab's name) opens that tab.
 
-On **Overview** and **Issues**, the bar under the tabs shows the week (weeks start on Monday): the arrows move a week, and **Today** returns to this week. Beside the week are **New recurrence**, a count of the week's draft shifts (for example "4 draft shifts") and **Publish week**. On the organisation's roster a **Service** list narrows the week to one service, with the line "Shifts for &lt;service&gt; and the shared front desk", or shows **All services** ("Shifts for every service"). Each service has its own colour in the calendar.
+On **Overview** and **Issues**, the bar under the tabs shows the week (weeks start on Monday): the arrows move a week, and **Today** returns to this week. Beside the week are **New recurrence**, a count of the week's draft shifts (for example "4 draft shifts") and **Publish week**. The calendar shows the service's shifts and the shared front desk. The whole location's week is still read, so double bookings and the draft count cover every service there.
 
 > **Note:** **Sessions**, **Rules**, staff qualifications and days on **Staff**, and **Time off** requests are kept only while the page is open in this release. They are not saved yet, so reloading the page clears them. Shifts, assignments and publishing are saved as before.
 
@@ -110,7 +110,7 @@ Some Medbot deployments show a **Roster assistant** box above the calendar on **
 
 ## Which service a shift is for
 
-A roster belongs to services. Every shift names the **Service** it is worked in, and a service's own roster shows its shifts. The organisation's **Roster** shows every service's shifts. A new shift starts with the service whose roster you are on, or with your organisation's only service. A shift is placed at that service's location. Archived services and other organisations' services cannot be chosen.
+A roster belongs to services. Every shift names the **Service** it is worked in, and a service's roster shows its shifts. A shift added on a service's roster belongs to that service, and check-in rotates among the service's doctors on duty. A shift is placed at that service's location. Archived services and other organisations' services cannot be chosen.
 
 The front desk is the one exception. A shift for the **Receptionist** role can instead be **All services (front desk)**: one shift for a receptionist who works every service at a location, shown on each service's roster with an **All services** badge. Doctors and nurses always have a service, because the rotation and the Workstation's "my patients" depend on it. If an older all-services shift belongs to a clinician, it shows **All services** until you save a change to it, which asks for a service.
 
