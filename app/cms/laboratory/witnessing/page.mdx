@@ -1,0 +1,62 @@
+# Witnessing
+
+At each **witness point** a second lab person checks the step at the time it is done, at the bench: the receipt of a specimen, and the procedure of each test or assay. The step is recorded by one person and confirmed by another. A witness can confirm on the same device or, when remote witnessing is on, from their own device. The lab admin chooses the witness points and methods on [Workflow steps](/cms/laboratory/setup#workflow-steps).
+
+Rules that always hold:
+
+- The person who performed a step can never witness it, even under another clinic role.
+- The witness confirms at the time, at the bench. No witnessing later from a photo.
+- A saved entry is locked. A mistake is voided by its author with a reason, and the step is redone.
+
+## Who can do this
+
+| Task | Permission |
+| --- | --- |
+| Record a step that needs a witness | The step's own permission: **Receive specimens** for the receipt, **Perform tests** at the bench |
+| Witness a step | **Witness**, and not the person who performed it |
+| Send a remote witness request | Someone who may perform the step |
+| Amend, or void and redo, an entry | Its author |
+
+## The witness panel
+
+A step that needs a witness shows a panel on the receipt or bench page. Before the step is recorded it reads "Not recorded yet. A second lab person witnesses it once it is." Once recorded, the step waits for a second person (**Waiting for a second person** on the worklist) and offers:
+
+- **Witness on this device**, and
+- **Remote witnessing from another device**, when the lab allows it.
+
+## Witness on the same device
+
+1. Select **Witness on this device**.
+2. Choose the witness under **Witnessed by: staff name or staff code**. The performer is listed but cannot be chosen ("Performed this step"). "Lab staff, not the performer. Choose the witness to continue."
+3. The witness checks the container against the checklist, for example "Patient's particulars on the container match the order form" and "Lab ID on the container matches the specimen and the procedure matches the order".
+4. Where the point needs it, the witness selects **Scan the container label** with their own scan. If the label cannot be scanned, choose **Attested, no scan** and give a **Reason** from the lab's [Attestation reasons](/cms/laboratory/setup#lists) (for example "No label yet" or "Scanner fault"), or **Describe the reason** for **Other**. **Scan instead** goes back to scanning.
+5. Under **How to confirm**, the witness enters their **Signing PIN** or chooses **Draw signature**, then confirms.
+
+A label scan must be the witness's own, of this specimen, taken after the step was recorded, and not used before.
+
+For a receipt, the receipt is saved only when the witness confirms.
+
+## Remote witnessing
+
+When no second person is beside you, send the step to the lab's other devices:
+
+1. In the witness panel, select **Remote witnessing from another device**, then **Send request**. "Every lab user who may witness sees the request on their own device. The first to take it comes to the specimen and checks it there."
+2. The panel shows "Waiting for a second person." **Withdraw request** cancels it.
+3. A request expires after the lab's **Remote witness request expires** time (default 10 minutes): "The request expired. Send it again to ask for a witness." Select **Send again**.
+
+On the witness's side, the **Requests** button in the lab's top bar shows how many requests are waiting, and a notice names a new request by its Lab ID. **Requests** opens **Witness requests** (`.../lab/witness/requests`); "No requests are waiting" when there are none. Opening a request shows the **Procedure**, the **Lab ID** and the patient with a masked identifier. The witness goes to the specimen, scans its label on their own device and confirms as above. Two people cannot take the same request: the first to confirm takes it, and the other is told it was taken.
+
+## Mistakes: amend, void and redo
+
+- Before the step is witnessed, its author can **Amend** it (**Amend this entry**, with an optional reason). "The earlier entry stays in the history. A witness request already sent for it is withdrawn, and the step waits for a witness again."
+- After it is witnessed, its author can **Void and redo** it with a reason. "The entry and its witness stay in the history, marked voided. The step is then redone and witnessed again." The panel then reads "The earlier entry was voided. Redo the step; a second lab person witnesses it again."
+- A witness can **Void** their own witness entry with a reason (**Void this witness entry**): "The entry stays in the history. The step then waits for a witness again."
+
+A specimen whose receipt witness is voided cannot be processed until the receipt is witnessed again.
+
+## Related
+
+- [Laboratory](/cms/laboratory)
+- [Check-in & Receipt](/cms/laboratory/check-in-and-receipt)
+- [Worklist & Bench](/cms/laboratory/bench)
+- [Workflow steps](/cms/laboratory/setup#workflow-steps)

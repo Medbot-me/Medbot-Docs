@@ -285,6 +285,22 @@ Switching role is open to anyone who holds more than one active role in the orga
 
 On a laptop, the [desk profile](/cms/downtime/devices#desk-profiles) also limits what can be recorded, and a nurse writes nurse and progress notes, not consultation notes. An administrator cannot review the authorization of an entry they wrote themselves.
 
+## Service admins
+
+Besides Medbot platform admins and the organisation's admins, a care service can have its own **service admins**, appointed in the **Service admins** section of the service's settings. A service admin administers that one service only; a grant in one service means nothing in another. Rights come only from the grant: creating a service, or being an organisation admin, does not make someone its service admin.
+
+| Task | Organisation admin | Service admin (same service) | Anyone else |
+| --- | --- | --- | --- |
+| See the service's admins | Yes | Yes | No |
+| Appoint a service admin, from the organisation's active members | Yes | Yes | No |
+| Revoke a service admin, with a reason | Yes | Yes | No |
+
+Appointments and revocations are kept in the audit log. See [Service admins](/cms/laboratory/setup#service-admins).
+
+## Laboratory
+
+Work in a [laboratory service](/cms/laboratory) is allowed by **lab permissions**, held per lab and set by its lab admin, not by the clinic roles above. A lab permission never opens a patient's CMS chart, and a clinic role opens no lab page by itself. See [Lab permissions](/cms/laboratory#lab-permissions).
+
 ## Related
 
 - Follow your role's working day in the Guides by Role: [Receptionist](/cms/guides/receptionist), [Nurse](/cms/guides/nurse), [Doctor](/cms/guides/doctor), or [Admin](/cms/guides/admin).

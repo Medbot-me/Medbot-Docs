@@ -12,6 +12,7 @@ export default {
   "front-desk": "Front Desk & Scheduling",
   billing: "Billing",
   pharmacy: "Pharmacy & Inventory",
+  laboratory: "Laboratory",
   administration: "Administration",
   smartcms: "SmartCMS (Singapore)",
   downtime: "Outages & Downtime",

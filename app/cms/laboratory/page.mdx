@@ -1,0 +1,106 @@
+# Laboratory
+
+A **laboratory** is a care service that works specimens instead of patients in a queue. Its staff check patients in at the lab counter, receive specimens, enter results at the bench, verify them, and release signed PDF reports to the referring clinics. Two lab people witness each critical step, and every action is kept in the specimen's lab record.
+
+The first lab Medbot supports is an **andrology** lab: **Semen analysis** and the **Sperm function test** (four assays: DNA fragmentation, oxidative stress, hyaluronan binding and CatSper). Embryology is shown on the lab's section switch as a later phase.
+
+> **Note:** Lab management is switched on per organisation. A demo organisation switches it on itself when it makes its first laboratory; any other organisation asks Medbot to arrange it. Until then, the **Laboratory** option is shown, disabled, with "Lab management isn't switched on for this organisation. Contact Medbot to arrange it." See [Setting Up a Lab](/cms/laboratory/setup).
+
+## A laboratory service
+
+**Laboratory** is the fifth [mode of care](/cms/services/modes-of-care), next to Outpatient, Inpatient, Remote and Hybrid: "Specimens are received, worked and reported from a worklist, with no queue, appointments or consults." A laboratory service therefore has:
+
+- no [Workstation](/cms/services/workstation), queue, session or appointments. Its addresses open the service's **Overview** instead
+- no patient encounter to start, no service agents and no AI content library
+- a **Lab** section in the service's sidebar, with the pages below.
+
+A laboratory is made together with its lab, from the onboarding services step (see [Create a laboratory service](/cms/laboratory/setup#create-a-laboratory-service)). **New service**, **Edit service details** and the platform directory do not offer the Laboratory mode, and an existing service cannot be switched to it.
+
+## The Lab section
+
+The **Lab** section of the service's sidebar lists only the pages your lab permissions open:
+
+| Page | Address | What it is for |
+| --- | --- | --- |
+| **Worklist** | `/services/<service>/lab/worklist` | Every specimen and where its tests stand. The lab opens here. See [Worklist & Bench](/cms/laboratory/bench). |
+| **Check-in** | `.../lab/check-in` | The counter: the order form, the patient, consent and the specimen label. See [Check-in & Receipt](/cms/laboratory/check-in-and-receipt). |
+| **Outbox** | `.../lab/outbox` | Verified reports waiting for release, deliveries and the release log. See [Verification, Release & Corrections](/cms/laboratory/reports-and-release#the-outbox). |
+| **Patients** | `.../lab/patients` | The lab's patients, each with their lab record. See [The lab record](/cms/laboratory/reports-and-release#the-lab-record). |
+| **Reports** | `.../lab/reports` | Every issued report and its versions. |
+| **Settings** | `.../lab/settings/...` | The lab's setup pages, for the people who configure the lab. See [Setting Up a Lab](/cms/laboratory/setup#the-lab-settings-pages). |
+
+A bar across the top of every lab page shows the lab's name and:
+
+- **Scan label**: opens the camera to read a specimen label. A specimen still to be received opens on its receipt page; a received one opens its test at the bench.
+- **Requests**: remote witness requests waiting for you, with a count (shown to staff who may witness). See [Remote witnessing](/cms/laboratory/witnessing#remote-witnessing).
+- your name and, when the lab locks idle screens, "Locks when idle". After the lab's **Idle lock time** with nothing done, the screen shows **Locked** with **Sign in again**.
+- **Switch user**: hands a shared bench device to a colleague. A draft you were working on is kept.
+
+## Lab permissions
+
+Lab work is allowed by **lab permissions**, held per lab and set on the lab's [Permissions page](/cms/laboratory/setup#lab-permissions). They are separate from the clinic roles in [Roles & Permissions](/cms/roles-and-permissions): a lab permission never opens a patient's CMS chart, and a clinic role opens no lab page by itself.
+
+| Permission | Shown as | What it allows |
+| --- | --- | --- |
+| `check_in` | **Check in patients** | The counter: orders, identity, consent, declaration and labels (and Time In) |
+| `receive` | **Receive specimens** | The collection record and arrival: receiving or rejecting a specimen |
+| `perform` | **Perform tests** | Bench entry and sending results for verification |
+| `witness` | **Witness** | Witnessing a colleague's step, on their device or remotely |
+| `verify_reports` | **Verify reports** | Reviewing and verifying results, or returning them |
+| `release_reports` | **Release reports** | Releasing the Outbox, and resending a delivery |
+| `correct_reports` | **Correct reports** | Drafting a corrected version of a released report |
+| `verify_corrections` | **Verify corrections** | Verifying a corrected version |
+| `set_release_schedule` | **Set release schedule** | The release day and time |
+| `configure_lab` | **Lab settings and catalog** | Reference ranges, the test catalog, report templates, lists and lab settings |
+| `manage_clinic_directory` | **Manage clinic directory** | Referring clinics, their report emails and doctors |
+| `lab_admin` | **Lab admin** | People and permissions, witness points and witness methods. Includes **Lab settings and catalog** and **Manage clinic directory**. |
+
+Some rules hold whatever permissions a person has:
+
+- No one witnesses or verifies their own work. The person who performed a step can never witness it, and the analyst who entered a test's results cannot verify, return or "Verify and send now" it. This is checked by lab staff member, so a person with two clinic roles is still one person.
+- Only holders of **Release reports** can release, and release is never automatic.
+- Changes to permissions apply at once, also to staff who are signed in.
+
+## A specimen's journey
+
+1. **Check-in** at the counter: the order form, the patient and their ID, consent and the declaration, then the specimen label, which gives the specimen its **Lab ID**.
+2. **Collection and receipt**: Time In, Time Out and days of abstinence; the specimen is received (or rejected), and a second person witnesses the receipt.
+3. **Bench**: the analyst enters the results for each ordered test, a second person witnesses the procedure, and the analyst selects **Send for verification**.
+4. **Verification**: another person reviews the report preview and verifies it with their Signing PIN, or returns it to the analyst with a reason.
+5. **Release**: the verified report waits in the **Outbox** until a person releases the batch at the scheduled time, unless the verifier chose **Verify and send now**. Each report goes to the clinic's report email as an encrypted email, and the referring doctor can also open it in [lab results](/cms/laboratory/referring-doctors).
+6. **Corrections**: a released report is corrected by issuing version 2, verified by a second person and released at once.
+
+### Specimen and test states
+
+The worklist's state chips use these names:
+
+| State | Meaning |
+| --- | --- |
+| **To receive** | Checked in; the specimen has not been received yet. |
+| **Received** | Received and witnessed; no results entered yet. |
+| **In progress** | Results are being entered at the bench. |
+| **Waiting for a second person** | A step is recorded and waits for its witness. |
+| **Awaiting verification** | Sent for verification. |
+| **Returned** | Returned to the analyst with a reason, for rework. |
+| **Verified (in Outbox)** | Verified; the report waits for release. |
+| **Released** | The report was released to the clinic. |
+| **Corrected** | A later version replaced this report. |
+| **Rejected** | The specimen was rejected at receipt, with a coded reason. It has no report. |
+| **Not done** | The test was not done, with a reason from the lab's list. |
+
+## Signing PIN, signatures and label scans
+
+- A **Signing PIN** confirms one action, such as a witness, a verification or a correction, and grants no other access. A wrong PIN counts towards a limit of attempts.
+- A **signature** is drawn on the screen with **Place signature**: it is time-stamped when placed and then locked.
+- **Scan label** reads the specimen label's QR code with the device camera. The camera needs the browser's permission and a secure (https) connection. A label from another lab, or another specimen's label, is refused.
+- Saved entries are locked. A mistake is voided by its author with a reason; the voided entry stays in the history and the step is redone.
+
+## Related
+
+- [Setting Up a Lab](/cms/laboratory/setup)
+- [Check-in & Receipt](/cms/laboratory/check-in-and-receipt)
+- [Witnessing](/cms/laboratory/witnessing)
+- [Worklist & Bench](/cms/laboratory/bench)
+- [Verification, Release & Corrections](/cms/laboratory/reports-and-release)
+- [Referring Doctors](/cms/laboratory/referring-doctors)
+- [Modes of Care](/cms/services/modes-of-care)

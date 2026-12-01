@@ -1,0 +1,82 @@
+# Worklist & Bench
+
+The **Worklist** is where the lab opens: every specimen, where each of its tests stands and what to do next. From it, or from **Scan label**, an analyst opens a test at the bench, enters the results, has the procedure witnessed and sends the test for verification.
+
+## Who can do this
+
+| Task | Permission |
+| --- | --- |
+| See the worklist | Any lab staff member |
+| Open a test at the bench and enter results | **Perform tests** |
+| Mark a test not done, set the QC / EQA marker | **Perform tests** |
+| Witness the bench procedure | **Witness**, and not the analyst |
+| Verify a test | **Verify reports**, and not the analyst who entered it. See [Verification](/cms/laboratory/reports-and-release#review-and-verify). |
+
+## The worklist
+
+**Worklist** (`/services/<service>/lab/worklist`) lists the newest orders, one row per specimen: **Lab ID**, **Patient**, **Requested by** (doctor and clinic), **Received**, **Released**, **Tests** (each with its state) and **Flag**, and an action button. When there are more orders than fit, "Only the newest orders are listed. Open an older specimen with Scan label."
+
+Filter the list with:
+
+- **Flag**: **Any**, or one chip for each flag present, such as **Suboptimal** (abstinence outside the lab's range), **QC or EQA**, or **Report held**.
+- **State**: **All**, or one chip per [state](/cms/laboratory#specimen-and-test-states), each with its count.
+
+**Needs attention** at the top lists what is waiting on someone: "Returned, Suboptimal, and Outbox waiting for release". A returned test names who returned it and why, a suboptimal specimen its reason, and verified reports link to **Open Outbox**. A report waiting for a [clinic directory change](/cms/laboratory/setup#clinic-directory) shows **Report held**.
+
+Each row's button goes where that specimen needs you:
+
+| Button | Goes to |
+| --- | --- |
+| **Receive** | The specimen's receipt page (it has not been received yet). See [Check-in & Receipt](/cms/laboratory/check-in-and-receipt#receipt). |
+| **Open** or **Continue** | The test at the bench, or **Continue** where results are already being entered. |
+| **Verify** | Review and verify, for a test awaiting verification that you did not enter. |
+
+**Verify** is never offered to the analyst who entered the test.
+
+## Bench entry
+
+The bench page (`.../lab/specimens/<Lab ID>/tests/<test>`) opens one test of one specimen. Its header shows the **Lab ID**, **Time Produced · Abstinence**, what was **Ordered** and the **Receipt**, with **Scan another label** and **Worklist**. A test returned for rework shows who returned it and why.
+
+When you first open a test, it is started under your name, and its **time of examination** is recorded. You can change the time (hours and minutes); an edit is kept beside the earlier one, and a time entered later than the lab's threshold is marked "Entered later". A time in the future is refused.
+
+Other controls:
+
+- **QC / EQA sample** ("Never released"): marks the specimen as a quality-control or external quality assessment sample. Its reports are never released. It cannot be changed once any test of the specimen is verified or released.
+- **Test not done**: needs a **Reason** from the lab's [Test not done reasons](/cms/laboratory/setup#lists).
+- **Scratch pad**: notes kept with the test, shown to the verifier.
+
+### Drafts
+
+What you enter is saved as a draft as you work, and every save is kept as a revision, so a draft survives **Switch user**. **Save draft** saves at once. If someone else saved the same test since you opened it, choose **Load the saved draft** or **Keep what is on this screen**. A failed save shows **Draft not saved**.
+
+### Semen analysis worksheet
+
+The **Semen analysis worksheet** follows the lab's [test catalog](/cms/laboratory/setup#test-catalog):
+
+- **Count boxes**: enter each count; **Add count** adds a box. The average is calculated, and an overridable field offers **Override** (and **Use average** to go back).
+- **Motility**: enter counts or percentages; the **Ratio, rapid : slow : non-progressive, within motile** is worked out from them. **Tally counter** opens the counter.
+- **Morphology**: as a count or a percent, with the number of **Sperm assessed**.
+- **Calculated for the report**: values calculated from your entries, recomputed on the server when you send. A value that does not match the calculation is refused unless its field may be overridden.
+- Flags such as **Below normal**, read from the reference range version that applies.
+- **Other fields**, and remarks, with the lab's [Quick phrases](/cms/laboratory/setup#lists).
+
+Values are stored as entered, unrounded, and rounded once when printed. A value is flagged against the range as printed: a morphology of 3.6 prints 4 and is not below 4, and motility grades are split so the printed parts add up to 100.
+
+### Tally counter
+
+The tally counter counts sperm one at a time: **Tap a tile**, or in **Keyboard mode** **Press a key**, for each sperm counted, as **Motile** or **Immotile** (keys M and I), and optionally the ratio within the motile sperm as **Rapid progressive**, **Slow progressive** and **Non-progressive** (R, S and N). Backspace undoes the last count. Morphology classes take the keys 1, 2, 3 in order. **Edit keys** changes the **Keys on this device**, kept for each staff member in this browser. **Enter percentages instead** clears the counts. **Done, back to worksheet** returns the counts to the worksheet; **Back to worksheet** leaves without them.
+
+### Sperm function test
+
+The **Sperm function test** lists the **Assays** ordered (DNA fragmentation, oxidative stress, hyaluronan binding, CatSper), each with its status. For each assay, enter its results against the **Lab interpretation scale** and its kit lot where the test asks for one, and use the **Slide timer**. Percentages that should add to 100 and do not are marked "Does not add to 100". An assay that is not done needs a reason: when no assay is done, give the same reason for each. Each assay has its own witness point.
+
+### Send for verification
+
+When the results are entered and the procedure witnessed, select **Send for verification**. Save the draft first. The test moves to **Awaiting verification**. A resubmission after the test is returned is a new submission; the history keeps old and new values.
+
+## Related
+
+- [Laboratory](/cms/laboratory)
+- [Witnessing](/cms/laboratory/witnessing)
+- [Verification, Release & Corrections](/cms/laboratory/reports-and-release)
+- [Lab settings](/cms/laboratory/setup#lab-settings)

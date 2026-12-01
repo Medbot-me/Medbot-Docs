@@ -1,0 +1,51 @@
+# Referring Doctors
+
+Released lab reports go to the referring clinic's report email. A referring doctor can also sign in to see their clinic's released results online, open each report and its PDF, and follow one patient's results over time. The lab invites each doctor from its [clinic directory](/cms/laboratory/setup#clinic-directory).
+
+## Who can do this
+
+| Task | Who |
+| --- | --- |
+| Invite a doctor, send a new invite, withdraw an invite, disable a login | **Lab admin** or **Manage clinic directory** |
+| Invite a doctor at an address other than the directory's email | **Lab admin** (the change is audited) |
+| See released results | A doctor with an active lab results login, for their own clinic only |
+
+## Invite a doctor
+
+In **Clinic directory** (`.../lab/settings/clinics`), open the clinic. Each doctor shows their email and **Sign-in** state:
+
+| State | Actions |
+| --- | --- |
+| **No login**, **Invite expired**, **Invite withdrawn**, **Disabled** | **Invite to sign in** |
+| **Invited** | **Send a new invite**, **Withdraw invite** |
+| **Active** | **Disable login**, with a reason |
+
+**Invite to sign in** sends to the doctor's directory email (**Email to invite**, then **Send invite**). If the directory has no email for the doctor, add one or type one to invite. The invitation email, "&lt;Lab&gt;: sign in to see your lab results", asks the doctor to register or sign in with that address and accept the invitation. "The link works for 7 days and once only."
+
+A doctor who is no longer active in the directory cannot be invited. A doctor who moves to another clinic is deactivated in the old clinic and added, and invited again, in the new one.
+
+## For the doctor: accept the invitation
+
+1. Open **Accept the invitation** in the email. The page **Accept lab results invitation** opens in Medbot CMS.
+2. **Sign in**, or register, with the email address the invitation was sent to. "You will return here to accept it."
+3. If your email address is not verified yet, verify it first, then open the invitation again.
+4. Select **Accept invitation**. You land on your released results.
+
+An invitation that has expired, was withdrawn or was already used cannot be accepted: ask the lab for a new one.
+
+## For the doctor: released results
+
+**Lab results** (`/lab-results`) shows "Showing released results of &lt;your clinic&gt;."
+
+- **Released results** lists your clinic's released reports. **All** or **New**: a report is new until you open or download it ("Nothing new. Every released result has been opened."). A report that a correction replaced is marked **Replaced**. **Older results** loads more.
+- **Search** by NRIC or FIN, passport, name or Lab ID ("No released result of your clinic matches that search").
+- A report opens with its values, its PDF to download, and its **Versions**. A corrected report shows its **Addendum** and **Reason**.
+- **Patient results over time** opens the patient's trend: a table "Oldest to newest. Highlighted figures are below normal parameters.", with **Show graph** for a graph. An empty cell reads "Not ordered".
+
+You see only the released results of your own clinic. Every list, search, open, trend and download is logged by the lab.
+
+## Related
+
+- [Laboratory](/cms/laboratory)
+- [Clinic directory](/cms/laboratory/setup#clinic-directory)
+- [Verification, Release & Corrections](/cms/laboratory/reports-and-release)
