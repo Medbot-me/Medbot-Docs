@@ -1,0 +1,97 @@
+# Signing In & Security
+
+How you create your Medbot account, sign in, get back in if you forget your password, and add a second step or a passkey. Your Medbot account is the same on the web and in the [mobile app](/patient/mobile-app).
+
+## Ways to sign in
+
+| Way | Web | Mobile app |
+| --- | --- | --- |
+| Email and password | Yes | Yes |
+| **Continue with Google** | Yes, when offered | Yes |
+| **Continue with Apple** | No | iPhone and iPad |
+| **Sign in with a passkey** | Yes, in browsers that support passkeys | No |
+
+Medbot no longer signs you in with a code sent to your email or phone. If you used to sign in that way, use **Forgot password?** to set a password. See [Forgot your password](#forgot-your-password).
+
+Codes are still used to verify your email, to change your email or mobile number, and for [two-step verification](#two-step-verification).
+
+## Create an account
+
+1. On **Create your account**, enter your **First / given name**, **Last / family name**, **Email**, a **Password** of at least 8 characters, and **Confirm password**. In the mobile app, enter your **Full name**.
+2. Select **Create account**.
+3. Medbot emails you a 6-digit code. Enter it to verify your email, and you are signed in.
+
+You must verify your email before you can sign in. If you already have an account with that email, nothing is sent: "If this email is new to Medbot, we emailed it a code. Already have an account? Sign in instead."
+
+**Continue with Google** or **Continue with Apple** creates your account the first time you use them, with your email already verified.
+
+## Sign in
+
+On **Sign in to Medbot**, enter your **Email** and **Password** and select **Sign in**, or use Google, Apple or a passkey.
+
+- If your email is not verified yet, Medbot emails you a code: "Verify your email to sign in. We emailed you a code." Enter it, and you are signed in.
+- If you turned on [two-step verification](#two-step-verification), Medbot then asks for your code.
+- If you opened a link before you signed in, such as an invite, you go back to it once you are signed in.
+
+### Too many wrong passwords
+
+Medbot counts wrong passwords for your account, wherever they come from:
+
+- After 5 wrong passwords, you are asked to confirm you are not a robot before the next try: "Confirm you are not a robot, then try again."
+- After 10, password sign-in pauses for 15 minutes: "Too many wrong passwords. Try again in 15 minutes, or reset your password." Medbot emails you once to tell you.
+
+A right password, or resetting your password, clears the count. Google, Apple, a passkey and **Forgot password?** still work while password sign-in is paused, so nobody else can lock you out.
+
+## Forgot your password
+
+1. On the sign-in page, select **Forgot password?**
+2. On **Reset your password**, enter the email on your account and select **Email me a code**. "If an account uses this address, we sent it a code."
+3. Enter the 6-digit code.
+4. Enter a **New password** and **Confirm new password**, then select **Set new password**.
+
+You are signed in, after your second step if you use [two-step verification](#two-step-verification). Resetting your password signs you out everywhere else, and verifies your email if it was not verified yet.
+
+## Two-step verification
+
+Two-step verification adds a second step when you sign in with your **password**. Signing in with Google, Apple or a passkey does not ask for it.
+
+Go to **Profile**, then **Two-step verification**. Enter **Your password** to change these settings. If your account has no password (you sign in with Google or Apple), you must have signed in within the last day instead: otherwise "For your security, sign out and sign in again, then change two-step verification."
+
+Choose one:
+
+- **Set up an authenticator app**, such as Google Authenticator or Microsoft Authenticator:
+  1. Scan the QR code with the app, or enter the key. In the mobile app, select **Open in authenticator app**, or copy the key.
+  2. Save your 10 **backup codes**: **Copy**, **Download** or **Share** them, and tick **I have saved these codes**. Each signs you in once if you lose your phone. They are shown only now.
+  3. Enter the 6-digit code from the app, and select **Turn on**.
+- **Get codes by email or text instead**: Medbot sends you a 6-digit code each time, which expires in 5 minutes.
+
+**New backup codes** replaces your backup codes. **Turn off** goes back to your password alone.
+
+### Signing in with two-step verification
+
+After your password, Medbot asks for **Verification code**: the code from your authenticator app, or one sent to you with **Send me a code**. You can also **Use a backup code**.
+
+Tick **Trust this device for 30 days** to skip the second step on that device. Ten wrong codes lock your account for 15 minutes.
+
+## Passkeys
+
+A passkey signs you in with your fingerprint, face or device PIN instead of a password. Your device or password manager keeps it, and it works only on Medbot. A passkey already counts as two steps, so it never asks for two-step verification.
+
+Passkeys are on the web. Go to **Profile**, then **Passkeys**.
+
+1. Optionally give it a **Name**, such as "Work laptop".
+2. Select **Add a passkey**, and confirm with your fingerprint, face or PIN.
+
+"Passkey added. You can use it the next time you sign in." To add one, you must have signed in within the last 24 hours. A passkey that does not ask for your device's unlock, such as a security key without a PIN, cannot be used.
+
+Each passkey shows when it was added, and **Synced across your devices** when your password manager syncs it. Select **Rename**, or **Remove** to stop it signing you in. Also delete it from your password manager if you no longer need it.
+
+To sign in, select **Sign in with a passkey**, or pick your passkey when the **Email** field suggests it. If your browser cannot use passkeys: "Try an up-to-date Chrome, Safari, Edge or Firefox."
+
+## Signed-in devices
+
+**Profile**, then **Signed-in devices**, lists where you are signed in, with **Sign out**. See [Signed-in devices](/patient/clinic-card#signed-in-devices).
+
+## Caregivers
+
+These settings are always about your own sign-in. A caregiver viewing your record does not see them.

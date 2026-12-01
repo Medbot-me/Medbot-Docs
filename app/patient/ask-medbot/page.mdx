@@ -83,6 +83,8 @@ Under the Ask Medbot box, a row of badges under **Try asking** starts something 
 - **Write what I ate**: starts the box with "I ate " for you to finish. Medbot then turns it into a meal entry. See [Log something by telling Medbot](#log-something-by-telling-medbot).
 - **Photo of what I ate**: opens your camera and turns the photo into a meal entry.
 - **Build a health plan**, when you have no plan in use. It starts the [plan builder](/patient/health-plan) in a chat. With a plan in use it is **Health plan check-in** instead, which opens your plan's check-in. If Medbot cannot tell whether you have a plan, neither is shown.
+- **Log my period**, while your period is due or under way, once you track your periods: starts your message with "My period ". Medbot drafts a period entry. See [Women's Health](/patient/womens-health#log-it-by-telling-medbot).
+- **Write how I'm feeling**: opens a chat with Medbot's mood check-in. See [Mood Diary](/patient/mood-diary#medbots-check-in). Not shown to a caregiver acting for someone.
 - **Last blood test** ("What did my last blood test show?") and **Next appointment** ("When is my next appointment?"): ask Medbot that question.
 
 A caregiver who cannot make changes, or who is not shown your health log, does not see the two meal badges.
@@ -113,6 +115,8 @@ If your message raises a red flag, Medbot answers with the emergency advice belo
 
 You can log in your own words, without opening the **Health** tab. On Home or in Ask Medbot, type what you ate, drank, felt, measured or did, for example "Chicken rice for lunch", "Drank a soya bean milk", "500ml water", "BP 128/82" or "Walked 30 minutes". Ask Medbot decides whether your words describe something to log, in any of the app's languages. If they do, its answer carries a draft entry, headed "Medbot drafted a diet entry" (or a vitals, symptom or exercise entry): "Check it before saving. Nothing is saved until you do." When logging is all you asked, the answer says "Here is a draft entry from what you wrote. Check it, change anything that is wrong, and save it to your log." If you also asked a question, Medbot answers it as well.
 
+If Medbot is not sure your words are something to log, or could not draft them just now, it shows **Add this to your health log?** instead, quoting your words. Select **Draft it** to have Medbot draft the entry, or **Add it in Health** to open the [Health Log](/patient/health-log). If your words turn out not to be something to log: "Medbot couldn't find something to log in that. You can add it from Health." A message that only asked to log something always gets a card, never a reply with nothing to save.
+
 The draft is the same form as in the [Health Log](/patient/health-log), already filled in. A meal's numbers are marked **Estimated**, and each item says where its numbers came from. See [Log a meal](/patient/health-log#log-a-meal).
 
 - **Save to health log** saves it. The card then says **Saved to your health log**, with **See your log**.
@@ -121,7 +125,17 @@ The draft is the same form as in the [Health Log](/patient/health-log), already 
 
 The **Write what I ate** badge under the box on Home starts your message with "I ate". Finish it and send it, and Medbot drafts the meal straight away in a card under the box, without asking a question. Its lines are labelled **From your words**. Select **Edit** (or **Check and save** when Medbot could not fill in everything) to open the form, or **Ask about this instead** to send your words as a question. A photo of a meal from the **Photo of what I ate** badge gives the same card, marked **From photo**. If your words raise a red flag, Medbot answers with the emergency advice and logs nothing. See [Red-flag screening](#red-flag-screening). If a concern or a health plan draft comes from the same message, that card comes first and the log draft is not offered.
 
+A message about your own period, when you track your periods, drafts a period entry instead: **Medbot drafted a period entry**, with **Save to my log**. See [Women's Health](/patient/womens-health#log-it-by-telling-medbot).
+
 In the [Health Log](/patient/health-log#log-something), **Log something** does the same thing from its own box. A caregiver who cannot make changes, or who is not shown the health log, is not offered a draft.
+
+## When you feel low or anxious
+
+When you tell Medbot you feel low or anxious, it offers **Write this down in your mental health log**: five short questions, here in the chat, that draft an entry in your private [mood diary](/patient/mood-diary). Select **Start check-in** or **Not now**. Your answers stay out of the chat. See [Medbot's check-in](/patient/mood-diary#medbots-check-in).
+
+## Speak instead of typing
+
+On the web, the box can have a microphone, when Medbot has turned voice input on for your language. Speak, then check the words Medbot writes out before you send them. The recording is not kept. See [Speak instead of typing](/patient/mood-diary#speak-instead-of-typing).
 
 ## Book, change or cancel an appointment
 
@@ -131,14 +145,14 @@ Ask Medbot books nothing itself. If you ask it to book an appointment, it says t
 
 Before anything else, every message is checked for warning signs of an emergency, such as chest pain, signs of a stroke, a seizure, a baby with a fever, or poisoning. The check runs in English, Chinese, Malay and Tamil on every message, whatever your language, including mixed-language messages.
 
-A message that trips it is **not** answered as a normal question. Instead you get set emergency advice in your language, telling you to call 995 or get care now. Thoughts of self-harm get their own reply. An answer to a red flag never reads a photo or file you sent with it.
+A message that trips it is **not** answered as a normal question. Instead you get set emergency advice in your language, telling you to call 995 or get care now. Thoughts of self-harm, and thoughts of harming someone else, each get their own reply, with **People you can talk to now**: the emergency number and crisis lines for your country. See [Crisis lines](/patient/mood-diary#crisis-lines). An answer to a red flag never reads a photo or file you sent with it.
 
 With a clinic linked, Medbot tries to alert a clinic that should know, then the banner tells you what happened:
 
 - "This looked urgent. We've let your care team know."
 - "This looks urgent. No one has been alerted for you." With no clinic linked, nobody is ever alerted.
 
-Medbot does not alert every linked clinic. It alerts the linked clinic that is treating you for this now, if there is one. Otherwise it alerts the linked clinics with a service that looks after this kind of problem. A service says what it looks after in its own settings. If no linked clinic fits, no one is alerted. Thoughts of self-harm are the exception: every linked clinic is told.
+Medbot does not alert every linked clinic. It alerts the linked clinic that is treating you for this now, if there is one. Otherwise it alerts the linked clinics with a service that looks after this kind of problem. A service says what it looks after in its own settings. If no linked clinic fits, no one is alerted. Thoughts of self-harm are the exception: every linked clinic is told. Thoughts of harming someone else alert no one, unless you choose **Tell** your clinic on the reply.
 
 Under the emergency reply, a card says exactly what happened:
 
@@ -265,8 +279,6 @@ The cards you may see are:
 Your family is no longer on Home. Find it in the menu, under **Account**. See [Family](/patient/family).
 
 At the top of Home, **Card** opens your [clinic card](/patient/clinic-card) to show at a clinic's front desk.
-
-If your account's email is not verified yet, a **Verify your email** banner sits at the top of every page. See [Verify your email](/patient/getting-started#verify-your-email).
 
 Medbot Health follows your device's light or dark setting.
 
