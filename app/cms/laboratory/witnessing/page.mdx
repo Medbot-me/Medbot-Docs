@@ -1,6 +1,8 @@
 # Witnessing
 
-At each **witness point** a second lab person checks the step at the time it is done, at the bench: the receipt of a specimen, and the procedure of each test or assay. The step is recorded by one person and confirmed by another. A witness can confirm on the same device or, when remote witnessing is on, from their own device. The lab admin chooses the witness points and methods on [Workflow steps](/cms/laboratory/setup#workflow-steps).
+At each **witness point** a second lab person checks a step at the time it is done: the receipt of a specimen, or a step of a test or assay at the bench. The step is recorded by one person and confirmed by another. A witness can confirm on the same device or, when remote witnessing is on, from their own device.
+
+The lab admin chooses the witness points and methods on [Workflow steps](/cms/laboratory/setup#workflow-steps). A lab made from the IVF Andrology Laboratory template starts with its **Receipt** point switched off and no bench step witnessed, so nothing is witnessed until the lab switches a point on. Each specimen and test keeps the witness points in force when it was created, so a change applies to new work only.
 
 Rules that always hold:
 
@@ -19,7 +21,7 @@ Rules that always hold:
 
 ## The witness panel
 
-A step that needs a witness shows a panel on the receipt or bench page. Before the step is recorded it reads "Not recorded yet. A second lab person witnesses it once it is." Once recorded, the step waits for a second person (**Waiting for a second person** on the worklist) and offers:
+A step that needs a witness shows a panel on the receipt page or in the bench's [Procedure checklist](#test-steps-at-the-bench). Before the step is recorded it reads "Not recorded yet. A second lab person witnesses it once it is." Once recorded, the step waits for a second person (**Waiting for a second person** on the worklist) and offers:
 
 - **Witness on this device**, and
 - **Remote witnessing from another device**, when the lab allows it.
@@ -27,14 +29,24 @@ A step that needs a witness shows a panel on the receipt or bench page. Before t
 ## Witness on the same device
 
 1. Select **Witness on this device**.
-2. Choose the witness under **Witnessed by: staff name or staff code**. The performer is listed but cannot be chosen ("Performed this step"). "Lab staff, not the performer. Choose the witness to continue."
-3. The witness checks the container against the checklist, for example "Patient's particulars on the container match the order form" and "Lab ID on the container matches the specimen and the procedure matches the order".
-4. Where the point needs it, the witness selects **Scan the container label** with their own scan. If the label cannot be scanned, choose **Attested, no scan** and give a **Reason** from the lab's [Attestation reasons](/cms/laboratory/setup#lists) (for example "No label yet" or "Scanner fault"), or **Describe the reason** for **Other**. **Scan instead** goes back to scanning.
-5. Under **How to confirm**, the witness enters their **Signing PIN** or chooses **Draw signature**, then confirms.
+2. Choose the witness under **Witnessed by: staff name or staff code**, typing their name or staff code. The performer is listed but cannot be chosen ("Performed this step"). "Lab staff, not the performer. Choose the witness to continue."
+3. The witness checks the container against the checklist and ticks every item, for example "Patient's particulars on the container match the order form", "Declaration form is signed and matches the patient's particulars" and "Days of abstinence, Time In and Time Out are recorded".
+4. Where the point needs it, the witness selects **Scan the container label** with their own scan. If the label cannot be scanned and the lab allows it, choose **Attested, no scan** and give a **Reason** from the lab's [Attestation reasons](/cms/laboratory/setup#reasons-and-phrases) (for example "No label yet" or "Scanner fault"), or **Describe the reason** for **Other**. **Scan instead** goes back to scanning.
+5. Under **How to confirm**, the witness enters their **Signing PIN**, or chooses **Draw signature**, signs and selects **Place signature**, then **Confirm as witness**.
 
 A label scan must be the witness's own, of this specimen, taken after the step was recorded, and not used before.
 
-For a receipt, the receipt is saved only when the witness confirms.
+For a receipt, the receipt is saved only when the witness confirms. A receipt witness needs the lab's label step: a lab without one cannot switch the receipt witness on.
+
+## Test steps at the bench
+
+Where the lab witnesses a step of a test or an assay, the bench shows a **Procedure checklist** card: "Each step records time, processed by and witnessed by".
+
+1. The analyst selects **I performed this step: &lt;step&gt;** and scans the container label. If the camera does not work, "Can't scan? Record the step without a scan" records it without a scan or photo.
+2. The step then reads "&lt;time&gt;, processed by &lt;name&gt;" and waits for its witness, on this device or remotely, as above.
+3. Once witnessed it reads "&lt;time&gt;, processed by &lt;name&gt;, witnessed by &lt;name&gt;".
+
+A test cannot be sent for verification until each of its steps is witnessed. After the test is sent, the card shows the history only.
 
 ## Remote witnessing
 
@@ -44,7 +56,7 @@ When no second person is beside you, send the step to the lab's other devices:
 2. The panel shows "Waiting for a second person." **Withdraw request** cancels it.
 3. A request expires after the lab's **Remote witness request expires** time (default 10 minutes): "The request expired. Send it again to ask for a witness." Select **Send again**.
 
-On the witness's side, the **Requests** button in the lab's top bar shows how many requests are waiting, and a notice names a new request by its Lab ID. **Requests** opens **Witness requests** (`.../lab/witness/requests`); "No requests are waiting" when there are none. Opening a request shows the **Procedure**, the **Lab ID** and the patient with a masked identifier. The witness goes to the specimen, scans its label on their own device and confirms as above. Two people cannot take the same request: the first to confirm takes it, and the other is told it was taken.
+On the witness's side, **Witness requests** in the lab's sidebar, and the **Requests** button in the lab's top bar, show how many requests are waiting, and a notice names a new request by its Lab ID. Both open **Witness requests** (`.../lab/witness/requests`); "No requests are waiting" when there are none. Opening a request shows the **Procedure**, the **Lab ID** and the patient with a masked identifier (only its last four characters). The witness goes to the specimen, scans its label on their own device and confirms as above. Two people cannot take the same request: the first to confirm takes it, and the other is told it was taken.
 
 ## Mistakes: amend, void and redo
 
@@ -52,7 +64,7 @@ On the witness's side, the **Requests** button in the lab's top bar shows how ma
 - After it is witnessed, its author can **Void and redo** it with a reason. "The entry and its witness stay in the history, marked voided. The step is then redone and witnessed again." The panel then reads "The earlier entry was voided. Redo the step; a second lab person witnesses it again."
 - A witness can **Void** their own witness entry with a reason (**Void this witness entry**): "The entry stays in the history. The step then waits for a witness again."
 
-A specimen whose receipt witness is voided cannot be processed until the receipt is witnessed again.
+While a voided receipt or step waits for its redo, the bench keeps the analyst's draft and says so, for example "The receipt witness was voided. Your draft is kept. The test can be sent for verification once the receipt is witnessed again." **Send for verification**, **Verify** and **Verify and send now** are refused until the step is redone and witnessed: "A step of this test was voided and has not been redone. Redo the step, and have it witnessed, before the test goes for verification."
 
 ## Related
 
