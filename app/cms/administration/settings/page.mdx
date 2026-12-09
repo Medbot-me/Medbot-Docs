@@ -6,7 +6,7 @@ Only an **administrator of that organisation** can open it. A non-admin member s
 
 The page works on the organisation named in its own URL rather than the one you currently have selected, so an admin of several can manage any of them without [switching](/cms/administration/switching) first.
 
-The settings open as a window over the page you were on, with a searchable menu of sections down the side and one section shown at a time; edits in one section survive while you look at another. **Open as a page** opens the same menu as the full page at the address above, and on a phone the menu comes first, then the section. A link such as `#integrations` opens the matching section. The sections are described below. In a [physician family organisation](/cms/administration/physician-family-organisation), **Integrations**, **Join code**, **Two-step verification** and **Seed data** are not shown. In a [demo organisation](/cms/services/demo-services#your-demo-organisation), **Join code** and **Seed data** are not shown either, because a demo organisation takes no real people.
+The settings open as a window over the page you were on, with a searchable menu of sections down the side and one section shown at a time; edits in one section survive while you look at another. **Open as a page** opens the same menu as the full page at the address above, and on a phone the menu comes first, then the section. A link such as `#integrations` opens the matching section. The sections are described below. In a [friends and family organisation](/cms/administration/physician-family-organisation), **Integrations**, **Join code**, **Two-step verification** and **Seed data** are not shown.
 
 Your own name and appearance are not here: they are under **Settings** in your account menu (see [Getting Started](/cms/getting-started#4-your-settings)). Which AI providers and regions the organisation's AI may use is on its own page, [AI Policy](/cms/administration/ai-policy).
 
@@ -106,16 +106,23 @@ Changes to both are written to the organisation's audit log.
 
 ## Plan
 
-The organisation's [plan](/docs/plans-and-billing), with **Past due** or **Cancelled** beside it when it is not active, and where it comes from:
+The organisation's **Medbot CMS** plan, with **Past due** or **Cancelled** beside it when it is not active, and where it comes from. Medbot CMS and Medbot AI are billed separately: the CMS plan covers your clinics, and Medbot AI has its own plans (see [Plans & Billing](/docs/plans-and-billing)).
 
 | Source | Meaning |
 | --- | --- |
 | **Billed to a Medbot billing account** | The clinic is attached to a billing account and takes its plan. Shows **Seats billed** and **Seats in use** too. |
-| **Follows the owner's own plan** | A physician family organisation. |
+| **Follows the owner's own plan** | A [friends and family organisation](/cms/administration/physician-family-organisation), which follows its owner's own account. |
 | **Legacy: not attached to a billing account** | An organisation from before plans, with no limits. |
-| **Demo organisation: exempt from plan limits** | A demo organisation. |
 
-Below that: **Current period ends** and each limit (**Research questions**, **Agents**, **Clinic organisations**, **Storage**). "To change the plan or its seats, contact Medbot." On a dedicated deployment: "Billing is by agreement with your organisation."
+Below that: **Current period ends** and the CMS plan's one limit, **Clinic organisations**. "To change the plan or its seats, contact Medbot." On a dedicated deployment: "Billing is by agreement with your organisation."
+
+The Medbot CMS plans, as the [pricing page](https://medbot.me/pricing) shows them:
+
+| Plan | Price | What it includes |
+| --- | --- | --- |
+| **Free** | US$0 | One clinic organisation, and 500 AI credits once to start with (given once per Medbot CMS account). |
+| **Pro** | US$100 per member per month | Any number of clinics. Doctors and admins are the members that count, each once across all your clinics; nurses and front-desk staff need no seat. 1,000 AI credits per member each month, pooled. |
+| **Enterprise** | Custom | By agreement; contact Medbot's sales team. |
 
 ## Features
 

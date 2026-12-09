@@ -4,7 +4,7 @@ Any signed-in user can create an organisation. The creator becomes its first **a
 
 Reach the form from `/organisations/new`: from **Set up a new healthcare organisation** on the [first-sign-in screen](/cms/getting-started#if-you-have-no-organisation-yet), or from **Create organisation** on the [organisations screen](/cms/administration/switching#the-organisations-screen), the [welcome screen](/cms/administration/switching#the-welcome-screen) or the [sidebar switcher](/cms/administration/switching#the-sidebar-switcher).
 
-Setting up an organisation is part of the first-sign-in flow: the form, and the services and team steps after it, fill the screen with your setup progress on a panel beside them (**Organisation details**, **Singapore integrations** for Singapore only, **Public profile**, **Set up services**, **Add your team**). Only trying Medbot out? The first step links to **Create a demo organisation**, with synthetic data, instead; see [A demo organisation instead](#a-demo-organisation-instead).
+Setting up an organisation is part of the first-sign-in flow: the form, and the services and team steps after it, fill the screen with your setup progress on a panel beside them (**Organisation details**, **Singapore integrations** for Singapore only, **Public profile**, **Set up services**, **Add your team**). Only trying Medbot out? Ask Medbot for a [demo on staging](/cms/services/demo-services#trying-medbot-with-a-demo) instead.
 
 > **Nothing to connect.** Medbot makes the organisation's own patient records store as it creates the organisation. The form asks for no server, client ID or secret, and there is no choice between hosting it with Medbot or bringing your own. If this Medbot deployment cannot make organisations just now, the page says **New organisations cannot be set up right now** with the reason, and a **Back** button.
 
@@ -14,14 +14,14 @@ Opening `/organisations/new` with an email address that is not verified yet send
 
 ## How many you can create
 
-Each person may create **one** organisation (the deployment can raise this). The limit counts the active organisations you created yourself; a [demo organisation](/cms/services/demo-services#your-demo-organisation) does not count, and organisations you joined are not yours. Past the limit the form shows the reason the server gave and creates nothing. Medbot platform superadmins have no limit.
+Each person may create **one** organisation (the deployment can raise this). The limit counts the active organisations you created yourself; your [friends and family organisation](/cms/administration/physician-family-organisation) does not count, and organisations you joined are not yours. Past the limit the form shows the reason the server gave and creates nothing. Medbot platform superadmins have no limit.
 
 Two more checks apply:
 
-- **At most 5 attempts an hour.** Creating organisations, demo organisations and research teams share one allowance of 5 an hour per person, refused attempts included. Past it, the server answers that there are too many requests; wait and try again.
-- **Your plan.** A new clinic is billed to your [billing account](/docs/plans-and-billing#clinics-and-billing-accounts). Where Medbot enforces plan limits, a plan without clinic organisations (Free) refuses to create one; clinics are on Pro and above.
+- **At most 5 attempts an hour.** Creating organisations and research teams share one allowance of 5 an hour per person, refused attempts included. Past it, the server answers that there are too many requests; wait and try again.
+- **Your plan.** A new clinic is billed to your [billing account](/docs/plans-and-billing#clinics-and-billing-accounts) on its Medbot CMS plan. Where Medbot enforces plan limits, **Free** allows one clinic organisation per account; **Pro** and **Enterprise** have no limit. See [Plan](/cms/administration/settings#plan).
 
-A doctor who wants a CMS only for themselves and their family can use a [physician family organisation](/cms/administration/physician-family-organisation) instead, free on every plan.
+Anyone who wants a small CMS only for the health records of themselves, their family and their friends can use a [friends and family organisation](/cms/administration/physician-family-organisation) instead, free on every plan. The details step can make one alongside your clinic (below).
 
 ## The wizard
 
@@ -36,6 +36,8 @@ The form is a short wizard, headed "Set up a new healthcare organisation · step
 | **Organisation name** | Yes | The clinic's name, e.g. "Orchard Clinic". |
 | **Country** | Yes | Starts on Singapore. Decides which [country-specific integrations](/cms/administration/settings#integrations) are offered. |
 | **Time zone** | No | Taken from your device. |
+
+Where you do not have one yet, the step also offers **Also create a friends and family organisation**: "A separate, free organisation of your own for the health records of yourself, your family and your friends. Only you sign in to it." Turn it on to make one together with the clinic. See [Friends & Family Organisation](/cms/administration/physician-family-organisation).
 
 **Continue** stays disabled until the name and country are set.
 
@@ -71,6 +73,8 @@ Medbot first makes the organisation's patient records store, then, in one go:
 
 The photo and logo upload once the organisation exists. If either fails, the services step says so: "The photo or logo could not be uploaded", with a link to add them in settings.
 
+If you asked for a friends and family organisation too, it is made after the clinic. If that fails, the clinic is still made, and the services step says "Your friends and family organisation could not be created. You can create it later from Organisations."
+
 If any step fails, everything made so far is removed again, the records store included, and the form shows the reason instead of leaving a half-built organisation or an admin who cannot act clinically.
 
 The API refuses SmartCMS modules for any country other than Singapore.
@@ -81,20 +85,21 @@ The new organisation becomes the current one, and two optional steps follow. Bot
 
 ### Set up your first service
 
-`/onboarding/services` opens with "&lt;Organisation&gt; created" and **Set up your first service**: "Start from a basic service or a specialised template. A template fills in the details below and configures visit steps, red flags, education and agents for its area." It is shown to an administrator while the organisation has no services.
+`/onboarding/services` opens with "&lt;Organisation&gt; created" and **Set up your first service**: "Start from a basic service or a specialised template. A template fills in the details below and configures visit steps, red flags, education and agents for its area. Choose Laboratory to set up a lab that works specimens from a worklist." It is shown to an administrator while the organisation has no services.
 
 1. Under **Start from**, choose **Basic service** ("Only the essentials. You choose the care setting, specialty and everything after.") or one of the specialised templates.
 2. Under **Service details**, enter or check the **Service name**, the **Care setting** (Outpatient, Inpatient, Remote or Hybrid), the **Specialty**, and **Where care happens** (optional). A template fills these in ("Filled from the &lt;template&gt; template. You can change any of it."), and your changes are saved onto the service it makes.
 3. **AI settings** is optional and starts closed, marked **Recommended defaults**: "Medbot applies these unless you change them, here or later in the service's settings." Open it to change the **Patient agent in the portal** and who it **Hands over to**, **Pre-visit history**, **Education and counselling**, the **Fit check when a patient is added**, and **Agent messages to patients** (whether routine replies are sent as drafted, or staff approve each). Once changed it reads **Changed**.
-4. Select **Create service**, or **Skip for now**.
+4. For a care service, choose at least one of the **Conditions you treat** or the **Symptoms you assess, even before a diagnosis**, under **What this service looks after**. Red-flag alerts and Ask Medbot referrals reach the service for these.
+5. Select **Create service**, or **Skip for now**.
 
-The service starts as a draft you can finish before patients see it, and you can add more from Services. See [Getting Started with Services](/cms/services/getting-started) and [Modes of Care](/cms/services/modes-of-care).
+"Only the first administrator sees this step. The service is published when it is made, ready for your team and patients. You can change any of it later, and add more services from Services." See [Getting Started with Services](/cms/services/getting-started) and [Modes of Care](/cms/services/modes-of-care).
 
 ### Add your team
 
 `/onboarding/team` reads "&lt;Organisation&gt; is ready": "You're its administrator. Add the people you work with now, or do it later from Staff."
 
-- **Invite a colleague**: enter their **Email**, **First name**, **Last name** and **Role**, with the role's registration number (the MCR number for a doctor, the SNB number for a nurse) and, for a doctor in a Singapore organisation, **NRIC or FIN (optional)**. Select **Send invitation**. The same rules apply as for **Add Staff** on [Staff](/cms/administration/staff#adding-a-staff-member). Each person appears in a list below, marked **Invited** if they have no Medbot account yet (they are linked when they sign in with that address) or **Added** if they have one. The role you chose stays selected for the next person.
+- **Invite a colleague**: enter their **Email**, **First name**, **Last name** and **Role**, with the role's registration number (the MCR number for a doctor, the SNB number for a nurse) and, for a doctor in a Singapore organisation, **NRIC or FIN (optional)**. Select **Send invitation**. The same rules apply as for **Add Staff** on [Staff](/cms/administration/staff#adding-a-staff-member). Each person appears in a list below, marked **Invited** if they have no Medbot account yet (they are linked when they sign in with that address) or **Added** if they have one. The role you chose stays selected for the next person. Each colleague also joins the staff of the service you just made: "They also join &lt;service&gt;'s staff, so you don't need to add them there." If someone could not be added to it, a message says so, and you can add them from the service's **Staff** page. If the service was made but could not be published, this step says "&lt;service&gt; was made but could not be published yet. Finish it from its setup."
 - **Or load staff and patients from a CSV**: the same panel as on the organisation's seed page. See [Seeding Staff & Patients](/cms/administration/seed-data).
 - **Connect SmartCMS**, if you chose any Singapore integrations: "You chose &lt;number&gt; Singapore integrations. Each location needs its HE code and Synapxe's approval before it connects." **Open SmartCMS** goes to the organisation's SmartCMS page. See [Singapore Registration](/cms/smartcms/registration) and [SmartCMS Settings](/cms/smartcms/settings).
 
@@ -125,7 +130,3 @@ With no service yet, the step ends with **Enter &lt;organisation&gt;** instead.
 - add clinic locations and rooms under [Clinic locations](/cms/administration/settings#clinic-locations), and everything else as [Getting Started](/cms/getting-started) describes
 
 There is no separate "make me an admin" step. The first admin is whoever created the organisation; every admin after that is one an existing admin added.
-
-## A demo organisation instead
-
-On the first-sign-in screen, where you may make one, **Set up a new healthcare organisation** offers **A real organisation** or **A demo organisation**: "Your own organisation for trying Medbot or showing it to others, with synthetic data only. Medbot hosts it in Singapore and you're its administrator. Delete it whenever you're done." Select **Create demo organisation** (or **Open demo organisation** if you have one). It goes straight to **Set up a demo service**, with **Create demo service** or **Skip for now**, and then to Home. The IVF template there has a **Step-by-step guide** card that opens the [IVF use-case guide](/cms/use-cases/ivf). See [Demo Services](/cms/services/demo-services#your-demo-organisation).

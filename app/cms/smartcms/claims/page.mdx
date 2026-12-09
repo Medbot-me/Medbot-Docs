@@ -60,7 +60,7 @@ When a patient checks in at the [reception queue](/cms/front-desk/reception-queu
 
 The patient header then shows a **CHAS badge** to every clinic role:
 
-- the card name, or **CHAS not verified**, **No CHAS card**, or the card name followed by **expired**
+- the card name, or **CHAS not verified**, **No CHAS card**, or the card name followed by **expired**. **No CHAS card** means the patient held a card before and MHCP now says they hold none. For a patient MHCP has never found a card for, the badge stays **CHAS not verified**, and the answer is in the message after **Verify now**: "Checked at &lt;location&gt;: MHCP says the patient holds no CHAS, PG, MG or PA card (&lt;code&gt;)."
 - the card's validity, the chronic tier, the chronic and acute balances, and the number of visits at this clinic
 - when the card was last **checked**, in Singapore time
 
@@ -74,6 +74,8 @@ If verification fails, the badge says why, for example:
 | "Not verified: … is not connected to SmartCMS for CHAS. It needs an HE code and CHAS switched on in the SmartCMS settings." | An admin finishes the location's [SmartCMS settings](/cms/smartcms/settings). |
 | "Not verified: SmartCMS is switched off on this Medbot server." | Nothing is sent from this server. Contact Medbot. |
 | "Not verified: MHCP's answer could not be read. Try again later." | Select **Verify now** later. |
+| "Not verified: the SmartCMS gateway did not answer in time for &lt;location&gt;. Nothing was changed; try again later." | The gateway took too long (Medbot waits up to a minute). Select **Verify now** later. |
+| "Not verified: the SmartCMS gateway could not be reached from &lt;location&gt;. …" or "… could not say whether MHCP received the request from &lt;location&gt;. …" | Nothing was changed. Select **Verify now** later; if it keeps happening, see [Gateway Outages & Deadlines](/cms/smartcms/outages). |
 
 A card verified more than 30 days ago, or in an earlier year than the visit, is flagged as stale. MHCP is asked again when the bill is issued, and **Verify now** checks it straight away.
 
@@ -86,6 +88,16 @@ CHAS, Medisave, Screen for Life and the national reports all need the visit's di
 - Select **Save diagnoses**. A code that is not on MOH's lists is marked **Not on MOH's lists**, because MHCP and CPF will not accept it.
 
 Only Clinic Admins and doctors can edit diagnoses. Everyone else sees them read-only.
+
+Each code shows its readable title, for example `E11.9` "Type 2 diabetes mellitus".
+
+### Diagnoses held at the clinic
+
+A visit diagnosis in a restricted category stays at the clinic: the card marks it "Held at the clinic: &lt;category&gt;. The patient's record does not show this diagnosis until a doctor releases it." The categories, a draft list awaiting clinical sign-off, are HIV and related; sexually transmitted infection; mental or behavioral disorder; alcohol or drug use; cancer or tumor of uncertain behavior; pregnancy loss or termination; sterilization or organ transplant; genetic or chromosomal condition; and abuse, assault or violence.
+
+To release one, a doctor selects **Release to patient's record…**, reads "Release it to the patient's record? The patient, and any caregiver who can see their conditions, will see it. The release is recorded in the audit log.", and selects **Release to patient's record** (or **Keep it held**). The card then shows **Released**.
+
+In the patient's own record, visit diagnoses appear once each, under their own heading, not as ongoing problems. Payer records (the CHAS card and its balances, Medisave payer details, claims and CPF answers) are never copied to the patient's own record.
 
 Coding a notifiable disease prepares a disease notification. A visit with a chronic diagnosis gets a CIDC report once it is completed or billed. Both wait for a doctor in [Reports](/cms/smartcms/reports).
 
@@ -180,10 +192,22 @@ From top to bottom, the page shows:
 
 | Column | What it shows |
 | --- | --- |
-| **Claim** | The patient's name, then the module, category and location. A resubmission is marked **Resubmission 1** (then 2, and so on), and a Medisave correction **Amendment** or **Cancellation**. Below that, the claim number (**Claim no.**, or **HRN** for Medisave; **Not sent yet** before it is sent), the visit date and the amount (for Medisave, "Medisave S$…" and who pays it), and any problems in red. |
+| **Claim** | The patient's name, then the module, category and location. A resubmission is marked **Resubmission 1** (then 2, and so on), and a Medisave correction **Amendment** or **Cancellation**. Below that, the claim number (**Claim no.**, or **HRN** for Medisave), the visit date and the amount (for Medisave, "Medisave S$…" and who pays it), and any problems in red. |
 | **Prepared** | Who prepared the claim (**Staff**, **Automatically**, or the agent's name, such as "nightly run") and when. An appeal row reads **Appeal**. |
 | **Status** | The claim's status, then its progress as four steps, each with its date: **Prepared**, **Sent**, **Received by MHCP** (or **by CPF**) and **Paid**. A step that went wrong is marked in red: **Not sent**, **Refused**, **Not confirmed** or **Rejected by MHCP** (or **by CPF**). Below the steps are why the claim is there, with any code apart, such as MHCP's rejection or the state of an appeal, and when the payer was last checked: "Checked … · next …", or "· final answer". While a claim is being sent it shows "Sending to MHCP…" (or CPF). |
 | **Paid** | The amount paid and the date. |
+
+A claim with no claim number or HRN says why in its place:
+
+| Label | Meaning |
+| --- | --- |
+| **Not sent yet** | Prepared, waiting, held, or due to be retried. |
+| **Sending** | Being sent now. |
+| **Claim no. not recorded** / **HRN not recorded** | It went out, but its reference was not recorded. |
+| **HRN &lt;ref&gt;, not confirmed** | A Medisave claim sent with this HRN, which the gateway never confirmed. |
+| **Refused, no claim no.** / **HRN &lt;ref&gt;, refused** / **Refused, no HRN** | The gateway refused it. |
+| **Replaced by a newer claim** | A later claim for the visit took its place. |
+| **Cancelled** | It was cancelled. |
 | **⋯** | The actions open to you, in a menu. See [Actions on a claim](#actions-on-a-claim). |
 
 An appeal is its own row, marked **Appeal**, with the claim number it appeals and the reason.
@@ -198,7 +222,7 @@ A Medisave claim that is waiting for CPF's answer, overdue or paid short shows i
 
 A Medisave claim sent to CPF and not yet answered, overdue, or paid short gets a CPF card under its row. The card shows the four steps, then:
 
-- **Waiting for CPF.** **Sent**, **Waiting** (how long, for example "4 days 3 h"), **Last checked** and **Next check**. The **Received by CPF** step reads "Waiting ·" and how long. The card says "Waiting for CPF’s answer. Medbot checks on its own, so there’s nothing to do yet."
+- **Waiting for CPF.** **Sent**, **Waiting** (how long, for example "4 days 3 h"), **Last checked** and **Next check**. The **Received by CPF** step reads "Waiting ·" and how long. The card says "Waiting for CPF’s answer. Medbot checks on its own, so there’s nothing to do yet." If the last **Check CPF now** was refused, it says instead "CPF hasn’t answered this claim yet. The last check was refused, so Medbot’s checks may keep failing until that is fixed."
 - **Overdue.** The same details, with **Waiting** in amber, and the **Received by CPF** step reads "Overdue since" the date it became overdue, 20 days after it was sent. The card says "CPF hasn’t answered this claim yet, and keeps its answer for only 30 days. If there’s still no answer 25 days after sending, call CPF with claim no. …". See [When CPF does not answer](#when-cpf-does-not-answer).
 - **Paid short.** A bar of how much CPF paid, then **Claimed**, **Paid by CPF** and **Owed by the patient**. The **Paid** step shows what CPF paid of what was claimed, for example "S$60.00 of S$80.00". The card says why, or "CPF paid less than was claimed. Collect the rest from the patient, or amend the claim to what CPF paid." Select **Amend** to [amend the claim](#amending-or-cancelling-a-medisave-claim).
 
@@ -218,13 +242,24 @@ Each row's actions are in its **⋯** menu.
 | **Submit (check visit)** | A claim held only because its visit is nurse-led. Medbot reads the visit again and sends the claim if a doctor has taken part since. See [Claims on a nurse-led visit](#claims-on-a-nurse-led-visit). |
 | **Submit as nurse-led** | The same claim, when the visit is still nurse-led. Clinic Admins only. |
 | **Discard** | Any claim not yet sent. You are asked "Why is this claim being discarded?" |
-| **Refresh status** | A sent CHAS claim. Asks MHCP for its status now. |
+| **Refresh status** | A CHAS claim MHCP has not finished with: any status but rejected, cancelled or reversed. Asks MHCP for its status now and says what MHCP answered, or why the check was refused. |
+| **Send again** | A claim **Not confirmed**: Medbot could not tell whether it reached MHCP or CPF. For staff who can submit claims. See [Sending a claim again](#sending-a-claim-again). |
 | **Check CPF now** | A sent Medisave claim. On a claim waiting for CPF, overdue or paid short, it is on the [CPF card](#medisave-claims-waiting-on-cpf) instead. If nothing is back yet: "CPF has not answered this claim yet. Medbot checks again on its own." |
 | **Appeal** | A CHAS claim MHCP rejected. See [Appealing a rejected CHAS claim](#appealing-a-rejected-chas-claim). |
 | **Resubmit** | A CHAS, PHPC, Screen for Life, vaccination or CDS claim MHCP rejected, or that was refused before MHCP took it. Clinic Admins only. See [Resubmitting a rejected claim](#resubmitting-a-rejected-claim). |
 | **Amend** and **Cancel with CPF** | A Medisave claim. See [Amending or cancelling a Medisave claim](#amending-or-cancelling-a-medisave-claim). |
 
 Claims the agent prepared but nobody submitted within 7 days are discarded as "Not submitted within 7 days".
+
+#### Sending a claim again
+
+A claim **Not confirmed** may already be with the payer, so **Send again** first asks **Send this claim again?**: "Medbot could not confirm whether this claim reached MHCP, so the payer may already hold it. Send it again only after Synapxe or MHCP has confirmed they hold no record of this claim (claim no. …). Having no answer yet is not enough, because replies can take days. If the payer does hold it, sending it again may create a duplicate. Say below how you know; it is recorded with the claim." For a Medisave claim it names CPF, Synapxe or CPF, and the HRN.
+
+1. Ask Synapxe or the payer whether they hold the claim.
+2. If they confirm they do not, select **Send again** and fill in **How do you know it was not received? (who confirmed it, and any ticket number)**.
+3. Select **It did not arrive, send again**.
+
+If CPF approved a Medisave claim and then rejects a second send of it as a duplicate, the claim stays approved, and staff are alerted.
 
 ### Claim statuses
 
@@ -239,7 +274,7 @@ Before MHCP or CPF decides on it, a claim shows where it is in sending:
 | **Sent** | The gateway received it. For Medisave this reads **Queued with CPF**. |
 | **Accepted by MHCP** | MHCP accepted it. For Medisave this reads **Approved by CPF**. |
 | **Not sent** | The gateway refused it. The row says why. |
-| **Not confirmed** | Medbot cannot tell whether it arrived. It is never resent automatically. Check before sending again. |
+| **Not confirmed** | Medbot cannot tell whether it arrived. It is never resent automatically. Check with Synapxe or the payer before [sending it again](#sending-a-claim-again). |
 | **Discarded** | Withdrawn by staff, or not submitted within 7 days. |
 
 After that, the status is MHCP's or CPF's own, with its code and description. MHCP statuses include **Submitted**, **Approved**, **Rejected**, **Appealed**, **Paid**, **Recovered** and **Cancelled**. A claim rejected again after an appeal shows **Rejected after appeal**. A Medisave claim that CPF paid less than claimed shows **Approved with shortfall**, and the patient owes the difference. A Medisave claim CPF has not answered shows **No answer from CPF** after 20 days and **No answer from CPF: urgent** after 25. See [When CPF does not answer](#when-cpf-does-not-answer).

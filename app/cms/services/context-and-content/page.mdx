@@ -34,16 +34,36 @@ Select **Add content** to add to it. The organisation also has its own **AI cont
 
 Content uploaded in the CMS belongs to the organisation, not to the person who uploaded it, so it stays when they leave and does not appear in their personal library in the Medbot app. A service can only add its own organisation's content. Resources that one organisation's services already used were moved into that organisation's library.
 
-### Adding a document
+### The library page
 
-- **Upload a document or picture**: choose a PDF, Word, Excel or CSV file, give it a **Title** and an optional **Description**, and pick its type:
-  - **Reference material**: background the assistant can quote from, such as a handout or guideline.
-  - **Counselling protocol**: a structured script for a counselling or education session. A spreadsheet is split into tables of rows, not session steps, so it usually belongs under reference material.
+The service's library lists its items in one table, with **Content** (the title, and the description or caption), **Kind** and **State** (being read, or **Ready** with the number of sections Medbot read), under the tabs **All content**, **Health education** and **Reference materials**. The organisation's library at Org Level uses the same table.
 
-  Click **Upload & add to library**.
-- **Attach an existing resource**: pick a document already in the organisation's library.
+There are two kinds:
 
-A new document is processed before it can be used; until then it shows as pending or processing. **Remove** takes a document out of this service's library, and **Mark as reference** or **Mark as protocol** changes its type.
+- **Health education**: "Written for patients: explains a condition or procedure. The service's agent can walk a patient through it, section by section." Pictures are always health education.
+- **Reference material**: "A guideline, publication or workflow for the service's AI to draw on in agent counselling and consultations. Agents can still answer a patient from it, so add only what is suitable for that."
+
+### Adding content
+
+Select **Add content**, then:
+
+- **Upload new material**: choose a PDF, Word, Excel or CSV file or a picture, give it a **Title** and an optional **Description**, answer **What kind of content is it?** with **Health education** or **Reference material**, and select **Upload to library**. It goes into the organisation's library and is added to this service.
+- **From the organisation library**: search by title and select **Add** beside an item the organisation already has.
+
+A new document is read before it can be used; until then its **State** shows it being read.
+
+### Each item's ⋯ menu
+
+Each row has a **⋯** menu:
+
+| Action | What it does |
+| --- | --- |
+| **View** | Opens the file in a new tab. Only for the organisation's own items. |
+| **Edit** | Opens the item's page (below). |
+| **Edit tags** | In the organisation's library: its kind, and a tick for each service that uses it. |
+| **Kind in this service** | In a service's library: **Health education** or **Reference material**. |
+| **Remove from service** | In a service's library: takes it off this service, leaving it in the organisation's library. |
+| **Delete** (**Delete from the library** in a service) | Shown only to the person who uploaded it and to administrators. Asks first: "Delete "&lt;title&gt;"? It is deleted from the organisation's library and every service that uses it." (or "&lt;services&gt; will stop using it."), "This can't be undone." |
 
 ### Editing an item
 
@@ -53,19 +73,17 @@ Open an item to edit it on its own page (`/services/<service>/content/<item>`). 
 - **Replace file** with a new version. "The new file is being read. Its sections update when it is done."
 - **Read again**, to read the current file once more
 - see the sections Medbot read from a document, and the services that use it
-- **Delete from the library**
+- **Delete from the library**, if you uploaded it or are an administrator
 
-An item added from a team member's own resources cannot be edited here: upload it to the organisation's library instead, then remove the copy from the service.
+The item belongs to the organisation, so a change shows in every service that uses it. An item added from a team member's own resources cannot be edited here: upload it to the organisation's library instead, then remove the copy from the service.
 
 ### Adding a picture
 
-A picture is reference material an agent can **show the patient** while it explains: a diagram, a device, a breakdown of costs. Use the same **Upload a document or picture** form:
+A picture is health education an agent can **show the patient** while it explains: a diagram, a device, a breakdown of costs. "A picture is health education: agents may show it to a patient when it helps explain something, with its caption under it." Use **Upload new material**:
 
-1. Choose a JPEG, PNG or WebP file. A preview appears, and the type selector disappears: a picture is always reference material.
-2. Give it a **Title** and a **Caption**: "what the picture shows (patients see this)". The caption is required. It is what the agent reads to decide whether to show the picture, and what the patient reads under it.
-3. Click **Upload & add to library**. Camera details such as location are removed on upload.
-
-In the **Reference material** list the picture shows as a thumbnail with its title, caption and a picture badge. It cannot be marked as a protocol.
+1. Choose a JPEG, PNG or WebP file. A preview appears, and the kind question disappears.
+2. Give it a **Title** and a **Caption**, which is required: "Add a caption that says what the picture shows. Patients see it under the picture." It is what the agent reads to decide whether to show the picture, and what the patient reads under it.
+3. Select **Upload to library**. Camera details such as location are removed on upload.
 
 ### Where the library is used
 
