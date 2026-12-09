@@ -39,13 +39,13 @@ Legacy accounts are moved to a current plan with a script run by the Medbot team
 
 ## Physician verifications
 
-**Physician verifications** (in Medbot CMS, under **Requests**, at `/admin/requests/physician-verifications`; the old address in the Medbot app redirects there): "Doctors who want a physician family organisation. Check each MCR number and name against the SMC register before verifying it."
+**Physician verifications** (in Medbot CMS, under **Requests**, at `/admin/requests/physician-verifications`; the old address in the Medbot app redirects there): MCR numbers that doctors submit from the **Friends and family organisation** card. Check each MCR number and name against the SMC register before verifying it.
 
 1. Choose a status tab: **Pending** (the default), **Verified**, **Rejected** or **Revoked**.
 2. Each row shows the **Person**, their **MCR**, the **Status** and when it was **Submitted**. **Search the SMC register** opens the register's search page.
 3. For a pending request, select **Verify** or **Reject**. For a verified one, **Revoke**. Platform admins can read the queue and prepare; only a superadmin decides. Rejecting and revoking ask for a **Note**: "Say why, so they know what to fix. They are shown this note."
 
-A verified doctor can then create their [physician family organisation](/cms/administration/physician-family-organisation). Revoking stops them creating one.
+Anyone can create a [friends and family organisation](/cms/administration/physician-family-organisation); the MCR check is optional. Verifying it gives the doctor the **doctor** role in their friends and family organisation. Rejecting or revoking shows them your note on the card, with **Submit again**.
 
 ## Support requests
 
