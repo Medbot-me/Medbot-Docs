@@ -4,7 +4,7 @@ import { ImageZoom } from "nextra/components";
 
 ## Settings
 
-Open **Settings** from the gear in the account menu at the bottom of the sidebar, or go to [medbot.me/settings](https://www.medbot.me/settings). The page has five tabs:
+Open **Settings** from the gear in the account menu at the bottom of the sidebar, or go to [ai.medbot.me/settings](https://ai.medbot.me/settings). The page has five tabs:
 
 | Tab | What it holds |
 | --- | --- |
@@ -67,13 +67,13 @@ Adding a passkey needs a sign-in from the last day. Otherwise Medbot says "For y
 
 ### Two-step verification
 
-Two-step verification asks for a code after your password. It applies only when you sign in with your password: signing in with Google, Apple or a passkey does not ask for it. It is off until you turn it on, and the card says which way it is on:
+Two-step verification asks for a code from an authenticator app after your password, or one of your backup codes. A code sent by email or text message is no longer offered, and accounts that used one had two-step verification turned off. The card says where you stand:
 
 | Status | Meaning |
 | --- | --- |
-| "Off. Your password alone signs you in." | No second step. |
-| "On, with an authenticator app." | A code from an app such as Google Authenticator, Microsoft Authenticator or 1Password. You can also get a code sent to you when signing in. |
-| "On, with codes sent to your email (or phone)." | A 6-digit code is emailed to you each time, and lasts 5 minutes. |
+| "Off. Your password alone signs you in." | No second step. "It applies when you sign in with your password. Signing in with Google, Apple or a passkey does not ask for it." |
+| "On, with an authenticator app." | A code from an app such as Google Authenticator, Microsoft Authenticator or 1Password. |
+| "Not set up yet. Your account needs it: set up an authenticator app to continue." | Your account [requires two-step verification](/docs/getting-started#when-two-step-verification-is-required) because you work with patient records in a clinic, or are a platform administrator. Once it is required, you are asked for a code after signing in with your password, Google or Apple; a passkey counts as both steps. |
 
 If your account has a password, every change asks for it first under **Your password** ("Needed to change these settings."). An account with no password (Google or Apple only) must have signed in within the last day instead: otherwise Medbot says "For your security, sign out and sign in again, then change two-step verification."
 
@@ -84,11 +84,9 @@ If your account has a password, every change asks for it first under **Your pass
 3. **2. Save your backup codes**: ten codes, each signing you in once if you lose your phone. They are shown only now: **Copy** or **Download** them.
 4. **3. Enter the 6-digit code from the app**, then **Turn on**.
 
-**Get codes by email or text instead** turns it on with emailed codes, with no app to set up.
+With an authenticator app on, **New backup codes** replaces your backup codes (the old ones stop working); save them and select **I have saved these codes**. **Turn off** turns two-step verification off. It is not offered when your account requires two-step verification.
 
-With an authenticator app on, **New backup codes** replaces your backup codes (the old ones stop working); save them and select **I have saved these codes**. **Turn off** turns two-step verification off.
-
-When signing in, **Trust this device for 30 days** skips the second step on that browser for 30 days. See [Two-step verification](/docs/getting-started#two-step-verification) in Getting Started for the sign-in step. If you lose both your authenticator and your backup codes, ask [Medbot support](/docs/plans-and-billing#contact-support) to turn it off for you.
+When signing in, **Trust this device for 12 hours** skips the second step on that browser for 12 hours. See [Two-step verification](/docs/getting-started#two-step-verification) in Getting Started for the sign-in step. If you lose both your authenticator and your backup codes, ask an administrator of your clinic's organisation to reset it, or [Medbot support](/docs/plans-and-billing#contact-support) if you are not on a clinic's staff or are its only administrator. After a reset you sign in with your password and set it up again.
 
 ## Send feedback
 

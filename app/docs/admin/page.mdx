@@ -19,7 +19,7 @@ Sections marked (superadmin) are shown to superadmins only.
 | --- | --- | --- |
 | Platform | **Overview** | Totals for users, agents and problem reports, the latest problem reports, and agent usage. |
 | | **User Management** (superadmin) | Users, their roles, their credits (**Top up credits**) and **Usage**. See [AI Usage & Credits](/docs/ai-usage#for-administrators) and [Changing a role](#changing-a-platform-role). |
-| | **Identity Cleanup** (superadmin) | Platform tool for cleaning up user identities. |
+| | **Identity Cleanup** (superadmin) | Platform tool for cleaning up user identities. Find an account to **Reset two-step verification** (for someone who has lost their phone and backup codes, such as a patient or an organisation's only administrator) or, when it shows "Sign-in off: unused as staff for 60 days.", **Turn sign-in back on**. See [Resetting two-step verification](#resetting-two-step-verification). |
 | | **Teams** | Every research team, for support. See [Teams](#teams). |
 | Accounts | **Billing accounts** (superadmin) | Who pays, and on which plan. See [Billing & Support](/docs/admin/billing-and-support#billing-accounts). |
 | AI & content | **Templates**, **Tools**, **Agents** | Shared templates, tools and agents. |
@@ -27,7 +27,7 @@ Sections marked (superadmin) are shown to superadmins only.
 | | **Vision Tasks** | Which model reads photos and files for each image task, such as health-log photos and uploaded documents. See [Vision Tasks](/docs/admin/vision-tasks). |
 | | **Care Context Prompts**, **Sample Notes** | Prompts and sample notes used by care features. |
 | Support | **Support Requests** | Requests sent from **Contact support**. See [Billing & Support](/docs/admin/billing-and-support#support-requests). |
-| | **Feedback** | Feedback and problem reports sent from the Medbot app on the web, the desktop and mobile apps and medbot.me, with a count of those assigned to you. See [Feedback Inbox](/docs/admin/feedback). |
+| | **Feedback** | Feedback and problem reports sent from the Medbot app on the web, the desktop and mobile apps and the contact form on ai.medbot.me, with a count of those assigned to you. See [Feedback Inbox](/docs/admin/feedback). |
 
 Patient channels, caregiver access, organisations, services, the directory, referral requests, claims and physician verifications are in the [platform admin panel in Medbot CMS](/cms/administration/platform-administration). The old addresses for them in the Medbot app redirect there. An organisation's **Features** card, for per-organisation switches, is on its page in that panel: see [Billing & Support](/docs/admin/billing-and-support#organisation-features).
 
@@ -60,6 +60,18 @@ A model is billed at a price an admin sets by hand, in US dollars per million to
 - The **add model** form shows the published price for the model you are adding, before you add it.
 
 Nothing is saved on its own: a price changes only when you select **Save price**, which records it as a new price from then on.
+
+## Resetting two-step verification
+
+A superadmin can reset any account's two-step verification in **Identity Cleanup**. Use it for a patient, or for an organisation's only administrator: a Clinic Admin resets their own staff from [Staff](/cms/administration/staff#resetting-two-step-verification) in Medbot CMS.
+
+1. Check who is asking before you reset: a reset is what someone who had stolen a password would ask for.
+2. Find the account and select **Reset two-step verification**. "Reset this account's two-step verification?" says that its authenticator app, backup codes and passkeys stop working and it is signed out on every device.
+3. Unless you passed your own second step in the last ten minutes, enter a code from your own authenticator app, or one of your backup codes, and select **Confirm and reset**. If you sign in with a passkey only, sign out, sign in again with it and reset within ten minutes.
+
+"The account has been signed out everywhere and its owner emailed." The owner signs in with their password and sets two-step verification up again. If the email could not be sent, tell them yourself. You cannot reset your own account here.
+
+An account whose sign-in was turned off after 60 days unused as staff shows "Sign-in off: unused as staff for 60 days." Select **Turn sign-in back on** to let it in again ("Sign-in turned back on").
 
 ## Confirmations
 

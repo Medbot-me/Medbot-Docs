@@ -16,7 +16,23 @@ After 5 wrong passwords in a row the next try needs the robot check, and after 1
 
 ## I lost my authenticator app
 
-Select **Use a backup code** at the two-step step and enter one of the backup codes you saved, or **Send me a code instead**. Then set two-step verification up again in **Settings → Security**. If you have neither, contact Medbot support.
+Select **Use a backup code** at the two-step step and enter one of the backup codes you saved. Then set two-step verification up again in **Settings → Security**. Codes by email are no longer offered. If you have no backup codes left, ask a Clinic Admin of your organisation to [reset your two-step verification](/cms/administration/staff#resetting-two-step-verification); if you are its only Clinic Admin, contact Medbot support.
+
+## Medbot asks for two-step verification before I can do anything
+
+Your organisation, or Medbot, now requires two-step verification for staff, and this session has not passed a second step. Enter the code from your authenticator app, or set one up on that screen. Signing in with a passkey passes it in one step. If your two-step verification used emailed codes, it was turned off when those codes were retired: set up an authenticator app. See [Two-step verification](/cms/getting-started#two-step-verification).
+
+## Sign-in says my password is shorter than 12 characters
+
+Passwords must now be at least 12 characters, and an older, shorter one has to be replaced. Follow the form to the emailed code and choose a new password. See [A password shorter than 12 characters](/cms/getting-started#a-password-shorter-than-12-characters).
+
+## The screen says Locked, or I was signed out
+
+The CMS signs you out after 15 minutes without use, and after 12 hours without use. Select **Sign in again** and sign in as yourself: the locked tab shows your page again. See [Staying signed in](/cms/getting-started#staying-signed-in).
+
+## Sign-in says "This account has been disabled"
+
+Either you have no active role in any organisation, or Medbot turned your sign-in off after 60 days without use. Ask your Clinic Admin to reactivate you or to [turn your sign-in back on](/cms/administration/staff#accounts-unused-for-60-days).
 
 ## I signed in but landed on a "choose your organization" screen
 
@@ -32,7 +48,7 @@ What you can do depends on your role in the current organization. For example, o
 
 ## A page I used is missing from the sidebar
 
-The sidebar shows one tab at a time. The clinic's work, including the queue, appointments, patients, staff, the roster, results, billing, claims and pharmacy, is in the **Home** tab; the assistant is in the **AI** tab. The queue, roster, results and pharmacy are each service's own: choose the service in the sidebar switcher, and they are under its name. Its queue and session are tabs of its Workstation (**Patients**). Select **Back to Org Level** for the organisation's own pages, where **Patients** has the patient list, appointments (`/patients/appointments`) and answer reports. Tasks, pings and the clinic inbox are in [Notifications](/cms/notifications), under the bell. Or use **Search** (⌘K or Ctrl+K) and type the page's name, or a command. See [Staff App Overview](/cms/overview#the-sidebar) and [Getting Started](/cms/getting-started#3-learn-the-sidebar).
+The sidebar shows only the pages your role may open, and either a service's pages or the organisation's. The queue, roster, results and pharmacy are each service's own: choose the service in the sidebar switcher, and they are under its name. Its queue and session are tabs of its Workstation (**Patients**). Choose **Org Level** in the switcher for the organisation's own pages, where **Patients** has the patient list, appointments (`/patients/appointments`) and answer reports. Tasks, pings and the clinic inbox are in [Notifications](/cms/notifications), under the bell. Or use **Search** (⌘K or Ctrl+K) and type the page's name, or a command. See [Staff App Overview](/cms/overview#the-sidebar) and [Getting Started](/cms/getting-started#3-learn-the-sidebar).
 
 Old addresses keep working: `/queue`, `/patients/queue`, `/workstation`, `/roster`, `/results` and the pharmacy pages open the same page in the service the CMS is set to (or ask which service first), `/appointments` opens the organisation's Appointments tab, `/session` the Session tab of your service, `/tasks` and `/services/inbox` Notifications, and `/roster/attendance` the service roster's Attendance tab.
 
@@ -42,13 +58,9 @@ Downtime devices, downtime recovery and system status are not in the sidebar: Cl
 
 Organisation features moved from Medbot web to Medbot CMS: services, service tasks (now in [Notifications](/cms/notifications)), organisation patients and members, settings and the AI policy. Old links redirect to the matching CMS page. Medbot web is now for your personal work.
 
-## The Home assistant says it cannot look something up
+## The AI tab and its assistant are gone
 
-What the [Home assistant](/cms/home-assistant) can read follows your role. For example, only Clinic Admins, Doctors and Nurses get a patient's summary and results, and only Clinic Admins and Receptionists unpaid invoices. It never changes the record: open the page its card links to.
-
-## I cannot choose the Home assistant's model
-
-The Home assistant always runs on the organisation's default model, which a Clinic Admin sets in the [AI policy](/cms/administration/ai-policy).
+The CMS no longer has an **AI** tab or an assistant chat: every page is in the one sidebar, and old `/ai` and `/home` links no longer open a chat. **Platform admin** is in the sidebar for Medbot platform administrators. See [The sidebar](/cms/overview#the-sidebar).
 
 ## The reception queue is empty
 
@@ -77,6 +89,10 @@ A Clinic Admin cannot reopen or correct their own record. Another Clinic Admin h
 ## A voided document or record is still in the list
 
 Voiding keeps the record for the history and marks it as voided, rather than removing it. This is deliberate. See [Documents & Certificates](/cms/clinical-care/documents-and-certificates#voiding-a-document).
+
+## A stored file downloads instead of opening
+
+Medbot opens a stored document, attachment or scan in the browser when it is a PDF, JPEG, PNG, WebP or HEIC file. A file of any other type is downloaded for you to open on your computer instead.
 
 ## A page says "Medbot cannot reach" a service
 

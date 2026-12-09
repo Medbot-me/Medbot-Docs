@@ -6,7 +6,7 @@ Medbot tracks the AI you use with **credits**. Your credit balance and the histo
 
 ## Finding your usage statistics
 
-The Usage Dashboard is at [medbot.me/ai-usage](https://www.medbot.me/ai-usage). It has no sidebar entry. You reach it from **Home**:
+The Usage Dashboard is at [ai.medbot.me/ai-usage](https://ai.medbot.me/ai-usage). It has no sidebar entry. You reach it from **Home**:
 
 1. Open **Home** from the sidebar.
 2. Find the **Credits Remaining** card. It shows your current balance and how many credits you have used to date.
@@ -25,12 +25,13 @@ The page is headed **Usage Dashboard** and names the account it belongs to (**Ac
 
 ### Monthly allowance
 
-On a plan with monthly credits (Pro and Enterprise Starter), a **Monthly allowance** card comes first: how many are left, for example "640 of 1,000 credits left", and "Resets on &lt;date&gt;. Your plan's monthly credits are used first, before your top-up balance. Unused credits expire when the allowance resets."
+On a Medbot AI plan with monthly credits (Pro, or an Enterprise Starter agreement), a **Monthly allowance** card comes first: how many are left, for example "640 of 1,000 credits left", and "Resets on &lt;date&gt;. Your plan's monthly credits are used first, before your top-up balance. Unused credits expire when the allowance resets."
 
 - The allowance is 1,000 (Pro) or 2,000 (Enterprise Starter) credits per full seat each billing month, pooled across everyone on the account. A new month starts on the day your billing period started.
+- Your own work draws on your own Medbot AI plan's allowance, or on that of a Medbot AI plan where you hold a full seat in a research team. A clinic's Medbot CMS allowance pays only for work done as the clinic, never for yours. See [Monthly credits](/docs/plans-and-billing#monthly-credits).
 - Nothing rolls over. When seats or the plan go up during a month, the difference is added straight away; when they go down, nothing is taken back.
 - A spent allowance still shows, at 0, with its reset date.
-- Without an allowance (Free, Legacy, Enterprise Scale, or a cancelled plan), the card is not shown and the page reads as below.
+- Without an allowance (Free, Legacy, Enterprise, or a cancelled plan), the card is not shown and the page reads as below.
 
 ### Summary cards
 
@@ -104,8 +105,8 @@ After paying through checkout, a **Payment received** or **Top-up canceled** mes
 
 ## Who pays
 
-- **Your personal work** is billed to you: your own top-ups, and the monthly allowance of your own account or of an account where you hold a full seat.
-- **Work inside an organisation**, in Medbot CMS, is billed to the organisation. A clinic's admins see its balance and allowance in Medbot CMS under [Organisation settings → AI credits](/cms/administration/settings#ai-credits). A [physician family organisation](/cms/administration/physician-family-organisation) bills its physician instead.
+- **Your personal work** is billed to you: your own top-ups, and the monthly allowance of your own Medbot AI plan or of a Medbot AI plan where you hold a full seat in a research team. A seat in a clinic does not pay for it.
+- **Work inside an organisation**, in Medbot CMS, is billed to the organisation, from its Medbot CMS plan's allowance and then its balance. A new clinic on Medbot CMS Free starts with 500 credits in its own balance; only the first clinic on a Medbot CMS account gets them. A clinic's admins see its balance and allowance in Medbot CMS under [Organisation settings → AI credits](/cms/administration/settings#ai-credits). A [physician family organisation](/cms/administration/physician-family-organisation) bills its physician instead.
 - **A research team's** reviews and agents bill the team's account. A personal review that someone you shared it with runs is billed to whoever ran it.
 - **Medbot platform superadmins** are recorded with a cost but not charged for their own work, their own organisations' work and demo organisations' work.
 

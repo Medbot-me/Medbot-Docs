@@ -1,18 +1,19 @@
 # Laboratory
 
-A **laboratory** is a care service that works specimens instead of patients in a queue. Its staff check patients in at the lab counter, receive specimens, enter results at the bench, verify them, and release signed PDF reports to the referring clinics. Two lab people witness each critical step, and every action is kept in the specimen's lab record.
+A **laboratory** is a care service that works specimens instead of patients in a queue. Its staff check patients in at the lab counter, receive specimens, enter results at the bench, verify them, and release signed PDF reports to the referring clinics. Every action is kept in the specimen's lab record, and the lab can ask a second person to witness critical steps.
 
-The first lab Medbot supports is an **andrology** lab: **Semen analysis** and the **Sperm function test** (four assays: DNA fragmentation, oxidative stress, hyaluronan binding and CatSper). Embryology is shown on the lab's section switch as a later phase.
+The first lab Medbot supports is an **andrology** lab: **Semen analysis** and the **Sperm function test** (four assays: DNA fragmentation, oxidative stress, hyaluronan binding and CatSper). When both are ordered for one specimen they can be issued as one combined report. Embryology is shown on the lab's section switch as a later phase.
 
-> **Note:** Lab management is switched on per organisation. A demo organisation switches it on itself when it makes its first laboratory; any other organisation asks Medbot to arrange it. Until then, the **Laboratory** option is shown, disabled, with "Lab management isn't switched on for this organisation. Contact Medbot to arrange it." See [Setting Up a Lab](/cms/laboratory/setup).
+> **Note:** Lab management is switched on per organisation by Medbot. Until it is, the **Laboratory** option is shown, disabled, with "Lab management isn't switched on for this organisation. Contact Medbot to arrange it." See [Setting Up a Lab](/cms/laboratory/setup).
 
 ## A laboratory service
 
 **Laboratory** is the fifth [mode of care](/cms/services/modes-of-care), next to Outpatient, Inpatient, Remote and Hybrid: "Specimens are received, worked and reported from a worklist, with no queue, appointments or consults." A laboratory service therefore has:
 
-- no [Workstation](/cms/services/workstation), queue, session or appointments. Its addresses open the service's **Overview** instead
+- no [Workstation](/cms/services/workstation), queue, session or appointments. Choosing the service, or opening one of its Workstation addresses, opens the lab's **Worklist** instead
 - no patient encounter to start, no service agents and no AI content library
-- a **Lab** section in the service's sidebar, with the pages below.
+- a **Lab** section in the service's sidebar, with the pages below
+- a setup wizard of its own with two steps, **Lab** and **Publish** (see [Finish setting up](/cms/laboratory/setup#finish-setting-up)).
 
 A laboratory is made together with its lab, from the onboarding services step (see [Create a laboratory service](/cms/laboratory/setup#create-a-laboratory-service)). **New service**, **Edit service details** and the platform directory do not offer the Laboratory mode, and an existing service cannot be switched to it.
 
@@ -22,8 +23,9 @@ The **Lab** section of the service's sidebar lists only the pages your lab permi
 
 | Page | Address | What it is for |
 | --- | --- | --- |
-| **Worklist** | `/services/<service>/lab/worklist` | Every specimen and where its tests stand. The lab opens here. See [Worklist & Bench](/cms/laboratory/bench). |
-| **Check-in** | `.../lab/check-in` | The counter: the order form, the patient, consent and the specimen label. See [Check-in & Receipt](/cms/laboratory/check-in-and-receipt). |
+| **Worklist** | `/services/<service>/lab/worklist` | Every specimen and where its tests stand, and the **Specimens and release** view. The lab opens here. See [Worklist & Bench](/cms/laboratory/bench). |
+| **Witness requests** | `.../lab/witness/requests` | Remote witness requests waiting for you (staff who may witness). See [Remote witnessing](/cms/laboratory/witnessing#remote-witnessing). |
+| **Check-in** | `.../lab/check-in` | The counter: the order form, the patient, the declaration and, where the lab prints one, the label. See [Check-in & Receipt](/cms/laboratory/check-in-and-receipt). |
 | **Outbox** | `.../lab/outbox` | Verified reports waiting for release, deliveries and the release log. See [Verification, Release & Corrections](/cms/laboratory/reports-and-release#the-outbox). |
 | **Patients** | `.../lab/patients` | The lab's patients, each with their lab record. See [The lab record](/cms/laboratory/reports-and-release#the-lab-record). |
 | **Reports** | `.../lab/reports` | Every issued report and its versions. |
@@ -31,10 +33,12 @@ The **Lab** section of the service's sidebar lists only the pages your lab permi
 
 A bar across the top of every lab page shows the lab's name and:
 
-- **Scan label**: opens the camera to read a specimen label. A specimen still to be received opens on its receipt page; a received one opens its test at the bench.
-- **Requests**: remote witness requests waiting for you, with a count (shown to staff who may witness). See [Remote witnessing](/cms/laboratory/witnessing#remote-witnessing).
-- your name and, when the lab locks idle screens, "Locks when idle". After the lab's **Idle lock time** with nothing done, the screen shows **Locked** with **Sign in again**.
+- **Scan label**: opens the camera to read a specimen label. A specimen still to be received opens on its receipt page; a received one opens its test at the bench. **Check-in** and the pages under it do not offer it.
+- **Requests**: remote witness requests waiting for you, with a count (shown to staff who may witness).
+- your name and "Locks when idle". After the lab's **Idle lock time** with nothing done, the screen shows **Locked** with **Sign in again**.
 - **Switch user**: hands a shared bench device to a colleague. A draft you were working on is kept.
+
+When the lab's **Scan the label before editing a record** setting is on, one specimen is editable at a time: a record you open is read only until you scan its label, and scanning another label switches to that one. With it off, every record you open can be edited.
 
 ## Lab permissions
 
@@ -42,32 +46,35 @@ Lab work is allowed by **lab permissions**, held per lab and set on the lab's [P
 
 | Permission | Shown as | What it allows |
 | --- | --- | --- |
-| `check_in` | **Check in patients** | The counter: orders, identity, consent, declaration and labels (and Time In) |
-| `receive` | **Receive specimens** | The collection record and arrival: receiving or rejecting a specimen |
+| `check_in` | **Check in patients** | The counter: order form, patient, declaration and label |
+| `receive` | **Receive specimens** | Receiving or rejecting a specimen |
 | `perform` | **Perform tests** | Bench entry and sending results for verification |
 | `witness` | **Witness** | Witnessing a colleague's step, on their device or remotely |
 | `verify_reports` | **Verify reports** | Reviewing and verifying results, or returning them |
 | `release_reports` | **Release reports** | Releasing the Outbox, and resending a delivery |
 | `correct_reports` | **Correct reports** | Drafting a corrected version of a released report |
 | `verify_corrections` | **Verify corrections** | Verifying a corrected version |
-| `set_release_schedule` | **Set release schedule** | The release day and time |
-| `configure_lab` | **Lab settings and catalog** | Reference ranges, the test catalog, report templates, lists and lab settings |
+| `set_release_schedule` | **Set release schedule** | The release day and time, and how reports are delivered |
+| `configure_lab` | **Lab settings and catalog** | Reference ranges, the test catalog, report templates, reasons and phrases, and lab settings |
 | `manage_clinic_directory` | **Manage clinic directory** | Referring clinics, their report emails and doctors |
-| `lab_admin` | **Lab admin** | People and permissions, witness points and witness methods. Includes **Lab settings and catalog** and **Manage clinic directory**. |
+| `lab_admin` | **Lab admin** | People, permissions and Signing PINs, workflow steps and witness methods. Includes **Lab settings and catalog** and **Manage clinic directory**. |
+
+**Lab admin** is not ticked on its own: the lab admin is the lab's [service admin](/cms/laboratory/setup#service-admins), appointed for this service only. See [Lab admins](/cms/laboratory/setup#lab-admins).
 
 Some rules hold whatever permissions a person has:
 
 - No one witnesses or verifies their own work. The person who performed a step can never witness it, and the analyst who entered a test's results cannot verify, return or "Verify and send now" it. This is checked by lab staff member, so a person with two clinic roles is still one person.
-- Only holders of **Release reports** can release, and release is never automatic.
+- Only holders of **Release reports** release the Outbox batch, and release is never automatic.
+- A corrected report is verified by a holder of **Verify corrections** other than the person who drafted it, before it is released.
 - Changes to permissions apply at once, also to staff who are signed in.
 
 ## A specimen's journey
 
-1. **Check-in** at the counter: the order form, the patient and their ID, consent and the declaration, then the specimen label, which gives the specimen its **Lab ID**.
-2. **Collection and receipt**: Time In, Time Out and days of abstinence; the specimen is received (or rejected), and a second person witnesses the receipt.
-3. **Bench**: the analyst enters the results for each ordered test, a second person witnesses the procedure, and the analyst selects **Send for verification**.
-4. **Verification**: another person reviews the report preview and verifies it with their Signing PIN, or returns it to the analyst with a reason.
-5. **Release**: the verified report waits in the **Outbox** until a person releases the batch at the scheduled time, unless the verifier chose **Verify and send now**. Each report goes to the clinic's report email as an encrypted email, and the referring doctor can also open it in [lab results](/cms/laboratory/referring-doctors).
+1. **Check-in** at the counter: the order form with the tests and who receives the report, the patient and their ID, the declaration (and PDPA consent, where the lab takes it), and the specimen label where the lab prints one. The specimen gets its **Lab ID** when its label is first printed or, in a lab without a label step, when check-in is completed.
+2. **Receipt**: the lab receipt time, a photo of the container, the days of abstinence and spillage; the specimen is accepted, accepted with a flag, or rejected. Where the lab has switched the receipt witness on, a second person witnesses it.
+3. **Bench**: the analyst selects **Start test**, enters the results on the worksheet and selects **Send for verification**. A test step the lab witnesses is witnessed by a second person first.
+4. **Verification**: another person reviews the report preview, may type over a value, chooses who the report goes to, and verifies with their Signing PIN, or returns the test to the analyst with a reason.
+5. **Release**: the verified report waits in the **Outbox** until a person releases the batch at the scheduled time, unless the verifier chose **Verify and send now**. Each report goes by email to the addresses chosen for it, and the referring doctor can also open it in [lab results](/cms/laboratory/referring-doctors). During a pilot the lab can release without email and download the PDFs instead.
 6. **Corrections**: a released report is corrected by issuing version 2, verified by a second person and released at once.
 
 ### Specimen and test states
@@ -77,8 +84,8 @@ The worklist's state chips use these names:
 | State | Meaning |
 | --- | --- |
 | **To receive** | Checked in; the specimen has not been received yet. |
-| **Received** | Received and witnessed; no results entered yet. |
-| **In progress** | Results are being entered at the bench. |
+| **Received** | Received; no results entered yet. |
+| **In progress** | The test is started and results are being entered at the bench. |
 | **Waiting for a second person** | A step is recorded and waits for its witness. |
 | **Awaiting verification** | Sent for verification. |
 | **Returned** | Returned to the analyst with a reason, for rework. |
@@ -90,9 +97,9 @@ The worklist's state chips use these names:
 
 ## Signing PIN, signatures and label scans
 
-- A **Signing PIN** confirms one action, such as a witness, a verification or a correction, and grants no other access. A wrong PIN counts towards a limit of attempts.
+- A **Signing PIN** confirms one action, such as a witness, a verification or a correction, and grants no other access. The lab admin sets each person's PIN (see [Signing PINs](/cms/laboratory/setup#signing-pins)). A wrong PIN counts towards a limit of attempts, after which the PIN is locked for 15 minutes or until the lab admin resets it.
 - A **signature** is drawn on the screen with **Place signature**: it is time-stamped when placed and then locked.
-- **Scan label** reads the specimen label's QR code with the device camera. The camera needs the browser's permission and a secure (https) connection. A label from another lab, or another specimen's label, is refused.
+- **Scan label** reads the specimen label's QR code with the device camera. The camera needs the browser's permission and a secure (https) connection. A label from another lab, or another specimen's label, is refused. Labels printed with a dash in the Lab ID still scan.
 - Saved entries are locked. A mistake is voided by its author with a reason; the voided entry stays in the history and the step is redone.
 
 ## Related
@@ -101,6 +108,7 @@ The worklist's state chips use these names:
 - [Check-in & Receipt](/cms/laboratory/check-in-and-receipt)
 - [Witnessing](/cms/laboratory/witnessing)
 - [Worklist & Bench](/cms/laboratory/bench)
+- [Semen Analysis & SFT Entry](/cms/laboratory/result-entry)
 - [Verification, Release & Corrections](/cms/laboratory/reports-and-release)
 - [Referring Doctors](/cms/laboratory/referring-doctors)
 - [Modes of Care](/cms/services/modes-of-care)

@@ -2,7 +2,6 @@ export default {
   index: "Introduction",
   overview: "Staff App Overview",
   "getting-started": "Getting Started",
-  "home-assistant": "Home Assistant",
   notifications: "Notifications",
   "roles-and-permissions": "Roles & Permissions",
   "use-cases": "Use Cases",
