@@ -115,13 +115,29 @@ If no one was actively covering the configured escalation role at the time, the 
 
 ## Preview chat
 
-Before patients use the agent (or after editing it), use **Preview chat** from that agent's row on the Agents page:
+Before patients use the agent (or after editing it), select **Preview chat** from that agent's row on the Agents page. The preview opens in a new tab with the kiosk's full-screen look, as the patient would see the agent.
 
-1. Pick a real cohort patient to test against. The preview uses their actual context in this service.
-2. The preview looks like the patient portal. The agent opens as it will for patients, with its introduction or opening message and the options to tap. An agent set to wait for the patient says so: send a message as the patient to start.
-3. Type messages as if you were that patient, or tap an option, and watch the replies stream in, with any pictures, videos or document walk-through the agent uses.
+A staff bar across the top holds the controls:
 
-**Nothing in a preview is sent to the patient or saved to their message history** — appointment bookings and escalations run in a simulated dry-run mode only.
+- **Patient**: pick one of the service's patients to test against. The preview uses their actual context in this service. With no patients: "Add a patient to this service to preview its agent."
+- **Text** or **Voice**: how you talk to it. Switching starts the conversation again.
+- **Restart**: starts again with the same patient.
+- **Save conversation**: keeps the conversation for review, with an optional note, "What were you testing? (optional)". Once saved, the bar shows **Saved · Review**, and the button reads **Save again**.
+
+In **Text**, the agent opens as it will for patients, with its introduction or opening message and the options to tap. An agent set to wait for the patient says so: send a message as the patient to start. Type messages as if you were that patient, or tap an option, and watch the replies stream in, with any pictures, videos or document walk-through the agent uses.
+
+**Voice** is for agents that run an in-clinic encounter, Health education or Financial counselling, and only while the service has that encounter switched on. For any other agent the preview says why there is no voice: "Patients speak with an agent in an in-clinic encounter, which only a Health education or Financial counselling agent runs. This agent's purpose is …; change it under Purpose and materials in the agent's settings to preview it by voice."
+
+**Nothing in a preview is sent to the patient or saved to their record or message history**: appointment bookings and escalations run in a simulated dry-run mode only.
+
+### Saved conversations
+
+**Saved conversations**, in the agent row's menu, lists the conversations saved from previews, with **Saved**, **Patient**, **Note** and **Review** (**Good**, **Needs work** or **Not reviewed**). Open one to review it:
+
+- mark each of the agent's replies **Good** or **Needs work**, with a comment: "What should it have said or done?" for one that needs work, "What worked? (optional)" for a good one
+- give the conversation an overall verdict, and select **Save review**
+
+A saved conversation can be deleted ("Delete this conversation?").
 
 ## Recommended rollout
 

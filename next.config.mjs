@@ -16,6 +16,12 @@ export default withNextra({
         destination: '/cms/services/workstation',
         permanent: true,
       },
+      // The CMS's AI tab and its Home assistant chat were removed.
+      {
+        source: '/cms/home-assistant',
+        destination: '/cms/overview',
+        permanent: true,
+      },
       // Medbot CMS pages grouped into collapsible sidebar folders.
       {
         source: '/cms/patient-records',

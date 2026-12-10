@@ -1,6 +1,6 @@
 # Staff
 
-The staff page is where a Clinic Admin adds the people who work in the organization, keeps their roles and registration numbers current, gives someone a second role, and removes a role or their access when they leave. Find it in the Home tab at **Staff** (`/staff`), under the organisation's name. Requests to join with the [join code](/cms/administration/join-an-organisation) wait at the top of the page.
+The staff page is where a Clinic Admin adds the people who work in the organization, keeps their roles and registration numbers current, gives someone a second role, and removes a role or their access when they leave. Find it in the sidebar at **Staff** (`/staff`), under the organisation's name. Requests to join with the [join code](/cms/administration/join-an-organisation) wait at the top of the page.
 
 ## Who can do this
 
@@ -12,8 +12,11 @@ The staff page is where a Clinic Admin adds the people who work in the organizat
 | Give a staff member another role | Yes | No | No | No |
 | Authorise a nurse to prescribe, or end the authorisation | Yes | No | No | No |
 | Deactivate or reactivate a staff member or one of their roles | Yes | No | No | No |
+| Force a password reset, or reset someone's two-step verification | Yes | No | No | No |
+| Turn sign-in back on after 60 unused days | Yes | No | No | No |
+| Export the access review | Yes | No | No | No |
 
-A [physician family organisation](/cms/administration/physician-family-organisation) has no other staff: **Staff** is not in its sidebar. Other roles do not see **Staff** in the sidebar. If they open the address directly, the page says the action requires the admin role. Someone who is a Clinic Admin and also holds another role must be [working as Clinic Admin](/cms/administration/switching#switching-role) to use this page.
+A [friends and family organisation](/cms/administration/physician-family-organisation) has no other staff: **Staff** is not in its sidebar. Other roles do not see **Staff** in the sidebar. If they open the address directly, the page says the action requires the admin role. Someone who is a Clinic Admin and also holds another role must be [working as Clinic Admin](/cms/administration/switching#switching-role) to use this page.
 
 ## Adding a staff member
 
@@ -39,7 +42,7 @@ To let someone in with a join code instead, see [Join an Organization](/cms/admi
 
 Search the list by name, email or role with **Search by name, email or role**.
 
-The table shows each person's **Name**, **Email**, **Role** (an Allied health professional's profession follows it, for example "Allied health professional · Dietitian", and a nurse an administrator has authorised to prescribe carries a **Prescriber** badge), **License** (the registration number for a Doctor or Nurse role, or a dash), and **Status** (**Active** or **Deactivated**). A person who was invited but has not yet joined is listed under the name they were added with, with an **Invited** badge and when the invitation was last sent ("Sent 24 Nov, 9:05 am").
+The table shows each person's **Name**, **Email**, **Role** (an Allied health professional's profession follows it, for example "Allied health professional · Dietitian", and a nurse an administrator has authorised to prescribe carries a **Prescriber** badge), **License** (the registration number for a Doctor or Nurse role, or a dash), and **Status** (**Active** or **Deactivated**). An active person whose sign-in Medbot turned off shows **Sign-in off** with "Unused for 60 days": see [Accounts unused for 60 days](#accounts-unused-for-60-days). A person who was invited but has not yet joined is listed under the name they were added with, with an **Invited** badge and when the invitation was last sent ("Sent 24 Nov, 9:05 am").
 
 ### Invitations not yet accepted
 
@@ -120,6 +123,43 @@ Two rules protect the organization:
 
 - You cannot deactivate yourself, in any of your roles. The menu item is disabled on all your own rows.
 - At least one active Clinic Admin must remain. Deactivating the last one, or changing their role, is refused with "At least one active administrator must remain."
+
+## Sign-in and security
+
+These items are in the actions menu of an active row of someone who has joined. They are not on your own rows or on an invitation. Each is recorded in the organisation's audit log, and the person is emailed.
+
+### Forcing a password reset
+
+Use this when someone's account may be in the wrong hands.
+
+1. Select **Force password reset**.
+2. Read "Reset &lt;name&gt;'s password?": "Use this when their account may be in the wrong hands. Their password stops working and they are signed out on every device, in every organisation they work in. They set a new password with a code emailed to &lt;email&gt;. Their passkeys and two-step verification stay as they are."
+3. Select **Reset password**. "&lt;name&gt; has been signed out everywhere and emailed how to set a new password."
+
+Any device they trusted to skip two-step verification is forgotten too. They set a new password with **Forgot password?** on the sign-in page. If the email could not be sent, the message says so: tell them yourself. If you also doubt their passkeys or two-step verification, reset those separately.
+
+### Resetting two-step verification
+
+Use this when someone has lost the phone with their authenticator app, or their passkey, and their backup codes. Check that it is really them asking first: a reset is what someone who had stolen a password would ask for.
+
+1. Select **Reset two-step verification**.
+2. Read "Reset &lt;name&gt;'s two-step verification?": their authenticator app, backup codes and passkeys stop working, and they are signed out on every device, in every organisation they work in.
+3. Select **Reset two-step verification**.
+4. Unless you passed your own second step in the last ten minutes, the dialog asks **First, confirm it is you**: enter a code from your own authenticator app, or one of your backup codes, and select **Confirm and reset**. If you sign in with a passkey only, sign out, sign in again with it and reset within ten minutes.
+
+"Two-step verification reset": the person signs in with their password and sets two-step verification up again, before anything else if your organisation [requires it](/cms/administration/settings#two-step-verification). Their password and Google sign-in are not changed. An organisation's only Clinic Admin cannot reset their own: they ask [Medbot support](/docs/plans-and-billing#contact-support).
+
+### Accounts unused for 60 days
+
+Every night Medbot turns off sign-in for any staff account that has not been used for 60 days: no sign-in, no use of a signed-in session, and no joining an organisation in that time. Its sessions end, and signing in says "This account has been disabled. Contact your administrator." It is recorded in the audit log of each organisation the person works in.
+
+The row then shows **Sign-in off** with "Unused for 60 days". To let them back in, select **Turn sign-in back on** in the row's menu: "&lt;name&gt; can sign in again." This starts the 60 days again. Deactivating and reactivating the person, or adding a role, does not turn sign-in back on: only this does. An organisation's only Clinic Admin is turned back on by [Medbot support](/docs/plans-and-billing#contact-support).
+
+### Exporting the access review
+
+Check who has access every quarter, and when someone leaves. Select **Export access review** at the top of the Staff page to download a CSV file with one line per person per role: name, email, role, status (active, invited, expired or deactivated), whether two-step verification is on, how they sign in, their last sign-in, when the account was made and when they joined, and whether sign-in is off and why. The export is recorded in the organisation's audit log.
+
+The file holds names and email addresses. Keep it where your clinic keeps its access reviews, not in email or chat, and delete working copies when the review is done.
 
 ## Related
 

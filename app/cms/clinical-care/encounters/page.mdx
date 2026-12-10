@@ -42,7 +42,7 @@ For a patient in no service, **Start Encounter** opens the chart's own dialog:
 
 Clinic Admins also see an **Account** field to link a billing account. See [Billing](/cms/billing).
 
-In a [physician family organisation](/cms/administration/physician-family-organisation#visits-the-care-category), the dialog (and starting a teleconsult) also requires a **Care category**: **Stable condition (routine continued care)**, **Minor condition** or **Urgent, no other doctor available in time**.
+In a [friends and family organisation](/cms/administration/physician-family-organisation#visits-the-care-category), the dialog (and starting a teleconsult) also requires a **Care category**: **Stable condition (routine continued care)**, **Minor condition** or **Urgent, no other doctor available in time**.
 
 <ImageZoom src="/images/cms/encounters/01-start-encounter-dialog.png" alt="The Start Encounter dialog with encounter class, status, priority and reason for visit" />
 _The Start Encounter dialog_
@@ -59,7 +59,7 @@ The actions menu on each row of the **Patient list** leads with **Consult, led b
 | Patient service associate | **Financial counselling** |
 | Allied health professional | **Health education**, and the one their profession names: **Diet counselling** (dietitian), **Physiotherapy** (physiotherapist) or **Pharmacy counselling** (pharmacist) |
 
-In a [physician family organisation](/cms/administration/physician-family-organisation#visits-the-care-category) the full **Start Encounter** form opens instead, because it needs a care category. An inactive patient's consults are greyed out.
+In a [friends and family organisation](/cms/administration/physician-family-organisation#visits-the-care-category) the full **Start Encounter** form opens instead, because it needs a care category. An inactive patient's consults are greyed out.
 
 ### Which encounter counts as current
 
@@ -91,7 +91,7 @@ _The Encounters page_
 An AI encounter is led by an assistant, not by staff. One **Start AI encounter** window starts it from every place that offers it: the patient list, a service's patient page and Workstation queue, a visit panel, and the reception queue's **Start AI encounter** button.
 
 1. Choose the **Kind**: **History taking** ("Collects the story before the consult and flags red-flag answers"), **Health education** ("Explains the condition and plan using your approved content") or **Financial counselling** ("Walks through estimated costs, subsidies and payment options"). A service offers the kinds it has turned on. The general clinic offers health education and financial counselling. A kind the patient already has open is not offered again.
-2. Choose **How the patient takes it**: **Send a link** (the patient opens it on their own phone, in the patient portal) or **On this device** (hand a tablet or kiosk to the patient now, in the clinic). **On this device** is offered inside a care service only. For it, choose the **Conversation mode**, **Text** or **Voice**, and for voice the **Assistant look**: **Let the patient choose**, **Orb** or **Face**.
+2. Choose **How the patient takes it**: **Send a link** (the patient opens it on their own phone, in the patient portal) or **On this device** (hand a tablet or kiosk to the patient now, in the clinic). **On this device** is offered inside a care service only. For it, choose the **Conversation mode**, **Text** or **Voice**, and for voice the **Assistant look**: **Let the patient choose**, **Orb** or **Nurse** (a photographed nurse, labelled as an AI assistant).
 3. Enter a **Reason, shown to the patient**, such as "Starting insulin, from today's consult". It is optional, and gives the assistant a head start.
 4. Inside a service, tick the **References and protocols** to attach. They start ticked from the kind's defaults in the service's settings.
 5. Select **Send link** or **Hand over the device**. A link goes on the channel the patient agreed to be contacted on and expires after 7 days. If the link could not be sent, the window says "AI encounter started, link not sent" and gives the link to copy.

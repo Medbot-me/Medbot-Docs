@@ -1,12 +1,12 @@
 # Organisation Settings
 
-Settings for one organisation live at `/organisations/[id]/settings`. For the organisation you are signed in to, select the gear beside the organisation's name in the **Home** tab sidebar (at Org Level), or the **Organisation settings** command in [Search](/cms/overview#commands). `/organisation-settings` also goes there, and old organisation settings links from Medbot web redirect to it. For any other organisation you administer, use the **Settings** link beside it on the [organisations screen](/cms#the-organisations-screen).
+Settings for one organisation live at `/organisations/[id]/settings`. For the organisation you are signed in to, select the gear beside the organisation's name in the sidebar (at Org Level), or the **Organisation settings** command in [Search](/cms/overview#commands). `/organisation-settings` also goes there, and old organisation settings links from Medbot web redirect to it. For any other organisation you administer, use the **Settings** link beside it on the [organisations screen](/cms#the-organisations-screen).
 
 Only an **administrator of that organisation** can open it. A non-admin member sees "Only an administrator of &lt;name&gt; can manage its settings"; a non-member gets a plain "not found". The app does not distinguish an organisation you cannot see from one that does not exist.
 
 The page works on the organisation named in its own URL rather than the one you currently have selected, so an admin of several can manage any of them without [switching](/cms/administration/switching) first.
 
-The settings open as a window over the page you were on, with a searchable menu of sections down the side and one section shown at a time; edits in one section survive while you look at another. **Open as a page** opens the same menu as the full page at the address above, and on a phone the menu comes first, then the section. A link such as `#integrations` opens the matching section. The sections are described below. In a [physician family organisation](/cms/administration/physician-family-organisation), **Integrations**, **Join code** and **Seed data** are not shown. In a [demo organisation](/cms/services/demo-services#your-demo-organisation), **Join code** and **Seed data** are not shown either, because a demo organisation takes no real people.
+The settings open as a window over the page you were on, with a searchable menu of sections down the side and one section shown at a time; edits in one section survive while you look at another. **Open as a page** opens the same menu as the full page at the address above, and on a phone the menu comes first, then the section. A link such as `#integrations` opens the matching section. The sections are described below. In a [friends and family organisation](/cms/administration/physician-family-organisation), **Integrations**, **Join code**, **Two-step verification** and **Seed data** are not shown.
 
 Your own name and appearance are not here: they are under **Settings** in your account menu (see [Getting Started](/cms/getting-started#4-your-settings)). Which AI providers and regions the organisation's AI may use is on its own page, [AI Policy](/cms/administration/ai-policy).
 
@@ -106,16 +106,23 @@ Changes to both are written to the organisation's audit log.
 
 ## Plan
 
-The organisation's [plan](/docs/plans-and-billing), with **Past due** or **Cancelled** beside it when it is not active, and where it comes from:
+The organisation's **Medbot CMS** plan, with **Past due** or **Cancelled** beside it when it is not active, and where it comes from. Medbot CMS and Medbot AI are billed separately: the CMS plan covers your clinics, and Medbot AI has its own plans (see [Plans & Billing](/docs/plans-and-billing)).
 
 | Source | Meaning |
 | --- | --- |
 | **Billed to a Medbot billing account** | The clinic is attached to a billing account and takes its plan. Shows **Seats billed** and **Seats in use** too. |
-| **Follows the owner's own plan** | A physician family organisation. |
+| **Follows the owner's own plan** | A [friends and family organisation](/cms/administration/physician-family-organisation), which follows its owner's own account. |
 | **Legacy: not attached to a billing account** | An organisation from before plans, with no limits. |
-| **Demo organisation: exempt from plan limits** | A demo organisation. |
 
-Below that: **Current period ends** and each limit (**Research questions**, **Agents**, **Clinic organisations**, **Storage**). "To change the plan or its seats, contact Medbot." On a dedicated deployment: "Billing is by agreement with your organisation."
+Below that: **Current period ends** and the CMS plan's one limit, **Clinic organisations**. "To change the plan or its seats, contact Medbot." On a dedicated deployment: "Billing is by agreement with your organisation."
+
+The Medbot CMS plans, as the [pricing page](https://medbot.me/pricing) shows them:
+
+| Plan | Price | What it includes |
+| --- | --- | --- |
+| **Free** | US$0 | One clinic organisation, and 500 AI credits once to start with (given once per Medbot CMS account). |
+| **Pro** | US$100 per member per month | Any number of clinics. Doctors and admins are the members that count, each once across all your clinics; nurses and front-desk staff need no seat. 1,000 AI credits per member each month, pooled. |
+| **Enterprise** | Custom | By agreement; contact Medbot's sales team. |
 
 ## Features
 
@@ -126,6 +133,23 @@ Per-organisation features that Medbot switches, for example **Care pathway engin
 "The organisation's AI work is paid from its own credit balance." **Manage credits** opens the balance, usage and credit purchase (`/organisations/[id]/credits`).
 
 On a plan with monthly credits, that page also shows the **Monthly allowance**: credits left of those granted, "Resets on &lt;date&gt;. Pooled across everyone on the plan and used before the top-up balance. Unused credits expire when the allowance resets." The balance then reads **Top-up balance** and **Top-up credits used, all time**, and the page says "Every member's AI work for &lt;organisation&gt; is paid from the plan's monthly allowance first, then from the top-up balance." See [AI Usage & Credits](/docs/ai-usage#monthly-allowance).
+
+## Two-step verification
+
+"Require a second step when your staff sign in, and see who still needs to set one up." From the date you set, every member of staff must pass two-step verification when they sign in: a code from an authenticator app, a backup code, or a passkey. See [Two-step verification](/cms/getting-started#two-step-verification) for what staff see.
+
+- **Required for staff** shows where the organisation stands: **Off** ("Not required. Staff may sign in with a password alone."), **Scheduled** ("Required from &lt;date&gt;. Until then staff see a reminder to set up an authenticator app or a passkey.") or **Required** ("Required since &lt;date&gt;. Staff pass a second step at every sign-in: a code from an authenticator app, or a passkey.").
+- **Medbot's date**, when shown, is the date Medbot requires it for every organisation. "Your own date can be earlier, not later."
+- **Your organisation's date**: "Give staff notice: two weeks is usual. The day starts at midnight, Singapore time. A day that has passed starts now." Pick a day and select **Set date** (or **Change date**). **Require it now** starts it straight away, and **Remove date** removes your date.
+
+Below, the section counts who is ready ("All 12 staff are ready", or "3 of 12 staff are not ready") and lists those who are not, with their email and role. "Ready means an authenticator app or a passkey is set up. Staff set one up under Settings, Security." People invited who have not joined yet are asked when they join.
+
+Things to know:
+
+- Someone who works in several organisations is asked from the earliest of their organisations' dates, in all of them.
+- Staff who sign in to a [downtime laptop](/cms/downtime/cms-desktop#signing-in-to-the-downtime-workspace) pass a second step for that sign-in whether or not your date has come.
+- A kiosk started before the date stops at the date, until a member of staff signs in again with a second step.
+- Changing or removing the date is recorded in the organisation's audit log. For someone who has lost their phone, see [Resetting two-step verification](/cms/administration/staff#resetting-two-step-verification).
 
 ## Data location
 

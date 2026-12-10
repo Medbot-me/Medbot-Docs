@@ -1,7 +1,7 @@
 export default {
   index: "Introduction",
   "getting-started": "Creating a Service",
-  "demo-services": "Demo Services",
+  "demo-services": "Templates & Demos",
   "modes-of-care": "Modes of Care",
   "care-team": "Staff",
   referrals: "Referrals",

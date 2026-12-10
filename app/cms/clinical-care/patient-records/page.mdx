@@ -2,7 +2,7 @@ import { ImageZoom } from "nextra/components";
 
 # Patient Records & Consent
 
-Patient records are the list of everyone registered at your clinic and each person's chart. At Org Level, the list is the **Patient list** tab of **Patients** in the **Home** tab (`/patients/lists`; the old `/patients` address opens it), and you can find a patient from **Search** (⌘K). A chart opens in the **Home** tab too. Every role can open a chart: Clinic Admins, receptionists, doctors, nurses, patient service associates and allied health professionals. Front desk staff register patients.
+Patient records are the list of everyone registered at your clinic and each person's chart. At Org Level, the list is the **Patient list** tab of **Patients** (`/patients/lists`; the old `/patients` address opens it), and you can find a patient from **Search** (⌘K). Every role can open a chart: Clinic Admins, receptionists, doctors, nurses, patient service associates and allied health professionals. Front desk staff register patients.
 
 ## Who can do this
 
@@ -45,8 +45,6 @@ Patients with no phone or email on file carry a **No contact on file** badge.
 
 The **Latest AI encounter** column shows each patient's most recent [AI encounter](/cms/clinical-care/encounters#ai-encounters-across-services), or **None**. A row's actions menu starts a [consult or an AI encounter](/cms/clinical-care/encounters#starting-a-consult-from-the-patient-list) for that patient.
 
-A **Demo** badge beside a name marks a demo patient: a made-up record created for a product demo, not a real person. The same **Demo** chip shows in the patient's header, and every chart page of a demo patient starts with a strip saying **Demo patient**, which explains the record is synthetic and is removed from the service's Demo panel. Demo patients behave like any other patient while you work with them. Nothing in the staff app creates or deletes them.
-
 ## Registering a patient
 
 1. Select **Add Patient**.
@@ -56,7 +54,7 @@ A **Demo** badge beside a name marks a demo patient: a made-up record created fo
 5. In a Singapore organisation that subscribes to SmartCMS, the form also asks for **Race**, **Residential status**, **Nationality** and **Country of birth**. Race and nationality are searchable lists with the common choices first: race shows **Main groups**, then **Detailed groups**, then **Other races** A to Z, and nationality shows **Singapore**, then **Southeast and East Asia**, then **Other nationalities** A to Z. Every code stays selectable, and the same lists are used when you edit a patient's demographics from the chart.
 6. Select **Register patient**. The new patient's chart opens.
 
-In a [physician family organisation](/cms/administration/physician-family-organisation#patients-yourself-and-family), the button is **Register yourself or family**, the form also asks **Who this patient is to you**, and **Invite to self-register** is not offered.
+In a [friends and family organisation](/cms/administration/physician-family-organisation#patients-yourself-and-family), the button is **Register yourself or family**, the form also asks **Who this patient is to you**, and **Invite to self-register** is not offered.
 
 <ImageZoom src="/images/cms/patient-records/02-register-patient-form.png" alt="The Register patient form with identifier type, names, date of birth, contact details, consent grid and address" />
 _The Register patient form_
@@ -73,29 +71,33 @@ _The duplicate identifier message_
 
 ## The patient chart
 
-A chart opens in the **Home** tab, with the patient as a card at the top of the sidebar listing the chart's sections: **Overview**, **Problem list**, **Medications**, **Accounts**, **Encounters**, **AI encounters**, **Notes**, **Results**, **Photos**, **Vaccinations**, **Documents** and **Messages**, and for some roles **Shared by patient** and **Audit log**. **Problem list** and **Medications** are for clinical staff: see [The problem list](#the-problem-list) and [Prescribing & Medications](/cms/clinical-care/prescribing). **AI encounters** lists the patient's [AI encounters across services](/cms/clinical-care/encounters#ai-encounters-across-services). **Notes** appears only when your deployment has turned the [notes workspace](/cms/clinical-care/patient-notes) on. **Photos** holds [clinical photos](/cms/clinical-care/clinical-photos). **Accounts** is visible to Clinic Admins and Receptionists only. **Audit log** is visible to Clinic Admins only (see [Audit log](#audit-log)). Select the cross on the card (**Close patient**) to leave the chart. On a phone the sections are a row of tabs under the patient's name.
+A chart (`/patients/<id>`) is one workspace. The app's header names the patient, with their sex, age, birth date, MRN and phone number where recorded and the identity document (masked, see [National ID numbers on the chart](#national-id-numbers-on-the-chart)). Under it:
+
+- **A strip** shows the patient's status when it is not active, allergy alerts such as "Allergy: Penicillin", **Encounter in progress** with a link when one is under way, and any other names ("Also known as"). Its buttons are **Portal invite**, **Add note**, **Start Encounter**, **Ping staff** (a [staff ping](/cms/clinical-care/tasks)) and, for the front desk and nurses, **Verify identity** (see [Verifying a patient's identity](#verifying-a-patients-identity)).
+- **The rail** down the left lists the patient's **Services** first, with a count, then the chart's sections your role may open: **Overview**, **Details**, **Problem list**, **Medications**, **Accounts**, **Encounters**, **AI encounters**, **Notes**, **Results**, **Photos**, **Vaccinations**, **Documents** and **Messages**, and for some roles **Shared by patient** and **Audit log**. Choosing a section opens it in the pane beside the rail, titled with its name, and moves to its address, so links, Back and Forward keep the rail in step. **Services** lists the patient's services in the pane ("Not in any service." when there are none), each opening the patient's page in that service.
+- **The centre** keeps the chart Overview, described below, beside whichever section is open.
+
+**Problem list** and **Medications** are for clinical staff: see [The problem list](#the-problem-list) and [Prescribing & Medications](/cms/clinical-care/prescribing). **AI encounters** lists the patient's [AI encounters across services](/cms/clinical-care/encounters#ai-encounters-across-services). **Notes** appears only when your deployment has turned the [notes workspace](/cms/clinical-care/patient-notes) on; the notes workspace has no rail, so there the patient's sections are a card in the sidebar instead. **Photos** holds [clinical photos](/cms/clinical-care/clinical-photos). **Accounts** is visible to Clinic Admins and Receptionists only. **Audit log** is visible to Clinic Admins only (see [Audit log](#audit-log)). On a phone the rail opens over the page, and the sections are also a row of tabs above it.
 
 ### The patient workspace
 
-**Overview** (`/patients/<id>`) opens the patient workspace:
+The **Overview** section in the pane holds the patient's allergies, problems, medications, results and earlier encounters, then **Vitals** (the latest of each measure), **Vaccinations**, **Documents**, **Photos** and **Contact and consent**, each expanding in place. A section is shown only to the roles its chart page admits, and one that fails to load says so. A link with `?section=vitals` (or vaccinations, documents, photos, contact) opens the pane with that section expanded.
 
-- **The header** names the patient, with their sex, age, birth date, MRN and phone number where recorded, the identity document (masked, see [National ID numbers on the chart](#national-id-numbers-on-the-chart)), the patient's status when it is not active, up to two allergy chips such as "Allergy: Penicillin", and **Encounter in progress** with a link when one is under way. Its buttons are **Portal invite**, **New note**, **Start Encounter**, **Ping staff** (a [staff ping](/cms/clinical-care/tasks)) and, for the front desk and nurses, **Verify identity** (see [Verifying a patient's identity](#verifying-a-patients-identity)).
-- **The left rail** holds the **Patient** section, open by default: the patient's allergies, problems, medications, results and earlier encounters, then **Vitals** (the latest of each measure), **Vaccinations**, **Documents**, **Photos** and **Contact and consent**, each expanding in place. A section is shown only to the roles its chart page admits, and one that fails to load says so. Below it are the patient's **Services**, each opening the patient's page in that service, and **More**, linking to what the Patient section does not show: the problem list, accounts, records the patient shared and the audit log, each for the roles its page admits. A link with `?section=vitals` (or vaccinations, documents, photos, contact) opens the workspace with that section expanded.
-- **The centre** shows the chart Overview described below.
+A front-desk section, such as **Details** or **Accounts**, opened while this browser holds another patient (see [Working on one patient at a time](#working-on-one-patient-at-a-time)) shows on its own, under a row of section tabs, without the clinical strip and overview.
 
-The chart's own section pages stay for recording and editing, and each section in the rail links to its page. On the other sections the header leads with the section's name, with the patient's name and details beside it. Each section's own buttons sit at the top right; on a phone they are a bar along the bottom of the screen, in place of the app's bottom bar.
+Each section's own buttons sit at the top of its pane; on a phone they are a bar along the bottom of the screen, in place of the app's bottom bar.
 
 | Button | What it does | Who sees it |
 | --- | --- | --- |
 | **Portal invite** | Makes a one-time link that, once the patient signs in to the patient app, links their account to this chart. See [Patient Portal](/cms/clinical-care/patient-portal). | Everyone |
-| **New note** | Opens the [notes workspace](/cms/clinical-care/patient-notes). | Clinic Admins, Doctors and Nurses |
+| **Add note** | Opens the [notes workspace](/cms/clinical-care/patient-notes). | Clinic Admins, Doctors and Nurses |
 | **Start Encounter** | Starts an encounter in the patient's service (see below), or a visit for a patient in no service. See [Encounters & Clinical Notes](/cms/clinical-care/encounters#starting-an-encounter). | Clinic Admins, Doctors, Nurses and Allied health professionals, while no encounter is in progress |
 
 **Start Encounter** belongs to a service. With one service it starts there straight away; with several it asks which (**Service**), listing only the patient's services that you may open. If the patient waits in a service's queue today, the button reads **Start consult** and opens that visit's consult instead of a second encounter. A patient in no service keeps the chart's own encounter dialog.
 
 ### The Overview
 
-A **Services** card lists the patient's services, each with **Open**. **Allergies** comes next, across the full width. Below it are two columns (one on a narrow screen):
+**Allergies** comes first, across the full width. Below it are two columns (one on a narrow screen):
 
 | Left column | Right column |
 | --- | --- |
@@ -137,7 +139,7 @@ The patient you hold shows as a chip in the top bar. Its menu has **Go to record
 
 A receptionist who opens a patient while the browser holds someone else lands on the chart's **Details** page (contact and demographics) instead of the clinical record.
 
-The [Home assistant](/cms/home-assistant) follows the hold too: it answers about a single patient's summary or results only for the patient you hold, and an AI chat about one patient, such as a note's or a consult's, works only while you hold that patient.
+AI follows the hold too: an AI chat about one patient, such as a note's or a consult's, works only while you hold that patient.
 
 ## The problem list
 

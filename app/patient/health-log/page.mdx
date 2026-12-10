@@ -32,14 +32,24 @@ After you save, a banner says "Vitals saved.", "Symptom saved.", "Meal saved." o
 The **Calories** card compares what you ate with what you burned that day:
 
 - **Calories in**: from the meals you logged with calories, for example "From 3 meals". If some meals had no calories, it says how many did, for example "2 of 3 meals had calories".
-- **Calories burned**: Medbot's estimate of what your body burns at rest and with everyday movement, plus the workouts you logged or your watch synced, for example "1,650 resting and everyday · 320 workouts".
+- **Calories burned**: Medbot's estimate of what your body burns at rest and with everyday movement, plus the workouts you logged or your watch synced, for example "1,650 resting and everyday · 320 workouts". On a day your watch counted your steps, the steps are added too, for example "1,520 resting · 470 steps and workouts". See [Everyday steps](#everyday-steps).
 - **Net balance**: **Deficit** ("You burned 400 kcal more than you ate"), **Surplus** ("You ate 200 kcal more than you burned") or **Even**. Today's says **So far today**.
 
-The resting and everyday burn is an estimate from your age, height, sex and latest weight. To see it and your net balance, Medbot needs your [body details](#body-details). Until you add them, the card says **See your net balance** with **Add your details**, and calories burned counts your workouts only ("Workouts only · resting burn not included").
+The resting and everyday burn is an estimate from your age, height, sex and latest weight. To see it and your net balance, Medbot needs your [body details](#body-details). Until you add them, the card says **See your net balance** with **Add your details**, and calories burned counts your workouts only ("Workouts only · resting burn not included"), or your workouts and everyday steps once your weight is in ("Steps and workouts only · resting burn not included").
 
 If a workout you typed is the same as one your watch synced, it is counted once, and the card says so.
 
-For some people, calorie numbers or a net balance are not helpful. When your record suggests that, Health status leaves them out without saying why, and calories burned counts your workouts only.
+For some people, calorie numbers or a net balance are not helpful. When your record suggests that, Health status leaves them out without saying why, and calories burned counts your workouts (and everyday steps) only.
+
+### Everyday steps
+
+When a [connected watch](/patient/devices) sends your step count, the **Burned** list on the card has a line **Everyday steps · 6,200** with the calories Medbot estimates they burned. Medbot works this out from your step count, height and weight:
+
+- Steps already in a walk or run you logged or your watch synced are left out, so a workout is not counted twice.
+- On a day with steps, the resting burn counts digestion but no longer everyday movement, because your steps now stand for most of it.
+- Without your weight, the line shows your step count with "Add your weight to estimate", and nothing is added for steps.
+
+The card notes: "Calories from everyday steps are Medbot's estimate from your step count, height and weight."
 
 Every number here is an estimate, not a measurement.
 
@@ -155,7 +165,9 @@ Home also shows your logging streak and your latest entries. See [Your readings]
 
 If you [connect Garmin](/patient/devices), readings arrive in your log on their own, marked **Garmin**: resting heart rate, steps, sleep, stress level, and blood pressure, SpO2 and weight when your Garmin devices record them. One reading is kept per measure per day, and a newer one for the same day replaces it.
 
-With **Workouts** turned on, each run, walk, ride or other workout your watch records arrives as an exercise entry, with the calories it burned. A workout you change later in Garmin Connect™ is updated here. Health status counts synced workouts in **Calories burned**, and a workout you also typed in yourself is counted once.
+With **Workouts** turned on, each run, walk, ride or other workout your watch records arrives as an exercise entry, with the calories it burned. A workout you change later in Garmin Connect™ is updated here. Health status counts synced workouts in **Calories burned**, and a workout you also typed in yourself is counted once. If your Garmin connection does not share **Workouts**, see [Turn on Workouts](/patient/devices#turn-on-workouts).
+
+Your daily step count also counts towards **Calories burned**, as [everyday steps](#everyday-steps). Your nightly sleep can count towards a [sleep goal](/patient/health-plan#sleep-goals) in your health plan.
 
 Synced readings show on Home and to your care team like the ones you log. They do not count towards your streak, and Medbot does not check them for warning signs. When you disconnect, you choose whether to keep them.
 

@@ -4,12 +4,12 @@ import { ImageZoom } from "nextra/components";
 
 ## Create an account
 
-To create an account, head over to [medbot.me/sign-up](https://www.medbot.me/sign-up), or select **Create an account** under "New to Medbot?" on the sign-in page. The page is headed **Create your Medbot account**: "For healthcare professionals. It takes a minute."
+To create an account, head over to [ai.medbot.me/sign-up](https://ai.medbot.me/sign-up), or select **Create an account** under "New to Medbot?" on the sign-in page. The page is headed **Create your Medbot account**: "For healthcare professionals. It takes a minute."
 
 1. Select **Continue with Google** at the top, or fill in the form below "or":
    - **Given name** and **Family name**
    - **Email**: "We will email you a code to verify it before you sign in."
-   - **Password** and **Confirm password**, at least 8 characters.
+   - **Password** and **Confirm password**, at least 12 characters. A password known from a data breach is refused: "That password has appeared in a data breach. Choose a different one."
 2. Select **Create account**.
 3. **Check your email** asks for the 6-digit code Medbot emailed you. Enter it and select **Continue**. See [Verify your email](#verify-your-email).
 
@@ -34,7 +34,7 @@ Accounts that had not verified their email when this rule came in were signed ou
 
 ## Sign in
 
-The **Sign in to Medbot** page ([medbot.me/login](https://www.medbot.me/login)) is how you sign in later. It has these ways in:
+The **Sign in to Medbot** page ([ai.medbot.me/login](https://ai.medbot.me/login)) is how you sign in later. It has these ways in:
 
 | Option | How it works |
 | --- | --- |
@@ -44,7 +44,7 @@ The **Sign in to Medbot** page ([medbot.me/login](https://www.medbot.me/login)) 
 
 You cannot sign in with an email code or a phone number on the web. "New to Medbot?" with **Create an account** opens the registration form, keeping any page you were on the way to.
 
-Signing in with Google or a passkey does not ask for two-step verification. A passkey that does not ask for your device's unlock (for example a security key with no PIN set) is refused: "That passkey did not ask for your device's unlock (fingerprint, face or PIN). Use one that does, or sign in another way."
+Signing in with Google does not ask for two-step verification unless your account [requires it](#when-two-step-verification-is-required), and a passkey never does. A passkey that does not ask for your device's unlock (for example a security key with no PIN set) is refused: "That passkey did not ask for your device's unlock (fingerprint, face or PIN). Use one that does, or sign in another way."
 
 The [desktop app](/docs/desktop-and-mobile/desktop#sign-in) signs you in through this same page in your browser. The [mobile app](/docs/desktop-and-mobile/mobile#sign-in) signs in with a password or Google, and can create an account too.
 
@@ -52,11 +52,21 @@ The [desktop app](/docs/desktop-and-mobile/desktop#sign-in) signs you in through
 
 If you turned on [two-step verification](/docs/advanced#two-step-verification), signing in with your password asks for a second step under **Two-step verification**:
 
-- With an authenticator app: "Enter the 6-digit code from your authenticator app." **Send me a code instead** emails you a code instead.
-- With codes: select **Send me a code**, then "Enter the 6-digit code we sent you. It expires in 5 minutes." **Send a new code** sends another.
+- "Enter the 6-digit code from your authenticator app." under **Verification code**.
 - Lost your phone? **Use a backup code**: "Enter one of the backup codes you saved. Each works once."
 
-Tick **Trust this device for 30 days** to skip the second step on that browser for 30 days, then select **Verify**. Ten wrong codes lock the account for 15 minutes. **Back to sign in** starts again.
+Tick **Trust this device for 12 hours** to skip the second step on that browser for 12 hours, then select **Verify**. Ten wrong codes lock the account for 15 minutes. **Back to sign in** starts again.
+
+A code sent by email or text message is no longer a second step. If your two-step verification used emailed codes, it was turned off when they were retired: you sign in with your password, and can set up an authenticator app in [Settings → Security](/docs/advanced#two-step-verification).
+
+#### When two-step verification is required
+
+If you are on the staff of a clinic that uses Medbot CMS, two-step verification becomes required for your account from the date your organisation (or Medbot) sets, and Medbot's platform administrators always need it. From then on, a session that has not passed a second step (a password alone, or Google) opens **Two-step verification is required** before anything else: "Your account works with patient records, so signing in takes a second step."
+
+- With an authenticator app set up, enter a code, or a backup code.
+- Without one, set one up there: scan the QR code, save your backup codes and enter a code.
+
+The only other way out is **Sign out**. Signing in with a passkey counts as both steps. If you have lost your phone and your backup codes, ask an administrator of your organisation to reset your two-step verification.
 
 ### Forgot your password
 
@@ -64,7 +74,7 @@ Codes no longer sign you in, so a forgotten password is reset instead:
 
 1. On the sign-in page, select **Forgot password?**.
 2. Under **Reset your password**, enter the email on your account and select **Email me a code**. The page says "If an account uses this address, we sent it a code." whether or not it does.
-3. Enter the 6-digit code, then a **New password** (at least 8 characters) and **Confirm new password**, and select **Set new password**.
+3. Enter the 6-digit code, then a **New password** (at least 12 characters) and **Confirm new password**, and select **Set new password**.
 
 You are signed in, or asked for your two-step verification first if it is on. Resetting your password signs you out everywhere else, and also verifies your email. **Back to sign in** leaves without changing anything.
 
@@ -76,6 +86,15 @@ Wrong passwords are counted for your account, wherever they are typed:
 - After **10**, password sign-in to your account pauses for 15 minutes: "Too many wrong passwords. Try again in 15 minutes, or reset your password." Medbot emails you once to say so.
 
 Signing in with the right password clears the count, and so does resetting your password. A pause never stops you signing in with a passkey or Google, or resetting your password, so nobody else can lock you out.
+
+### A password shorter than 12 characters
+
+New passwords must be at least 12 characters. A password set before that and shorter no longer signs you in, even when it is right: "Your password is shorter than 12 characters and has to be replaced. We can email you a code to set a new one." The page moves straight to **Reset your password** with your email filled in and that message in place of the usual one: select **Email me a code**, then enter the code and a new password, as in [Forgot your password](#forgot-your-password).
+
+### Staying signed in
+
+- After **15 minutes** with no keyboard or pointer use, in any tab, the Medbot app on the web locks: it signs you out and shows **Locked**: "&lt;your name&gt; was signed out because this device was idle. Sign in again to continue where you left off." Select **Sign in again**; sign-in opens in a new tab. Once you have signed in as the same person, the locked tab shows your page again. A recording in progress in a note keeps the app awake (a paused one does not).
+- A session ends **12 hours** after it was last used, and you sign in again.
 
 ## Onboarding
 

@@ -13,11 +13,11 @@ How you create your Medbot account, sign in, get back in if you forget your pass
 
 Medbot no longer signs you in with a code sent to your email or phone. If you used to sign in that way, use **Forgot password?** to set a password. See [Forgot your password](#forgot-your-password).
 
-Codes are still used to verify your email, to change your email or mobile number, and for [two-step verification](#two-step-verification).
+Codes are still emailed to verify your email, to reset your password and to change your email or mobile number. For [two-step verification](#two-step-verification), the code comes from an authenticator app on your phone.
 
 ## Create an account
 
-1. On **Create your account**, enter your **First / given name**, **Last / family name**, **Email**, a **Password** of at least 8 characters, and **Confirm password**. In the mobile app, enter your **Full name**.
+1. On **Create your account**, enter your **First / given name**, **Last / family name**, **Email**, a **Password** of at least 12 characters, and **Confirm password**. In the mobile app, enter your **Full name**. A password known from a data breach is refused: "That password has appeared in a data breach. Choose a different one."
 2. Select **Create account**.
 3. Medbot emails you a 6-digit code. Enter it to verify your email, and you are signed in.
 
@@ -42,6 +42,10 @@ Medbot counts wrong passwords for your account, wherever they come from:
 
 A right password, or resetting your password, clears the count. Google, Apple, a passkey and **Forgot password?** still work while password sign-in is paused, so nobody else can lock you out.
 
+### A password shorter than 12 characters
+
+Passwords must now be at least 12 characters. If yours is older and shorter, it no longer signs you in, even when it is right: "Your password is shorter than 12 characters and has to be replaced. We can email you a code to set a new one." On the web, Medbot moves straight to setting a new password with your email filled in. In the mobile app, tap **Set new password**. Then follow the steps in [Forgot your password](#forgot-your-password).
+
 ## Forgot your password
 
 1. On the sign-in page, select **Forgot password?**
@@ -57,21 +61,23 @@ Two-step verification adds a second step when you sign in with your **password**
 
 Go to **Profile**, then **Two-step verification**. Enter **Your password** to change these settings. If your account has no password (you sign in with Google or Apple), you must have signed in within the last day instead: otherwise "For your security, sign out and sign in again, then change two-step verification."
 
-Choose one:
+**Set up an authenticator app**, such as Google Authenticator or Microsoft Authenticator:
 
-- **Set up an authenticator app**, such as Google Authenticator or Microsoft Authenticator:
-  1. Scan the QR code with the app, or enter the key. In the mobile app, select **Open in authenticator app**, or copy the key.
-  2. Save your 10 **backup codes**: **Copy**, **Download** or **Share** them, and tick **I have saved these codes**. Each signs you in once if you lose your phone. They are shown only now.
-  3. Enter the 6-digit code from the app, and select **Turn on**.
-- **Get codes by email or text instead**: Medbot sends you a 6-digit code each time, which expires in 5 minutes.
+1. Scan the QR code with the app, or enter the key. In the mobile app, select **Open in authenticator app**, or copy the key.
+2. Save your 10 **backup codes**: **Copy**, **Download** or **Share** them, and tick **I have saved these codes**. Each signs you in once if you lose your phone. They are shown only now.
+3. Enter the 6-digit code from the app, and select **Turn on**.
+
+Medbot no longer sends two-step codes by email or text message. If you used them, two-step verification was turned off for you, and you sign in with your password alone until you set up an authenticator app.
 
 **New backup codes** replaces your backup codes. **Turn off** goes back to your password alone.
 
 ### Signing in with two-step verification
 
-After your password, Medbot asks for **Verification code**: the code from your authenticator app, or one sent to you with **Send me a code**. You can also **Use a backup code**.
+After your password, Medbot asks for **Verification code**: the code from your authenticator app. If you do not have your phone, select **Use a backup code**.
 
 Tick **Trust this device for 30 days** to skip the second step on that device. Ten wrong codes lock your account for 15 minutes.
+
+Lost your phone and your backup codes? Contact Medbot from [Feedback & Report a Problem](/patient/report-a-problem). After checking that it is you asking, Medbot can reset your two-step verification: you are signed out everywhere, sign in with your password and set it up again.
 
 ## Passkeys
 

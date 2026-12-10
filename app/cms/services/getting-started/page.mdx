@@ -2,12 +2,12 @@
 
 ## 1. Start a new service
 
-In Medbot CMS, open the context switcher at the top of the sidebar and select **All services** (or **Choose a service** in the sidebar, when no service is set). The **Services** list shows each service's name, specialty, setting, **Mode** and status, with a **Continue setup** link next to any of your own drafts. Demo services carry a **Demo** chip.
+In Medbot CMS, open the context switcher at the top of the sidebar and select **All services** (or **Choose a service** in the sidebar, when no service is set). The **Services** list shows each service's name, specialty, setting, **Mode** and status, with a **Continue setup** link next to any of your own drafts.
 
 Click **New Service**. Administrators can also select **New service** in the context switcher. Under **How to start this service**, choose:
 
 - **Blank service**: start empty and set up your staff, protocols, agents and settings step by step.
-- **A template** (Chronic disease management, Joint replacement and recovery, Medical retina clinic, or IVF and assisted reproduction): comes fully configured for one clinical area. In a demo organisation it is a demo service, which can be filled with made-up patients; elsewhere it is an ordinary service with a configured starting point. See [Demo Services](/cms/services/demo-services).
+- **A template** (General practice, Cataract surgery, or IVF and assisted reproduction): comes configured for one clinical area. It makes an ordinary service with a configured starting point. See [Service Templates and Demos](/cms/services/demo-services).
 
 For a blank service, fill in:
 
@@ -23,19 +23,22 @@ Click **Create Service**. Any member of the organisation can create one. The ser
 - four default agents: **Onboarding**, **Health education**, **Financial counselling** and **Patient agent** (see [Service Agents](/cms/services/agents#default-agents))
 - default AI encounter settings
 
-and you go straight into the setup wizard. The organisation's first service becomes its **default clinic** (see [Organisation Settings](/cms/administration/settings)). A service created from a template skips the wizard and opens its page as a draft, with a **Finish setting up** card listing what is left; see [Demo Services](/cms/services/demo-services#finish-setting-up).
+and you go straight into the setup wizard. The organisation's first service becomes its **default clinic** (see [Organisation Settings](/cms/administration/settings)). A service created from a template skips the wizard and opens its page as a draft, with a **Finish setting up** card listing what is left; see [Finish setting up](/cms/services/demo-services#finish-setting-up).
 
 ### Your organisation's first service
 
-When someone sets up a new organisation, or a demo organisation, in the first-sign-in flow (see [Getting Started](/cms/getting-started)), its first administrator is asked to set up its first service at `/onboarding/services`: **Set up your first service**, or **Set up a demo service** in a demo organisation. The step appears only while the organisation has no services.
+When someone sets up a new organisation in the first-sign-in flow (see [Getting Started](/cms/getting-started)), its first administrator is asked to set up its first service at `/onboarding/services`: **Set up your first service**. The step appears only while the organisation has no services. "Only the first administrator sees this step. The service is published when it is made, ready for your team and patients. You can change any of it later, and add more services from Services."
 
 1. Under **Start from**, choose **Basic service** ("Only the essentials. You choose the care setting, specialty and everything after.") or one of the specialised templates.
 2. Under **Service details**, fill in or check the **Service name**, the **Care setting** (**Outpatient**, **Inpatient**, **Remote** or **Hybrid**), the **Specialty** and **Where care happens** (optional). A template fills these in for you ("Filled from the &lt;template&gt; template. You can change any of it."), and anything you change is saved onto the service it makes.
-3. Click **Create service** (**Create demo service** in a demo organisation), or **Skip for now**.
+3. For a care service, fill in **What this service looks after**: "Red-flag alerts and Ask Medbot referrals reach the service for these. Choose at least one condition or symptom; you can change them, and who gets alerts, in the service's settings." Add the **Conditions you treat** and the **Symptoms you assess, even before a diagnosis**.
+4. Click **Create service**, or **Skip for now**.
 
-The service starts as a draft. A real organisation then goes on to its team step; a demo organisation opens on Home.
+The service is made and **published**, so your team and patients can use it straight away, and the flow goes on to its team step. Each colleague you invite there also joins the first service's staff: "They also join &lt;service&gt;'s staff, so you don't need to add them there." If someone could not be added, a message says they were not added to the service's staff, and you can add them from the service's **Staff** page. If the service was made but could not be published, the team step says "&lt;service&gt; was made but could not be published yet. Finish it from its setup."
 
-This step can also make a **laboratory**: a **Basic service** with the **Laboratory** care setting, or the **IVF Andrology Laboratory** template. A laboratory asks for its label code and your staff code and role in the lab, and is created with **Create laboratory**. It is offered where lab management is switched on (a demo organisation switches it on with its first lab). See [Create a laboratory service](/cms/laboratory/setup#create-a-laboratory-service).
+Opening the setup wizard of a service that is already published offers only **Done** at its last step.
+
+This step can also make a **laboratory**: a **Basic service** with the **Laboratory** care setting, or the **IVF Andrology Laboratory** template. A laboratory asks for its label code and your staff code and role in the lab, and is created with **Create laboratory**. It is offered where lab management is switched on. See [Create a laboratory service](/cms/laboratory/setup#create-a-laboratory-service).
 
 ## 2. Walk through the setup wizard
 
@@ -64,9 +67,9 @@ Agent instructions, models and subagents are on the service's **Agents** page; s
 
 ### Step 4: Patients and publish
 
-**What patients will get** summarises the staff, protocols, patient agent, education, pre-visit history and the notice sent when a patient is added, so you can check it before anyone is enrolled. **Add patients** adds them to the cohort from the organisation's patient directory; each gets the enrolment notice as soon as they are added. This step is deliberately **last**, so everything else is in place before real patients start receiving notices. See [Patients & Cohort](/cms/services/patients). In a demo organisation, the step also has the **Demo patients** panel.
+**What patients will get** summarises the staff, protocols, patient agent, education, pre-visit history and the notice sent when a patient is added, so you can check it before anyone is enrolled. **Add patients** adds them to the cohort from the organisation's patient directory; each gets the enrolment notice as soon as they are added. This step is deliberately **last**, so everything else is in place before real patients start receiving notices. See [Patients & Cohort](/cms/services/patients).
 
-Select **Publish service** to publish (from `draft` to `published`), or **Keep as draft**. Every step remains editable afterwards. Earlier links to the seven-step wizard's steps open the step that now holds their content.
+Select **Publish service** to publish (from `draft` to `published`), or **Keep as draft**. A service that is already published says so and offers only **Done**. Every step remains editable afterwards. Earlier links to the seven-step wizard's steps open the step that now holds their content.
 
 ## 3. Continue setup later
 
@@ -74,7 +77,7 @@ If you left the wizard, the **Services** list shows a **Continue setup** link ne
 
 ## 4. The service page
 
-Every page of a service is on the **Home** tab. The pages of the service you chose in the context switcher sit at the top of the sidebar, under the service's name (with **Draft** beside it while it is a draft), below **Back to Org Level**. Opening a service's page from a link shows that service's pages instead.
+The pages of the service you chose in the context switcher sit at the top of the sidebar, under the service's name (with **Draft** beside it while it is a draft). To leave the service, choose **Org Level** in the context switcher. Opening a service's page from a link shows that service's pages instead.
 
 The sidebar lists only the pages your role uses. **Patients** comes first: it is every role's home page in the service (see [Role home pages](#role-home-pages)).
 
@@ -82,9 +85,11 @@ The sidebar lists only the pages your role uses. **Patients** comes first: it is
 | --- | --- | --- |
 | **Setup** | The owner, while the service is a draft | The setup wizard. |
 | **Patients** | Everyone on the service | The service's [Workstation](/cms/services/workstation): today's queue (or census, or caseload), the **Patient list**, **Appointments**, **Referrals**, the **Session** and the other views for its mode of care. |
-| **Overview** | Clinic Admins | A **Notifications** card for this service, the **Patient agent** summary card, then the **Demo patients** panel (demo services only). **SOP and instructions** and **Referral intake criteria** sit side by side, closed until you select **Open** (**Hide** closes them again), each with a one-line summary such as "3 sections · 412 words." or "Nothing written yet." When the patient agent is on, the summary card shows **Turns (7 days)**, **Pending drafts**, **Open escalations**, **Upcoming appointments** and **Waiting on a patient's choice**. |
+| **Overview** | Clinic Admins | A **Notifications** card for this service, then the **Patient agent** summary card. **SOP and instructions** and **Referral intake criteria** sit side by side, closed until you select **Open** (**Hide** closes them again), each with a one-line summary such as "3 sections · 412 words." or "Nothing written yet." When the patient agent is on, the summary card shows **Turns (7 days)**, **Pending drafts**, **Open escalations**, **Upcoming appointments** and **Waiting on a patient's choice**. |
 | **Staff** | Clinic Admins, Doctors, Nurses and Receptionists | The service's staff, **Coverage / rota** and **Availability**. See [Staff](/cms/services/care-team). |
 | **Roster** | Clinic Admins, Doctors, Nurses and Receptionists | The service's roster. See [Rostering](/cms/front-desk/rostering). |
+| **Results** | Every role | The service's results inbox. See [Diagnostic Results](/cms/clinical-care/diagnostic-results). |
+| **Pharmacy** | Clinic Admins, Doctors and Nurses | The service's **Formulary**, **Inventory**, **Stock**, **Order sets**, **Medication safety**, **Dosing rules** and **Dose overrides**, each for the roles it admits. See [Pharmacy & Inventory](/cms/pharmacy/formulary). |
 | **Agents** | Clinic Admins | **Agent runs**, **Daily agent schedules**, the **Default agents** cards and the **Agents** table. See [Service Agents](/cms/services/agents). |
 | **AI content library** | Clinic Admins, Doctors and Nurses | The service's documents and pictures, with **Add content**. See [Service Context & Content](/cms/services/context-and-content#content-library). |
 
@@ -96,6 +101,7 @@ Clinic Admins open the service's settings from the gear beside its name in the s
 | --- | --- |
 | **General** | The name, specialty, setting and mode of care (the owner edits them), and the service's **Clinic location**. |
 | **Queue and sessions** | For an Outpatient or Hybrid service: **Run a queue**, the queue prefix, when the session starts and closes, how new patients are shared among doctors, and **Self check-in**. See [Queue and sessions settings](/cms/services/workstation#queue-and-sessions-settings). |
+| **Features** | "Turn on only what this service uses." A switch each for **Appointments**, **Roster**, **Lab results** and **Pharmacy (dispensary)**. See [Service features](#service-features). |
 | **Service admins** | "People who administer this service only, not the rest of the organisation." **Appoint a service admin** from the organisation's staff, or **Revoke** one with a reason. Shown only to organisation admins and the service's own admins. See [Service admins](/cms/roles-and-permissions#service-admins). |
 | **Patient agent** | The assistant enrolled patients talk to in the patient portal, and which of its messages wait for staff. See [Patient Agent](/cms/services/patient-agent). |
 | **Education and counselling** | What the patient agent teaches and explains, from the AI content library. See [AI Encounters](/cms/services/encounters#settings). |
@@ -107,6 +113,21 @@ Clinic Admins open the service's settings from the gear beside its name in the s
 | **Delete service** | The owner only. See [Deleting a service](#5-deleting-a-service). |
 
 An administrator previewing the CMS as another role sees that role's sidebar. See [Choosing & Switching](/cms/administration/switching).
+
+### Service features
+
+Not every service uses appointments, a roster, a results inbox or a pharmacy. The **Features** section of the service's settings has a switch for each, all on for a new service:
+
+| Switch | What it covers |
+| --- | --- |
+| **Appointments** | "Staff book and manage this service's appointments from the Workstation's Appointments tab." Offered only for a mode of care that takes appointments (see [Modes of Care](/cms/services/modes-of-care#queues-and-appointments-by-mode)), and not for a laboratory. |
+| **Roster** | "Shifts and who is on duty for this service." |
+| **Lab results** | "The inbox where this service's lab results are reviewed and filed." |
+| **Pharmacy (dispensary)** | "The service's formulary, inventory, stock, order sets, dosing rules and medication safety reports." |
+
+Turn off what the service does not use and select **Save features** ("Features saved"). A feature that is off is hidden from the service's sidebar (**Roster**, **Results**, **Pharmacy**) and Workstation (the **Appointments** tab), and its shortcuts leave [Commands](/cms/overview#commands): for example **Open roster**, **Review attendance**, **Open results**, **Open formulary**, **Open inventory** and **Medication safety report**. Its records are kept, and turning it back on shows them again.
+
+The service's owner or an organisation admin can change these. Anyone else who can open the service's settings sees the switches read only: "The service's owner or an organisation admin can change these."
 
 ### Role home pages
 
@@ -122,4 +143,3 @@ Older addresses (`/services/<service>/queue`, `/services/<service>/appointments`
 
 The owner can delete a service from the **Delete service** section of its settings. This permanently removes it with its staff, roles, agents, cohort membership, encounter notes and message history. It cannot be undone. Patients stay in the organisation's patient directory.
 
-A service that still has demo patients cannot be deleted until you remove them first. See [Demo Services](/cms/services/demo-services#remove-or-reset-the-demo).

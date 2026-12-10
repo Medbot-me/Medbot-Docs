@@ -6,17 +6,19 @@
 
 **Billing accounts** (`/admin/billing-accounts`): "Who pays, and on which plan. Each person has one account; clinics attached to it share its plan and count towards its seats."
 
-The list shows each account's **Owner**, **Plan**, **Contracted seats**, **Contract**, **Period ends** and when it was **Opened**. Filter by plan, or search by owner email or name.
+Each account belongs to one product: **Medbot AI** or **Medbot CMS**. A person has at most one account on each, so they can be on Medbot AI Pro and Medbot CMS Pro at once. Research teams, a person's own items and their own AI usage are billed to Medbot AI accounts; clinics to Medbot CMS accounts. When the two were split, each account that billed clinics was given a Medbot CMS account on the same plan and contract, and its clinics and Stripe subscription moved there. The Medbot AI account kept its plan; where it was paid, its notes say so, and it is worth reviewing by hand.
+
+The list shows each account's **Owner**, **Plan** (the product, as a **Medbot AI** or **Medbot CMS** badge, then the plan), **Contracted seats**, **Contract**, **Period ends** and when it was **Opened**. Filter by plan (**Legacy**, **Free**, **Pro**, **Enterprise Starter** or **Enterprise**), or search by owner email or name.
 
 To open an account for someone, use **Open an account**: enter their **User id** and select **Open account**. "Every person has at most one account. A new one starts on Free; an existing one is opened as it is." Everyone who existed before plans already has a **Legacy** account.
 
 ### An account's page
 
-- **Owner**: name, email and user id, the account id, and when it was opened and last changed.
+- **Owner**: name, email and user id, the account id, and when it was opened and last changed. The heading shows the product badge beside the plan.
 - **Entitlements**: what the account is entitled to now. The card says that going past a limit is refused only where enforcement is switched on for the deployment (`ENTITLEMENTS_ENFORCEMENT=enforce`), and otherwise logged, not refused. It shows **Plan in force**, **Current period ends**, **Seats billed**, **Seats in use** and each limit. When the people counted go past the contracted full or collaborator seats, **More people than the contract** says by how many ("N more than contracted — update the contract or invoice"). An account a superadmin owns is marked **Platform admin: exempt**: it, and every clinic and team billed to it, has no plan limits, and the owner's own AI usage is recorded but not charged.
-- **Plan and contract**: **Plan**, **Status** (**Active**, **Past due** or **Cancelled**), **Currency** (US$ or S$), **Contracted full seats** and **Contracted collaborator seats** ("Blank bills the members counted."), **Period start** and **Period end** (Singapore time), **Contract reference** and **Notes**. "A cancelled account falls back to Free. Contracted full seats, when set, size the limits instead of the members counted." Enterprise Starter needs at least 5 full seats. While a Stripe subscription is live, **Status**, the contracted seats and the period cannot be edited: "A Stripe subscription is live, so status, contracted seats and the period follow Stripe. Change seats under Billing by invoice, or cancel the subscription in Stripe."
+- **Plan and contract**: **Plan**, **Status** (**Active**, **Past due** or **Cancelled**), **Currency** (US$ or S$), **Contracted full seats** and **Contracted collaborator seats** ("Blank bills the members counted."), **Period start** and **Period end** (Singapore time), **Contract reference** and **Notes**. "A cancelled account falls back to Free. Contracted full seats, when set, size the limits instead of the members counted." **Enterprise** (formerly Enterprise Scale) is the plan sold by agreement. **Enterprise Starter** is no longer sold but stays for agreements already invoiced at its seat price; it needs at least 5 full seats. Medbot CMS accounts have no collaborator seats. While a Stripe subscription is live, **Status**, the contracted seats and the period cannot be edited: "A Stripe subscription is live, so status, contracted seats and the period follow Stripe. Change seats under Billing by invoice, or cancel the subscription in Stripe."
 - **Limits override**: per limit, **Plan default**, **Unlimited** or **Custom** (storage in GB). **Reset** clears the overrides.
-- **Clinics**: "Clinics billed to this account take its plan, and their members are its seats. Demo and physician family organisations cannot be attached." Enter an **Organisation id** and select **Attach clinic**. Medbot asks first, in **Attach this clinic?**: the clinic "takes this account's plan and its members become this account's seats. If another billing account bills it now, it is moved off that account." Select **Attach clinic** again to go ahead, or **Go back**. To remove one, select **Detach**: "The clinic goes back to the Legacy plan and its members stop counting as this account's seats."
+- **Clinics**: "Clinics billed to this account take its plan, and their members are its seats. Physician family organisations cannot be attached" ("A friends and family organisation follows its owner's own account."). A clinic can be attached only to a Medbot CMS account, and a research team only to a Medbot AI account: "A research team is billed to a Medbot AI account, a clinic to a Medbot CMS account." Enter an **Organisation id** and select **Attach clinic**. Medbot asks first, in **Attach this clinic?**: the clinic "takes this account's plan and its members become this account's seats. If another billing account bills it now, it is moved off that account." Select **Attach clinic** again to go ahead, or **Go back**. To remove one, select **Detach**: "The clinic goes back to the Legacy plan and its members stop counting as this account's seats."
 - **Billing by invoice**: see below.
 - **Change log**: every change, by whom and when: **Account opened**, **Account changed** (with the fields), **Clinic attached** and **Clinic detached**.
 
@@ -26,7 +28,7 @@ Saving a change also refreshes the account's monthly credit allowance at once.
 
 Enterprise customers on annual agreements are invoiced through Stripe. The **Billing by invoice** card shows the **Billing method**, the **Stripe customer**, the **Stripe subscription** and its status, the **Contracted seats** and the **Period**.
 
-- **Start an invoiced subscription**: "Makes an annual subscription in Stripe that invoices the owner, and puts the account on the plan with these contracted seats." Choose the **Plan**, **Full seats** (at least the plan's minimum) and **Collaborator seats**; the card shows the yearly **List price**. Medbot asks "Start &lt;plan&gt; by invoice?" first, since Stripe invoices the owner straight away; select **Start and invoice**. Stripe sends an invoice due in 30 days. Not for an account billed in S$ or for Enterprise Scale.
+- **Start an invoiced subscription**: "Makes an annual subscription in Stripe that invoices the owner, and puts the account on the plan with these contracted seats." Choose the **Plan**, **Full seats** (at least the plan's minimum) and **Collaborator seats**; the card shows the yearly **List price**. Medbot asks "Start &lt;plan&gt; by invoice?" first, since Stripe invoices the owner straight away; select **Start and invoice**. Stripe sends an invoice due in 30 days. Not for an account billed in S$ or for Enterprise, which is priced by agreement ("Enterprise Scale is priced by agreement: make its subscription in Stripe and link it below."). On a Medbot CMS account the price counts full seats only.
 - **Link a subscription made in Stripe**: "For prices by agreement or in S$." Enter the **Subscription id** (`sub_…`) and select **Link subscription**. It must belong to the account's Stripe customer.
 - **Change contracted seats** on a live invoiced subscription: "Stripe prorates the change to the end of the period and invoices it immediately." Select **Change and invoice now**, then confirm **Change contracted seats and invoice now?** with **Change and invoice**.
 - An account paid by card says so: the owner manages it in Stripe's customer portal. Cancel it in Stripe before starting an invoiced agreement. Once an invoiced agreement has no live subscription, **Bill by card** switches the account back.
@@ -37,13 +39,13 @@ Legacy accounts are moved to a current plan with a script run by the Medbot team
 
 ## Physician verifications
 
-**Physician verifications** (in Medbot CMS, under **Requests**, at `/admin/requests/physician-verifications`; the old address in the Medbot app redirects there): "Doctors who want a physician family organisation. Check each MCR number and name against the SMC register before verifying it."
+**Physician verifications** (in Medbot CMS, under **Requests**, at `/admin/requests/physician-verifications`; the old address in the Medbot app redirects there): MCR numbers that doctors submit from the **Friends and family organisation** card. Check each MCR number and name against the SMC register before verifying it.
 
 1. Choose a status tab: **Pending** (the default), **Verified**, **Rejected** or **Revoked**.
 2. Each row shows the **Person**, their **MCR**, the **Status** and when it was **Submitted**. **Search the SMC register** opens the register's search page.
 3. For a pending request, select **Verify** or **Reject**. For a verified one, **Revoke**. Platform admins can read the queue and prepare; only a superadmin decides. Rejecting and revoking ask for a **Note**: "Say why, so they know what to fix. They are shown this note."
 
-A verified doctor can then create their [physician family organisation](/cms/administration/physician-family-organisation). Revoking stops them creating one.
+Anyone can create a [friends and family organisation](/cms/administration/physician-family-organisation); the MCR check is optional. Verifying it gives the doctor the **doctor** role in their friends and family organisation. Rejecting or revoking shows them your note on the card, with **Submit again**.
 
 ## Support requests
 
@@ -53,7 +55,7 @@ A verified doctor can then create their [physician family organisation](/cms/adm
 - A request's page shows the message, the requester (**Name**, **Email**, **Organisation**, **Plan when sent**, **User id**, the **Page** they were on) and a **Timeline** (**Sent**, **Reply by**, **First response**, **Resolved**, **Last changed**).
 - Under **Work the request**, set the status and an admin note. "Moving it off Open records the first response; Resolved records when. The requester never sees the note."
 
-Each request is also emailed to the support inbox with its plan and priority, and the requester gets a copy.
+A request's plan is the one whose support applies: the organisation's, for a request about one; otherwise the better of the requester's Medbot AI and Medbot CMS plans. Each request is also emailed to the support inbox with its plan, named with its product (for example "Medbot CMS Pro"), and its priority, and the requester gets a copy.
 
 ## Bug reports
 

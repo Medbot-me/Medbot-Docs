@@ -1,18 +1,19 @@
 # Setting Up a Lab
 
-A lab is set up in two parts: an organisation admin creates the **laboratory service** with its lab, and the lab admin then reviews the lab's settings pages before the first specimen arrives. The **IVF Andrology Laboratory** template fills in a working configuration for an andrology lab, so a new lab can start from it and be adjusted.
+A lab is set up in three parts: an organisation admin creates the **laboratory service** with its lab, the lab admin adds the lab's staff and gives each person their permissions and Signing PIN, and the lab's settings pages are reviewed before the first specimen arrives. The **IVF Andrology Laboratory** template fills in a working configuration for an andrology lab, so a new lab can start from it and be adjusted.
 
 ## Who can do this
 
 | Task | Who |
 | --- | --- |
-| Create a laboratory service | An organisation admin, once lab management is switched on (a demo organisation switches it on itself) |
-| Grant and revoke lab permissions, apply the lab director set | **Lab admin** |
-| Witness points and witness methods | **Lab admin** |
-| Reference ranges, test catalog, report templates, lists, lab settings | **Lab settings and catalog** (included with Lab admin) |
-| The release schedule | **Set release schedule** |
+| Create a laboratory service | An organisation admin, once Medbot has switched lab management on |
+| Finish the setup wizard and publish the service | The service's owner |
+| Add staff, set or reset Signing PINs, grant and revoke lab permissions, apply the lab director set | **Lab admin** |
+| Appoint a lab admin | A lab admin (on the Permissions page), or an organisation admin or service admin of the service (in **Service admins**) |
+| Workflow steps, witness methods, the label step and **Scan the label before editing a record** | **Lab admin** |
+| Reference ranges, test catalog, report templates, reasons and phrases, result entry, remark rules, the other lab settings | **Lab settings and catalog** (included with Lab admin) |
+| The release schedule and report delivery | **Set release schedule** |
 | Clinic directory, its doctors and their sign-in | **Manage clinic directory** (included with Lab admin). Inviting a doctor at an address other than the directory's needs Lab admin. |
-| Appoint or revoke a service admin | An organisation admin, or a service admin of the same service |
 
 ## Create a laboratory service
 
@@ -20,40 +21,46 @@ A laboratory is created from the services step of onboarding (`/onboarding/servi
 
 1. Under **Start from**, choose either:
    - **Basic service**, then **Laboratory** as the **Care setting**, for an empty lab you configure yourself; or
-   - the **IVF Andrology Laboratory** template (tagged **Laboratory**, or **Demo · Laboratory** in a demo organisation): "The andrology lab of an IVF centre: semen analysis and sperm function testing, double-witnessed from receipt to release."
+   - the **IVF Andrology Laboratory** template, tagged **Laboratory** (see below).
 2. Under **Service details**, check the **Service name**.
 3. Under **Laboratory**, fill in:
    - **Label code** (optional): "Printed on specimen labels. 2 to 12 letters or digits." Left empty, it is made from the name, for example **IAL** for IVF Andrology Laboratory (or **IAL2** if that is taken).
    - **Your staff code** and **Your role in the lab**, as they will appear on the lab's records.
-4. Click **Create laboratory** (**Create demo laboratory** in a demo organisation).
+4. Click **Create laboratory**.
 
-"A laboratory works specimens from a worklist, so it has no queue, appointments or patient-facing agents. You become its lab admin." The AI settings are not asked for. A demo organisation opens its new lab straight away; a real organisation continues to the team step.
+"A laboratory works specimens from a worklist, so it has no queue, appointments or patient-facing agents. You become its lab admin and can add your lab staff from the lab's Permissions page." The AI settings and the conditions the service looks after are not asked for. The service is published as soon as it is made, and onboarding continues to the team step.
 
-If the lab cannot be made, for example because the label code is taken, nothing is kept: a laboratory service never exists without its lab.
+If the lab cannot be made, for example because the label code is taken ("Another lab already uses this label code. Choose another, or leave it empty to have one made."), nothing is kept: a laboratory service never exists without its lab.
 
 When the option is disabled, its card says why: "Lab management isn't switched on for this organisation. Contact Medbot to arrange it.", or "Only an organisation admin can set up a laboratory."
 
 ### The IVF Andrology Laboratory template
 
-The template is the configuration of a validated pilot lab, under your lab's own name:
+The template card reads "The andrology lab of an IVF centre: semen analysis and sperm function testing, double-witnessed from receipt to release." It is the configuration of a validated pilot lab, under your lab's own name:
 
-- the test catalog, with **Semen analysis** and the **Sperm function test** (four assays) switched on, and the order form's other tests and packages listed but off
-- reference ranges to the WHO 6th edition, and report templates ready to print, with you as signatory
-- two-person witnessing at receipt, at the bench and for every assay
-- the lists (reject reasons, attestation reasons, quick phrases, test not done reasons)
+- the test catalog, with **Semen analysis** and the **Sperm function test** (four assays) on the [shared worksheet](/cms/laboratory/result-entry), and the order form's other tests and packages listed but off
+- reference ranges to the WHO 6th edition, remark rules (Oligo, Astheno and Terato, ending in "zoospermia", or Normozoospermia), and the assays' proceed rules
+- report templates for the semen analysis, the sperm function test and a combined report, with you as signatory
+- the reasons and phrases (reject reasons, attestation reasons, test not done reasons, semen analysis remarks, sperm function test comments and stop findings)
+- the andrology intake: Lab IDs with the prefix **AND**, no label printed at check-in, PDPA consent taken in the clinic's own system, a container photo needed before receipt, and the transporter's signed declaration scanned
 - a synthetic directory of referring fertility clinics and their doctors.
 
-You become the **lab director**: Lab admin plus the lab director permission set. Version 1 of the configuration takes effect a day before the lab is made, so a specimen collected earlier that day still finds its definitions and ranges. Embryology is not included.
+The template's only witness point, at **Receipt**, starts switched off, and no bench step is witnessed. To have the receipt witnessed, switch it on in [Workflow steps](#workflow-steps) or with **Witness at receipt** in [Lab settings](#lab-settings) (a receipt witness needs the label step on).
 
-### In a demo organisation
+You become the **lab director**: Lab admin plus the lab director permission set. The template adds no other staff: add them with [Add staff](#add-staff). Version 1 of the configuration takes effect a day before the lab is made, so a specimen collected earlier that day still finds its definitions and ranges. Embryology is not included.
 
-Creating the first laboratory switches lab management on for the demo organisation. You also get the hands-on permissions (check in, receive, perform, witness, release and correct), so you can try every step yourself.
+## Finish setting up
 
-A lab made from the template in a demo organisation also comes with **four demo colleagues**: the pilot lab's reception, analyst, embryologist and senior lab staff. Witnessing and verification need a second person, so these colleagues let one person try them. Each is a real sign-in at a plus address of your email and has a Signing PIN.
+If the service could not be published when it was made, its Overview says "This service is still a draft. Finish its setup (the lab, then publish) to publish it." with **Finish setup**. The setup wizard of a laboratory service (`/services/<service>/setup`) has two steps:
 
-Their sign-in details are on the **Demo lab colleagues** card of the lab's [Permissions page](#lab-permissions): select **Show sign-in details** to see the shared password and Signing PIN. "Note them now: they are not shown again." Asking again (**Issue new sign-in details**) replaces the old ones. Choose a colleague as the witness on your device with their PIN, or sign in as them in a private window to verify.
+1. **Lab**: "The lab made with this service. Open Lab permissions to appoint people and Clinic directory to list the clinics you serve; the other setup pages can be completed later." It shows the **Lab name**, **Short code**, **Your staff code** and **Your role title**, with links to **Lab permissions** and **Clinic directory**.
+2. **Publish**: "This service is a draft. Publishing makes it available to the lab's staff from the service list."
 
-There are no demo specimens or patients yet.
+**Finish later** leaves the wizard. None of the clinic steps (care team, how the service runs, patient agent, patients) apply to a lab.
+
+## A demo lab on staging
+
+A staging demo that Medbot prepares for a client can include an **Andrology Laboratory** service, made from the IVF Andrology Laboratory template and already published, with lab management switched on for the demo organisation. Its lab team are synthetic people, each with their own sign-in and Signing PIN: a lab director who is lab admin, a receptionist who checks patients in, and analysts who receive, perform, witness, verify, release and correct. Medbot gives you their sign-in details. The lab starts empty, as a new lab does: a demo starts at check-in.
 
 ## Service admins
 
@@ -63,11 +70,13 @@ Each service's settings have a **Service admins** section, shown to organisation
 - **Revoke** asks for a reason, which is kept with the grant.
 - Rights come only from a grant: creating the service, or being an organisation admin, does not make someone its service admin. With none appointed, the section reads "No service admins yet. Organisation admins administer this service through the organisation; a service admin administers this service only."
 
+In a laboratory service the service admins **are** its lab admins. A person must be lab staff, with a staff code, before they can be appointed ("Add this person to the lab staff, with a staff code, before appointing them lab admin."), and the lab must keep at least one ("The lab needs at least one active lab admin."). Only a service admin or an organisation admin can set up a lab on a service.
+
 Every appointment and revocation is in the audit log.
 
 ## The lab settings pages
 
-**Settings** in the **Lab** section opens the first setup page you may open; the others are listed beside it. A change that takes something away, such as a permission or a witness point, asks for a reason.
+**Settings** in the **Lab** section opens the first setup page you may open; the others are shown as tabs. A change that takes something away, such as a permission or a witness point, asks for a reason.
 
 | Page | Address (`.../lab/settings/`) | Opens with |
 | --- | --- | --- |
@@ -76,35 +85,58 @@ Every appointment and revocation is in the audit log.
 | **Reference ranges** | `reference-ranges` | Lab settings and catalog |
 | **Test catalog** | `catalog` | Lab settings and catalog |
 | **Report templates** | `templates` | Lab settings and catalog |
-| **Lists** | `lists` | Lab settings and catalog |
+| **Reasons and phrases** | `lists` | Lab settings and catalog |
 | **Clinic directory** | `clinics` | Manage clinic directory |
 | **Lab settings** | `lab` | Lab settings and catalog, or Set release schedule |
 
-A lab staff member without the permission a page needs sees "You do not have access to this page" and "Ask the lab admin to give you the permission it needs."
+A lab staff member without the permission a page needs sees "You do not have access to this page" and "Ask the lab admin to give you the permission it needs." Screens that refuse an action say why in the lab's own words, for example "You do not have the lab permission this needs."
 
 ### Lab permissions
 
-One row per lab staff member (**Person and role**) and one column per [lab permission](/cms/laboratory#lab-permissions). Tick or untick boxes, then **Save changes**; taking a permission away asks for the **Reason for the permissions taken away**. **Apply** with the lab director set (for example **Apply Lab director**) gives a person its permissions in one step. "Greyed boxes are included with Lab admin and cannot be changed on their own." Each person's grant history updates as you save.
+"Assigned by the lab admin to named staff." One row per lab staff member (**Person and role**), one column per [lab permission](/cms/laboratory#lab-permissions), an **Embryology** column (later phase) and a **Signing PIN** column. Tick or untick boxes, then **Save changes**; taking a permission away asks for the **Reason for the permissions taken away** ("One reason applies to every permission taken away in this save."). **Apply** with the lab director set (for example **Apply Lab director**) gives a person its permissions in one step. "Greyed boxes are included with Lab admin and cannot be changed on their own. Ticking Lab admin appoints the person, and clearing it ends the appointment, for the lab's service only."
 
 The page also has:
 
-- **Rules the system enforces**: no one witnesses or verifies their own work, only holders of Release reports can release, release is never automatic, and changes apply at once.
-- **Medbot support access**: "Support sees your lab records only when you grant it, for a set time. Every session is logged." **Grant access**, or **Revoke access now**.
-- **Demo lab colleagues**, in a demo lab (see above).
+- **Rules the system enforces**: no one witnesses or verifies their own work, only holders of Release reports release the Outbox batch, release is never automatic, a corrected report is verified by someone other than its drafter, and changes apply at once.
+- **Medbot support access**: "Support sees your lab records only when you grant it, for a set time. Every session is logged." **Grant access**, or **Revoke access now**. Support can look but cannot change anything in a laboratory service.
 
-> **Note:** Adding lab staff and setting each person's Signing PIN have no screen in Medbot CMS yet. Medbot adds them with you; contact Medbot to add someone.
+#### Add staff
+
+**Add staff** opens a dialog: "Choose a member of your organization to add to this lab. They get no permissions until you tick them in the table."
+
+1. Choose the **Person** from the organisation's joined members. Someone who is not a member yet is first invited to the organisation (see [Staff](/cms/administration/staff)).
+2. Enter their **Staff code** ("Free format, up to 24 characters."), **Display name** and **Role title** (for example Lab staff (analyst)), and the optional **Registration number**.
+3. Add them, then tick their permissions in the table and **Save changes**.
+
+"Everyone in your organization who has joined is already staff of this lab." means there is no one left to add.
+
+#### Signing PINs
+
+The **Signing PIN** column shows **PIN set** or **No PIN set** for each person, with **Set PIN** or **Reset PIN**:
+
+1. Enter the **New Signing PIN** ("4 to 8 digits. Tell the person the PIN in person; it signs from now on.") and **Repeat new Signing PIN**.
+2. Enter **Your Signing PIN**, which "Confirms that you are making this change."
+3. Select **Set PIN** or **Reset PIN**.
+
+Resetting "Replaces the current PIN. A locked PIN is unlocked. The change is recorded with your name." A lab admin with no PIN yet sets their own first, without being asked for one: until then, changing someone else's PIN says "Set your own Signing PIN first. It confirms a change to someone else's PIN."
+
+#### Lab admins
+
+**Lab admins** lists the lab's admins: "The lab admin is the lab's service admin: appointed for this service only, with a staff code. The last lab admin cannot be removed." Choose a staff member and select **Appoint lab admin**, or tick **Lab admin** in the table. A lab admin can hand the role to someone else in one save. If you end your own appointment, the page reloads with what you may still see.
 
 ### Workflow steps
 
-**Workflow step settings** lists the lab's **witness points**: where a second person witnesses (**Receipt**, **Semen analysis**, and each sperm function assay in the template), with, per point:
+**Workflow step settings**: "Witness point changes apply to tests started after you save. Tests in progress keep their points." It lists the lab's **witness points**, where a second person witnesses, with, per point:
 
-- **Second person witnesses**: on or off. Switching a point off asks for a reason, for example "Single operator during the pilot week".
+- **Second person witnesses**: on or off. Switching a point off asks for a reason, for example "Single operator during the pilot week": "The point stays off for new specimens. The reason is logged."
 - **Witness label scan**: the witness scans the container label, which saves a photo of the label before **Confirm**.
 - **Container photo (optional)**.
 
-Under **How the second person confirms**, the lab admin chooses the witness methods: **Signing PIN** ("Offered at every witnessing step"), **Select staff name, draw a signature** ("Time-stamped when placed, then locked"), witnessing on the **Same device**, and **Remote witnessing from another device**. One of PIN and signature has to stay on. **Rules that are not settings**: the performer can never witness a step, the second person confirms at the time at the bench (no witnessing later from a photo), and a saved entry is voided only by its author with a reason.
+A lab made from the IVF Andrology Laboratory template has one point, **Receipt**, switched off.
 
-A specimen or test keeps the witness requirements it had when it was created, so changing a point affects only new work.
+Under **How the second person confirms**, the lab admin chooses the witness methods: **Signing PIN**, **Select staff name, draw a signature** ("Time-stamped when placed, then locked"), **Witness scans the container label**, **Allow "Attest without scan"** ("When a scan is not possible, the witness gives a quick reason"), witnessing on the **Same device**, and **Remote witnessing from another device**. One of PIN and signature has to stay on. **Rules that are not settings**: the performer can never witness a step, the second person confirms at the time at the bench (no witnessing later from a photo), and a saved entry is voided only by its author with a reason.
+
+Some combinations of settings and witness points are refused ("These settings and witness points cannot be used together."), with what to change: for example, "A receipt witness here needs a label to scan. Switch the receipt witness off, or keep the label step."
 
 ### Reference ranges
 
@@ -112,50 +144,84 @@ A specimen or test keeps the witness requirements it had when it was created, so
 
 ### Test catalog
 
-"Tests and their result fields, set by the lab admin." Tests are switched on or off for the lab and for the check-in order form. **Add result field** adds a field. A change stays a draft until you **Activate draft** with the date and time it takes effect, or **Discard draft**. "Results already entered stay on the version they were entered" on.
+"Tests and their result fields, set by the lab admin." Tests are switched **On** for the lab and **Orderable** at check-in. **Add result field** adds a field. A change stays a draft until you **Activate draft** with the date and time it takes effect, or **Discard draft**.
+
+"Results already entered stay on the version they were entered" on. A version that takes effect at once moves the lab's open tests (received, in progress or returned) to it; a scheduled one moves each open test the next time it is started, resumed or opened at the bench. The analyst then sees **Moved to the new worksheet** with any values to enter again (see [Semen Analysis & SFT Entry](/cms/laboratory/result-entry)).
 
 ### Report templates
 
-"One template per test, as the lab prints it." For each template: the **Signatory block** (**Title printed**, **Name printed**), **Report generated by**, and what to print for **Sections that were not ordered** and **Assays ordered but not done**. **Preview printout** shows the PDF. A saved template missing an element a report needs, such as the collection time or the certifier's signature, shows **Required elements missing from the saved template**.
+"One template per test, as the lab prints it", plus the combined report of a semen analysis and a sperm function test. For each template: the printed label and **Reference text** of each result field, the **Reference column header**, the **Signatory block** (**Title printed**, **Name printed**) and, for a report with several parts, a **Signatory** for each part, **Report generated by** (**Verifier** or **Drafter**), what to print for **Sections that were not ordered** and **Assays ordered but not done** (or **Leave out**), and the **Version line**. **Preview printout** shows the PDF. A saved template missing an element a report needs, such as the collection time or the certifier's signature, shows **Required elements missing from the saved template**.
 
-### Lists
+**How reports print** sets, for the whole lab:
 
-The lab's choice lists, used by every screen that offers them:
+- **Highlighted results**: **Grey, bold** (results below the lab range) or **Yellow**.
+- **When both tests are ordered**: **One combined report** (the verifier can still choose separate reports).
+- **Decimals**: how many decimals each field prints, for example **Whole numbers**, **1 dp**, or, for a count, one precision on row replicate and another on full grid.
+- **Lab branding**: **None**, **Logo, top right** or **Watermark**, with **Upload logo** (a PNG or JPEG under 10 MB), **Replace logo** and **Remove**. The logo prints on report PDFs and previews.
+
+### Reasons and phrases
+
+"Reasons and phrases staff pick from. Changes apply as soon as you save." (This page used to be called **Lists**; its address is unchanged.)
 
 | List | Offered when |
 | --- | --- |
 | **Reject reasons** | A specimen is rejected at receipt. |
 | **Attestation reasons** | A witness confirms without scanning the container label. |
-| **Quick phrases** | Writing the comments on a worksheet or report. |
-| **Test not done reasons** | An ordered test is not performed. |
+| **Test not done reasons** | An ordered test or assay is not performed. |
+| **Semen analysis remarks** | The analyst picks a phrase for the remark on a semen analysis. |
+| **Sperm function test comments** | The analyst picks a phrase for the comment on a sperm function test. |
+| **Stop findings** | The count stops for too few sperm. |
 
-Add, rename, reorder or switch off entries, then save. **Other** is always offered.
+Add, rename, reorder, **Deactivate** or **Reactivate** entries, then save. **Other** is always offered.
 
 ### Clinic directory
 
-The referring clinics, at `.../lab/settings/clinics`. "Reports are sent only to these addresses."
+The referring clinics, at `.../lab/settings/clinics`: "The only source of report emails. Only the lab admin can change an entry; other staff can send a change request. A clinic and a doctor can each have a second report email; which ones get a report is chosen at check-in."
 
-- **Add clinic**: **Clinic name** and its **Report email**, typed twice (**Type the report email again to confirm**). A mismatch is refused before anything is saved. A clinic can be marked **Inactive: no longer offered at check-in**.
-- **Change requests**: counter staff can ask for a new clinic or a new report email at check-in (see [Check-in](/cms/laboratory/check-in-and-receipt#the-order-form)). Approve or decline each with a reason. A report for that clinic is held in the Outbox until the request is decided.
-- **Doctors**: open a clinic to **Add doctor** (**Doctor name**, **MCR number (optional)**, **Email (optional)**), **Deactivate** or **Reactivate** a doctor. "To move a doctor to another clinic, deactivate the doctor here and add" them to the new clinic. Each doctor shows their lab results sign-in, with **Invite to sign in**, **Send a new invite**, **Withdraw invite** and **Disable login**; see [Referring Doctors](/cms/laboratory/referring-doctors).
-- **Export directory** downloads the directory.
+- **Add clinic**: **Clinic name** and its **Report email**, typed twice (**Type the report email again to confirm**), and an optional **Second report email (optional)**, also typed twice (**Type the second email again to confirm**). A mismatch is refused before anything is saved. A clinic can be marked **Inactive: no longer offered at check-in**.
+- **Change requests**: any lab staff member can ask for a new clinic or a new report email, at check-in or from the Outbox (see [Check-in](/cms/laboratory/check-in-and-receipt#the-order-form)). Approve or decline each with a reason. A report for that clinic is held in the Outbox until the request is decided. A new report email that is already the clinic's second email is refused.
+- **Doctors**: open a clinic to **Add doctor** (**Doctor name**, **MCR number (optional)**, **Email (optional)**, **Second report email (optional)**), **Deactivate** or **Reactivate** a doctor. "To move a doctor to another clinic, deactivate the doctor here and add" them to the new clinic. Each doctor shows their lab results sign-in, with **Invite to sign in**, **Send a new invite**, **Withdraw invite** and **Disable login**; see [Referring Doctors](/cms/laboratory/referring-doctors).
+- **Export directory** downloads the directory, with the second report emails.
 
 ### Lab settings
 
+**Lab settings** has the sections **General**, **Check-in**, **Bench**, **Result entry** and **Remark rules**. Change what you need, then save. "Only a person with Lab settings and catalog can change the settings outside the release schedule."
+
 | Card | Settings |
 | --- | --- |
-| **Lab ID** | **Lab ID prefix**: 1 to 8 capital letters (default `LAB`) |
-| **Days of abstinence** | The shortest and **Longest accepted days** (default 2 to 7). A specimen outside the range is accepted with the flag **Suboptimal**. |
-| **Date format** | How dates and times print |
-| **Release schedule** | **Batch release time** (default 08:45), **Release day** (**Next working day** or **Same day**) and the **Working days**. Only a person with **Set release schedule** can change it. |
-| **Sessions and late entries** | **Idle lock time (minutes)** (default 10), **Entered-later threshold (minutes)** (default 30: an entry made later than this after the event is marked "Entered later"), **Remote witness request expires (minutes)** (default 10) |
-| **Worksheet** | **Count boxes shown first**, the optional **Motility count target** and **Morphology count target**, and **Where the days of abstinence are checked** (**At receipt** or **At bench entry**) |
-| **Check-in** | The **Consent step** (**Signed on the device**, the default, or a tick that consent was taken in the clinic's current system), and **Ask for the referring doctor's registration number** |
-| **Witness methods** | **Signing PIN**, **Signature** and **Remote witnessing from another device**. Lab admin only; at least one of Signing PIN and signature must stay on. |
-| **Specimen labels** | **Label width (mm)** and height (default 50 × 25 mm) |
+| **Lab ID** | **Lab ID prefix**: 1 to 8 capital letters (default `LAB`). "The 2-digit year and a 4-digit number follow, no dash", for example `AND260001`; the next ID is shown. The number starts again each 1 January. |
+| **Days of abstinence** | The **Shortest accepted days** and **Longest accepted days** (default 2 to 7). "Outside the range, staff are offered "Accept with flag Suboptimal"." |
+| **Date format** | How dates print. Times use the lab's time zone, 24-hour clock; a date of birth always shows a four-digit year. |
+| **Release schedule** | **Batch release time** (default 08:45), **Release day** (**Next working day** or **Same day**), **Report delivery** (see below) and the **Working days**. Only a person with **Set release schedule** can change it. |
+| **Sessions and late entries** | **Idle lock time (minutes)** (default 10; above the staff idle lock of every staff page, that one applies), **Entered-later threshold (minutes)** (default 30: an entry made later than this after the event is marked "Entered later"), **Remote witness request expires (minutes)** (default 10), and **Scan the label before editing a record** (Lab admin; see [The Lab section](/cms/laboratory#the-lab-section)). |
+| **Check-in and receipt** | **PDPA consent**: **Off** (taken in the clinic's current system), **Tick** or **Signed on this device**; **Ask for the referring doctor's registration number**; **Label step** (print a label and give the Lab ID at check-in; Lab admin); **Witness at receipt** (Lab admin; switching it off asks for a reason); **Container photo**: **Blocks receipt** or **Optional**; **Transporter declaration scan required**. |
+| **Bench** | **Where the days of abstinence are checked**: **At receipt**. |
+| **Witness methods** | **Signing PIN**, **Signature**, **Attest without scan** and **Remote witnessing from another device**. Lab admin only; at least one of Signing PIN and signature must stay on. |
+| **Specimen labels** | **Label width (mm)** and **Label height (mm)** (default 50 × 25 mm) |
+
+**Report delivery** is **Email to the clinic** or **PDF download only (pilot)**: "During the pilot nothing is emailed: staff download the PDF to compare with the clinic system." Changing it asks first ("From the next release, reports are not emailed to clinics. Staff download each PDF from the report."). The switch to PDF download is refused while reports are still queued or being sent. See [Pilot: PDF download only](/cms/laboratory/reports-and-release#pilot-pdf-download-only).
+
+#### Result entry
+
+| Setting | What it does |
+| --- | --- |
+| **Rows to start with (row replicate)** | How many count rows the semen analysis worksheet starts with, 1 to 6. |
+| **Actual % rounding** | **Round each part, then adjust the part with the largest ratio number**, or **Largest remainder**. |
+| **When two parts tie for the largest ratio** | **Not set: the analyst picks the split, recorded with the result**, **Adjust rapid first** or **Adjust slow first**. |
+| **Soft checks** | Warnings the worksheet raises, each on or off: **Vitality below motility**, **A row total substantially different from the other rows**, **Actual % does not add up to Motility after an override**, **Halo classes do not add up to 100**. |
+| **Sperm function test: assays and proceed rules** | Per assay: **Runs in this lab**, the **Minimum total** and **Minimum motile** Final Concentration it needs, and the **Not-done reason when below**. |
+
+**Phrase lists** shows the remark phrases, comment phrases, stop findings and not-done reasons, with **Edit in Reasons and phrases**.
+
+#### Remark rules
+
+**Remark rules · Semen analysis** drafts the remark term from the results, for example "Oligoasthenozoospermia". It shows the version in force (**Active: v1**, since a date). Each term has a prefix printed in order, its conditions on **Final Concentration, total**, **Total motility (a + b + c)**, **Progressive (a + b)** or **Normal forms** with a comparison and threshold, and **Conditions joined by** **AND** or **OR**; the rules also set the ending, the term **When no term applies** and **When sperm are seen but none are motile**.
+
+Changing the rules opens a **Draft**: edit it, check it in **Try the rules** with your own values or the **Worked examples**, then **Activate v2** or **Discard draft**. An active version is never edited. The **History** line lists each version, who made it and when.
 
 ## Related
 
 - [Laboratory](/cms/laboratory)
 - [Modes of Care](/cms/services/modes-of-care)
+- [Semen Analysis & SFT Entry](/cms/laboratory/result-entry)
 - [Referring Doctors](/cms/laboratory/referring-doctors)

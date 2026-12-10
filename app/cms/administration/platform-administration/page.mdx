@@ -4,9 +4,9 @@
 
 The platform admin panel is where Medbot operations staff look after every organisation on Medbot: its services, the directory and referrals, requests that need a decision, support access to a clinic, and the platform's own status. It is in Medbot CMS at `/admin`. Accounts, research teams, billing accounts and AI settings are in the [Admin Panel in the Medbot web app](/docs/admin), which the panel's sidebar links to as **Web admin console**.
 
-A platform role (**admin** or **superadmin**) is held on the user account. It is separate from any organisation role and gives no access to a clinic's patients by itself. Platform roles are changed in the web console's **User Management**, not here. A clinic does not need a platform administrator to set itself up: see [Create an Organisation](/cms/administration/create-organisation).
+A platform role (**admin** or **superadmin**) is held on the user account. It is separate from any organisation role and gives no access to a clinic's patients by itself. Platform roles are changed in the web console's **User Management**, not here. A platform administrator always signs in with [two-step verification](/cms/getting-started#two-step-verification), whatever their organisations' dates. A clinic does not need a platform administrator to set itself up: see [Create an Organisation](/cms/administration/create-organisation).
 
-Open the panel from **Platform → Platform admin** in the AI tab's sidebar. The panel has its own sidebar with four sections, and **Back to clinic workspace** leaves it. If someone without a platform role opens these addresses, the page says **404 | This page could not be found.** The screens are hidden on purpose.
+Open the panel from **Platform → Platform admin** in the sidebar. The panel has its own sidebar with four sections, and **Back to clinic workspace** leaves it. If someone without a platform role opens these addresses, the page says **404 | This page could not be found.** The screens are hidden on purpose.
 
 No patient data is shown anywhere in the panel, only counts and states.
 
@@ -16,7 +16,7 @@ Both roles open every screen. The difference is who decides:
 
 | What | Admin | Superadmin |
 | --- | --- | --- |
-| Overview, requests, system status, service notices, audit log | Full | Full, and **Export as CSV** of the audit log |
+| Overview, requests, system status, service notices, audit log | Full | Full, and **Export as CSV** of the audit log, **Export sign-in log** and **Export access review** |
 | Feedback inbox: assign, reply, resolve, file GitHub issues, delete | Yes | Yes, and export as CSV or JSON |
 | Record services, caregiver search and revocation, referral requests | Work and decide | Work and decide |
 | Organisation claims and physician verifications | View and prepare | Decide |
@@ -33,6 +33,12 @@ Items that need a superadmin carry a **Superadmin** badge, and an admin sees **E
 - **Feedback** (`/admin/feedback`): feedback and problem reports from Medbot CMS and the patient apps. See [Feedback inbox](#feedback-inbox). It replaces **Bug reports**: old `/admin/bug-reports` links open the inbox filtered to problems.
 - **System status** (`/admin/status`): the platform's components with their status and response time, each active organisation's **Patient records store** (**Ready**, or **Not set up** with organisations lacking one listed first), and service notices. See [Service notices](#service-notices).
 - **Audit log** (`/admin/audit`): "Every platform change and every support access session, across all organisations. Entries cannot be edited or deleted." Filter by **Everyone**, **Platform admins** or **Medbot**, and by period, or search by person, change or organisation. Each entry has the person, a summary and the reason they gave. Patient identifiers are never shown: what a person opened during a support session is in the organisation's own [audit log](/cms/clinical-care/patient-records#audit-log), which its Clinic Admins read.
+
+  Superadmins have three downloads at the top of the page. Each export of the sign-in log or the access review is itself recorded in the audit log.
+
+  - **Export as CSV**: the audit log with the filters shown.
+  - **Export sign-in log**: the sign-in log for the period shown, up to the newest 50,000 entries. It records every sign-in and refused sign-in, sign-out, password change or reset, change to two-step verification or passkeys, and sign-in turned off or back on, with the account, when, the app, the address and device it came from, and how it ended. It never holds a password, a code or a session. Keep a download inside Medbot's own systems and delete it when the question it answered is closed.
+  - **Export access review**: one line per person per organisation role and platform role, with their status, two-step verification, sign-in methods, last sign-in and whether sign-in is off. See [Exporting the access review](/cms/administration/staff#exporting-the-access-review).
 
 ## Feedback inbox
 
@@ -62,7 +68,7 @@ Each platform admin connects their own GitHub account with **Connect GitHub**, t
 
 ### Organisations
 
-Open **Organisations** (`/admin/organisations`) for every organisation. Filter by **All**, **Active**, **Offboarded**, **Hosted** or **Self-managed**, and search by name or slug. Demo organisations are labelled. Organisations made before Medbot's own patient records store was introduced may still show a hosting badge; it makes no difference to how they work.
+Open **Organisations** (`/admin/organisations`) for every organisation. Filter by **All**, **Active**, **Offboarded**, **Hosted** or **Self-managed**, and search by name or slug. Organisations made before Medbot's own patient records store was introduced may still show a hosting badge; it makes no difference to how they work.
 
 An organisation's page shows:
 

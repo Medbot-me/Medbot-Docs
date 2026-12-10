@@ -13,11 +13,15 @@ The mobile app is not publicly available yet. There is no store listing. Your Me
 1. Open the app. The screen says **Sign in to Medbot** and asks you to use the same account as the web app.
 2. Tap **Continue with Google** at the top of the screen, which opens a browser sheet and returns you to the app. Or, below it, enter your **Email** and **Password** and tap **Sign in**.
 
-If you have [two-step verification](/docs/advanced#two-step-verification) on, a password sign-in then asks for the code from your authenticator app, or an emailed code (**Email me a code**), or one of your backup codes. Turn on **Trust this device for 30 days** to skip this step on the phone for 30 days; signing out keeps that.
+If you have [two-step verification](/docs/advanced#two-step-verification) on, a password sign-in then asks for the code from your authenticator app, or one of your backup codes (**Use a backup code**). Emailed codes are no longer offered. Turn on **Trust this device for 12 hours** to skip this step on the phone for 12 hours.
+
+When your account [requires two-step verification](/docs/getting-started#when-two-step-verification-is-required) and this session has not passed it (for example after Google sign-in), the app shows **Two-step verification**, "Your organisation requires two-step verification to use Medbot.", in place of everything else. Enter a code from your authenticator app or a backup code, or tap **Sign out**. The app cannot set up an authenticator app: "No authenticator app set up yet? Open &lt;address&gt; in a browser, sign in and set one up, then enter its code here."
 
 The app does not sign in with an email code or a passkey. After several wrong passwords it asks you to confirm you are not a robot, and after 10 it pauses password sign-in for 15 minutes, as on the web: see [After wrong passwords](/docs/getting-started#after-wrong-passwords).
 
 If your email is not verified yet, signing in shows **Check your email**: enter the code Medbot emailed you and tap **Verify and sign in**.
+
+If your password is shorter than 12 characters, it has to be replaced: "Your password is shorter than 12 characters and has to be replaced. We can email you a code to set a new one." Tap **Set a new password**, which opens **Reset your password** with your email filled in.
 
 ### Forgot your password
 
@@ -29,7 +33,7 @@ You are signed in, or asked for your two-step verification first. **Back to sign
 
 ### Creating an account in the app
 
-New to Medbot? Tap **Create an account** under the sign-in form. **Create your Medbot account** asks for your **Full name**, **Email**, **Password** (at least 8 characters) and **Confirm password**. Tap **Create account**, then enter the code Medbot emailed you under **Check your email** and tap **Verify and sign in**. The setup steps described in [Getting started](/docs/getting-started#onboarding) are on the web.
+New to Medbot? Tap **Create an account** under the sign-in form. **Create your Medbot account** asks for your **Full name**, **Email**, **Password** (at least 12 characters, and not one known from a data breach) and **Confirm password**. Tap **Create account**, then enter the code Medbot emailed you under **Check your email** and tap **Verify and sign in**. The setup steps described in [Getting started](/docs/getting-started#onboarding) are on the web.
 
 An account whose email was not verified before verification became required may still see a **Verify your email** card on Home. Enter the 6-digit code and tap **Verify email**, or **Send a new code**; **Not now** hides the card.
 

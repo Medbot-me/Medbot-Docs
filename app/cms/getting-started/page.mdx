@@ -8,15 +8,22 @@ You need a Medbot sign-in and a place in an organisation. Your Clinic Admin adds
 
 ## 1. Sign in or create your account
 
-Open the CMS. Its public pages (`/`, **Features** and **About**, whose **Contact** section `/contact` now opens) describe Medbot CMS and have **Sign in** and **Set up your clinic** at the top.
+Open the CMS at medbot.me. Its public pages describe Medbot: the overview of all three products (`/`), a page for each product (**Medbot AI**, **Medbot CMS** at `/medbot-cms` and **Medbot Health**), **Pricing** (`/pricing`, the [Medbot CMS plans](/cms/administration/settings#plan)), the IVF and laboratory page (`/ivf`), **Features**, and **About**, whose **Contact** section `/contact` opens. Signed in, `/` opens the CMS itself.
+
+The header has a tab for the overview and each product, **Pricing**, and one **Get started** button, which the overview and the footer use too. **Get started** (`/get-started`) asks whether you already use Medbot:
+
+- **I already use Medbot**: choose the portal to sign in to: **Medbot CMS** (the clinic portal, for owners, admins and staff), **Medbot Health** (the patient portal) or **Medbot AI** (agents, notes and deep research).
+- **I am new to Medbot**: choose what describes you best. A **Healthcare organisation owner or admin** goes on to Medbot CMS registration. A **Healthcare professional** then chooses what to do first: **Record notes for friends or family** or **Join a current healthcare organisation** goes on to Medbot CMS registration and then the [create organisation form](/cms/administration/create-organisation), and the AI choices (agents, the scratchpad, deep research) go to Medbot AI. A **Researcher** goes to Medbot AI, and a **Patient** to Medbot Health.
+
+Signed in already, `/get-started` opens the CMS.
 
 The sign-in and registration pages fill the screen. Beside the form, a panel says what Medbot CMS is for and, under **Joining from an invitation**: "Sign in with the address your invitation was sent to. Your access to the healthcare organisation is linked once that address is verified." On a phone the panel is a header above the form.
 
 ### New to Medbot
 
-Select **Set up your clinic**, or **Create an account** under "New to Medbot?" on the sign-in page. **Create your Medbot CMS account** (`/sign-up`) says "Invited by a clinic? Use the email address the invitation was sent to."
+Follow **Get started** to Medbot CMS registration, or select **Create an account** under "New to Medbot?" on the sign-in page. **Create your Medbot CMS account** (`/sign-up`) says "Invited by a clinic? Use the email address the invitation was sent to."
 
-1. Select **Continue with Google**, if your deployment offers it, or fill in **Given name**, **Family name**, **Email**, **Password** and **Confirm password** (at least 8 characters).
+1. Select **Continue with Google**, if your deployment offers it, or fill in **Given name**, **Family name**, **Email**, **Password** and **Confirm password** (at least 12 characters). A password known from a data breach is refused: "That password has appeared in a data breach. Choose a different one."
 2. Select **Create account**. Medbot emails you a 6-digit code: "We will email you a code to verify it before you sign in."
 3. Enter the code and select **Verify and continue**. You are then signed in with the password you just chose.
 
@@ -34,7 +41,11 @@ The **Sign in to Medbot CMS** page (`/login`) offers these ways in:
 
 There is no sign-in by emailed or texted code any more. To get back into an account, use **Forgot password?**.
 
-If you see "This account has been disabled. Contact your administrator.", you no longer have an active role in any organisation. Ask your Clinic Admin.
+If you see "This account has been disabled. Contact your administrator.", you no longer have an active role in any organisation, or your sign-in was turned off because the account went unused for 60 days (see [Accounts unused for 60 days](/cms/administration/staff#accounts-unused-for-60-days)). Ask your Clinic Admin.
+
+#### A password shorter than 12 characters
+
+New passwords must be at least 12 characters. If yours was set before that and is shorter, the right password no longer signs you in: "Your password is shorter than 12 characters and has to be replaced. We can email you a code to set a new one." The form moves straight to **Reset your password**, with your email filled in. Select **Email me a code**, then enter the code and choose a new password of 12 characters or more, as in [Forgot password?](#forgot-password).
 
 #### Forgot password?
 
@@ -49,7 +60,21 @@ Wrong passwords are counted for the account, wherever they are typed. After 5 in
 
 #### Two-step verification
 
-Two-step verification adds a second step after your password. Turn it on under **Security** in [Settings](#4-your-settings): with an authenticator app (6-digit codes; you also get backup codes, each usable once) or with codes sent to your email. When signing in, tick **Trust this device for 30 days** to skip the step on that device. **Use a backup code** helps when you do not have your phone. Signing in with Google or a passkey does not ask for it: a passkey is already two steps.
+Two-step verification adds a second step after your password: the 6-digit code from an authenticator app, or one of the backup codes you saved when you set it up (each works once). A passkey counts as both steps. A code sent by email or text message is not a second step any more, in any Medbot app. Set it up under **Security** in [Settings](#4-your-settings).
+
+At sign-in, enter the code under **Verification code**, or select **Use a backup code** if you do not have your phone. Tick **Trust this device for 12 hours** to skip the step on that browser for 12 hours. Ten wrong codes lock the account for 15 minutes.
+
+**Your organisation may require it.** Medbot staff accounts that work with patient records need two-step verification. Each organisation's administrators set the date it starts for their staff ([Organisation Settings](/cms/administration/settings#two-step-verification)), and Medbot may set one date for every organisation. Medbot's platform administrators always need it. If you work in several organisations, the earliest date applies in all of them.
+
+- **Before the date**, an amber strip at the top of every page says "From &lt;date&gt; you will need two-step verification to use Medbot." with **Set up an authenticator app or a passkey**, which opens your [Settings](#4-your-settings).
+- **From the date**, if you signed in with a password alone or with Google, the CMS shows **Two-step verification is required** before anything else: "Your account works with patient records, so signing in takes a second step." With an authenticator app set up, enter a code. Without one, set one up there and then (scan the QR code, save your backup codes, enter a code). The only other way out is **Sign out**. Signing in with a passkey passes straight through.
+
+Lost your phone and your backup codes? Ask a Clinic Admin of your organisation to [reset your two-step verification](/cms/administration/staff#resetting-two-step-verification). You then sign in with your password and set it up again.
+
+#### Staying signed in
+
+- **After 15 minutes with no keyboard or pointer use**, in any tab, the CMS locks: it signs you out and covers the page with **Locked**: "&lt;name&gt; was signed out because this device was idle. Sign in again to continue where you left off." Select **Sign in again**: sign-in opens in a new tab ("Come back to this tab afterwards."), and once you have signed in as the same person, in the same organisation and role, the locked tab shows your page again, as you left it. All tabs lock together. In the [Medbot CMS desktop app](/cms/downtime/cms-desktop), **Sign in again** signs you in in the same window ("Sign in again to continue."). A live teleconsult, a recording in progress and a spoken kiosk preview keep the CMS awake. Kiosk screens never lock. Some pages, such as a laboratory's, can lock sooner.
+- **After 12 hours without use**, your session ends and you sign in again.
 
 ### Confirm your email
 
@@ -85,7 +110,7 @@ You land on **Welcome to Medbot CMS** (`/onboarding`): "How are you getting star
 
 | Choice | What it is for |
 | --- | --- |
-| **Set up a new healthcare organisation** | "For a clinic, hospital or remote care service. You become its first administrator." See [Create an Organisation](/cms/administration/create-organisation). Where you may make a demo organisation, you also choose between **A real organisation** and **A demo organisation** ("Synthetic data only. Ready in one click."). |
+| **Set up a new healthcare organisation** | "For a clinic, hospital or remote care service. You become its first administrator." See [Create an Organisation](/cms/administration/create-organisation). |
 | **Join my healthcare organisation** | "Use the join code from your organisation's administrator." Enter the **Join code** and select **Request access**. See [Join an Organisation](/cms/administration/join-an-organisation#route-2-you-request-access-with-a-join-code). |
 | **Claim my organisation's listing** | "Your healthcare organisation is already listed on Medbot. A Medbot administrator reviews every claim." **Find my organisation** opens the claim search. See [Claim an Organisation](/docs/getting-started/claim-an-organisation). |
 
@@ -116,36 +141,35 @@ With no service set (Org Level), the CMS opens on the organisation's **Patients*
 
 At the top of the sidebar is the **switcher**: the organisation's name and, under it, the service and the role you are working as, for example "Diabetes review · Doctor". Open it to change organisation, service or role; see [Choosing & Switching](/cms/administration/switching#the-sidebar-switcher). With the sidebar collapsed, only the organisation's initials show.
 
-Under the switcher, two tabs split the CMS:
+Under the switcher is one navigation for all of the CMS:
 
-- **Home**: the clinic's work. Inside a care service, **Back to Org Level** comes first, then the service's own pages: **Patients** (your home page), **Overview**, **Staff**, **Roster**, **Results**, **Pharmacy** (which opens and closes), **Agents** and **AI content library**, as your role allows. At Org Level, the organisation's name heads the organisation's pages: **Patients**, **Staff**, **Agents**, **AI content library** and **Templates**. A Clinic Admin opens the organisation's [settings](/cms/administration/settings) from the gear beside its name. Under **Admin** follow the **Billing** and **Claims** sections, which open and close.
-- **AI**: the assistant (**New chat**) and your saved **Chats**. See [Home Assistant](/cms/home-assistant). Medbot platform admins also find **Platform admin** here.
+- Inside a care service, the service's own pages: **Patients** (your home page), **Overview**, **Staff**, **Roster**, **Results**, **Pharmacy** (which opens and closes), **Agents** and **AI content library**, as your role allows. **Roster**, **Results** and **Pharmacy** are left out for a service that has [turned them off](/cms/services/getting-started#service-features). To leave the service for the organisation's own pages, choose **Org Level** in the switcher. At Org Level, the organisation's name heads the organisation's pages: **Patients**, **Staff**, **Agents**, **AI content library** and **Templates**. A Clinic Admin opens the organisation's [settings](/cms/administration/settings) from the gear beside its name. Under **Admin** follow the **Billing** and **Claims** sections, which open and close.
+- Medbot platform admins also find **Platform admin**.
 
-Both tabs have **Search**, which also runs commands: see [Search](/cms/overview#search). A patient you have open shows as a card under it. The bell at the top of the screen is [Notifications](/cms/notifications): your pings, your services' tasks and patient messages, and, for the front desk, the clinic inbox.
+**Search**, at the top, also runs commands: see [Search](/cms/overview#search). A patient's chart lists its sections down its own rail; see [The patient chart](/cms/clinical-care/patient-records#the-patient-chart). The bell at the top of the screen is [Notifications](/cms/notifications): your pings, your services' tasks and patient messages, and, for the front desk, the clinic inbox.
 
 You only see items your role may use:
 
-| Tab and group | Clinic Admin | Receptionist | Doctor | Nurse |
+| Group | Clinic Admin | Receptionist | Doctor | Nurse |
 | --- | --- | --- | --- | --- |
-| AI: New chat, Chats | Yes | Yes | Yes | Yes |
-| Home › Org Level: Patients, Agents, Templates | Yes | Yes | Yes | Yes |
-| Home › Org Level: AI content library | Yes | No | Yes | Yes |
-| Home › Org Level: Staff, settings (the gear) | Yes | No | No | No |
-| Home › service: Roster, Results | Yes | Yes | Yes | Yes |
-| Home › service › Pharmacy: Formulary, Inventory, Stock, Order sets | Yes | No | Yes | Yes |
-| Home › service › Pharmacy: Medication safety | Yes | No | No | No |
-| Home › service › Pharmacy: Dosing rules | Yes | No | Yes | No |
-| Home › service › Pharmacy: Dose overrides | Yes | No | No | No |
-| Home › Admin › Billing: Billing, Catalog | Yes | Yes | No | No |
-| Home › Admin › Billing: Billable services, Devices & substances | Yes | No | Yes | Yes |
-| Home › Admin › Claims: Claims (Singapore) | Yes | Yes | Yes | No |
-| AI › Platform: Platform admin (the [platform admin panel](/cms/administration/platform-administration)) | Medbot platform admins and superadmins only, whatever their clinic role | | | |
+| Org Level: Patients, Agents, Templates | Yes | Yes | Yes | Yes |
+| Org Level: AI content library | Yes | No | Yes | Yes |
+| Org Level: Staff, settings (the gear) | Yes | No | No | No |
+| Service: Roster, Results | Yes | Yes | Yes | Yes |
+| Service › Pharmacy: Formulary, Inventory, Stock, Order sets | Yes | No | Yes | Yes |
+| Service › Pharmacy: Medication safety | Yes | No | No | No |
+| Service › Pharmacy: Dosing rules | Yes | No | Yes | No |
+| Service › Pharmacy: Dose overrides | Yes | No | No | No |
+| Admin › Billing: Billing, Catalog | Yes | Yes | No | No |
+| Admin › Billing: Billable services, Devices & substances | Yes | No | Yes | Yes |
+| Admin › Claims: Claims (Singapore) | Yes | Yes | Yes | No |
+| Platform: Platform admin (the [platform admin panel](/cms/administration/platform-administration)) | Medbot platform admins and superadmins only, whatever their clinic role | | | |
 
 The organisation's **Patients** page has tabs: **Patient list**, **Appointments** and **Answer reports**, each for the roles that may open it. A Patient service associate and an Allied health professional see **Patients**, **Agents** and **Templates**, and a service's **Results**.
 
 **Claims → Reports** shows to the roles that work on at least one of the organisation's reports; see [Reports](/cms/smartcms/reports). Downtime devices, Downtime recovery and System status are linked from **Downtime and status** in the organisation's [Settings](/cms/administration/settings); other roles open Downtime recovery with its command in Search.
 
-On a phone the **Home** and **AI** tabs sit under the top bar, and a bar at the bottom holds **Patients** (or **New chat**), **Search** and **More**.
+On a phone the sidebar is a sheet, and a bar at the bottom holds **Patients**, **Search** and **More**.
 
 At the bottom of the sidebar are **Documentation**, which opens the docs page for the screen you are on in a new tab, and your name, which opens your account menu: **Settings**, the theme, **Preferences**, **Send feedback**, **Take the tour** (where your deployment has tours), **Contact support** and **Sign out**.
 
@@ -160,7 +184,7 @@ Open **Settings** from your account menu. Its sections apply to you only and do 
 - **Profile**: your given and family name, as organisations you create or join show it.
 - **Security**:
   - **Passkeys**: "Sign in with your fingerprint, face or device PIN instead of a password." Select **Add a passkey**, optionally give it a name (for example "Work laptop"), and confirm with your device. Each passkey can be renamed or removed. Adding one needs a sign-in in the last 24 hours, and a passkey that does not ask for your device's unlock is refused.
-  - **Two-step verification**: off by default ("Off. Your password alone signs you in."). **Turn on** and choose **Set up an authenticator app** (scan the QR code or enter the key, enter a code, then save your backup codes and tick **I have saved these codes**), or codes sent to your email. Turning it on or off, and new backup codes, ask for your password; an account with no password (Google only) needs a sign-in in the last day instead.
+  - **Two-step verification**: off by default ("Off. Your password alone signs you in."), or "On, with an authenticator app." Enter **Your password** and select **Set up an authenticator app**: scan the QR code or enter the key, save your ten backup codes (**Copy** or **Download**; they are shown only once), enter the 6-digit code from the app and select **Turn on**. **New backup codes** replaces your backup codes. Changes ask for your password; an account with no password (Google only) needs a sign-in in the last day instead. Codes by email or text are no longer offered. When your organisation [requires two-step verification](#two-step-verification), the card says "Not set up yet. Your account needs it: set up an authenticator app to continue." until you do, and **Turn off** is not offered.
 - **Patient safety**: **Work on one patient at a time**. See [Working on one patient at a time](/cms/clinical-care/patient-records#working-on-one-patient-at-a-time)."
 - **Queue** (doctors and nurses only): **Requeue places**, how far back your own patients go when you requeue a called patient who did not come. Turn on **Use my own number**, enter 1 to 20 and select **Save**. With it off, your patients follow the service's number or the organisation's. See [When a called patient does not come](/cms/front-desk/reception-queue#when-a-called-patient-does-not-come).
 - **Appearance**: how the CMS looks for you.
@@ -183,7 +207,7 @@ The form attaches where you were (the screen, with record numbers masked, the ap
 
 ### Taking the tour
 
-Where your Medbot deployment has product tours turned on, the CMS offers a short tour the first time you open a service's Workstation or the organisation's Patients page: a welcome in the corner, then marks on the switcher, the **AI** tab, **Search**, **Notifications** and your **Patients** page, and a finish card with next steps for your role. **Learn more** on a step opens its docs page. The tour never opens by itself on clinical, kiosk, display or sign-in screens, and is offered automatically at most twice. **Take the tour** in the account menu starts it again at any time.
+Where your Medbot deployment has product tours turned on, the CMS offers a short tour the first time you open a service's Workstation or the organisation's Patients page: a welcome in the corner, then marks on the switcher, **Search**, **Notifications** and your **Patients** page, and a finish card with next steps for your role. **Learn more** on a step opens its docs page. The tour never opens by itself on clinical, kiosk, display or sign-in screens, and is offered automatically at most twice. **Take the tour** in the account menu starts it again at any time.
 
 ## 5. If you cannot open a page
 

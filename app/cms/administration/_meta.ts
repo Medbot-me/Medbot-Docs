@@ -1,7 +1,7 @@
 export default {
   staff: "Staff",
   "create-organisation": "Create an Organisation",
-  "physician-family-organisation": "Physician Family Organisation",
+  "physician-family-organisation": "Friends & Family Organisation",
   "join-an-organisation": "Join an Organisation",
   switching: "Choosing & Switching",
   "members-and-roles": "Members & Roles",

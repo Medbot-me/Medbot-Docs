@@ -2,60 +2,27 @@ import { ImageZoom } from "nextra/components";
 
 # IVF & Assisted Reproduction
 
-This guide sets up a fertility centre in Medbot CMS from nothing and then walks through every IVF feature, from the cycles board to the patient's **My cycle** in the patient app. It runs in a **demo organisation** with synthetic patients, so you can follow it on your own or use it to show Medbot to a clinic.
+This guide walks through every IVF feature of Medbot CMS, from the cycles board to the patient's **My cycle** in the patient app. It follows the **Orchard Fertility Centre** patients in a [demo on staging](/cms/services/demo-services#trying-medbot-with-a-demo) that Medbot prepares for you, so you can follow it on your own or use it to show Medbot to a clinic.
 
-By the end you will have:
+The demo gives you:
 
-- a **demo organisation**, with you as its administrator
-- an **IVF and assisted reproduction** demo service
-- the **Orchard Fertility Centre** demo set: fourteen treatment cycles at every stage, a care team of four, and a sign-in for every staff member and patient
+- **Medbot Demo Clinic**, an ordinary organisation on Medbot's staging copy of Medbot
+- an **IVF and assisted reproduction** service made from its template, left as a draft
+- the **Orchard Fertility Centre** patients: fourteen treatment cycles at every stage, a care team of four, and a sign-in for every staff member and patient
 
 > **Preview.** IVF cycle tracking is still a preview. Its clinical content, including doses, thresholds and red-flag wording, has not yet been reviewed by a clinician. The demo protocols say so ("DEMO ONLY: ... No clinician has reviewed these values"). Do not use them for real patients.
 
-> **Synthetic data only.** Demo patients have no real phone, email or ID number, and their addresses say "(demo address)". Nothing is ever sent to them. A demo organisation cannot hold real patients or staff. See [A demo organisation is sealed](/cms/services/demo-services#a-demo-organisation-is-sealed).
+> **Synthetic data only.** The demo patients have no real phone, email or ID number, and their addresses say "(demo address)". Nothing is ever sent to them. Everything in the demo organisation is synthetic, and anyone signed in as its staff sees all of it.
 
 ## Before you start
 
-- **Who can do it.** Anyone signed in to Medbot CMS. You do not need to belong to an organisation, and the demo organisation does not count towards the one organisation you may create.
+- **Getting the demo.** Ask Medbot for an IVF demo. Medbot sends you the addresses of the staging Medbot CMS and patient app, the sign-ins below, and their password.
 - **What you need.** A browser for Medbot CMS, and a second browser profile or private window for the patient app, so you can be signed in as a staff member and a patient at the same time.
-- **How long it takes.** About five minutes to set up. Loading the fourteen patients takes a few minutes more and runs in the background.
-- **The demo day.** The patients are dated relative to the day you load them, so their story is always current. "Today" in this guide is the day you load the set. Load it on the morning of a demonstration so that "tonight", "tomorrow" and "this week" mean what they say.
+- **The demo day.** The patients' story is dated from the day Medbot makes the demo. "Today" in this guide is that day. For a demonstration, ask for the demo to be made, or reset and made again, on the morning of it, so that "tonight", "tomorrow" and "this week" mean what they say.
 
-## Step 1: Create a demo organisation
+## Step 1: The IVF service
 
-You can create the demo organisation in either of two places.
-
-**When you first sign in**, with no organisation yet:
-
-1. On **Welcome to Medbot CMS**, keep **Set up a new healthcare organisation**.
-2. Under **What are you setting up?**, choose **A demo organisation** ("Synthetic data only. Ready in one click.").
-3. Click **Create demo organisation**.
-
-<ImageZoom src="/images/cms/use-cases/ivf/01-first-sign-in-demo-organisation.png" alt="The Welcome to Medbot CMS page with A demo organisation chosen and the Create demo organisation button" />
-
-**If you already belong to an organisation:**
-
-1. Open the context switcher at the top of the sidebar and select **Manage organisations**.
-2. On the dashed **Demo organisation** card, click **Create demo organisation**. The card also links to these step-by-step guides.
-
-<ImageZoom src="/images/cms/use-cases/ivf/27-organisations-demo-card.png" alt="The Organisations page with the dashed demo organisation card, its Open demo organisation button and the link to the step-by-step guides" />
-
-Medbot makes the organisation in Singapore, with you as its first administrator, and switches you into it. It is named after you, for example "Nadia's demo clinic". You can have one demo organisation at a time. If you already have one, the same buttons read **Open demo organisation**. For more, see [Your demo organisation](/cms/services/demo-services#your-demo-organisation).
-
-## Step 2: Create the IVF demo service
-
-Straight after the demo organisation is made, the first-sign-in flow asks you to **Set up a demo service**.
-
-1. Under **Start from**, choose **IVF and assisted reproduction** (**Demo · Reproductive medicine**): "Stimulation monitoring, retrieval and transfer, with OHSS red flags and cycle-stage education."
-2. Under **Service details**, the template fills in the **Service name** (IVF and assisted reproduction), the **Care setting** (**Outpatient**), the **Specialty** (Reproductive medicine) and **Where care happens** (Fertility centre). Change any of them if you like, for example name it "Orchard Fertility Centre".
-3. A **Step-by-step guide** card links back to this page.
-4. Click **Create demo service**.
-
-<ImageZoom src="/images/cms/use-cases/ivf/02-set-up-ivf-demo-service.png" alt="The Set up a demo service page with the IVF and assisted reproduction template chosen and its details filled in" />
-
-If you skipped this step, or want a second IVF service later, open the context switcher, select **All services** and click **New Service**. Choose the **IVF and assisted reproduction** card, then **Create from template**. See [Create a service from a template](/cms/services/demo-services#create-a-service-from-a-template).
-
-The template sets up the service's protocols and instructions, referral criteria, the patient agent, education and red flags for:
+The demo's **IVF and assisted reproduction** service was made from the IVF template, as you would make one in your own organisation (see [Create a service from a template](/cms/services/demo-services#create-a-service-from-a-template)). The template sets up the service's protocols and instructions, referral criteria, the patient agent, education and red flags for:
 
 - OHSS after the trigger or egg retrieval
 - trigger injection errors
@@ -63,42 +30,25 @@ The template sets up the service's protocols and instructions, referral criteria
 
 It also sets up the visit steps **Ultrasound scan**, **Hormone blood test** and **Nurse call with plan**.
 
-The service opens on its page as a **draft**, with a **Demo** chip. The **Finish setting up** card lists what is left: the care team and the patients. Loading the demo patients does both.
+The service is a **draft**. It works as one: the care team and the patients are already in it. To publish it, fill in its care scope and select **Mark setup complete** on the **Finish setting up** card (see [Finish setting up](/cms/services/demo-services#finish-setting-up)).
 
-<ImageZoom src="/images/cms/use-cases/ivf/03-finish-setting-up.png" alt="The new IVF service as a draft, with the Finish setting up card and the Demo patients panel" />
+### What the demo sets up
 
-## Step 3: Load the Orchard demo patients
+Besides the patients' charts, appointments, notes and portal records, the Orchard patients come with:
 
-1. On the service's **Overview**, click **Load demo patients**, either in the **Finish setting up** card or in the **Demo patients** panel.
-2. In **Load demo patients**, the only set for this template is selected: **Orchard Fertility Centre: fourteen cycles** (**Bundled**).
-3. All fourteen patients are ticked. Leave them all ticked: the board's numbers in this guide assume the full set.
-4. Click **Load 14 patients**.
+- **IVF cycle tracking turned on for this service.** The service has a **Protocols** page, a **Cycles** tab on its Workstation and a **Cycle** part on each patient's page.
+- **The care team**, with sign-ins (below), on the service's care team and rota.
+- **Dr Lim's protocols**: **Antagonist protocol (Dr Lim)** version 2, which superseded version 1, plus derived **IUI**, **Frozen embryo transfer** and **Stimulation only** protocols. All are shared with the nurse.
+- **The clinic calendar**: opening hours and capacity (6 egg retrievals and 12 scans a session), and a day of leave for Dr Lim on the first Saturday at least three days ahead.
+- **Fertility medicines in the formulary**, such as follitropin alfa and cetrorelix, so dictated doses can be checked against it.
+- **A message approval policy**, so a nurse approves each plan-change message before the patient sees it.
+- **A partner linked to every cycle**, so the partners' screening counts on the readiness checklist.
+- **Flags raised by Medbot's rules**: every flag you see was raised by the rule engine, not typed in.
+- **The first weekly review pack**.
 
-<ImageZoom src="/images/cms/use-cases/ivf/04-load-demo-patients.png" alt="The Load demo patients dialog with the Orchard Fertility Centre set and its fourteen patients" />
+## Step 2: Sign in as the cast
 
-The panel shows progress ("Loading demo patients — 4 of 14 ready.") and ends with "14 demo patients loaded." You can leave the page while it runs. Only the service's owner or an organisation admin can load, reset or remove demo patients.
-
-### What the load sets up
-
-Besides the patients' charts, appointments, notes and portal records, loading the Orchard set:
-
-- **Turns on IVF cycle tracking for this service.** The service gains a **Protocols** page, a **Cycles** tab on its Workstation and a **Cycle** part on each patient's page. A reset turns it off again.
-- **Adds the care team**, with sign-ins (below).
-- **Creates Dr Lim's protocols**: **Antagonist protocol (Dr Lim)** version 2, which superseded version 1, plus derived **IUI**, **Frozen embryo transfer** and **Stimulation only** protocols. All are shared with the nurse.
-- **Fills in the clinic calendar**, if the organisation has none: opening hours and capacity (6 egg retrievals and 12 scans a session), and a day of leave for Dr Lim on the first Saturday at least three days ahead.
-- **Adds fertility medicines to the formulary**, such as follitropin alfa and cetrorelix, so dictated doses can be checked against it.
-- **Sets the service's message approval policy**, if it has none, so a nurse approves each plan-change message before the patient sees it.
-- **Links a partner to every cycle**, so the partners' screening counts on the readiness checklist.
-- **Runs the rule engine**, so every flag you see was raised by Medbot's rules, not typed in.
-- **Writes the first weekly review pack**.
-
-### The demo sign-ins
-
-The load also makes an account for every member of the care team and every patient, listed under **Demo sign-ins** in the panel. Every account signs in with the one password shown at the top, two words and four digits such as `clover-mint-3867`. **Copy all** copies the password and every address, with where each signs in, so you can paste them into a message to the people you are showing.
-
-<ImageZoom src="/images/cms/use-cases/ivf/05-demo-sign-ins.png" alt="The Demo patients panel after the load, with the guide card, the password and the care team's sign-ins" />
-
-The addresses are plus-addresses of your own email, so anything sent to the care team reaches you. The care team signs in to **Medbot CMS**. The patients sign in to the **patient app**.
+Every member of the care team and every patient has a sign-in. They all use the one password Medbot sends you. The addresses are plus-addresses of the email Medbot made the demo with, for example `you+orchard-lim@…`; Medbot tells you each one. The care team signs in to **Medbot CMS**. The patients sign in to the **patient app**, each to their own record.
 
 | Sign in as | Role | Use them to show |
 | --- | --- | --- |
@@ -107,7 +57,10 @@ The addresses are plus-addresses of your own email, so anything sent to the care
 | **Grace Ho** (`you+orchard-grace@…`) | Admin | The organisation's AI policy, where its data lives, and patients' audit logs. |
 | **Dr Ruth Tan** (`you+orchard-ruth@…`) | Doctor | A second doctor with no access to Dr Lim's protocols: their protocol library is empty. |
 
-You, the person who loaded the set, are the service's owner and an organisation admin.
+The demo organisation also has its own administrator sign-in (`you+demo-owner@…`).
+
+- **Care team:** go to Medbot CMS, sign in with the address and the password. In the context switcher, choose **Medbot Demo Clinic**, a role and the **IVF and assisted reproduction** service. Doctors and nurses land on the service's Workstation.
+- **Patients:** go to the patient app and sign in the same way, for example as `you+orchard-mei-lin@…` for Mei Lin Tan.
 
 ### The fourteen cycles
 
@@ -125,11 +78,7 @@ Each patient is at a different point in treatment. These are the ones the rest o
 
 The other seven fill the board: **Hui Wen Ong** and **Jessica Lee** (IVF, trigger likely this week), **Nadia Rahman** and **Li Ting Koh** (frozen embryo transfer), **Grace Chua** (two-week wait, pregnancy blood test in two days), **Aisyah Binte Omar** (IUI, home pregnancy test in ten days) and **Michelle Teo** (stimulation only, first scan in three days).
 
-### Publish the service (optional)
-
-The service works as a draft. To publish it, click **Mark setup complete** in the **Finish setting up** card.
-
-## Step 4: Explore the IVF features
+## Step 3: Explore the IVF features
 
 Each section below follows one feature, using the patient whose story shows it best. You can work through them in order, or jump to the one you want to show. Most of it happens as **Dr Lim** and **Siti**, so keep two browser profiles signed in to Medbot CMS, one for each, and a third, phone-sized, for the patient app.
 
@@ -146,11 +95,6 @@ Each section below follows one feature, using the patient whose story shows it b
 | [Red flags and escalations](#red-flags-and-escalations) | Hui Min Koh (patient app), then Siti and Dr Lim | **Log** → **Log a symptom**, then the board and **Notifications** |
 | [The cycle summary](#the-cycle-summary) | Dr Lim or Siti | Mei Lin Tan → **Cycle** |
 | [Oversight: AI policy, data and audit](#oversight-ai-policy-data-and-audit) | Grace Ho | **AI policy**, organisation settings, a patient's **Audit log** |
-
-### Signing in as the cast
-
-- **Care team:** go to Medbot CMS, sign in with the address from **Demo sign-ins** and the password. On the welcome screen, choose the demo organisation and the **IVF and assisted reproduction** service. Doctors and nurses land on the service's Workstation.
-- **Patients:** go to the patient app and sign in the same way. Every screen carries an amber **Demo patient** banner: "A synthetic record for a demonstration. Nothing here is real."
 
 ## The cycles board
 
@@ -185,7 +129,7 @@ Each card shows the visit with **Patient confirmed** or **Not confirmed**, what 
 
 ### Weekly review
 
-**Weekly review** holds the **Clinical review pack** for the weekly meeting: **Needs discussion**, **Active cycles**, **Missing checklist items**, **Open issues**, **Deviations from the plan**, **This week**, **Outcomes pending** and **Clinic calendar**, with every line pointing to its row of the board as it stood when the pack was written. The load writes the first pack. **Write a pack now** writes another (tick **Include the model summary** for a short narrative written by the AI and checked against the board), and **Board settings** writes one on a schedule.
+**Weekly review** holds the **Clinical review pack** for the weekly meeting: **Needs discussion**, **Active cycles**, **Missing checklist items**, **Open issues**, **Deviations from the plan**, **This week**, **Outcomes pending** and **Clinic calendar**, with every line pointing to its row of the board as it stood when the pack was written. The demo comes with the first pack. **Write a pack now** writes another (tick **Include the model summary** for a short narrative written by the AI and checked against the board), and **Board settings** writes one on a schedule.
 
 <ImageZoom src="/images/cms/use-cases/ivf/09-weekly-review-pack.png" alt="The Clinical review pack with Needs discussion, Active cycles, Missing checklist items, Open issues, This week and Outcomes pending" />
 
@@ -228,7 +172,7 @@ Open **Mei Lin Tan** from the board, as **Dr Lim**. Her page opens on the **Cycl
 
 <ImageZoom src="/images/cms/use-cases/ivf/12-before-the-consult.png" alt="Before the consult for Mei Lin Tan: the cycle, the antagonist and checklist issues, plan version 1 and her results" />
 
-**Partner** shows her linked partner, Daniel Tan: "The partner's screening and semen results count toward this cycle's checklist. Linking does not give them access to the patient's record." In a real service, **Link partner** finds the partner among the clinic's patients or registers them. In a demo organisation every cycle already has its partner, and no one new can be registered.
+**Partner** shows her linked partner, Daniel Tan: "The partner's screening and semen results count toward this cycle's checklist. Linking does not give them access to the patient's record." **Link partner** finds the partner among the clinic's patients or registers them. In the demo every cycle already has its partner.
 
 <ImageZoom src="/images/cms/use-cases/ivf/13b-partner.png" alt="The Partner card with Daniel Tan linked and an Unlink button" />
 
@@ -396,35 +340,30 @@ On a patient's **Stimulation chart**:
 
 Sign in as **Grace Ho**, the admin.
 
-- **AI policy** (Home → **AI policy**) decides which AI providers and regions the organisation's AI may use, and its default model. It covers the plan and protocol dictation, **Ask about the clinic**, the review pack's summary and the patient assistant. See [AI Policy](/cms/administration/ai-policy).
+- **AI policy** (the gear beside the organisation's name in the sidebar, then **Open AI policy**) decides which AI providers and regions the organisation's AI may use, and its default model. It covers the plan and protocol dictation, **Ask about the clinic**, the review pack's summary and the patient assistant. See [AI Policy](/cms/administration/ai-policy).
 - **Where your data lives**, from the organisation's **Settings** (**See where your data lives**), lists where the clinical record, the database and files are kept, and who handles them.
 - A patient's **Audit log** (on the patient's chart, for administrators) lists every chart read, change, approval and message. For Mei Lin it shows Siti approving the message, the agent sending it with the plan version, and each dose she confirmed. Filter it with **Action**.
 
 <ImageZoom src="/images/cms/use-cases/ivf/26-audit-log.png" alt="Mei Lin Tan's audit log with the approved and sent message, the plan version and the confirmed doses" />
 
-## Reset or remove the demo
+## Reset the demo
 
-On the service's **Demo patients** panel, as its owner or an organisation admin:
-
-- **Reset and reload** deletes everything the demo patients have, including what you did while demoing, and loads them again dated from today. Do this before each demonstration to start from the numbers in this guide. It also ends the demo sign-ins; the next load gives them a new password.
-- **Remove demo patients** deletes them and everything they touched, and turns IVF cycle tracking off again for the service.
-
-To remove everything, delete the demo organisation from its card on **Organisations**. See [Remove or reset the demo](/cms/services/demo-services#remove-or-reset-the-demo) and [Deleting your demo organisation](/cms/services/demo-services#deleting-your-demo-organisation).
+What you do while demoing stays in the demo. To start again from the numbers in this guide, ask Medbot to reset the demo and make it again: the patients' story is then dated from that day. A reset removes the demo organisation and its patients' records; the sign-ins keep their addresses, and Medbot sends you the password again.
 
 ## In a real service
 
-Outside a demo organisation, IVF cycle tracking is turned on per service by Medbot; contact Medbot to try it. Once it is on, doctors, nurses and admins start each cycle from the patient's page in the service with the **Start a cycle** card: choose the **Protocol** and the **Responsible doctor**, enter **Cycle day 1** if known, and click **Start cycle**. The cycle opens as planned on the protocol's approved version, and everything in this guide follows from there. A doctor first needs a protocol: **Start from the conservative baseline** on the **Protocols** page, then teach and adopt it. See [IVF Cycles](/cms/services/ivf-cycles).
+In your own organisation, make the service from the **IVF and assisted reproduction** template (see [Create a service from a template](/cms/services/demo-services#create-a-service-from-a-template)). IVF cycle tracking is turned on per service by Medbot; contact Medbot to try it. Once it is on, doctors, nurses and admins start each cycle from the patient's page in the service with the **Start a cycle** card: choose the **Protocol** and the **Responsible doctor**, enter **Cycle day 1** if known, and click **Start cycle**. The cycle opens as planned on the protocol's approved version, and everything in this guide follows from there. A doctor first needs a protocol: **Start from the conservative baseline** on the **Protocols** page, then teach and adopt it. See [IVF Cycles](/cms/services/ivf-cycles).
 
 ## Troubleshooting
 
-- **No Cycles tab, Protocols page or Cycle part.** IVF cycle tracking turns on when the Orchard set loads. Check the **Demo patients** panel says "14 demo patients loaded". If loading failed, use the panel's retry.
-- **The numbers differ from this guide.** The story is dated from the day you loaded it, and the board reads the real clock. Use **Reset and reload** on the morning of a demonstration.
-- **A demo sign-in does not work.** A reset ends the sign-ins and the next load gives a new password. Copy it again from **Demo sign-ins**.
+- **No Cycles tab, Protocols page or Cycle part.** Check that you are in the **IVF and assisted reproduction** service, not at Org Level or in another service. If it is still missing, tell Medbot: the demo may not have finished loading.
+- **The numbers differ from this guide.** The story is dated from the day the demo was made, and the board reads the real clock. Ask Medbot to reset and make the demo again on the morning of a demonstration.
+- **A sign-in does not work.** Check the address and the password Medbot sent; after a reset, use the password Medbot sent with it.
 - **"Read it" fails.** Dictation, **Ask about the clinic** and the review pack's summary need an AI model that the organisation's [AI policy](/cms/administration/ai-policy) allows.
 
 ## Related pages
 
-- [Demo Services](/cms/services/demo-services): demo organisations, templates, demo patients and sign-ins
+- [Service Templates and Demos](/cms/services/demo-services): the service templates and demos on staging
 - [IVF Cycles](/cms/services/ivf-cycles): the feature reference
 - [Workstation](/cms/services/workstation), [Patient Agent](/cms/services/patient-agent) and [Pre-visit History & Escalations](/cms/services/pre-visit-and-escalations)
 - [Prescribing & Medications](/cms/clinical-care/prescribing), [Clinical Photos](/cms/clinical-care/clinical-photos) and [Diagnostic Results](/cms/clinical-care/diagnostic-results)

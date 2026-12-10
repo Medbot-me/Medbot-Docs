@@ -1,19 +1,22 @@
 # Verification, Release & Corrections
 
-A test sent from the bench is reviewed by a second person, who verifies it with their Signing PIN or returns it to the analyst. Verifying issues the report as a signed PDF. The report then waits in the **Outbox** until someone releases the batch, and goes to the referring clinic as an encrypted email. A released report is never edited: a mistake is corrected by issuing a new version.
+A test sent from the bench is reviewed by a second person, who verifies it with their Signing PIN or returns it to the analyst. Verifying issues the report as a signed PDF. The report then waits in the **Outbox** until someone releases the batch, and goes by email to the report emails chosen for the order. A released report is never edited: a mistake is corrected by issuing a new version.
+
+A lab in the [pilot](#pilot-pdf-download-only) emails nothing: releasing downloads the PDFs instead.
 
 ## Who can do this
 
 | Task | Permission |
 | --- | --- |
-| Review, verify, or return a test | **Verify reports**, and not the analyst who entered it |
+| Review, verify, or return a test; change values while verifying | **Verify reports**, and not the analyst who entered it |
 | Void your own verification | The verifier, before the report is released |
 | See the Outbox, the reports and the release log | Any lab staff member |
-| Release the batch, resend a delivery | **Release reports** |
+| Release the batch, resend a delivery, change who gets a report | **Release reports** |
 | Change the release schedule | **Set release schedule** |
 | Draft a corrected version | **Correct reports** |
 | Verify a corrected version | **Verify corrections**, and not the person who drafted it |
 | Record that the doctor was told of a correction | Any lab staff member |
+| Request a change to the clinic directory | Any lab staff member |
 | Open and download a lab record | Any lab staff member |
 
 ## Review and verify
@@ -23,18 +26,41 @@ A test sent from the bench is reviewed by a second person, who verifies it with 
 - the **Report preview**, drawn as the report will print and marked "Preview, not yet verified"
 - **Missing before this can be verified**, if anything is
 - **Returned earlier**, if the test was returned before
-- the **Worksheet values**, with what **Changed since the earlier send**
+- the **Worksheet values**, and what **Changed since the earlier send**. For a test on the [shared worksheet](/cms/laboratory/result-entry) the card lists the values **Below normal**, the **Overrides**, the **Warnings**, how the **Remark** term was reached and, for the sperm function test, whether each assay met its minimum or was run anyway. Separate cards show **Assays**, **Warnings sent**, a count that was **Stopped**, and an **Actual % tie** and the part chosen.
 - **Compare with previous results** for the same patient (**Show** or **Hide**; "No earlier results" for a first test)
+- **Receipt and start times**: when the specimen was received and by whom, and when each test or assay was started
 - the **Procedure checklist trail**: each witnessed step, or **Voided, awaiting redo**
-- the **Scratch pad** and **Container photo**
+- the **Scratch pad** and the **Examination trail** (started, resumed, start undone, time changed, assay started, stopped and stop undone)
+- the **Container photo**, with when and by whom it was taken. Tick **Photo and name checked** once you have compared it with the record; the tick is kept with your name and time.
 - the **Order**, with **Open the order form**, and the report's **Sections**. A section that was not ordered can be left off with **Hide on this report**; a section that was ordered cannot be hidden.
+
+### Changing a value while verifying
+
+You can correct a value before the report is issued, without returning the test. On **Worksheet values**: "Type over any number to change it. The analyst's value and the calculated value stay on the record beside yours, and the calculated values update." Select **Save changes**, or **Undo changes**. Each change shows "Changed by &lt;name&gt;, &lt;time&gt;" and the report preview is drawn again. Return the test instead when the analyst needs to look again.
+
+### One report or two
+
+When a semen analysis and a sperm function test are ordered on the same specimen, choose under **Report**:
+
+- **One combined report**: both tests in one PDF. "Each part is verified on its own; the last verification issues it." After the first part is verified, the page says "Verified. The report waits for Sperm function test."
+- **Separate reports**: each test gets its own PDF, issued at its own verification.
+
+The choice starts from the lab's [report template](/cms/laboratory/setup#report-templates) and records who chose and when. It can no longer change once a report of the specimen has been issued.
+
+### Send to
+
+**Send to** lists the report emails of the doctor's clinic and of the doctor, from the [clinic directory](/cms/laboratory/setup#clinic-directory): "Chosen at check-in. You can change it here or in the Outbox." Tick at least one. The choice covers every report of the order. An address that has since left the directory shows as "No longer in the clinic directory"; untick it or choose another.
+
+### Verify or return
 
 Then either:
 
 - **Return to analyst**, with a **Reason (required)**. The test shows **Returned** on the worklist and the bench.
 - Enter your **Signing PIN** and select:
   - **Verify**: "Keeps the report in the Outbox." for the next release batch.
-  - **Verify and send now**: "Releases the report to the clinician at once." Add an optional **Message to the clinician**, which goes with the report.
+  - **Verify and send now**: "Releases the report to the clinician at once." Add an optional **Message to the clinician**, which goes with the report. The message must not name the patient or the specimen. In the pilot there is no Verify and send now.
+
+On a combined report, if the first verifier chose to send now, the second sees "&lt;name&gt; asked to send this report now. It is sent when you verify, with either button."
 
 The analyst who entered the results cannot verify, send or return the test ("You entered results for this test, so another person verifies it"). A witness who did not submit the results may verify. If the analyst sent newer results while you were reviewing, you are asked to review them first.
 
@@ -44,47 +70,70 @@ Verifying binds the exact results you reviewed and issues the report version as 
 
 ## The Outbox
 
-**Outbox** (`.../lab/outbox`) holds "Verified reports waiting for release". The **Release schedule** card shows when the next batch opens, for example the next working day at 08:45, and who set it. "A person releases the batch; nothing is sent automatically. Reports wait here unless the verifier chose Verify and send now. Corrected reports go at once."
+**Outbox** (`.../lab/outbox`) holds the "Verified reports waiting for release". Its heading shows the **Release schedule**, for example "next working day, 08:45", and "Scheduled for &lt;day and time&gt;. Check the recipients, untick anything to hold, then release."
+
+The **Release schedule** card says "A person releases the batch; nothing is sent automatically. Reports wait here unless the verifier chose Verify and send now. Corrected reports go at once.", and who set the schedule. A holder of **Set release schedule** follows that link to [Lab settings](/cms/laboratory/setup#lab-settings) to change it.
+
+Choose the view:
+
+- **Flat list**: one row per report.
+- **By patient**: one line per patient, with a status (**Ready**, **Partly ready**, **Waiting for verification**, **Returned to analyst** or **Held**) and "&lt;n&gt; of &lt;m&gt; tests ready". The patient's tests that are not verified yet are listed under it, and one tick releases all of the patient's ready reports.
+
+**Search by patient or Lab ID** narrows both views and the release log.
 
 To release:
 
-1. Check each row: **Lab ID**, **Patient**, **Test**, **Requesting doctor and clinic** and **Recipient email (clinic directory)**. "Recipient emails come from the clinic directory and only the lab admin can change them." If one is wrong, **Request a directory change**.
+1. Check each row: **Lab ID**, **Patient**, **Test**, **Requesting doctor and clinic**, **Send to (chosen at check-in, can change here)** and **Verified by**. A holder of **Release reports** can tick or untick the order's report emails in the row. "Recipient emails come from the clinic directory and only the lab admin can change them; which of them get each report is chosen at check-in." If an address is wrong, **Request a directory change**: choose the **Clinic** and type the **New report email** twice. The admin decides it, and the clinic's reports are held until then.
 2. Untick anything to hold back (**Tick all** and **Untick all** help).
-3. Select **Release &lt;n&gt; reports**.
+3. Select **Release &lt;n&gt; reports** (in the pilot, **Release &lt;n&gt; and download PDFs**).
 
-"Each report is sent as an encrypted email. The subject and body carry no patient identifier. Every release is logged with who, what, to whom and when." A batch releases only the ticked reports. QC and EQA samples are never released, and a rejected specimen has no report.
+"Each report is sent by email to the requesting doctor. The subject and body carry no patient identifier. Every release is logged with who, what, to whom and when." The email's subject is "A laboratory report is ready" ("A corrected laboratory report is ready" for a corrected version), with the PDF attached. A batch releases only the ticked reports, and never sends a report twice to the same address. QC and EQA samples are never released, and a rejected specimen has no report.
 
 A row is held, shaded, when its recipient is not settled:
 
 | Hold | Meaning |
 | --- | --- |
 | Clinic pending approval | "The clinic is not in the directory yet. The report is held until the admin approves it." |
-| Directory change pending | "A directory change for this clinic is waiting for the admin. The report is held." |
+| Directory change pending | "A directory change for this clinic is waiting for the admin. The report is held." The row says who requested it and when. |
+| Recipient missing | "A chosen report email is no longer in the directory. The report is held until the recipients are chosen again." |
 | Login only | "This clinic receives reports through its login only, so nothing is emailed." The doctor sees it in [lab results](/cms/laboratory/referring-doctors). |
 | Clinic inactive | "This clinic is no longer active in the directory." |
+
+### Pilot: PDF download only
+
+While the lab's **Report delivery** in [Lab settings](/cms/laboratory/setup#lab-settings) is **PDF download only (pilot)**, nothing leaves Medbot by email. The Outbox says "Pilot: nothing is emailed from Medbot": "Releasing marks the reports released and downloads their PDFs, to compare with the clinic system's reports. The recipients below are kept for after the pilot."
+
+- **Release &lt;n&gt; and download PDFs** releases the ticked reports and lists them under **Released**, each with **Download PDF**.
+- "Pilot: no email is sent. Every release is logged with who, what and when, and each PDF download is logged."
+- There is no **Verify and send now**: "Download the PDF from the report." A corrected version is still released on its verification, and not emailed.
+- A pilot release cannot be resent by email.
+- A clinic that receives reports through its login only is not held in the pilot.
+
+A holder of **Set release schedule** switches back to **Email to the clinic** when the pilot ends. Switching to PDF download is refused while reports are still queued or being sent.
 
 ### Delivery and the release log
 
 **Delivery** lists "Reports released but not yet delivered. A failed delivery can be retried. When the outcome is unknown the report may already have arrived, so it is only sent again when a person chooses to." Use **Retry** for a failed delivery, or **Resend** with an optional reason (**Why send it again**), which is logged.
 
-The **Release log** "Records who, what, to whom and when. Entries cannot be edited." Each entry has **When**, **Released by**, **Report**, **Type** (**Batch**, **Sent on verification** or **Corrected, released at once**) and **To (encrypted email)**. Filter it, and **Show more** for older entries.
+The **Release log** "Records who, what, to whom and when. Entries cannot be edited." Each entry has **When**, **Released by**, **Report**, **Type** (**Batch**, **Sent on verification** or **Corrected, released at once**) and **To (email)**. A pilot release reads **Not emailed (pilot)**, with each **PDF downloaded** (and **PDF downloaded again**). **Group by release** or **Group by patient**, filter by type or **Pilot, PDF downloaded**, and **Show more** for older entries.
 
 ## Reports
 
-**Reports** (`.../lab/reports`) lists every issued report: filter by **Report state** and **Search reports**. A report (`.../lab/reports/<report>`) shows the stored **Report PDF** with **Download PDF**, its **Release** details, its **Trail** and its versions, with links to **Open the Outbox** and the patient's **Lab record**.
+**Reports** (`.../lab/reports`) lists every issued report: filter by **Report state** and **Search reports**. A report (`.../lab/reports/<report>`) shows the stored **Report PDF** with **Download PDF**, its **Release** details, its **Trail** and its versions, with links to **Open the Outbox** and the patient's **Lab record**. A combined report says who verified each part, for example "Semen analysis verified by &lt;name&gt; 10:05. Sperm function test verified by &lt;name&gt; 11:02, which issued the report."
 
 ## Corrections
 
 A released report is corrected by issuing version 2:
 
 1. On the released report, a holder of **Correct reports** selects **Issue corrected report**.
-2. Under **What changes**, change only what is wrong: "Values you leave alone stay as they" were. The page lists each changed **Field on the report**, the **Report status**, **Date of Report**, **Corrected by** and **Report Verified by**.
-3. Under **Reason and addendum**, give the **Reason (required)**. The **Addendum kept with version 2** is written from the reason and the changed values; the verifier's name and time are added when version 2 is verified.
-4. Enter your **Signing PIN** and **Send for verification**.
+2. Under **Corrected values**, change only what is wrong: "Values you leave alone stay as they were in version 1." A test on the shared worksheet opens on the same worksheet, filled with the released values, and works out the calculated values again as you change them. Problems that would stop a send at the bench are shown there too.
+3. **What changes** lists each changed **Field on the report** with its version 1 and new value, then "Unchanged: every value not listed above.", the **Report status**, **Date of Report**, **Corrected by** and **Report Verified by**.
+4. Under **Reason and addendum**, give the **Reason (required)**. The **Addendum kept with version 2** is written from the reason and the changed values; the verifier's name and time are added when version 2 is verified.
+5. Enter your **Signing PIN** and **Send for verification**.
 
-Version 2 then waits for **Verify corrections**: "A holder of Verify corrections, not the person who drafted version 2, verifies it with a Signing PIN. Until then version 2 is not released." The report shows **Open version 2, waiting for Verify corrections** to anyone in the lab. Once verified, version 2 is **Corrected, released at once** (unless its recipient is on hold, when it waits in the Outbox), and version 1 is marked **Replaced (v1)**.
+Version 2 then waits for **Verify corrections**: "A holder of Verify corrections, not the person who drafted version 2, verifies it with a Signing PIN. Until then version 2 is not released." The report shows **Open version 2, waiting for Verify corrections** to anyone in the lab. Once verified, version 2 is **Corrected, released at once** (unless a recipient is on hold, when it waits in the Outbox), and version 1 is marked **Replaced (v1)**.
 
-**Tell the doctor**: "A task for the lab opens when version 2 is sent for verification. Someone phones the doctor while version 2 waits, then records here that the doctor was told" (**Record that he was told**).
+**Tell the doctor**: "A task for the lab opens when version 2 is sent for verification. Someone phones the doctor while version 2 waits, then records here that the doctor was told" (**Record that he was told**, with **How** and **Date and time told**).
 
 ## The lab record
 
@@ -98,5 +147,6 @@ Version 2 then waits for **Verify corrections**: "A holder of Verify corrections
 
 - [Laboratory](/cms/laboratory)
 - [Worklist & Bench](/cms/laboratory/bench)
+- [Semen Analysis & SFT Entry](/cms/laboratory/result-entry)
 - [Referring Doctors](/cms/laboratory/referring-doctors)
 - [Lab settings](/cms/laboratory/setup#lab-settings)
