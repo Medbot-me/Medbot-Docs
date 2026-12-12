@@ -85,13 +85,15 @@ The new organisation becomes the current one, and two optional steps follow. Bot
 
 ### Set up your first service
 
-`/onboarding/services` opens with "&lt;Organisation&gt; created" and **Set up your first service**: "Start from a basic service or a specialised template. A template fills in the details below and configures visit steps, red flags, education and agents for its area. Choose Laboratory to set up a lab that works specimens from a worklist." It is shown to an administrator while the organisation has no services.
+`/onboarding/services` opens with "&lt;Organisation&gt; created" and **Set up your first service**: "Start from a basic service or a specialised template. A template fills in the details below and configures visit steps, red flags, education and agents for its area. Choose Laboratory to set up a lab that works specimens from a worklist." It is shown to an administrator while the organisation has no services. Where Medbot has switched lab management on, it can make a laboratory: see [Create a laboratory service](/cms/laboratory/setup#create-a-laboratory-service).
 
 1. Under **Start from**, choose **Basic service** ("Only the essentials. You choose the care setting, specialty and everything after.") or one of the specialised templates.
-2. Under **Service details**, enter or check the **Service name**, the **Care setting** (Outpatient, Inpatient, Remote or Hybrid), the **Specialty**, and **Where care happens** (optional). A template fills these in ("Filled from the &lt;template&gt; template. You can change any of it."), and your changes are saved onto the service it makes.
+2. Under **Service details**, enter or check the **Service name**, the **Care setting** (Outpatient, Inpatient, Remote or Hybrid, and, for a basic service, **Laboratory**, shown disabled with its reason until Medbot switches lab management on), the **Specialty**, and **Where care happens** (optional). A template fills these in ("Filled from the &lt;template&gt; template. You can change any of it."), and your changes are saved onto the service it makes.
 3. **AI settings** is optional and starts closed, marked **Recommended defaults**: "Medbot applies these unless you change them, here or later in the service's settings." Open it to change the **Patient agent in the portal** and who it **Hands over to**, **Pre-visit history**, **Education and counselling**, the **Fit check when a patient is added**, and **Agent messages to patients** (whether routine replies are sent as drafted, or staff approve each). Once changed it reads **Changed**.
 4. For a care service, choose at least one of the **Conditions you treat** or the **Symptoms you assess, even before a diagnosis**, under **What this service looks after**. Red-flag alerts and Ask Medbot referrals reach the service for these.
 5. Select **Create service**, or **Skip for now**.
+
+For a laboratory, steps 3 to 5 differ: **AI settings** and **What this service looks after** are replaced by the **Laboratory** fields (label code, your staff code and your role in the lab), and the button is **Create laboratory**. See [Create a laboratory service](/cms/laboratory/setup#create-a-laboratory-service).
 
 "Only the first administrator sees this step. The service is published when it is made, ready for your team and patients. You can change any of it later, and add more services from Services." See [Getting Started with Services](/cms/services/getting-started) and [Modes of Care](/cms/services/modes-of-care).
 

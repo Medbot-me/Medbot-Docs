@@ -1,51 +1,197 @@
 # Referring Doctors
 
-Released lab reports are emailed to the report emails chosen for the order: the clinic's, and the clinic's or the doctor's second email where the lab has one. A referring doctor can also sign in to see their clinic's released results online, open each report and its PDF, and follow one patient's results over time. The lab invites each doctor from its [clinic directory](/cms/laboratory/setup#clinic-directory).
+The lab keeps a **clinic directory**: the clinics that send it patients, the email addresses their reports go to, and their doctors. Released lab reports are emailed to directory addresses: they are chosen at check-in and can be changed at verification and in the Outbox (see [Send to](/cms/laboratory/reports-and-release#send-to)). While the lab releases in the pilot's PDF download mode, nothing is emailed. The lab can also invite a clinic's doctors to sign in to **Lab results**, where they see their clinic's released reports, download each PDF and follow one patient's results over time.
 
 ## Who can do this
 
 | Task | Who |
 | --- | --- |
-| Invite a doctor, send a new invite, withdraw an invite, disable a login | **Lab admin** or **Manage clinic directory** |
-| Invite a doctor at an address other than the directory's email | **Lab admin** (the change is audited) |
-| See released results | A doctor with an active lab results login, for their own clinic only |
+| Open the clinic directory; add and edit clinics and doctors; approve or decline change requests; export the directory | **Lab admin** (it includes **Manage clinic directory**, which is not granted on its own) |
+| Invite a doctor to sign in, send a new invite, withdraw an invite, disable a login | **Lab admin** |
+| Ask for a new clinic or a different report email | Lab staff, from check-in or the Outbox |
+| See released results | A doctor who accepted an invitation, while their doctor entry and clinic are active, for their own clinic only (a person with logins at more than one lab sees each of those clinics) |
+
+## The clinic directory
+
+Open **Settings** in the **Lab** section, then **Clinic directory** (`.../lab/settings/clinics`). The page says: "The only source of report emails. Only the lab admin can change an entry; other staff can send a change request. A clinic and a doctor can each have a second report email; which ones get a report is chosen at check-in." The choice can still be changed at verification and in the Outbox.
+
+The **Clinics** table ("Reports are sent only to these addresses.") lists every clinic, active and inactive:
+
+| Column | Shows |
+| --- | --- |
+| **Clinic** | The clinic's name, marked **Inactive** when it is no longer offered at check-in |
+| **Report emails** | The report email, the second report email marked "(second)", and each active doctor's second report email, for example "Doctor: Dr Mei Tan, mei.tan@example.com" |
+| **Doctors** | The active doctors, or "None listed" |
+| **Type** | **Internal** or **External** |
+
+### Add or edit a clinic
+
+1. Select **Add clinic**, or **Edit** on a clinic's row. The panel is marked **Admin only**.
+2. Fill in:
+
+   | Field | Notes |
+   | --- | --- |
+   | **Clinic name** | Up to 200 characters. |
+   | **Type** | **External** (the default) or **Internal**. |
+   | **Report email** | Typed again in **Type the report email again to confirm**: "Both entries must match before you can save." |
+   | **Second report email (optional)** | For example a clinic manager. Typed again in **Type the second email again to confirm**. It must differ from the report email. |
+   | **Inactive: no longer offered at check-in** | Editing only. |
+
+3. Select **Save clinic**. The page says "Clinic saved." and the clinic stays open with its doctors below. **Discard** (or **Close** when nothing changed) leaves without saving.
+
+A mismatch is refused before anything is saved ("The two report emails must match", "The two second report emails must match", "The second report email must differ from the first").
+
+When a clinic is made inactive, it is no longer offered at check-in, its reports are held in the Outbox ("This clinic is no longer active in the directory."), and its doctors' lab results logins stop working, until it is made active again. While it is inactive, doctors cannot be added to it and change requests for it are refused ("This clinic is not active.").
+
+### Change requests
+
+Staff who are not lab admins never edit the directory; they ask:
+
+- At check-in, **Request a new clinic** in **Doctor's clinic**, with the **Clinic name** and its **Report email** typed twice: "An add clinic request goes to the admin. The report is held until the clinic is approved." See [Check-in](/cms/laboratory/check-in-and-receipt#the-order-form).
+- At check-in, or from the [Outbox](/cms/laboratory/reports-and-release#the-outbox), **Request a directory change**: the **New report email**, typed again in **New report email again**, then **Send request**. From the Outbox, first choose the **Clinic**. "Directory change requested. The admin decides it."
+
+**Change requests from staff** lists the waiting requests, with their count. Each shows the clinic (or the proposed name, marked "(new clinic)"), "Requested by &lt;name&gt;, &lt;date and time&gt;", the **Current** email and the **Requested** one.
+
+- **Approve** applies the change: a new email replaces the clinic's report email, and a new clinic is added to the directory as an external clinic. Orders checked in for the new clinic while the request waited take the clinic, and a doctor typed on them is added under it. "Request approved."
+- **Decline** asks for a reason ("The reason is kept with the request."). "Request declined."
+
+While a request waits, the clinic's reports are held in the Outbox.
+
+- An approved email change releases the hold. A new email that is already the clinic's second report email cannot be approved: "This email is already the second report email of this clinic. Change or remove the second email first." A change for an inactive clinic cannot be requested or approved ("This clinic is not active."); make the clinic active first.
+- A declined new clinic leaves its orders without a clinic, and their reports stay held in the Outbox as clinic pending approval. An order's clinic cannot be changed once its check-in is complete, so check the request before declining it.
+
+A request that someone else has just decided is refused: "This request has already been decided."
+
+### Doctors
+
+Opening a clinic with **Edit** also shows **Doctors at &lt;clinic&gt;**. Each doctor shows their name (marked **Inactive** when deactivated), their MCR number or "No MCR number", their email or "No email", their **Sign-in** state, and any **Second report email**.
+
+- **Add doctor**: **Doctor name**, **MCR number (optional)**, **Email (optional)** and **Second report email (optional)**. The email is the address the doctor is invited to sign in with; the second report email is one more address a report can be sent to.
+- **Edit email** changes or removes a doctor's **Second report email** (**Save email**). It is offered only for doctors added to the directory, not for doctors typed in at check-in ("Only directory doctors can have a second report email.").
+- **Deactivate** and **Reactivate**. An inactive doctor's lab results login stops working. A doctor of an inactive clinic cannot be reactivated: "Reactivate the clinic before its doctors."
+
+A doctor typed in at check-in for a clinic that was not yet in the directory is added under that clinic when its request is approved.
+
+### Export the directory
+
+**Export directory** downloads `clinic-directory.csv`, one row per clinic, with the columns **Clinic**, **Report email**, **Second report email (clinic)**, **Doctors**, **Second report email (doctor)**, **Type** and **Status**.
 
 ## Invite a doctor
 
-In **Clinic directory** (`.../lab/settings/clinics`), open the clinic. Each doctor shows their email and **Sign-in** state:
+Each doctor in **Doctors at &lt;clinic&gt;** shows their **Sign-in** state and what can be done next:
 
-| State | Actions |
+| Sign-in | Actions |
 | --- | --- |
 | **No login**, **Invite expired**, **Invite withdrawn**, **Disabled** | **Invite to sign in** |
 | **Invited** | **Send a new invite**, **Withdraw invite** |
-| **Active** | **Disable login**, with a reason |
+| **Active** | **Disable login** |
 
-**Invite to sign in** sends to the doctor's directory email (**Email to invite**, then **Send invite**). If the directory has no email for the doctor, add one or type one to invite. The invitation email, "&lt;Lab&gt;: sign in to see your lab results", asks the doctor to register or sign in with that address and accept the invitation. "The link works for 7 days and once only."
+An inactive doctor shows only **Disable login**, when their login is active: they cannot be invited, and an invitation still waiting cannot be withdrawn from the page (it cannot be accepted either). A doctor of an inactive clinic can still be invited, but cannot accept until the clinic is active again.
 
-A doctor who is no longer active in the directory cannot be invited. A doctor who moves to another clinic is deactivated in the old clinic and added, and invited again, in the new one.
+To invite a doctor:
+
+1. Select **Invite to sign in**. The dialog **Invite &lt;doctor&gt; to sign in** says "The doctor receives a link that works for 7 days and once only. They see released results of this clinic."
+2. Check **Email to invite**. It starts with the doctor's directory email; you can type another address, for example when the directory has none.
+3. Select **Send invite**. The doctor's sign-in becomes **Invited**.
+
+The email, "&lt;Lab&gt;: sign in to see your lab results", reads "&lt;Lab&gt; invited you to see the released laboratory results of your clinic online. Register or sign in with this email address, then accept the invitation." with the link **Accept the invitation**. "The link works for 7 days and once only." Only the address the invitation was sent to can accept it.
+
+- **Send a new invite** opens the same dialog. Sending it withdraws the earlier link, so only the newest one works.
+- **Withdraw invite** withdraws the link at once.
+- If the email cannot be sent, the invitation is not sent and an error is shown. The doctor's row is not refreshed at that moment: after a failed **Send a new invite** it can still read **Invited** although no link works. Close the clinic and open it again with **Edit** to see the real state, then send again.
+
+A doctor whose login is active cannot be invited again: "This doctor already has an active login. Disable it before inviting again."
+
+### Disable a login
+
+**Disable login** asks for a reason (**Disable this login**: "The doctor can no longer see results. The reason is kept on record."). The doctor is refused from their next page. To give them access again, invite them again.
+
+### A doctor who moves clinic
+
+A doctor entry never changes clinic. "To move a doctor to another clinic, deactivate the doctor here and add them under the other clinic."
+
+1. In the old clinic, **Deactivate** the doctor, then **Disable login** if their sign-in is **Active**. One person can hold only one active login in a lab, so the old login must be disabled before the new invitation can be accepted ("This login already belongs to another doctor account in this lab.").
+2. In the new clinic, **Add doctor** and **Invite to sign in**.
+
+The doctor then sees the new clinic's results only. Their old clinic's reports stay with that clinic and its other doctors.
 
 ## For the doctor: accept the invitation
 
 1. Open **Accept the invitation** in the email. The page **Accept lab results invitation** opens in Medbot CMS.
-2. **Sign in**, or register, with the email address the invitation was sent to. "You will return here to accept it."
-3. If your email address is not verified yet, verify it first, then open the invitation again.
-4. Select **Accept invitation**. You land on your released results.
+2. If you are signed out: "Register or sign in with the email address the invitation was sent to. You will return here to accept it." Select **Sign in**, or **Create account**.
+3. If your email address is not verified yet, verify it first. You come back to the invitation afterwards. If the page says "Verify your email address, then open the invitation again.", do that.
+4. The page says "You are signed in as &lt;email&gt;. The invitation works only for the address it was sent to." Select **Accept invitation**. You land on your released results.
 
-An invitation that has expired, was withdrawn or was already used cannot be accepted: ask the lab for a new one.
+Opening the page does not accept the invitation; only **Accept invitation** does. If it cannot be accepted, the page says why:
+
+| Message | What to do |
+| --- | --- |
+| "This invitation has expired. Ask the lab for a new one." | Ask the lab to send a new invite. |
+| "This invitation was withdrawn. Ask the lab for a new one." | Ask the lab to send a new invite. |
+| "This invitation has already been used." | Sign in at the `/lab-results` address. |
+| "This invitation was sent to a different email address. Sign in with the address it was sent to." | Sign out and sign in with the invited address. The page also shows this message when your account is refused for another reason; if your address is right, contact the lab. |
+| "This doctor is no longer active in the directory." | Your directory entry or your clinic is inactive; contact the lab. |
+| "This login already belongs to another doctor account in this lab." | Your account already has an active login at this lab; ask the lab to disable it first. |
+| "This invitation link is incomplete. Open the link in the email again, or ask the lab for a new invitation." | Open the link from the email again. |
+| "This invitation link is not valid. Ask the lab for a new one." | Ask the lab for a new invitation. |
+| "The invitation could not be accepted. Try again in a moment." | Wait a moment and select **Accept invitation** again. |
 
 ## For the doctor: released results
 
-**Lab results** (`/lab-results`) shows "Showing released results of &lt;your clinic&gt;."
+**Lab results** is at the `/lab-results` address of Medbot CMS; no menu leads there, so bookmark it after you accept the invitation. It has its own page, headed **Medbot Lab results**, with **Sign out**, and no staff menus. It shows your name and clinic, and a search box on every page.
 
-- **Released results** lists your clinic's released reports. **All** or **New**: a report is new until you open or download it ("Nothing new. Every released result has been opened."). A report that a correction replaced is marked **Replaced**. **Older results** loads more.
-- **Search** by NRIC or FIN, passport, name or Lab ID ("No released result of your clinic matches that search").
-- A report opens with its values, its PDF to download, and its **Versions**. A corrected report reads, for example, "Corrected (v2). This report replaces version 1.", with its **Addendum** and **Reason**.
-- **Patient results over time** opens the patient's trend: a table, with **Show graph** for a graph. "Oldest to newest. Highlighted figures are below normal parameters. Cells marked Corrected were changed in a corrected version (v2) of that report; the link opens the version history." A cell reads **Not done** when the test or assay was ordered but not done, and **Not ordered** when it was never ordered.
+You see the released reports of every order from your clinic, whichever of its doctors requested it. If you have accepted invitations from more than one lab, you see each of those clinics. While your login is disabled, or your doctor entry or clinic is inactive, the page is headed **You do not have access to lab results** and says "This page is for referring doctors with an active lab login." Dates read day-month-year, for example 27-11-26 08:47.
 
-You see only the released results of your own clinic. Every list, search, open, trend and download is logged by the lab.
+### The results list
+
+**Released results** lists your clinic's released reports, newest first. Each row shows the patient, "&lt;Lab ID&gt; · &lt;report&gt;, released &lt;date and time&gt;" and the clinic, with these marks:
+
+| Mark | Meaning |
+| --- | --- |
+| **New** | You have not opened or downloaded this report yet. |
+| **Corrected (v2)** | A corrected version that replaces an earlier one. |
+| **Replaced** | A later corrected version has replaced this one; both stay in the list. |
+
+- **All** or **New**, with the number of new reports. "Nothing new. Every released result has been opened."
+- **Older results** shows the next 25. **All** and **New** apply to the reports shown.
+- The list ends with "Showing released results of &lt;clinic&gt;. Every look-up is logged." The lab logs every list, search, report, trend and download.
+
+With nothing released yet, the list says "No released results yet."
+
+### Search
+
+Type in **Search by NRIC/FIN, passport, name or Lab ID** and select **Search**. A name or Lab ID matches any part of it; an NRIC, FIN or passport number must be complete, and also finds a patient by an identifier they had on an earlier order. The list is headed **Results for "&lt;search&gt;"**, or says "No released result of your clinic matches that search."
+
+### A report
+
+Select a row to open the report beside the list. It shows "&lt;Lab ID&gt; · &lt;report&gt;", the patient and when it was released. The results themselves are in the PDF:
+
+- **Download PDF**, when the report has a PDF, opens the signed report in a new tab ("Preparing PDF" while it is fetched).
+- **Patient results over time** opens the patient's trend.
+- **Versions**, when the report was corrected, lists each version and when it was released.
+
+A corrected version reads, for example, "Corrected (v2). This report replaces version 1.", with the lab's **Addendum** and **Reason**, and **View version 1**. An earlier version reads "A corrected version (v2) replaced this report on &lt;date and time&gt;." with **View version 2**. See [Corrections](/cms/laboratory/reports-and-release#corrections).
+
+### Patient results over time
+
+The patient page (**Back to released results** returns to the list) starts with the patient as checked in on their newest order: name, NRIC, FIN, passport or ID number, sex, date of birth and age, and how many reports there are, for example "3 semen analyses, 2 sperm function tests", followed by ", all requested by you" when you requested every one. If the patient had a different identifier on an earlier order, it adds "Also found under an earlier identifier: &lt;identifier&gt; (linked &lt;date&gt;)."
+
+**Results over time, &lt;patient&gt;** is a table, oldest to newest:
+
+- One column per report, in its current version: the release date, the Lab ID (with "(v2)" for a corrected version) and the reference ranges it used, for example "Ranges v1". The last column, **Lab range**, gives each parameter's range.
+- One row per parameter, grouped by test, with the values as the signed reports printed them. A flagged figure is highlighted.
+- A cell reads **Not done** when the test or assay was ordered but not done, and **Not ordered** when the report never ordered it.
+- A cell whose value a correction changed reads **Corrected**, outlined, and links to the version it replaced.
+
+**Show graph** adds a graph of **Concentration**, **Motility**, **Normal morphology** and **DNA fragmentation index** across the reports (**Hide graph** removes it). Values such as "&lt; 1" and **Not done** are left out of the graph; a parameter with fewer than two values says "Fewer than two results to draw." The table remains the record.
+
+**Released reports**, under the table, lists the reports behind the columns, newest first, each marked **Released** or **Corrected (v2)**. Select one to open it.
+
+> **Note:** A patient sent by more than one clinic shows only the reports of your clinic.
 
 ## Related
 
 - [Laboratory](/cms/laboratory)
-- [Clinic directory](/cms/laboratory/setup#clinic-directory)
+- [Setting Up a Lab](/cms/laboratory/setup)
+- [Check-in & Receipt](/cms/laboratory/check-in-and-receipt)
 - [Verification, Release & Corrections](/cms/laboratory/reports-and-release)

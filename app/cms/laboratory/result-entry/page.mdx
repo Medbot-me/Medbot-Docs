@@ -1,113 +1,135 @@
 # Semen Analysis & SFT Entry
 
-The semen analysis and the sperm function test are entered at the bench on the **shared worksheet**: one worksheet per test, laid out as the lab's paper form, that works out every calculated value as you type and drafts the remark from the lab's rules. A lab made from the IVF Andrology Laboratory template uses it from the start. How to open, start and send a test is in [Worklist & Bench](/cms/laboratory/bench#the-bench).
+The semen analysis and the sperm function test are entered at the bench on the **shared worksheet**: one worksheet per test, laid out as the lab's paper form, that works out every calculated value as you type and drafts the remark from the lab's rules. A lab made from the IVF Andrology Laboratory template uses it from the start; a test still on the earlier worksheet is described in [Tests on the earlier worksheet](/cms/laboratory/bench#tests-on-the-earlier-worksheet). How to open, start and send a test is in [Worklist & Bench](/cms/laboratory/bench#the-bench).
 
 ## Who can do this
 
 | Task | Permission |
 | --- | --- |
-| Enter results, stop a count, mark an assay not done | **Perform tests** |
+| Enter results, stop a count, start an assay, mark an assay not done | **Perform tests** |
 | Change the starting rows, rounding, tie rule, soft checks, assay rules and remark rules | **Lab settings and catalog**, in [Lab settings](/cms/laboratory/setup#result-entry) |
+
+## One test at a time
+
+A specimen with both a semen analysis and a sperm function test has two tests, each with its own tab at the bench. Each is started, entered and sent for verification on its own; sending one does not wait for the other. After you send one, the bench offers the other if it is still open (see [After sending](/cms/laboratory/bench#after-sending)). Each is verified on its own too, and the lab chooses whether they go out as one report or two (see [One report or two](/cms/laboratory/reports-and-release#one-report-or-two)).
+
+The sperm function test reads the semen analysis for its [proceed check](#the-proceed-check): the semen analysis draft as it is being entered while that test is in progress or returned, and the values sent otherwise.
 
 ## Entering values
 
-- Type a number in each box. A calculated box shows its working, for example "mean total 76 ÷ 2 = 38.00", and its result. Where a calculated value may be replaced, select **Override** and type over it ("Overridden"); **Use calculated** goes back. Values that follow an override say so.
-- Some fields take a bound instead of a number: **&lt;1**, **&lt;0.1**, or the pH buttons **&lt;7** and **&gt;7**.
-- A field that cannot have a value reads **NA** with its reason, such as "NA · too few sperm", "NA · no motile sperm" or "NA · not performed". **Enter value** takes it back to a typed value.
-- A choice of **Normal** or **Abnormal** opens a **Description (optional)** when abnormal.
-- **Volume** and **pH** show the lab range (for example "Lab range ≥ 1.4") and are flagged **Below lab range** or **Above lab range**; **Final Concentration** shows "Lab range total ≥ 16".
-- Values are kept as entered, unrounded, and rounded once when the report prints, to the decimals in the lab's [report templates](/cms/laboratory/setup#report-templates).
+- Type a number in each box. A calculated box shows its result and, under it, the working, for example "428 ÷ 3 = 142.67" or "142.67 × 3.6 mL = 513.6". The working shows its operands rounded for display: the total and row replicate means at 2 decimals, the motile mean and the full grid reading at 1, and other operands at 1. The calculation itself keeps full precision, except that **6. Actual %** and **Immotile** are worked from the motility as printed (rounded).
+- Where a calculated value may be replaced, select **Override** and type over it; the box is marked **Overridden** and shows "Calculated &lt;value&gt;" below. **Use calculated** goes back.
+- Some fields take a bound: **&lt;1** for a morphology row, or the pH buttons **&lt;7** and **&gt;7** (each sets 7 with the bound; press it again to clear it).
+- A field that cannot have a value reads **NA** with its reason, such as "NA · too few sperm" or "NA · no motile sperm". Where you may mark a field not performed yourself (for example **Vitality** or **WBCs**), choose **NA**; it then reads "NA · not performed" and **Enter value** takes it back to a typed value.
+- A choice of **Normal** or **Abnormal** opens **Description (optional)** when abnormal.
+- **Volume** shows the lab range under it, and **Final Concentration** the total range; with the template's reference ranges these read "Lab range ≥ 1.4" and "Lab range total ≥ 16". **Volume** and **pH** are flagged **Below lab range** or **Above lab range**.
+- Values are kept as entered, unrounded, and each result is rounded once to the decimals the test prints.
 
-**Soft checks** that the lab has switched on raise warnings under the card they concern, for example "Vitality is below motility. Please check." or "Row 3 total is substantially different from the other rows. Please check." A warning does not stop **Send for verification**; it is kept with the results for the verifier.
+**Soft checks** that the lab has switched on raise warnings beside the value they concern:
+
+| Warning | When |
+| --- | --- |
+| "Vitality is below motility. Please check." | Vitality is lower than motility. |
+| "Row 3 total is substantially different from the other rows. Please check." | On the row replicate path, a row's total or motile count disagrees with the others. A summary such as "Rows 1 and 3: motile counts are substantially different. Please check." names the rows when no single row stands out. Two rows disagree when their counts differ by more than 1.96 times the square root of their sum. |
+| "Actual % adds to 37; Motility is 38 %." | After an override, a + b + c no longer equals motility. |
+| "Halos add to 98, not 100." | The four halo classes cannot add to 100. |
+
+A warning does not stop **Send for verification**; it is kept with the results for the verifier. What does stop it, and what you can send past, is in [Send for verification](/cms/laboratory/bench#send-for-verification).
 
 ## Semen analysis
 
 The worksheet's cards follow the paper form:
 
-1. **Macroscopic**: **Appearance**, **Liquefaction** and **Consistency** (Normal or Abnormal), **Volume** and **pH**.
-2. **Concentration counts**: choose the **Counting path**:
-   - **Row replicate**: one row per count, each with a **Motile** and a **Total** reading. The worksheet starts with the lab's number of rows; **+ Row** adds one and **Remove row** takes one away.
-   - **Full grid**: one **Grid motile** and **Grid total** reading.
+1. **1. Macroscopic**: **Appearance**, **Liquefaction** and **Consistency** (Normal or Abnormal), **Volume** (mL) and **pH**.
+2. **2. Concentration counts**: choose the **Counting path**:
+   - **Row replicate**: one row per count, each with a **Motile** and a **Total** reading. The worksheet starts with the lab's number of rows (**Rows to start with (row replicate)** in Lab settings); **+ Row** adds one and the **×** beside a row removes it.
+   - **Full grid**: one **Grid motile** and **Grid total** reading, with the resulting Final Concentration shown under it.
 
-   Say whether the **Sample concentrated** (**Yes** or **No**). **Tally counter** opens the [tally counter](#tally-counter).
-3. **Final Concentration**: the motile and total concentration in million/mL, calculated from the readings ("Calculated 12 / 38 (all 2 rows)"), with **Override** and **Use calculated**.
-4. **Totals per ejaculate**: **Total No. of Sperm** and **Total No. of Motile Sperm**, from the volume and the concentration.
-5. **Motility**, from the motile and total readings.
-6. **Ratio**: rapid : slow : non-progressive, which "adds to 10".
-7. **Actual %**: the percentages **a)**, **b)** and **c)** split from the motility by the ratio, **d) Immotile** and **Progressive**, rounded by the lab's **Actual %** method so that they add up to the motility.
-8. **Other parameters**: **Vitality**, **Morphology, % of all sperm** (normal forms and each abnormality, with a **Morphology tally**), **WBCs**, **Agglutination**, round cells, peroxidase-positive cells, the MAR test and excess residual cytoplasm.
-9. **Remark**: the remark term and the comments (see below).
+   **Tally counter** opens the [tally counter](#tally-counter), and **Too few sperm to count** [stops the count](#too-few-sperm-to-count).
+3. **3. Final Concentration**: the motile and total concentration in million/mL. On the row replicate path each is the mean of the rows ("mean total 428 ÷ 3 = 142.67"); on the full grid it is the grid reading divided by 10. **Override** lets you type over them; the card then shows "Calculated 43 / 143 (all 3 rows)" with **Use calculated**.
+4. **Totals per ejaculate**: **Total No. of Sperm** and **Total No. of Motile Sperm** (M), each the concentration times the volume.
+5. **4. Motility** (%): the motile concentration divided by the total concentration, times 100.
+6. **5. Ratio**: "Rapid : slow : non-progressive, adds to 10". If the parts do not add to 10: "The three parts of the ratio must add to 10."
+7. **6. Actual %**: **a)**, **b)** and **c)**, the motility split by the ratio and rounded by the lab's **Actual % rounding** method so that they add up to the motility, with the sum shown under them (for example "20 + 10 + 8 = 38."). Below are **Progressive** (a + b) and **d) Immotile** (100 − motility).
+8. **7. Other parameters**: **Vitality** (%), **Morphology, % of all sperm** (**Normal forms**, **Vacuoles**, **No acrosome**, **Small acrosome**, **Midpiece** and **Tail**, whole percent or **&lt;1**, with **Morphology tally**), **WBCs** (**&lt;1** or **Present**) and **Agglutination** (**NIL** or **Present**).
+9. **8. Remark**: the remark term and the comments (see [The remark](#the-remark)).
 
-When no sperm are motile ("No sperm are motile."), the ratio and Actual % hold no values.
+**Totals per ejaculate** and **4. Motility** sit inside the **3. Final Concentration** card, and **6. Actual %** sits inside the **5. Ratio** card. The [scratch pad](/cms/laboratory/bench#scratch-pad) sits under the cards.
+
+When no sperm are motile, the ratio and Actual % read NA ("No sperm are motile.").
 
 ### When the ratio ties
 
-If two parts of the ratio tie for the largest number, the extra 1 % of Actual % (or the 1 % to subtract) has to go to one of them. Where the lab has set a tie rule, it decides. Otherwise the card asks: "6. Actual %: choose where the extra 1 % goes", "Rapid and slow tie for the largest ratio. Choose which part takes the extra 1 %.", with **Add to rapid** and **Add to slow** (or **Subtract from …**). Your choice is recorded with the result, and the card shows the rounded parts it gives. Changing a value the split comes from clears the choice.
+If two parts of the ratio tie for the largest number, the extra 1 % of Actual % (or the 1 % to subtract) has to go to one of them. This happens only under the default rounding (each part is rounded, then the part with the largest ratio number is adjusted); with **Largest remainder** rounding the card never asks. Where the lab has set **When two parts tie for the largest ratio**, that rule decides. Otherwise the card asks: "6. Actual %: choose where the extra 1 % goes" (or "choose where to subtract 1 %"), for example "Rapid and slow tie for the largest ratio. Choose which part takes the extra 1 %.", with **Add to rapid** and **Add to slow** (or **Subtract from rapid** and **Subtract from slow**). Each button shows the a), b) and c) it gives. Your choice is recorded with the result. Changing the counts, the ratio or a Final Concentration or motility override clears it.
 
 ### Too few sperm to count
 
 If there are too few sperm to count, select **Too few sperm to count** on the counting card:
 
-1. Say whether the **Sample concentrated**, and choose the **Value**: **&lt;0.1** or **No value**.
-2. Choose the **Finding** from the lab's [stop findings](/cms/laboratory/setup#reasons-and-phrases), or **Type another finding**.
-3. The dialog lists the fields that will **Become NA · too few sperm** and those **Still to fill in**, says "The remark will be the finding.", and, when a sperm function test was ordered for the specimen, which of its assays open as **Not done** and why (for example "All 3 ordered assays open as Not done … You can still Run anyway.").
-4. Select **Stop and set NA**.
+1. Say whether the **Sample concentrated** (**Yes** or **No**). For a concentrated sample, choose the **Value**: **&lt;0.1** or **No value**. A sample not concentrated keeps its Final Concentration as counted: "Final Concentration stays as counted: … You can undo the stop until you send for verification."
+2. Choose the **Finding** from the lab's [stop findings](/cms/laboratory/setup#smart-phrases), or **Type another finding** (up to 500 characters).
+3. The dialog lists the fields that will **Become NA · too few sperm** and those **Still to fill in**, and says "The remark will be the finding." When a sperm function test was ordered for the specimen, it says which assays open as **Not done** and why, for example "All 3 ordered assays open as Not done · "&lt;reason&gt;" You can still Run anyway." A sperm function test whose ordered assays are all Not done cannot be sent from this worksheet (see [Each assay](#each-assay)).
+4. Select **Stop and set NA**, or **Cancel**.
 
-The worksheet then reads "Stopped 09:20 · too few sperm": "Fields after the count are NA. You can undo the stop until you send for verification." **Undo stop** restores what was there. A value you tap after the stop, such as agglutination, is kept instead of NA.
+The worksheet then reads "Stopped 09:20 · too few sperm": "Fields after the count are NA. You can undo the stop until you send for verification." Cards 3 to 6 fold into one card, **3 to 6. Concentration and motility**, listing what each now reads. The counting card keeps the **Sample concentrated** choice and shows the **Stop finding**. **Undo stop** restores every value as it was. **Agglutination** reads NA after a stop but can still be recorded ("NA · can be recorded" in the stop dialog): tap **NIL** or **Present**.
 
 ### The remark
 
-The **Remark** card drafts the **Remark term** from the lab's [remark rules](/cms/laboratory/setup#remark-rules), for example "Oligoasthenozoospermia", or "Normozoospermia" when no term applies. **Why this term** shows the readings that gave it, such as "total motility 25 % &lt; 42 %". You can type over the term; if later changes to the readings would give another term, the card offers "New term: &lt;term&gt;" with **Use new term**. A stopped count's remark is the stop finding.
+**8. Remark** drafts the **Remark term** from the lab's [remark rules](/cms/laboratory/setup#remark-rules). With the template's rules it joins the terms that apply, for example "Oligoasthenozoospermia", gives "Normozoospermia" when none applies, and "No motile sperm seen" when sperm are seen but none are motile. A stopped count's remark is the stop finding. While a value the rules need is missing, the term stays empty.
 
-Under the term, **Comments** takes free text, with the lab's [semen analysis remark](/cms/laboratory/setup#reasons-and-phrases) phrases to pick from (**More phrases** for the rest).
+- **Why this term** shows the readings that gave it, such as "Astheno: total motility 25 % &lt; 42 %".
+- When the readings change, the term follows them and says so, for example "Updated from Normozoospermia: total motility 45 % → 25 %".
+- **Override** lets you type your own term; the card then shows "Calculated &lt;term&gt;" with **Use calculated**. If later readings would give another term, it offers "New term: &lt;term&gt;" with **Use new term**.
+
+Under the term, **Comments** takes free text. The first two of the lab's [semen analysis remark](/cms/laboratory/setup#smart-phrases) phrases are offered under the box, with **More phrases** for the rest; a phrase you pick is added on a new line.
 
 ### Tally counter
 
 **Tally counter** (from the counting card, or **Morphology tally**) counts sperm one at a time, on **Tiles** or with the **Keyboard**:
 
-- **Concentration, motile and total per row**: count each sperm as **Motile** or **Immotile** (keys M and I), and **Next row** (Enter) moves on. **Undo last** (Backspace) takes back the last count.
-- **Motile grades, for the ratio**: count motile sperm as **Rapid**, **Slow** or **Non-progressive** (keys R, S and N). The **Proposed ratio** is shown, for example "1 : 6 : 3 of 10 motile".
-- **Morphology tally**: mark each sperm under its classes, with the keys 1, 2, 3 and on in the order of the classes, then **Next sperm** (Space); the count and percentage of each class are shown.
+- **Concentration, motile and total per row**: count each sperm as **Motile** or **Immotile** (keys M and I). The row tabs show each row's counts; **Next row** (Enter) moves on and **+ Row** adds one, on the row replicate path only. **Undo last** (Backspace) takes back the last count.
+- **Motile grades, for the ratio**: count motile sperm as **Rapid**, **Slow** or **Non-progressive** (keys R, S and N). The **Proposed ratio** is shown, for example "Proposed ratio 2 : 5 : 3" over "12 : 30 : 18 of 60 motile".
+- **Morphology tally**: mark each sperm under its classes (keys 1, 2, 3 and on, in the order of the classes), then **Next sperm** (Space). "Sperm counted" and the count and percentage of each class are shown.
 
-**Done, back to worksheet** puts the counts and proposals on the worksheet, where they stay editable; **Back to worksheet** leaves without them.
+Every count goes onto the worksheet as you count, where it stays editable. **Done, back to worksheet** and **Back to worksheet** both return to the worksheet.
 
 ## Sperm function test
 
-The sperm function test runs the assays ticked at check-in: DNA fragmentation, oxidative stress, hyaluronan binding (**HBA**) and CatSper.
+The sperm function test runs the assays ticked at check-in: DNA fragmentation, oxidative stress, hyaluronan binding (**HBA**) and CatSper. With more than one assay, a list of the ordered assays sits beside the open assay (above it on a narrow screen). Each item shows the assay's state (**Not started**, "Started 09:10" or **Not done**), its proceed result and whether its values are saved. Select an assay to open it; what you entered in the others is kept. The bench opens the first started assay that is not done, else the first ordered one.
 
 ### The proceed check
 
-**Proceed check from the semen analysis** compares each ordered assay with the minimum Final Concentration the lab set for it in [Lab settings](/cms/laboratory/setup#result-entry):
+Each assay is checked against the minimum Final Concentration the lab set for it in [Lab settings](/cms/laboratory/setup#result-entry). The open assay shows its line at the top:
 
-| Column | Shows |
-| --- | --- |
-| **Assay** | Each assay of the test. |
-| **Rule** | For example "Total ≥ 5", "Total ≥ 5 and motile ≥ 5", or "No minimum". |
-| **Final Concentration, motile / total** | From the semen analysis. |
-| **Result** | **Proceed**, **Not done suggested**, or **Not ordered**. |
+- the **Rule**, for example "Total ≥ 5", "Total ≥ 5 and motile ≥ 5", or "No minimum";
+- **Final Concentration, motile / total** from the semen analysis;
+- the result: **Proceed**, **Not done suggested**, or "Waiting for the semen analysis" while the semen analysis gives no value to decide on, or gives a bound that cannot settle the comparison (for example "&lt;8" against a minimum of 5).
 
-The check waits until the semen analysis has its Final Concentration. An assay below its minimum, or after a stopped count, opens as **Not done** with the lab's not-done reason, for example "Total 3.8 is below 5." or "The semen analysis was stopped."
+A value exactly on the minimum proceeds. After a stopped count, an assay with no minimum proceeds and an assay with a minimum is suggested Not done. While the sperm function test is in progress and can be edited, the check follows the semen analysis as it is entered, on another tablet too: it reads it again every 15 seconds while the page is visible, and when you come back to the page. An assay below its minimum, or with a minimum after a stopped count, opens as **Not done** with the lab's not-done reason and what the check found, for example "Total 3.8 is below 5." or "The semen analysis was stopped."
 
 ### Each assay
 
 Each ordered assay has its own card:
 
-1. **Start assay** records when that assay started (**Edit time** and **Undo start** as for a test). The earliest assay start is the test's time of examination.
+1. **Start assay** records when that assay started. The card then shows "Started 09:10 · &lt;staff code&gt;", with **Edit time** and **Undo start** (off once the assay has a value). The first assay started moves the test to in progress, and the earliest assay start is the test's time of examination. **Edit time** on an assay card sets the test's time of examination to the time you type; the assay card keeps its own start time. The assay's boxes take values only once it is started.
 2. Enter its results:
-   - **DNA fragmentation**: the percentages of **Big halo**, **Medium halo**, **Small halo** and **No halo**, their sum, and the **DFI**, calculated. If the halos do not add up to 100, a warning says so ("Halos add to 98, not 100.").
-   - **Oxidative stress**: the **Level**.
-   - **HBA** and **CatSper Index (CI)**: a percentage.
+   - **DNA fragmentation**: the percentages of **Big halo**, **Medium halo**, **Small halo** and **No halo** (whole percent, or **&lt;1**), and the **DFI**, calculated as small halo plus no halo, which you can override. If the halos cannot add to 100, a warning says so ("Halos add to 98, not 100.").
+   - **Oxidative stress**: the **Level**, 1 to 4.
+   - **HBA** and **CatSper Index (CI)**: a whole percentage.
 
-   Pick the interpretation band for the result, for example **Excellent**, **Moderate** or **Poor**, or **Indicative of CatSper defect**; the report prints the lab's full wording.
-3. **Comments**: each assay has its own, with the lab's [sperm function test comment](/cms/laboratory/setup#reasons-and-phrases) phrases. A comment alone does not count as a result.
+   Under the result, the lab's interpretation bands are listed with the band the value falls in highlighted; the report prints the lab's full wording.
+3. **Comments**: each assay has its own, with the first four of the lab's [sperm function test comment](/cms/laboratory/setup#smart-phrases) phrases and **More phrases**. A comment alone does not count as a result.
+4. **Save** saves now (it saves the whole draft, not only this assay); the card and the list show "Saved 09:42", "Not saved yet" or "Not saved. Try again.". Values are also saved as you type.
 
-An assay that will not be run: select **Not done**, choose the **Reason** from the lab's [test not done reasons](/cms/laboratory/setup#reasons-and-phrases) (and **Reason in words** for Other), then **Save reason**. **Change reason** and **Undo Not done** change your mind. An assay the check marked **Not done** can still be run with **Run anyway**.
+An assay that will not be run: select **Not done**, choose the **Reason** from the lab's [test not done reasons](/cms/laboratory/setup#smart-phrases), add **Reason in words** if you wish, then **Save reason**. **Change reason** changes it and **Undo Not done** takes it back. An assay the check marked **Not done** can still be run with **Run anyway**.
 
-Every ordered assay needs a value or Not done before sending; the line above **Send for verification** names those that do not, for example "HBA and CatSper need a value or Not done".
+> **Note:** At least one ordered assay must be run. The shared worksheet has no Not done for the whole test, and a sperm function test whose assays are all Not done is refused when you send it. If every assay would be Not done, run at least one with **Run anyway**.
+
+Every ordered assay needs a value or Not done; the problems above **Send for verification** name those that do not, for example "HBA and CatSper need a value or Not done". This is an open problem you may send past, with an optional reason. A Not done without a reason must be fixed before sending.
 
 ## What the verifier sees
 
-The verifier sees the values as sent, what was overridden, the warnings, the stop, the tie choice, where the remark term came from, the proceed check of each assay and whether it was run anyway, the scratch pad and the **Examination trail** (started, resumed, start undone, time changed, assay started, stopped and stop undone). See [Review and verify](/cms/laboratory/reports-and-release#review-and-verify).
+The verifier sees the values as sent, what was overridden, the warnings, any open problems sent past and the reason given, the stop, the tie choice, where the remark term came from, the proceed check of each assay and whether it was run anyway, and the scratch pad. See [Review and verify](/cms/laboratory/reports-and-release#review-and-verify).
 
 ## Related
 
