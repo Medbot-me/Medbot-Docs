@@ -3,4 +3,5 @@ export default {
   nurse: "Nurse Guide",
   doctor: "Doctor Guide",
   admin: "Admin Guide",
+  lab: "Lab Staff Guide",
 };

@@ -2,13 +2,13 @@
 
 At each **witness point** a second lab person checks a step at the time it is done: the receipt of a specimen, or a step of a test or assay at the bench. The step is recorded by one person and confirmed by another. A witness can confirm on the same device or, when remote witnessing is on, from their own device.
 
-The lab admin chooses the witness points and methods on [Workflow steps](/cms/laboratory/setup#workflow-steps). A lab made from the IVF Andrology Laboratory template starts with its **Receipt** point switched off and no bench step witnessed, so nothing is witnessed until the lab switches a point on. Each specimen and test keeps the witness points in force when it was created, so a change applies to new work only.
+The lab admin chooses the witness points on [Workflow steps](/cms/laboratory/setup#workflow-steps), and the witness methods and **Witness at receipt** in [Lab settings](/cms/laboratory/setup#lab-settings). A lab made from the IVF Andrology Laboratory template starts with its **Receipt** point switched off and no bench step witnessed, so nothing is witnessed until the lab switches a point on. Each specimen and test keeps the witness points in force when it was created, so a change applies to new work only.
 
 Rules that always hold:
 
-- The person who performed a step can never witness it, even under another clinic role.
+- The person who performed a step can never witness it.
 - The witness confirms at the time, at the bench. No witnessing later from a photo.
-- A saved entry is locked. A mistake is voided by its author with a reason, and the step is redone.
+- A saved entry is locked. A mistake is amended before it is witnessed, or voided by its author with a reason and the step redone.
 
 ## Who can do this
 
@@ -17,54 +17,95 @@ Rules that always hold:
 | Record a step that needs a witness | The step's own permission: **Receive specimens** for the receipt, **Perform tests** at the bench |
 | Witness a step | **Witness**, and not the person who performed it |
 | Send a remote witness request | Someone who may perform the step |
-| Amend, or void and redo, an entry | Its author |
+| See **Witness requests** and take a request | **Witness** |
+| Amend, or void and redo, an entry | Its author, who still holds the step's permission |
+| Void a witness entry | The witness who made it |
+
+## Witness methods
+
+The lab admin switches these on in [Lab settings](/cms/laboratory/setup#lab-settings) (**Witness methods**):
+
+| Method | What it does |
+| --- | --- |
+| **Signing PIN** | The witness confirms with their own Signing PIN. |
+| **Signature** | The witness draws a signature, time-stamped when placed, then locked. |
+| **Attest without scan** | When the label cannot be scanned, the witness gives a reason instead. Recorded as "Attested, no scan". |
+| **Remote witnessing from another device** | The step is sent to the lab's witnesses on their own devices. |
+
+At least one of Signing PIN and signature stays on. A witness point can also require the witness to scan the container label.
 
 ## The witness panel
 
-A step that needs a witness shows a panel on the receipt page or in the bench's [Procedure checklist](#test-steps-at-the-bench). Before the step is recorded it reads "Not recorded yet. A second lab person witnesses it once it is." Once recorded, the step waits for a second person (**Waiting for a second person** on the worklist) and offers:
+A step that needs a witness shows a panel: on the specimen card of the [Receipt page](/cms/laboratory/check-in-and-receipt#a-witnessed-receipt), or in the bench's [Procedure checklist](#test-steps-at-the-bench). Before the step is recorded it reads "Not recorded yet. A second lab person witnesses it once it is." Once recorded, it lists who performed it and when ("Performed by &lt;name&gt; (&lt;staff code&gt;) &lt;time&gt;"), marks it **Waiting for a second person**, and offers:
 
 - **Witness on this device**, and
 - **Remote witnessing from another device**, when the lab allows it.
 
+An entry made later than the lab's **Entered-later threshold** after the event reads "Entered later at &lt;time&gt; by &lt;name&gt;".
+
+Each witness then shows as "Witnessed by &lt;name&gt; (&lt;staff code&gt;) &lt;date and time&gt;, signed on this device" (or ", from another device"), followed by ", Signing PIN" or ", signature", and ", Attested, no scan" with its reason where the label was not scanned.
+
 ## Witness on the same device
 
-1. Select **Witness on this device**.
-2. Choose the witness under **Witnessed by: staff name or staff code**, typing their name or staff code. The performer is listed but cannot be chosen ("Performed this step"). "Lab staff, not the performer. Choose the witness to continue."
-3. The witness checks the container against the checklist and ticks every item, for example "Patient's particulars on the container match the order form", "Declaration form is signed and matches the patient's particulars" and "Days of abstinence, Time In and Time Out are recorded".
-4. Where the point needs it, the witness selects **Scan the container label** with their own scan. If the label cannot be scanned and the lab allows it, choose **Attested, no scan** and give a **Reason** from the lab's [Attestation reasons](/cms/laboratory/setup#reasons-and-phrases) (for example "No label yet" or "Scanner fault"), or **Describe the reason** for **Other**. **Scan instead** goes back to scanning.
-5. Under **How to confirm**, the witness enters their **Signing PIN**, or chooses **Draw signature**, signs and selects **Place signature**, then **Confirm as witness**.
+1. Select **Witness on this device**. The **Witnessed by** dialog names the step, the Lab ID and patient, who performed it and the tests, and shows the witness point's instruction, for example "All procedures must be checked and witnessed by two laboratory personnel before the procedure can proceed."
+2. Choose the witness under **Witnessed by: staff name or staff code**, typing their name or staff code. The list holds all lab staff; the performer is listed but cannot be chosen ("Performed this step"). Until a witness is chosen: "Lab staff, not the performer. Choose the witness to continue." Someone without **Witness** can be picked, but confirming is then refused: "That person cannot witness this step."
+3. **a) Scan the container label**: the witness selects **Scan the container label** and scans it with the camera. The scan is required only where the witness point asks for a label scan (the template's receipt point does); otherwise it is optional. The scan reads "&lt;Lab ID&gt; matches &lt;patient&gt;. Scanned &lt;time&gt; on this device. Photo saved." If the label cannot be scanned and the lab allows it, select **Can't scan? Attest without scan**, then under **Attested, no scan** choose a **Reason** from the lab's [Attestation reasons](/cms/laboratory/setup#smart-phrases) (for example "No label yet" or "Scanner fault"), and **Describe the reason** where the reason asks for it. **Scan instead** goes back to scanning.
+4. **b) Confirm what you checked**: the witness ticks every item of the point's checklist, for example "Patient's particulars on the container match the order form", "Declaration form is signed and matches the patient's particulars" and "Days of abstinence, Time In and Time Out are recorded".
+5. **c) Witnessed by &lt;name&gt; (&lt;staff code&gt;)**: under **How to confirm**, choose **Signing PIN** or **Draw signature**. For a signature, the witness signs and selects **Place signature**. "The time is recorded when you confirm."
+6. Select **Confirm as witness**. With a Signing PIN, the witness enters it to confirm.
 
-A label scan must be the witness's own, of this specimen, taken after the step was recorded, and not used before.
+While something is missing, the dialog says what, for example "Scan the container label.", "Give the reason for attesting without a scan.", "Tick every item of the checklist." or "Place the signature."
 
-For a receipt, the receipt is saved only when the witness confirms. A receipt witness needs the lab's label step: a lab without one cannot switch the receipt witness on.
+A label scan must be the witness's own, of this specimen, taken after the step was recorded, and not used for another step. Otherwise: "That scan does not belong to this witness and specimen." or "That scan was already used to witness another step."
+
+For a receipt, the receipt is saved only when the witness confirms.
+
+> **Note:** A lab without a label step has no label to scan, so the lab admin cannot save a receipt witness point that needs a label scan there, and any witness point that needs one requires **Attest without scan** to be on. See [Workflow steps](/cms/laboratory/setup#workflow-steps).
 
 ## Test steps at the bench
 
-Where the lab witnesses a step of a test or an assay, the bench shows a **Procedure checklist** card: "Each step records time, processed by and witnessed by".
+Where the lab witnesses a step of a test or an assay, the bench shows a **Procedure checklist** card: "Each step records time, processed by and witnessed by". Only [tests on the earlier worksheet](/cms/laboratory/bench#tests-on-the-earlier-worksheet) have this card; the shared worksheet, which labs made from the IVF Andrology Laboratory template use, has no Procedure checklist, so witnessed bench steps can be recorded only on the earlier worksheet.
 
 1. The analyst selects **I performed this step: &lt;step&gt;** and scans the container label. If the camera does not work, "Can't scan? Record the step without a scan" records it without a scan or photo.
 2. The step then reads "&lt;time&gt;, processed by &lt;name&gt;" and waits for its witness, on this device or remotely, as above.
 3. Once witnessed it reads "&lt;time&gt;, processed by &lt;name&gt;, witnessed by &lt;name&gt;".
 
-A test cannot be sent for verification until each of its steps is witnessed. After the test is sent, the card shows the history only.
+Steps can be recorded, amended or redone while the test is in progress, returned, or awaiting verification. Once it is verified or later, or while the specimen's receipt waits for its witness, the card shows the history only.
+
+An unwitnessed step does not stop the analyst sending the test for verification, but the verifier cannot verify it until the step is witnessed: it counts as a missing item of the record. Sending is held only while a voided step waits for its redo (see [Mistakes: amend, void and redo](#mistakes-amend-void-and-redo)). See [Worklist & Bench](/cms/laboratory/bench).
 
 ## Remote witnessing
 
 When no second person is beside you, send the step to the lab's other devices:
 
-1. In the witness panel, select **Remote witnessing from another device**, then **Send request**. "Every lab user who may witness sees the request on their own device. The first to take it comes to the specimen and checks it there."
-2. The panel shows "Waiting for a second person." **Withdraw request** cancels it.
-3. A request expires after the lab's **Remote witness request expires** time (default 10 minutes): "The request expired. Send it again to ask for a witness." Select **Send again**.
+1. In the witness panel, select **Remote witnessing from another device** (or, in the witness dialog, **Or use remote witnessing from another device**), then **Send request**. "Every lab user who may witness sees the request on their own device. The first to take it comes to the specimen and checks it there."
+2. The dialog's remote tab reads "Waiting for a second person." and "Expires at &lt;time&gt;.", then "&lt;name&gt; has taken the request." once a witness takes it. **Withdraw request** cancels it ("Request withdrawn."). Meanwhile the panel keeps its **Waiting for a second person** chip.
+3. When the witness confirms, the remote tab reads "Confirmed by &lt;name&gt;.", and the panel shows the step as witnessed ("Witnessed by &lt;name&gt; … from another device") without a reload.
+4. A request expires after the lab's **Remote witness request expires (minutes)** setting (default 10): "The request expired. Send it again to ask for a witness." Select **Send again**.
 
-On the witness's side, **Witness requests** in the lab's sidebar, and the **Requests** button in the lab's top bar, show how many requests are waiting, and a notice names a new request by its Lab ID. Both open **Witness requests** (`.../lab/witness/requests`); "No requests are waiting" when there are none. Opening a request shows the **Procedure**, the **Lab ID** and the patient with a masked identifier (only its last four characters). The witness goes to the specimen, scans its label on their own device and confirms as above. Two people cannot take the same request: the first to confirm takes it, and the other is told it was taken.
+### The Requests inbox
+
+For a person with **Witness**, the lab's top bar has a **Requests** button that counts the requests waiting ("Requests 2"), and a notice names a new one by its Lab ID ("New witness request: &lt;Lab ID&gt;"). The button, and **Witness requests** in the lab's sidebar, open **Witness requests** (`.../lab/witness/requests`). Under **Waiting for a witness**, each request shows the step and Lab ID, and who asked and when ("You took this." once you have taken it). "No requests are waiting." when there are none. Your own steps are not listed for you, and a request taken by someone else leaves your list.
+
+### Witnessing a remote request
+
+1. Open a request. The **Remote witnessing** page shows "Witness request: &lt;Lab ID&gt;", who asked and when, the **Procedure**, the **Lab ID**, the patient's ID masked to its last four characters, and the patient's name as "Shown once your scan of the label matches".
+2. Select **Take this request**. Only one person can take a request: anyone else then sees "&lt;name&gt; has taken this request, no action needed."
+3. Go to the specimen. Scan its label on your own device (or attest with a reason, where the lab allows it), tick the checklist and confirm with your Signing PIN or signature, as on the same device. A label from another specimen is refused ("&lt;Lab ID&gt; is not the specimen of this request.").
+4. The page reads "You confirmed as witness."
+
+A request that was closed another way says why, for example "This request was withdrawn: the entry was amended, so there is nothing to witness here. If the step still needs a witness, ask for it to be sent again." or "This request was closed: the step was witnessed another way, no action needed." An expired one reads "This request has expired. Ask for it to be sent again."
 
 ## Mistakes: amend, void and redo
 
-- Before the step is witnessed, its author can **Amend** it (**Amend this entry**, with an optional reason). "The earlier entry stays in the history. A witness request already sent for it is withdrawn, and the step waits for a witness again."
-- After it is witnessed, its author can **Void and redo** it with a reason. "The entry and its witness stay in the history, marked voided. The step is then redone and witnessed again." The panel then reads "The earlier entry was voided. Redo the step; a second lab person witnesses it again."
-- A witness can **Void** their own witness entry with a reason (**Void this witness entry**): "The entry stays in the history. The step then waits for a witness again."
+- Before the step is witnessed, its author can **Amend** it (**Amend this entry**, **Reason (optional)**, **Save amendment**). "The earlier entry stays in the history. A witness request already sent for it is withdrawn, and the step waits for a witness again." Anyone else sees "Only &lt;name&gt;, who performed this step, can amend it."
+- After it is witnessed, its author can **Void and redo** it with a **Reason** (**Void this entry and redo the step**). "The entry and its witness stay in the history, marked voided. The step is then redone and witnessed again." The panel then reads "The earlier entry was voided. Redo the step; a second lab person witnesses it again." Anyone else sees "Only &lt;name&gt;, who performed this step, can void this entry and redo it."
+  A void is refused while a verification depends on the entry ("A verification depends on this entry. Its author must void the verification first.") or once a report that relies on it was released ("A report that relies on this entry was released. Use a correction instead.").
+- A witness can **Void** their own witness entry with a reason (**Void this witness entry**, **Void entry**): "The entry stays in the history. The step then waits for a witness again." Anyone else sees "Only &lt;name&gt; can void this, signed in as themselves." The same two refusals apply as for voiding an entry. Voiding the witness of a receipt reopens the receipt: the specimen waits for its receipt witness again and tests not yet started go back to to receive; started tests stay open at the bench as drafts.
 
-While a voided receipt or step waits for its redo, the bench keeps the analyst's draft and says so, for example "The receipt witness was voided. Your draft is kept. The test can be sent for verification once the receipt is witnessed again." **Send for verification**, **Verify** and **Verify and send now** are refused until the step is redone and witnessed: "A step of this test was voided and has not been redone. Redo the step, and have it witnessed, before the test goes for verification."
+The panel's history keeps every entry, with lines such as "Amended &lt;time&gt; by &lt;name&gt;" and "Voided &lt;time&gt; by &lt;name&gt;: &lt;reason&gt;".
+
+While a voided receipt or step waits for its redo, the bench keeps the analyst's draft and says so, for example "The receipt witness was voided. Your draft is kept. The test can be sent for verification once the receipt is witnessed again." **Send for verification** and **Verify** are refused until the step is redone and witnessed: "A step of this test was voided and has not been redone. Redo the step, and have it witnessed, before the test goes for verification."
 
 ## Related
 
@@ -72,3 +113,4 @@ While a voided receipt or step waits for its redo, the bench keeps the analyst's
 - [Check-in & Receipt](/cms/laboratory/check-in-and-receipt)
 - [Worklist & Bench](/cms/laboratory/bench)
 - [Workflow steps](/cms/laboratory/setup#workflow-steps)
+- [Lab settings](/cms/laboratory/setup#lab-settings)
