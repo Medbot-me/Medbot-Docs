@@ -65,10 +65,10 @@ Each kind of message has its own setting:
 
 The choices are:
 
-- **Follow each agent's "Review before sending"**: nothing changes. Service agents use their own [Review before sending](/cms/services/agents#review-before-sending) switch and the patient agent its reply mode. For **Clinical judgement**, this lasts only until any other kind is set; from then on it waits for approval.
+- **Follow each agent's "Review before sending"**: nothing changes. Service agents always wait for approval (see [Review before sending](/cms/services/agents#review-before-sending)) and the patient agent follows its reply mode. For **Clinical judgement**, this lasts only until any other kind is set; from then on it waits for approval.
 - **Off: a person writes it**.
 - **Prepare only: staff approve before it is sent**. The draft waits in [Notifications](/cms/notifications).
-- **Auto submit: sent as drafted and logged**.
+- **Auto submit: in the portal chat only; by SMS, WhatsApp or email staff still approve**. The patient agent's replies in the portal chat are sent as drafted and logged. Whatever is chosen here, a message an agent wrote never leaves by SMS, WhatsApp or email until a person approves it, and a service agent's messages always wait for approval.
 
 Next to each setting are the numbers from past review tasks: how many were approved unedited, edited or rejected, and how long staff took to decide. Read them before you let a kind of message go out without review. Saving a change that sends a kind of message with less review than before shows a warning naming it.
 

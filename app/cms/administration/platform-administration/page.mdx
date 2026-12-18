@@ -44,7 +44,7 @@ Items that need a superadmin carry a **Superadmin** badge, and an admin sees **E
 
 Every Medbot app has a way to send feedback or report a problem. Staff send it from **Send feedback** in the CMS account menu: see [Sending feedback](/cms/getting-started#sending-feedback). Messages from Medbot CMS, the patient portal and the patient mobile app come to this inbox, **Feedback** (`/admin/feedback`). Messages from the Medbot web, desktop and mobile apps go to the web console's own inbox: see the [Admin Panel](/docs/admin). Old bug reports were copied in as problem reports, and an old `BR-` reference still finds its report in search.
 
-Each kind of message is also emailed to its team's inbox: problem reports to support, account, billing, care, privacy and partnership topics to their own inboxes, and everything else to the general one.
+Each kind of message is also emailed to its team's inbox: problem reports to support, account, billing, care, privacy and partnership topics to their own inboxes, **Something suspicious** (from **Report something suspicious**) to Medbot's security inbox, and everything else to the general one.
 
 ### Working the inbox
 
@@ -76,12 +76,13 @@ An organisation's page shows:
 - **Health records**: whether the organisation has its patient records store (**Ready** or **No records store yet**). There are no credentials to set, rotate or verify: Medbot makes the store when the organisation is created, and an organisation's own admins have nothing to configure.
 - **Features**: per-organisation switches. See [Billing & Support](/docs/admin/billing-and-support#organisation-features).
 - **AI credits** (superadmin): the **Balance**, **Granted in total** and **Used in total**, and a form to grant credits with a reason. Every model call made for the organisation is metered against its plan allowance first, then this balance.
+- **Bulk sends**: "The patients this organisation may reach by bulk send (service agent runs and AI encounter invites) in any 24 hours. One action reaching more than 100 also waits for an organisation admin." **Limit** shows it, for example "500 patients a day", the limit every organisation starts with. A superadmin changes it with **Patients a day** and a **Reason**, then **Save**: "Saved. The limit is now &lt;n&gt; patients in 24 hours." The change and its reason are recorded in the audit log. Every day Medbot emails the platform admins about any organisation that reached at least 50 patients by bulk send in the last 24 hours, and more than three times its daily average over the 14 days before. See [Bulk sends](/cms/administration/settings#bulk-sends).
 - **Staff**, **Services** (each opens in **Services**) and **Locations**.
 
 A superadmin also has these buttons:
 
 - **Offboard**, after the confirmation "Its staff can no longer sign in and every active patient record link is discharged. This can be reversed." **Reactivate** restores it: "Its staff can sign in again immediately."
-- **Remove health records**, available only once an organisation is offboarded and still has its store. "Every patient record, document and file it holds is deleted for good. This cannot be reversed. The organisation, its members and its audit trail stay." Type the organisation's name and select **Remove for good**.
+- **Remove health records**, available only once an organisation is offboarded and still has its store. "Every patient record, document and file it holds is deleted for good, and no one can reach them from the moment you confirm. This cannot be reversed. If it holds records, a platform operator finishes the deletion with the records store’s operator key. The organisation, its members and its audit trail stay." Type the organisation's name and select **Remove for good**. An empty store is removed at once ("Health records removed"). Otherwise Medbot closes all access to it ("Access to the health records is closed") and a platform operator then removes the records for good.
 
 ### Services, Directory and Referral requests
 

@@ -46,7 +46,7 @@ An admin clicks **Add Staff** and, in the **Add staff member** dialog, enters:
 
 The number is checked as it is typed ("MCR number must look like M12345A."), and stored upper-case without spaces.
 
-- **NRIC or FIN (optional)**: doctors in **Singapore** organisations only. It is needed before that doctor's SmartCMS claims can be submitted. It is checksum-validated, and only ever shown masked (`*****567D`) once saved.
+- **NRIC or FIN (optional)**: doctors in **Singapore** organisations only. It is needed before that doctor's SmartCMS claims can be submitted. It is checksum-validated and stored encrypted. Once saved it is shown masked (`*****567D`); only a Clinic Admin can show the full number, giving a reason that is recorded in the audit log.
 
 Adding a member creates their Practitioner record in the organisation's own patient records alongside their membership row, with the registration number as an identifier, so they can act clinically from their first sign-in. The NRIC or FIN stays on the membership only and is never written to the Practitioner record. If any step fails, the ones before it are undone rather than leaving a half-created member.
 

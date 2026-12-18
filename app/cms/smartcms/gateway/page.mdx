@@ -252,14 +252,14 @@ Event-driven functions: `smartcms-dispatch` (one per pending submission, one at 
 
 ## CDMP mailbox
 
-CPF answers Medisave claims through the CDMP mailbox (S/N 13). `SmartcmsCdmpStatusService` stores each message once, raw, then matches it: a CPFADV by HRN, submission type and the submission date and time CPF echoes; an ERRMSG by the `UNH` reference of the UCFMSG it refuses. A message that matches no claim is kept `unmatched`; one that cannot be read, `error`.
+CPF answers Medisave claims through the CDMP mailbox (S/N 13). The answer is read in its XML form or in its JSON form (as in Synapxe's CPFADV download sample); each listed CPFADV and ERRMSG becomes the same document either way. `SmartcmsCdmpStatusService` stores each message once, raw, then matches it: a CPFADV by HRN, submission type and the submission date and time CPF echoes; an ERRMSG by the `UNH` reference of the UCFMSG it refuses. A message that matches no claim is kept `unmatched`; one that cannot be read, `error`.
 
 Staff settle `unmatched` messages from the Medisave payments page, through `smartcms/cdmp/mailbox` (`SMARTCMS_MEDISAVE_ROLES`, module guard):
 
 | Route | What it does |
 | --- | --- |
 | `POST /smartcms/cdmp/mailbox/pull` | "Check CPF now": pulls one location's mailbox outside the schedule. |
-| `GET /smartcms/cdmp/mailbox/unmatched` | The unmatched messages, newest first, each with up to 25 candidate claims (`MedisaveUnmatchedMessage`). An advice's candidates are the location's sent claims under its HRN and of its submission type; an error notice's, the location's latest. Optional `clinicLocationId`. |
+| `GET /smartcms/cdmp/mailbox/unmatched` | The unmatched messages, newest first, each with up to 25 candidate claims (`MedisaveUnmatchedMessage`). Each message also carries CPF's codes (an ERRMSG code with MediClaim's description), each payer (type, status, bills, deduction date, and the Medisave account masked with `maskNric`; never the payer's name or ID number) and the charges. An advice's candidates are the location's sent claims under its HRN and of its submission type; an error notice's, the location's latest. Optional `clinicLocationId`. |
 | `POST /smartcms/cdmp/mailbox/unmatched/:messageId/match` | `{submissionId}`: applies the message to that claim exactly as a pulled one (`ClaimResponse` first, then the claim status row and outbox state). Refused unless the claim is a sent Medisave claim of the message's location and, for an advice, under its HRN and submission type. If applying fails, the message goes back to `unmatched` (503). |
 | `POST /smartcms/cdmp/mailbox/unmatched/:messageId/dismiss` | Marks the message `dismissed` as not Medbot's. It is kept. |
 

@@ -94,6 +94,14 @@ Voiding keeps the record for the history and marks it as voided, rather than rem
 
 Medbot opens a stored document, attachment or scan in the browser when it is a PDF, JPEG, PNG, WebP or HEIC file. A file of any other type is downloaded for you to open on your computer instead.
 
+## An upload is refused
+
+Medbot checks every file for viruses before it saves it, wherever it is uploaded: a photo, a scan, a document, an attachment or a screenshot. A file that is refused is not saved anywhere. Where the screen gives Medbot's reason, it is one of these:
+
+- "This kind of file cannot be uploaded here." The file is not one of the kinds that place accepts, judged by its contents rather than its name. Save it as an accepted kind, such as PDF, JPEG or PNG, and try again.
+- "This file was blocked by the virus check, so it was not saved. If you think it is safe, contact support." Do not try to upload it another way. Tell your IT support where the file came from.
+- "Files cannot be checked for viruses right now, so this upload was not saved. Please try again in a few minutes." The virus check is not answering, so nothing can be uploaded until it does. Try again later.
+
 ## A page says "Medbot cannot reach" a service
 
 A service Medbot depends on is down. Your record is not missing and nothing has been deleted. Select **Try again** in a moment. If it continues, switch to your clinic's downtime laptop, or follow your clinic's downtime procedure on paper. See [System Status](/cms/downtime/system-status#when-a-page-cannot-load) and [Working During an Outage](/cms/downtime/working-offline).
@@ -132,11 +140,23 @@ Entries you wrote on a downtime laptop are waiting for you to verify them, past 
 
 ## A lab specimen cannot be received: "Complete check-in before receipt."
 
-In a lab without a label step, receipt waits until reception has completed the check-in. Open the check-in from the worklist and select **Complete check-in**, or, in a lab with a label step, **Mark incomplete** with a reason. See [Finishing check-in](/cms/laboratory/check-in-and-receipt#finishing-check-in).
+Receipt waits until check-in is complete, in every lab. A check-in marked incomplete does not let receipt start: it shows on the worklist as **Check-in incomplete**, with its reason. Someone with **Check in patients** selects **Continue check-in**, finishes the steps still to do and selects **Complete check-in**. See [Finishing check-in](/cms/laboratory/check-in-and-receipt#finishing-check-in).
+
+## A lab test will not start: "Add the container photo first."
+
+"Add the container photo first. No test of this specimen can start without it." **Start test** (or **Start assay**) opens the camera: with the container's label facing the camera, select **Take photo**, then **Use this photo**, and the test starts. The camera needs the browser's permission and a secure (https) connection. See [Container photo](/cms/laboratory/bench#container-photo).
+
+## A lab test cannot be started or entered: "Canceled."
+
+The test was canceled from the worklist, and the worklist shows who canceled it, when and why. A canceled test stays canceled. See [Cancel a test](/cms/laboratory/bench#cancel-a-test).
 
 ## A lab test will not send for verification
 
-The footer lists the **Problems that stop Send**, such as a required value, an ordered assay with no value or Not done, or a witnessed step waiting for its redo. Fix each one and send again. Warnings do not stop the send. See [Send for verification](/cms/laboratory/bench#send-for-verification).
+After you select **Send for verification**, the fields concerned are marked on the worksheet and the line above Send names the problems. Most problems, such as an empty field or a ratio that does not add to 10, open **This worksheet has open problems**: fix them, or select **Send anyway** with an optional reason for the verifier. A few must be fixed first: a field changed on two tablets, a value the worksheet cannot read, a test or assay marked Not done without a reason, or a voided step waiting for its redo. A sperm function test whose ordered assays are all Not done is not sent: **No assay was performed** offers **Cancel test** with a reason. Warnings do not stop the send. See [Send for verification](/cms/laboratory/bench#send-for-verification).
+
+## I cannot verify a lab test
+
+No one verifies a test they sent for verification, including a test they amended and sent again; it opens view only for them. Ask another holder of **Verify reports**. See [Verify or return](/cms/laboratory/reports-and-release#verify-or-return).
 
 ## There is no Verify and send now on a lab report
 
@@ -144,7 +164,7 @@ The lab is in the pilot, when nothing is emailed from Medbot. Verify the report 
 
 ## A lab report is held in the Outbox
 
-Its recipient is not settled: the clinic is waiting for approval, a directory change is waiting, a chosen report email has left the directory, or the clinic is inactive or receives reports through its login only. The row says which. See [The Outbox](/cms/laboratory/reports-and-release#the-outbox).
+Its recipient is not settled: the clinic is waiting for approval, a directory change is waiting, a chosen report email has left the directory, the clinic is inactive or receives reports through its login only, or the new clinic was declined. The row says which. When the new clinic was declined, "A lab admin has to choose a clinic from the directory before it can be sent." The lab admin chooses one under **Clinic for this report** and selects **Use this clinic**. See [The Outbox](/cms/laboratory/reports-and-release#the-outbox).
 
 ## Related
 

@@ -92,5 +92,7 @@ Agents can call tools while they run: Medbot's built-in actions (such as **Send 
 | Configuration | Result |
 | --- | --- |
 | Send Email not selected | No email is sent, even if the agent is instructed to send one. |
-| Send Email selected, no subject or body template | The agent writes the email itself. |
+| Send Email selected, no subject or body template | The agent writes the email itself, as plain text. |
 | Send Email selected with a subject and body template | The email follows your template. The body can use placeholders such as `{{age}}` and `{{gender}}`. |
+
+The agent cannot choose who an email goes to. Every email goes only to the person who ran the agent, at the email address on their account, as a draft for them to read and pass on themselves. Its subject starts with "[Agent draft]". A run with no email address on file sends nothing.

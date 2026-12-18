@@ -15,7 +15,7 @@ The first lab Medbot supports is an **andrology** lab: **Semen analysis** and th
 - a **Lab** section in the service's sidebar, with the pages below
 - a setup wizard of its own with two steps, **Lab** and **Publish** (see [Finish setting up](/cms/laboratory/setup#finish-setting-up)).
 
-A laboratory is made together with its lab, from the onboarding services step (see [Create a laboratory service](/cms/laboratory/setup#create-a-laboratory-service)). **New service**, **Edit service details** and the platform directory do not offer the Laboratory mode, and an existing service cannot be switched to it.
+A laboratory is made together with its lab, from the onboarding services step or from **Add a laboratory** on **New service** (see [Create a laboratory service](/cms/laboratory/setup#create-a-laboratory-service)). The New service form itself, **Edit service details** and the platform directory do not offer the Laboratory mode, and an existing service cannot be switched to it.
 
 ## The Lab section
 
@@ -23,7 +23,7 @@ The **Lab** section of the service's sidebar lists only the pages your lab permi
 
 | Page | Address | What it is for |
 | --- | --- | --- |
-| **Worklist** | `/services/<service>/lab/worklist` | Every specimen and where its tests stand, and the **Specimens and release** view. The lab opens here. See [Worklist & Bench](/cms/laboratory/bench). |
+| **Worklist** | `/services/<service>/lab/worklist` | Every specimen and where its tests stand, check-ins marked incomplete, and the **Specimens and release** view. It updates itself every 15 seconds while it is on screen. The lab opens here. See [Worklist & Bench](/cms/laboratory/bench). |
 | **Witness requests** | `.../lab/witness/requests` | Remote witness requests waiting for you (staff who may witness). See [Remote witnessing](/cms/laboratory/witnessing#remote-witnessing). |
 | **Check-in** | `.../lab/check-in` | The counter: the order form, the patient, the declaration and, where the lab prints one, the label. See [Check-in & Receipt](/cms/laboratory/check-in-and-receipt). |
 | **Outbox** | `.../lab/outbox` | Verified reports waiting for release, deliveries and the release log. See [Verification, Release & Corrections](/cms/laboratory/reports-and-release#the-outbox). |
@@ -31,14 +31,16 @@ The **Lab** section of the service's sidebar lists only the pages your lab permi
 | **Reports** | `.../lab/reports` | Every issued report and its versions. |
 | **Settings** | `.../lab/settings/...` | The lab's setup pages, for the people who configure the lab. See [Setting Up a Lab](/cms/laboratory/setup#the-lab-settings-pages). |
 
+The patient's ID number is stored encrypted with the order. Lab lists, the lab record, witness requests and the referring doctor's results show it masked, with only its last four characters (for example `*****567D`). Searching by those characters still finds the patient.
+
 A bar across the top of every lab page shows the lab's name and:
 
-- **Scan label**: opens the camera to read a specimen label. A specimen still to be received opens on its receipt page; a received one opens its test at the bench. **Check-in** and the pages under it do not offer it.
+- **Scan label**, only where the lab has turned on **Offer Scan label** in [Lab settings](/cms/laboratory/setup#lab-settings) (off by default): opens the camera to read a specimen label. A specimen still to be received opens on its receipt page; a received one opens its test at the bench, without starting it. **Check-in** and the pages under it do not offer it. Without it, open a specimen from the worklist.
 - **Requests**: remote witness requests waiting for you, with a count (shown to staff who may witness).
 - your name and "Locks when idle". After the lab's **Idle lock time** with nothing done, the screen shows **Locked** with **Sign in again**.
 - **Switch user**: hands a shared bench device to a colleague. A draft you were working on is kept.
 
-When the lab's **Scan the label before editing a record** setting is on, one specimen is editable at a time: a record you open is read only until you scan its label, and scanning another label switches to that one. With it off, every record you open can be edited.
+When the lab's **Scan the label before editing a record** setting is on, one specimen is editable at a time: a record you open is read only until you scan its label, and scanning another label switches to that one. The setting applies only while **Offer Scan label** is on. Otherwise every record you open can be edited.
 
 ## Lab permissions
 
@@ -46,36 +48,37 @@ Lab work is allowed by **lab permissions**, held per lab and set on the lab's [P
 
 | Permission | Shown as | What it allows |
 | --- | --- | --- |
-| `check_in` | **Check in patients** | The counter: order form, patient, declaration and label |
+| `check_in` | **Check in patients** | The counter: order form, patient, days of abstinence, declaration and label |
 | `receive` | **Receive specimens** | Receiving or rejecting a specimen |
-| `perform` | **Perform tests** | Bench entry and sending results for verification |
+| `perform` | **Perform tests** | The container photo, bench entry, sending results for verification, and amending a returned test, whoever sent it |
 | `witness` | **Witness** | Witnessing a colleague's step, on their device or remotely |
 | `verify_reports` | **Verify reports** | Reviewing and verifying results, or returning them |
 | `release_reports` | **Release reports** | Releasing the Outbox, and resending a delivery |
-| `correct_reports` | **Correct reports** | Drafting a corrected version of a released report |
-| `verify_corrections` | **Verify corrections** | Verifying a corrected version |
+| `correct_reports` | **Correct reports** | Drafting an amended version of a released report (**Amend report**) |
+| `verify_corrections` | **Verify corrections** | Verifying an amended version |
 | `set_release_schedule` | **Set release schedule** | The release day and time, and how reports are delivered |
 | `configure_lab` | **Lab settings and catalog** | Reference ranges, the test catalog, report templates, reasons and phrases, and lab settings |
 | `manage_clinic_directory` | **Manage clinic directory** | Referring clinics, their report emails and doctors |
-| `lab_admin` | **Lab admin** | People, permissions and Signing PINs, workflow steps and witness methods. Includes **Lab settings and catalog** and **Manage clinic directory**. |
+| `lab_admin` | **Lab admin** | People, permissions and Signing PINs, workflow steps, witness points and witness methods, **Offer Scan label**, and choosing a clinic for a report whose new clinic was declined. Includes **Lab settings and catalog** and **Manage clinic directory**. |
 
 **Lab admin** is not ticked on its own: the lab admin is the lab's [service admin](/cms/laboratory/setup#service-admins), appointed for this service only. See [Lab admins](/cms/laboratory/setup#lab-admins).
 
 Some rules hold whatever permissions a person has:
 
-- No one witnesses or verifies their own work. The person who performed a step can never witness it, and the analyst who entered a test's results cannot verify, return or "Verify and send now" it. This is checked by lab staff member, so a person with two clinic roles is still one person.
+- No one witnesses or verifies their own work. The person who performed a step can never witness it, and no one who sent a test for verification, at any send, can verify it, return it or change its values as verifier. Someone who amends a returned test and sends it becomes one of its senders. This is checked by lab staff member, so a person with two clinic roles is still one person.
 - Only holders of **Release reports** release the Outbox batch, and release is never automatic.
-- A corrected report is verified by a holder of **Verify corrections** other than the person who drafted it, before it is released.
+- An amended report is verified by a holder of **Verify corrections** other than the person who drafted it, before it is released.
+- Any lab staff member can [cancel a test](/cms/laboratory/bench#cancel-a-test) until it is verified, with a reason.
 - Changes to permissions apply at once, also to staff who are signed in.
 
 ## A specimen's journey
 
-1. **Check-in** at the counter: the order form with the tests and who receives the report, the patient and their ID, the declaration (and PDPA consent, where the lab takes it), and the specimen label where the lab prints one. The specimen gets its **Lab ID** when its label is first printed or, in a lab without a label step, when check-in is completed.
-2. **Receipt**: the lab receipt time, a photo of the container, the days of abstinence and spillage; the specimen is accepted, accepted with a flag, or rejected. Where the lab has switched the receipt witness on, a second person witnesses it.
-3. **Bench**: the analyst selects **Start test**, enters the results on the worksheet and selects **Send for verification**. A test step the lab witnesses is witnessed by a second person first.
-4. **Verification**: another person reviews the report preview, may type over a value, chooses who the report goes to, and verifies with their Signing PIN, or returns the test to the analyst with a reason.
-5. **Release**: the verified report waits in the **Outbox** until a person releases the batch at the scheduled time, unless the verifier chose **Verify and send now**. Each report goes by email to the addresses chosen for it, and the referring doctor can also open it in [lab results](/cms/laboratory/referring-doctors). During a pilot the lab can release without email and download the PDFs instead.
-6. **Corrections**: a released report is corrected by issuing version 2, verified by a second person and released at once.
+1. **Check-in** at the counter: the tests and who receives the report, the patient and their ID, the order form (scanned, or generated as a PDF), the [days of abstinence](/cms/laboratory/check-in-and-receipt#days-of-abstinence), the declaration (and PDPA consent, where the lab takes it), and the specimen label where the lab prints one. The specimen gets its **Lab ID** when its label is first printed or, in a lab without a label step, when check-in is completed. Receipt waits until check-in is complete. See [Check-in & Receipt](/cms/laboratory/check-in-and-receipt).
+2. **Receipt**: the lab receipt time and spillage; the specimen is accepted, accepted with the Suboptimal flag (the patient signs the [suboptimal specimen declaration](/cms/laboratory/check-in-and-receipt#the-suboptimal-specimen-declaration)), or [rejected](/cms/laboratory/check-in-and-receipt#rejecting-a-specimen). Where the lab has switched the receipt witness on, a second person witnesses it.
+3. **Bench**: the analyst selects **Start test**; the first start of a specimen asks for the [container photo](/cms/laboratory/bench#container-photo). They enter the results on the worksheet and select **Send for verification**; a worksheet with open problems can be fixed or sent anyway, and the verifier sees them. A test step the lab witnesses is witnessed by a second person first. See [Worklist & Bench](/cms/laboratory/bench).
+4. **Verification**: each test is verified on its own, by someone who did not send it. They review the results as they will print, may change a value, choose who the report goes to, and verify with their Signing PIN, or return the test with a reason; anyone with **Perform tests** can then amend and resend it. See [Review and verify](/cms/laboratory/reports-and-release#review-and-verify).
+5. **Release**: the verified report waits in the **Outbox** until a person releases the batch at the scheduled time, or releases chosen reports earlier with **Release selected now**, unless the verifier chose **Verify and send now**. Each report goes by email to the addresses chosen for it, and the referring doctor can also open it in [lab results](/cms/laboratory/referring-doctors). During a pilot the lab can release without email and download the PDFs instead.
+6. **Corrections**: a released report is amended by issuing a new version, verified by a second person and released at once. See [Corrections](/cms/laboratory/reports-and-release#corrections).
 
 ### Specimen and test states
 
@@ -91,13 +94,15 @@ The worklist's state chips use these names:
 | **Returned** | Returned to the analyst with a reason, for rework. |
 | **Verified (in Outbox)** | Verified; the report waits for release. |
 | **Released** | The report was released to the clinic. |
-| **Corrected** | A later version replaced this report. |
+| **Amended** | A later version replaced this report. |
 | **Rejected** | The specimen was rejected at receipt, with a coded reason. It has no report. |
 | **Not done** | The test was not done, with a reason from the lab's list. |
+| **Canceled** | The test was [canceled](/cms/laboratory/bench#cancel-a-test) before verification, with a reason. It cannot be started or entered. |
+| **Check-in incomplete** | The check-in was marked incomplete with a reason; the specimen cannot be received until check-in is complete. |
 
 ## Signing PIN, signatures and label scans
 
-- A **Signing PIN** confirms one action, such as a witness, a verification or a correction, and grants no other access. The lab admin sets each person's PIN (see [Signing PINs](/cms/laboratory/setup#signing-pins)). A wrong PIN counts towards a limit of attempts, after which the PIN is locked for 15 minutes or until the lab admin resets it.
+- A **Signing PIN** confirms one action, such as a witness, a verification or an amendment, and grants no other access. The lab admin sets each person's PIN (see [Signing PINs](/cms/laboratory/setup#signing-pins)). A wrong PIN counts towards a limit of attempts, after which the PIN is locked for 15 minutes or until the lab admin resets it.
 - A **signature** is drawn on the screen with **Place signature**: it is time-stamped when placed and then locked.
 - **Scan label** reads the specimen label's QR code with the device camera. The camera needs the browser's permission and a secure (https) connection. A label from another lab, or another specimen's label, is refused. Labels printed with a dash in the Lab ID still scan.
 - Saved entries are locked. A mistake is voided by its author with a reason; the voided entry stays in the history and the step is redone.

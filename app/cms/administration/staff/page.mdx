@@ -83,6 +83,7 @@ Open the actions menu on the row of the role you want to change.
   - Changing a role to Doctor needs a medical license number, otherwise you see "Medical license number is required to change this member to doctor." For a Nurse, the SNB number is optional here and can be added later with **Edit registration**.
   - If the change would drop a registration number, the dialog warns you before you save, for example: "Changing &lt;name&gt; to Clinic Admin removes their Medical License Number from this role and from their practitioner record, because Clinic Admin carries no registration number. If &lt;name&gt; should keep working as a Doctor, use "Add another role" instead of changing this one."
 - **Edit registration** corrects the registration number. It appears only for roles that carry one.
+  - For a doctor in a Singapore organisation, it also holds the **NRIC or FIN**, shown masked ("On file: *****567D. Enter a new one to replace it."). A Clinic Admin who needs the full number selects **Show full NRIC**, answers "Why do you need &lt;name&gt;’s full NRIC?" (for example "CHAS claim query") and selects **Show**. The number is shown once: "Shown to you and recorded in the audit trail." Every reveal is recorded in the organisation's audit log with its reason.
 
 Choosing **Allied health professional** in **Edit role** or **Add another role** asks for the **Profession**. Changing a person's role away from Allied health professional clears their profession, and a change of profession is recorded with their role history.
 
