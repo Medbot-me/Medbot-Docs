@@ -381,6 +381,10 @@ Each message is a card showing:
 - how long until CPF deletes it, for example "12 days left". With 7 days or fewer, the badge turns amber and adds "CPF deletes it on" the date.
 - **Claim reference**: for an advice, the HRN, then the submission (**Full submission**, **Amendment** or **Cancellation**) and when the claim was sent. For an error notice, the reference of the message CPF refused.
 - **CPF’s answer**: CPF's status, for example **Approved**, **Pending with CPF** or **Rejected by CPF** (an error notice reads **Refused by MediClaim**), and the amount paid, or "No payment"
+- what else the message carries, when it carries any of it:
+  - **CPF’s codes**: CPF's reason and error codes, each with MediClaim's description where it gives one.
+  - **Payer**: for each payer, the payer type, the Medisave account masked to its first letter and last four characters (for example `S****567D`), the payer's status, each bill with its amount, and the date CPF deducted it ("Deducted" and the date). The payer's name and full account number are never shown.
+  - **Charges**: each charge CPF assessed, with its amount.
 
 To settle a message:
 

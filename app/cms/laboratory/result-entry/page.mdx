@@ -6,25 +6,27 @@ The semen analysis and the sperm function test are entered at the bench on the *
 
 | Task | Permission |
 | --- | --- |
-| Enter results, stop a count, mark an assay not done | **Perform tests** |
+| Start a test or its assays, enter results, stop a count, mark an assay not done | **Perform tests** |
 | Change the starting rows, rounding, tie rule, soft checks, assay rules and remark rules | **Lab settings and catalog**, in [Lab settings](/cms/laboratory/setup#result-entry) |
 
 ## Entering values
 
 - Type a number in each box. A calculated box shows its working, for example "mean total 76 ÷ 2 = 38.00", and its result. Where a calculated value may be replaced, select **Override** and type over it ("Overridden"); **Use calculated** goes back. Values that follow an override say so.
-- Some fields take a bound instead of a number: **&lt;1**, **&lt;0.1**, or the pH buttons **&lt;7** and **&gt;7**.
+- Some fields take a bound instead of a number: **&lt;1**, **&lt;0.1**, or the pH button **&gt;7**.
 - A field that cannot have a value reads **NA** with its reason, such as "NA · too few sperm", "NA · no motile sperm" or "NA · not performed". **Enter value** takes it back to a typed value.
-- A choice of **Normal** or **Abnormal** opens a **Description (optional)** when abnormal.
+- Where a field takes one, choosing **Abnormal** opens a **Description (optional)**.
 - **Volume** and **pH** show the lab range (for example "Lab range ≥ 1.4") and are flagged **Below lab range** or **Above lab range**; **Final Concentration** shows "Lab range total ≥ 16".
 - Values are kept as entered, unrounded, and rounded once when the report prints, to the decimals in the lab's [report templates](/cms/laboratory/setup#report-templates).
 
-**Soft checks** that the lab has switched on raise warnings under the card they concern, for example "Vitality is below motility. Please check." or "Row 3 total is substantially different from the other rows. Please check." A warning does not stop **Send for verification**; it is kept with the results for the verifier.
+**Soft checks** that the lab has switched on raise warnings under the card they concern, for example "Vitality is below motility. Please check." When count rows disagree, the alert sits under the row that stands out ("Row 3 total is substantially different from the other rows. Please check."), or once below the rows when there is no single outlier ("Rows 1 and 2: totals are substantially different. Please check."). A warning does not stop **Send for verification**; it is kept with the results for the verifier, who sees the same alert.
+
+When you send with something still open, the fields concerned are highlighted; see [Send for verification](/cms/laboratory/bench#send-for-verification) for which problems can be sent anyway and which must be fixed.
 
 ## Semen analysis
 
 The worksheet's cards follow the paper form:
 
-1. **Macroscopic**: **Appearance**, **Liquefaction** and **Consistency** (Normal or Abnormal), **Volume** and **pH**.
+1. **Macroscopic**: **Appearance** (**Normal** or **Abnormal**, with a **Description (optional)** when abnormal), **Liquefaction** (**Normal** or **Abnormal**, no description), **Consistency** (**Normal** or **Viscous**), **Volume**, and **pH**, read from a colour strip as a whole number or **&gt;7**.
 2. **Concentration counts**: choose the **Counting path**:
    - **Row replicate**: one row per count, each with a **Motile** and a **Total** reading. The worksheet starts with the lab's number of rows; **+ Row** adds one and **Remove row** takes one away.
    - **Full grid**: one **Grid motile** and **Grid total** reading.
@@ -49,7 +51,7 @@ If two parts of the ratio tie for the largest number, the extra 1 % of Actual % 
 If there are too few sperm to count, select **Too few sperm to count** on the counting card:
 
 1. Say whether the **Sample concentrated**, and choose the **Value**: **&lt;0.1** or **No value**.
-2. Choose the **Finding** from the lab's [stop findings](/cms/laboratory/setup#reasons-and-phrases), or **Type another finding**.
+2. Choose the **Finding** from the lab's [stop findings](/cms/laboratory/setup#smart-phrases), or **Type another finding**.
 3. The dialog lists the fields that will **Become NA · too few sperm** and those **Still to fill in**, says "The remark will be the finding.", and, when a sperm function test was ordered for the specimen, which of its assays open as **Not done** and why (for example "All 3 ordered assays open as Not done … You can still Run anyway.").
 4. Select **Stop and set NA**.
 
@@ -59,7 +61,7 @@ The worksheet then reads "Stopped 09:20 · too few sperm": "Fields after the cou
 
 The **Remark** card drafts the **Remark term** from the lab's [remark rules](/cms/laboratory/setup#remark-rules), for example "Oligoasthenozoospermia", or "Normozoospermia" when no term applies. **Why this term** shows the readings that gave it, such as "total motility 25 % &lt; 42 %". You can type over the term; if later changes to the readings would give another term, the card offers "New term: &lt;term&gt;" with **Use new term**. A stopped count's remark is the stop finding.
 
-Under the term, **Comments** takes free text, with the lab's [semen analysis remark](/cms/laboratory/setup#reasons-and-phrases) phrases to pick from (**More phrases** for the rest).
+Under the term, **Comments** takes free text ("Prints on the report under Comments."), with the semen analysis remark phrases from the lab's [Smart phrases](/cms/laboratory/setup#smart-phrases) to pick from (**More phrases** for the rest).
 
 ### Tally counter
 
@@ -75,39 +77,44 @@ Under the term, **Comments** takes free text, with the lab's [semen analysis rem
 
 The sperm function test runs the assays ticked at check-in: DNA fragmentation, oxidative stress, hyaluronan binding (**HBA**) and CatSper.
 
+The worksheet lists the ordered assays on the left (**Assays**) and opens the chosen one on the right; with one assay, its card opens directly. Each item in the list shows the assay's state ("Not started", "Started 09:10" or "Not done"), its proceed result and whether its values are saved. Choosing another assay loses nothing: every assay's values stay in the draft.
+
+### Starting the assays
+
+A sperm function test not yet started shows a card at the top with "3 assays ordered: DNA fragmentation assay, Hyaluronan binding, CatSper. Start them all with one start time, or start each assay on its own card." **Start all assays** starts every ordered assay at one time. Otherwise, **Start assay** on an assay's card starts that assay alone. An assay's entry is read only until it is started. The earliest assay start is the test's time of examination. Like a test, no assay starts until the specimen has its [container photo](/cms/laboratory/bench#container-photo).
+
 ### The proceed check
 
-**Proceed check from the semen analysis** compares each ordered assay with the minimum Final Concentration the lab set for it in [Lab settings](/cms/laboratory/setup#result-entry):
+Each assay is checked against the minimum Final Concentration the lab set for it in [Lab settings](/cms/laboratory/setup#result-entry). The open assay shows the check in one line at its top: the rule (for example "Total ≥ 5", "Total ≥ 5 and motile ≥ 5", or "No minimum"), the **Final Concentration, motile / total** from the semen analysis, and the result: **Proceed** or **Not done suggested**. The list shows the result beside each assay.
 
-| Column | Shows |
-| --- | --- |
-| **Assay** | Each assay of the test. |
-| **Rule** | For example "Total ≥ 5", "Total ≥ 5 and motile ≥ 5", or "No minimum". |
-| **Final Concentration, motile / total** | From the semen analysis. |
-| **Result** | **Proceed**, **Not done suggested**, or **Not ordered**. |
-
-The check waits until the semen analysis has its Final Concentration. An assay below its minimum, or after a stopped count, opens as **Not done** with the lab's not-done reason, for example "Total 3.8 is below 5." or "The semen analysis was stopped."
+The check reads "Waiting for the semen analysis" until the semen analysis has its Final Concentration, and follows it as it changes, including on another tablet. An assay below its minimum, or after a stopped count, opens as **Not done** with the lab's not-done reason, for example "Total 3.8 is below 5." or "The semen analysis was stopped."
 
 ### Each assay
 
 Each ordered assay has its own card:
 
-1. **Start assay** records when that assay started (**Edit time** and **Undo start** as for a test). The earliest assay start is the test's time of examination.
+1. Its start line: who started it and when, with **Edit time** and **Undo start** (off once a value is entered). **Edit time** changes only that assay's start time; it cannot be in the future. The test's time of examination stays the earliest assay start.
 2. Enter its results:
-   - **DNA fragmentation**: the percentages of **Big halo**, **Medium halo**, **Small halo** and **No halo**, their sum, and the **DFI**, calculated. If the halos do not add up to 100, a warning says so ("Halos add to 98, not 100.").
-   - **Oxidative stress**: the **Level**.
+   - **DNA fragmentation**: type **No halo**, **Small halo** and **Medium halo** as percentages. **Big halo** comes last and is calculated as 100 minus the other three. If the three add up to more than 100, the card says so ("No halo, small and medium halo add to 105, more than 100.") and Big halo stays empty. The **DFI** is calculated, with **Override**.
+   - **Oxidative stress**: the **Level**, 1 to 4.
    - **HBA** and **CatSper Index (CI)**: a percentage.
 
-   Pick the interpretation band for the result, for example **Excellent**, **Moderate** or **Poor**, or **Indicative of CatSper defect**; the report prints the lab's full wording.
-3. **Comments**: each assay has its own, with the lab's [sperm function test comment](/cms/laboratory/setup#reasons-and-phrases) phrases. A comment alone does not count as a result.
+   Under the result, the lab's interpretation bands are shown with the band the result falls in marked, for example **Excellent**, **Moderate** or **Poor**, or **Indicative of CatSper defect**; the report prints the lab's full wording. The DFI's band is shown on screen only.
+3. **Comments**: each assay has its own ("Prints on the report under Comments."), with the sperm function test comment phrases from the lab's [Smart phrases](/cms/laboratory/setup#smart-phrases). A comment alone does not count as a result.
 
-An assay that will not be run: select **Not done**, choose the **Reason** from the lab's [test not done reasons](/cms/laboratory/setup#reasons-and-phrases) (and **Reason in words** for Other), then **Save reason**. **Change reason** and **Undo Not done** change your mind. An assay the check marked **Not done** can still be run with **Run anyway**.
+Each card has its own **Save**, which saves the draft now, and its own status: "Saved 10:42", "Not saved yet" or "Not saved. Try again." Changes are also saved as you go.
 
-Every ordered assay needs a value or Not done before sending; the line above **Send for verification** names those that do not, for example "HBA and CatSper need a value or Not done".
+An assay that will not be run: select **Not done**, choose the **Reason** from the lab's [test not done reasons](/cms/laboratory/setup#smart-phrases) (and **Reason in words** for Other), then **Save reason**. **Change reason** and **Undo Not done** change your mind. An assay the check marked **Not done** can still be run with **Run anyway**.
+
+Every ordered assay needs a value or Not done before sending; the line above **Send for verification** names those that do not, for example "HBA and CatSper need a value or Not done". After a Send that found problems, the first assay with one opens, and each assay with a problem is marked in the list.
+
+### When no assay is performed
+
+If every ordered assay is Not done, the test cannot be sent. **Send for verification** opens **No assay was performed** instead: "No assay was performed, so this test cannot be sent for verification. Use Cancel test and give the reason; it shows on the report." Choose the **Reason** from the lab's test not done reasons (the reason the assays share is chosen for you) and select **Cancel test**: the whole test ends **Not done** with that reason. **Back** returns to the worksheet.
 
 ## What the verifier sees
 
-The verifier sees the values as sent, what was overridden, the warnings, the stop, the tie choice, where the remark term came from, the proceed check of each assay and whether it was run anyway, the scratch pad and the **Examination trail** (started, resumed, start undone, time changed, assay started, stopped and stop undone). See [Review and verify](/cms/laboratory/reports-and-release#review-and-verify).
+The verifier sees the values as sent, what was overridden, the warnings, the stop, the tie choice, where the remark term came from, the proceed check of each assay and whether it was run anyway, the open problems sent past and the reason given, the container photo, the scratch pad and the **Examination trail** (started, amend started, start undone, examination time changed, assay started, assay start undone, assay start time changed, stopped and stop undone). See [Review and verify](/cms/laboratory/reports-and-release#review-and-verify).
 
 ## Related
 

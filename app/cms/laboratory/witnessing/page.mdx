@@ -21,7 +21,7 @@ Rules that always hold:
 
 ## The witness panel
 
-A step that needs a witness shows a panel on the receipt page or in the bench's [Procedure checklist](#test-steps-at-the-bench). Before the step is recorded it reads "Not recorded yet. A second lab person witnesses it once it is." Once recorded, the step waits for a second person (**Waiting for a second person** on the worklist) and offers:
+A step that needs a witness shows a panel in the **Specimen** card of the receipt page or in the bench's [Procedure checklist](#test-steps-at-the-bench). Before the step is recorded it reads "Not recorded yet. A second lab person witnesses it once it is." Once recorded, the step waits for a second person (**Waiting for a second person** on the worklist) and offers:
 
 - **Witness on this device**, and
 - **Remote witnessing from another device**, when the lab allows it.
@@ -31,12 +31,12 @@ A step that needs a witness shows a panel on the receipt page or in the bench's 
 1. Select **Witness on this device**.
 2. Choose the witness under **Witnessed by: staff name or staff code**, typing their name or staff code. The performer is listed but cannot be chosen ("Performed this step"). "Lab staff, not the performer. Choose the witness to continue."
 3. The witness checks the container against the checklist and ticks every item, for example "Patient's particulars on the container match the order form", "Declaration form is signed and matches the patient's particulars" and "Days of abstinence, Time In and Time Out are recorded".
-4. Where the point needs it, the witness selects **Scan the container label** with their own scan. If the label cannot be scanned and the lab allows it, choose **Attested, no scan** and give a **Reason** from the lab's [Attestation reasons](/cms/laboratory/setup#reasons-and-phrases) (for example "No label yet" or "Scanner fault"), or **Describe the reason** for **Other**. **Scan instead** goes back to scanning.
+4. Where the point needs it, the witness selects **Scan the container label** with their own scan. If the label cannot be scanned and the lab allows it, choose **Attested, no scan** and give a **Reason** from the lab's [Attestation reasons](/cms/laboratory/setup#smart-phrases) (for example "No label yet" or "Scanner fault"), or **Describe the reason** for **Other**. **Scan instead** goes back to scanning.
 5. Under **How to confirm**, the witness enters their **Signing PIN**, or chooses **Draw signature**, signs and selects **Place signature**, then **Confirm as witness**.
 
-A label scan must be the witness's own, of this specimen, taken after the step was recorded, and not used before.
+A label scan must be the witness's own, of this specimen, taken after the step was recorded, and not used before. A witness point that needs a label scan asks for it whether or not the lab offers the **Scan label** button on its other pages.
 
-For a receipt, the receipt is saved only when the witness confirms. A receipt witness needs the lab's label step: a lab without one cannot switch the receipt witness on.
+For a receipt, the receipt is saved only when the witness confirms; until then the receipt page shows **Received by** "&lt;name&gt; (&lt;staff code&gt;), awaiting witness" and no specimen age. See [A witnessed receipt](/cms/laboratory/check-in-and-receipt#a-witnessed-receipt). A receipt witness needs the lab's label step: a lab without one cannot switch the receipt witness on.
 
 ## Test steps at the bench
 
@@ -53,10 +53,10 @@ A test cannot be sent for verification until each of its steps is witnessed. Aft
 When no second person is beside you, send the step to the lab's other devices:
 
 1. In the witness panel, select **Remote witnessing from another device**, then **Send request**. "Every lab user who may witness sees the request on their own device. The first to take it comes to the specimen and checks it there."
-2. The panel shows "Waiting for a second person." **Withdraw request** cancels it.
+2. The panel shows "Waiting for a second person.", and "&lt;name&gt; has taken the request." once a witness takes it. **Withdraw request** cancels it.
 3. A request expires after the lab's **Remote witness request expires** time (default 10 minutes): "The request expired. Send it again to ask for a witness." Select **Send again**.
 
-On the witness's side, **Witness requests** in the lab's sidebar, and the **Requests** button in the lab's top bar, show how many requests are waiting, and a notice names a new request by its Lab ID. Both open **Witness requests** (`.../lab/witness/requests`); "No requests are waiting" when there are none. Opening a request shows the **Procedure**, the **Lab ID** and the patient with a masked identifier (only its last four characters). The witness goes to the specimen, scans its label on their own device and confirms as above. Two people cannot take the same request: the first to confirm takes it, and the other is told it was taken.
+On the witness's side, **Witness requests** in the lab's sidebar, and the **Requests** button in the lab's top bar, show how many requests are waiting, and a notice names a new request by its Lab ID. Both open **Witness requests** (`.../lab/witness/requests`); "No requests are waiting" when there are none. Opening a request shows the **Procedure**, the **Lab ID** and the patient with a masked identifier (only its last four characters). The witness selects **Take this request** (the list then reads "You took this."), goes to the specimen, scans its label on their own device and confirms as above. The first person to take the request is the only one who can confirm it. Anyone else who opens it reads "&lt;name&gt; has taken this request, no action needed."
 
 ## Mistakes: amend, void and redo
 

@@ -29,6 +29,7 @@ Terms used across the CMS documentation, each with one meaning. Where a term is 
 | **Remark** | A short note on a queue row for other staff. Not part of the patient's record. See [Remarks](/cms/front-desk/reception-queue#remarks). |
 | **Consult** | An encounter a member of staff leads, as opposed to an AI encounter. See [Starting a consult from the patient list](/cms/clinical-care/encounters#starting-a-consult-from-the-patient-list). |
 | **AI encounter** | A conversation an assistant has with a patient: history taking, health education or financial counselling. See [Starting an AI encounter](/cms/clinical-care/encounters#starting-an-ai-encounter). |
+| **Bulk send** | One action that reaches more than one patient: a service agent run over several patients, or AI encounter links sent to several at once. Limited per organisation in any 24 hours; more than 100 patients waits for a Clinic Admin's approval. See [Bulk sends](/cms/administration/settings#bulk-sends). |
 | **Dosing rule** | The limits a clinic sets for dosing an oral liquid by the patient's weight. See [Dosing Rules](/cms/pharmacy/dosing-rules). |
 | **Stage** | Where a checked-in patient is in the visit: Nurse, Doctor, Investigations, Dispensary, or Completed. |
 | **Appointment** | A booked time slot for a patient. |
@@ -86,11 +87,16 @@ Terms used across the CMS documentation, each with one meaning. Where a term is 
 | **Lab ID** | A specimen's number in the lab: the lab's prefix, the year and a running number, such as AND260001. Given when its label is first printed at check-in or, in a lab without a label step, when check-in is completed. See [The label](/cms/laboratory/check-in-and-receipt#the-label). |
 | **Worklist** | A lab's list of specimens and where each test stands. See [The worklist](/cms/laboratory/bench#the-worklist). |
 | **Witness point** | A lab step a second person must witness, such as receipt or a test's procedure, when the lab switches it on. See [Witnessing](/cms/laboratory/witnessing). |
-| **Signing PIN** | A lab staff member's PIN that confirms one action, such as a witness, a verification or a correction, and grants no other access. |
+| **Signing PIN** | A lab staff member's PIN that confirms one action, such as a witness, a verification or an amendment, and grants no other access. |
 | **Outbox** | Verified lab reports waiting for a person to release them to the referring clinics. See [The Outbox](/cms/laboratory/reports-and-release#the-outbox). |
 | **QC / EQA sample** | A specimen tested for quality control or external quality assessment. Its reports are never released. |
 | **Shared worksheet** | The lab's semen analysis and sperm function test entry, laid out as the paper form, which calculates values and drafts the remark term as you type. See [Semen Analysis & SFT Entry](/cms/laboratory/result-entry). |
 | **Pilot (PDF download only)** | A lab's report delivery while nothing is emailed: releasing a report downloads its PDF instead. See [Pilot: PDF download only](/cms/laboratory/reports-and-release#pilot-pdf-download-only). |
+| **Smart phrases** | The lab's lists that staff pick from: reject reasons, attestation reasons, test not done reasons, semen analysis remarks, sperm function test comments and stop findings. Kept on the lab's **Smart phrases** settings page. See [Smart phrases](/cms/laboratory/setup#smart-phrases). |
+| **Container photo** | A photo of a specimen's container and label, taken at the bench before the specimen's first test starts. It can be retaken until a test of the specimen is verified. See [Container photo](/cms/laboratory/bench#container-photo). |
+| **Open problems** | Problems on a lab worksheet that the analyst may send past with **Send anyway**, such as an empty field or a ratio that does not add to 10, with an optional reason. The verifier sees them first. See [Send for verification](/cms/laboratory/bench#send-for-verification). |
+| **Amend (lab)** | Work again on a test the verifier returned (anyone with **Perform tests** may); change a step entry before it is witnessed; or issue a new version of a released report, the **amended** report, with an addendum. The earlier version stays in the history. |
+| **Canceled (lab test)** | A test ended before verification by any lab staff member, with a reason. It cannot be started or entered, and the worklist shows who canceled it, when and why. See [Cancel a test](/cms/laboratory/bench#cancel-a-test). |
 
 ## Related
 

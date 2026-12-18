@@ -157,15 +157,27 @@ Things to know:
 
 ## Downtime and status
 
-"How the clinic keeps working through an outage, and catches up after one." Shown only when the page is for the organisation you are signed in to, because these pages act on that one. Each link opens its page:
+"How your organisation keeps working through an outage, and catches up after one." Shown only when the page is for the organisation you are signed in to, because these pages act on that one. Each link opens its page:
 
 | Link | What it opens |
 | --- | --- |
 | **Downtime devices** | Enrolling and revoking the organisation's downtime laptops (`/downtime-devices`). See [Downtime Laptops](/cms/downtime/devices). |
 | **Downtime recovery** | Reviewing and filing what was recorded while the clinic was offline (`/downtime-recovery`). See [Recovery After an Outage](/cms/downtime/recovery). |
+| **Bulk sends** | Approving sends to more than 100 patients at once, and the organisation's 24-hour limit (`/bulk-sends`). See [Bulk sends](#bulk-sends). |
 | **System status** | The health of the services the organisation depends on (`/status`). See [System Status](/cms/downtime/system-status). |
 
 These pages are not in the sidebar. When downtime entries are past their verification target, the settings gear beside the organisation's name shows a dot. Doctors, nurses and receptionists, who cannot open Settings, use the **Open downtime recovery** command in [Search](/cms/overview#commands) instead.
+
+### Bulk sends
+
+A bulk send is one action that reaches more than one patient: a [service agent run](/cms/services/agents#running-a-staff-agent) over several patients, or [AI encounter links sent to several patients](/cms/clinical-care/encounters#starting-an-ai-encounter) at once. Two rules apply:
+
+- **A limit for every 24 hours.** An organisation may reach at most 500 patients by bulk send in any 24 hours. Medbot can change the limit for an organisation. A send that would go over it is refused with the reason, for example "This would reach more patients than your organisation has left today: 40 of 500 in 24 hours. Choose fewer patients, or try again later."
+- **Approval above 100.** One action that reaches more than 100 patients waits for an organisation admin.
+
+**Bulk sends** (`/bulk-sends`) is where Clinic Admins decide them: "One action that reaches more than 100 patients waits here for an organisation admin. Your organisation can reach 500 patients by bulk send in any 24 hours; Medbot support can review the limit." Each waiting send shows what it is (**Service agent run** or **AI encounter invites**), how many patients it reaches, and when it was asked for. Select **Approve** or **Reject**. Each decision is recorded in the organisation's audit log. With none waiting, the page says "Nothing is waiting for approval."
+
+Appointment reminders, sign-in codes and replies to one patient are not bulk sends, and are not limited.
 
 ## Seed data
 

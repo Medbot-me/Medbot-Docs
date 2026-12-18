@@ -15,6 +15,18 @@ The app has two windows and shows one at a time. Switching keeps the same positi
 
 When the app starts, it opens the Medbot CMS window, unless the laptop is already in downtime or has something only the downtime workspace can show. Only one copy of the app runs at a time: opening it again brings back the window it had.
 
+The Medbot CMS window opens on the CMS sign-in page. If you are already signed in, it sends you straight on to your workspace. The window also goes back there when the CMS answers again after being unreachable.
+
+### What opens in the window
+
+The window shows Medbot CMS and the few pages the CMS's own sign-in needs:
+
+- **Continue with Google** signs you in inside the window.
+- The check that you are not a robot, which sign-in shows after several wrong passwords, works inside the window.
+- PDF previews the CMS makes, such as a document before you print it, open inside the window.
+
+Buying AI credits or changing the plan takes you to Stripe's checkout or billing pages. Those open in your default web browser, and the app's window stays where it was. So does any link the CMS opens in a new tab. The window itself refuses every other address outside Medbot CMS.
+
 ## The tray icon
 
 The app keeps an icon in the system tray (the menu bar on macOS). Its menu has:

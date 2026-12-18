@@ -84,6 +84,8 @@ An assistant that supports OAuth, such as Claude's connectors, asks to connect. 
 3. Choose how long the access lasts: 7, 14 or 30 days.
 4. Select **Approve**, or **Decline**.
 
+Approve or decline within an hour of the assistant asking. A request that no admin approves within an hour expires: "This connector was registered over an hour ago without being approved. Connect it again." Connect the assistant again to make a new request. When very many assistants are waiting for approval at once, a new one is told to try again later.
+
 Access ends when the period runs out. There is no automatic renewal: approve the assistant again to continue.
 
 ### Create an agent credential

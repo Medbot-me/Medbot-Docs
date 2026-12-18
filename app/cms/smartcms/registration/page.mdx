@@ -69,8 +69,9 @@ A staff member's registration number is part of their membership and is also wri
 For a doctor in a Singapore organisation, the **Add staff** dialog also asks for **NRIC or FIN (optional)**: "Needed before this doctor's SmartCMS claims can be submitted." SmartCMS uses it as the attending doctor's identifier on CHAS claims.
 
 - It is checksum-validated: "Enter a valid NRIC or FIN, e.g. S1234567D."
-- Once saved it is only ever shown **masked**, e.g. `*****567D`. **Edit registration** shows "On file: *****567D. Enter a new one to replace it." Otherwise it shows "Needed before this doctor's SmartCMS claims can be submitted."
-- It is kept only on the doctor's membership in Medbot, never on their Practitioner record. Every clinical role can read Practitioner records, so the NRIC stays off them. The SmartCMS claims read it from the membership.
+- Once saved it is shown **masked**, e.g. `*****567D`. **Edit registration** shows "On file: *****567D. Enter a new one to replace it." Otherwise it shows "Needed before this doctor's SmartCMS claims can be submitted."
+- A Clinic Admin can select **Show full NRIC** under it to see the whole number once. They must say why ("Why do you need &lt;name&gt;’s full NRIC?"), and the reveal and its reason are recorded in the audit log.
+- It is kept only on the doctor's membership in Medbot, encrypted, never on their Practitioner record. Every clinical role can read Practitioner records, so the NRIC stays off them. The SmartCMS claims read it from the membership.
 
 ## For administrators upgrading an existing deployment
 

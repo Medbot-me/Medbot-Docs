@@ -1,44 +1,71 @@
 # Check-in & Receipt
 
-Every specimen starts at the lab counter. Reception checks the patient in against the paper order form: the tests, the referring doctor and who gets the report, the patient's identity and the signed declaration. The specimen gets its **Lab ID** at check-in. The lab then receives the container (or rejects it), recording when it arrived, a photo of it and the days of abstinence.
+Every specimen starts at the lab counter. Reception checks the patient in: the order and its tests, the referring doctor and who gets the report, the patient's identity, the order form (scanned, or generated as a PDF), the days of abstinence and the signed declaration. The specimen gets its **Lab ID** at check-in. Once check-in is complete, the lab receives the container (or rejects it), recording when it arrived, the days of abstinence and spillage.
 
 ## Who can do this
 
 | Task | Permission |
 | --- | --- |
-| Check a patient in: order form, patient, declaration (and consent), label | **Check in patients** |
+| Check a patient in: order form, patient, days of abstinence, declaration (and consent), label | **Check in patients** |
+| Change the wife's name on a check-in | **Check in patients** |
+| Change the specimen comment | **Check in patients** at check-in, **Receive specimens** at receipt |
 | Ask for a directory change | Any lab staff member |
 | Receive or reject a specimen | **Receive specimens** |
 | Witness the receipt, where the lab witnesses it | **Witness** (not the person who recorded it) |
+
+Anyone with **Check in patients**, **Receive specimens**, **Witness** or **Perform tests** can open a specimen's receipt page. Without **Receive specimens**, it shows "Not yet received" until the specimen is received, with no receipt form.
 
 ## Reception check-in
 
 Open **Check-in** in the **Lab** section (`/services/<service>/lab/check-in`). The page starts a new check-in and lists **Check-ins not completed**, each with the patient, its Lab ID once given and its tests (and "Marked incomplete" where it was), with **Continue** to pick one up again. The lab's **Scan label** button is not shown on check-in pages.
 
-A new check-in starts with two steps on one page:
+A new check-in starts with three steps on one page, each marked **Required**:
 
-1. **Order form**: fill in the order from the paper form (see below), and tick "Paper order form received and checked by &lt;you&gt;".
-2. **Patient**: **Find patient** by ID number, name, date of birth or Lab ID, then **Use this patient**. If "No patient matches", select **Register new patient** and enter the ID type (**NRIC**, **FIN** or **Passport**), the **ID number** (and **Issuing country** for a passport), **Full name**, **Date of birth** and **Sex**. Then tick "&lt;ID type&gt; sighted by &lt;you&gt; and matches the order form".
+1. **Order form**: fill in the order and tick the tests (see below).
+2. **Patient**: **Find patient** by ID number, name, date of birth or Lab ID, and choose them from the list. If "No patient matches", select **Register new patient** and enter the ID type (**NRIC**, **FIN** or **Passport**), the **ID number** (and **Issuing country** for a passport), **Full name**, **Date of birth** and **Sex**, then **Register patient**. If the ID number is already registered, the patient is offered instead: **Use this patient**. A **Wife's name (optional)** can be added ("Kept apart from the patient's legal name. Name only."). Then tick "&lt;ID type&gt; sighted by &lt;you&gt; and matches the order form".
+3. **Order form scan or PDF**: answer "Is there a physical order form?" (see [The order form](#the-order-form)).
 
-Select **Save and continue**. The check-in then opens on its own page with its steps, each ticked once done, and links to **New check-in** and **Worklist**. If you leave with something unsaved, you are asked to **Stay** or **Leave**.
+Names and ID numbers are kept in capitals, whatever case is typed.
+
+Select **Save and continue**. A step that is not done turns red, and the first thing missing is named, such as "Choose at least one test." Once saved, the check-in opens on its own page with its steps, each ticked once done, and links to **New check-in** and **Worklist**. If you leave with something unsaved, you are asked to **Stay** or **Leave**.
+
+The check-in page shows the **Order form** beside the **Patient** and the **Days of abstinence**, with the **Declaration** and the **Label** below them, then the **Specimen comment** and the outcome.
 
 ### The order form
 
-- **Order form scan** (optional): **Scan order form** with the camera, or **Upload a file**. Once attached, **Rescan** or **Re-upload** replaces it; the scan is saved to the patient's record.
 - **Fill details** ("Type the details from the paper order form."):
   - **Bill to**: **Bill clinic** or **Bill patient**.
-  - **Doctor's clinic**, picked from the [clinic directory](/cms/laboratory/setup#clinic-directory). If the clinic is not listed, choose **Request a new clinic**, enter its name and its **Report email** twice. An add-clinic request goes to the lab admin, and the report is held until it is approved.
+  - **Doctor's clinic**, picked from the [clinic directory](/cms/laboratory/setup#clinic-directory). If the clinic is not listed, choose **Request a new clinic**, enter its name and its **Report email** twice. An add-clinic request goes to the lab admin, and the report is held until it is approved. If the admin declines it, a lab admin chooses a clinic from the directory in the Outbox before the report can be sent.
   - **Send report to**: where the report goes, from the directory: the **Clinic email** (ticked by default), and where the directory has them, the **Clinic second email** and the doctor's second email. At least one stays ticked. This applies to every report of the order, and can still be changed at verification and in the Outbox. It is not offered for a clinic that is still to be approved.
   - **Requesting doctor**, from the clinic's doctors, or **Type a new name** when the doctor is not in the directory. Where the lab asks for it, the **MCR number** shows beside the doctor: read only from the directory, or typed (optional) for a typed doctor.
   - **Report email**: the clinic's address from the directory, read only.
   - **Date and time of appointment**.
 - **Tests ordered**: the tests and packages the lab offers at check-in, such as **Semen analysis**, the **Sperm function test** and packages such as **SA+DNA (PAC1)**. For the sperm function test, tick at least one of its assays ("Tick at least one assay to run."). Tests that need different specimen types are checked in separately.
 
-On a saved check-in, the **Order form** step shows **Checked**, with **Edit** to change it (**Save order form**). The clinic cannot change once set, and the tests cannot change once the specimen has its Lab ID. If the clinic's report email is wrong, select **Request a directory change**, enter the **New report email** twice and **Send request**: "Directory change requested. The admin decides it." See [Clinic directory](/cms/laboratory/setup#clinic-directory).
+Every specimen needs an order form, scanned or generated. Under **Order form scan or PDF**, "Is there a physical order form?":
+
+- **Yes** ("Scan or upload the paper form."): **Scan order form** with the camera, or **Upload a file**. Once attached, **Rescan** or **Re-upload** replaces it; the scan is saved to the patient's record. Then tick "Paper order form received and checked by &lt;you&gt;".
+- **No** ("Generate an order form as a PDF."): the lab generates a PDF order form naming the ordering doctor, with the clinic, the patient (and wife's name, if given), who is billed, the appointment and the tests. It is generated and saved with the check-in when you save. To see it first, fill in the order and the patient and select **Generate order form**, then **View** it or **Download PDF**; if the details change, "The details changed. Generate the order form again."
+
+On a saved check-in, the **Order form** step shows **Checked** for a paper form or **Generated** for a PDF, with the scan or PDF to **View** (and **Download PDF** for a generated one). **Edit** changes the order (**Save order form**), with **Rescan** or **Re-upload** for a paper form; a generated form is made again from the edited order, and **Generate again** remakes it. The clinic cannot change once set, and the tests cannot change once the specimen has its Lab ID. If the clinic's report email is wrong, select **Request a directory change**, enter the **New report email** twice and **Send request**: "Directory change requested. The admin decides it." See [Clinic directory](/cms/laboratory/setup#clinic-directory).
 
 ### Patient identity
 
-The **Patient** step shows the ID type, number and issuing country, and records who sighted the ID and when. **Change patient** picks another before the check-in is saved. A patient record without a date of birth or an identification number must be completed in the patient records first.
+The **Patient** step shows the patient's name, date of birth and sex, the ID type, number and issuing country, and records who sighted the ID and when. **Change patient** picks another before the check-in is saved. A patient record without a date of birth or an identification number must be completed in the patient records first.
+
+The wife's name shows in this step and on the receipt page. **Add wife's name** or **Edit wife's name** changes it at any time, also after check-in is complete: "Name only. Printed on the report as its own line."
+
+### Days of abstinence
+
+Reception enters the **Days of abstinence** at check-in (0 to 60) and selects **Save**. The step shows "The lab's range is &lt;min&gt; to &lt;max&gt; days." from the lab's [settings](/cms/laboratory/setup#lab-settings).
+
+- Within the range, the step is done: "&lt;days&gt; day(s), within the lab's range of &lt;min&gt; to &lt;max&gt; days."
+- Outside it, choose:
+  - **Re-book**: check-in is marked incomplete with the reason "Re-booked: abstinence &lt;days&gt; day(s), outside the lab range of &lt;min&gt; to &lt;max&gt; days." As with **Mark incomplete**, a lab with a label step needs the label printed first.
+  - **Mark as suboptimal**: the step is done (**Done · suboptimal**) and the specimen goes ahead. "The patient signs the suboptimal declaration at receipt." See [The suboptimal specimen declaration](#the-suboptimal-specimen-declaration).
+  - **Change day(s)** to correct a typing mistake.
+
+**Change** corrects the days until check-in is complete. The days become the specimen's days of abstinence, which receipt and the bench read.
 
 ### Declaration and consent
 
@@ -52,52 +79,95 @@ The **Declaration** step (**Consent and declaration** where the lab takes PDPA c
 
 Where the lab takes PDPA consent here, the patient signs it on the device first (**PDPA consent signature**, recorded with the notice version), or staff tick **PDPA consent taken (recorded in the clinic's current system)**. With consent **Off**, "PDPA consent is taken in the clinic's current system." and the step is just **Declaration**.
 
+A recorded declaration shows the signature (**Patient signature** or **Transporter signature**) and the **Declaration scan** or **Declaration photo**; select one to open it.
+
 ### The label
 
 Where the lab prints a label at check-in (the **Label step** setting), the **Label** step has **Print label** once the order form and patient steps are done: "The lab number is given when the label is first printed. The tests cannot change after that." The label shows the patient's name, ID, sex and date of birth, the tests, the Lab ID and its QR code. "Check label's name and ID against patient's name and ID" before using it; **Print again** reprints it.
 
 A lab without a label step (such as one made from the IVF Andrology Laboratory template) gives the Lab ID when check-in is completed, and shows it large: "Lab number &lt;Lab ID&gt; Write it on the bottle and slides."
 
+### Specimen comment
+
+**Specimen comment** is free text for patient or analyst comments: "Free text for patient or analyst comments. Also shown at receipt." Type it and select **Save comment**. It can be changed at check-in and at receipt, also after check-in is complete.
+
 ### Finishing check-in
 
-Until every step is done, the check-in reads "Still to do: …". When it reads **All steps done** ("Next: the patient produces the sample." for a sample produced at the lab), select **Complete check-in**. The check-in then reads "All steps done, &lt;date and time&gt;" and **Check-in complete**, with **Next: Receipt**.
+Until every step is done, the check-in reads "Still to do: …". Selecting **Complete check-in** with steps still to do turns those steps and the "Still to do" line red. When it reads **All steps done** ("Next: the patient produces the sample." for a sample produced at the lab), select **Complete check-in**. The check-in then reads "All steps done, &lt;date and time&gt;" and **Check-in complete**, with **Next: Receipt**.
 
-If a step cannot be finished, **Mark incomplete** asks **Why is check-in incomplete?**; **Save as incomplete** keeps the check-in on the list with "Marked incomplete: &lt;reason&gt;". In a lab with a label step this needs the label printed first, and receipt can then go ahead. In a lab without a label step, receipt waits until check-in is complete ("Complete check-in before receipt.").
+If a step cannot be finished, **Mark incomplete** asks **Why is check-in incomplete?**; **Save as incomplete** keeps the check-in on the list with "Marked incomplete: &lt;reason&gt;". In a lab with a label step this needs the label printed first ("Print the label to mark check-in incomplete."); in a lab without one, the order form and the patient ("Finish the order form and the patient to mark check-in incomplete."). An incomplete check-in shows on the [worklist](/cms/laboratory/bench#the-worklist) with **Check-in incomplete** and its reason, even before it has a Lab ID ("Not given yet"). For someone with **Check in patients**, **Continue check-in** opens it.
+
+Receipt waits until check-in is complete, in every lab: "Complete check-in before receipt." A check-in marked incomplete is completed later, once its steps are done.
 
 ## Receipt
 
-A specimen's receipt page (`.../lab/specimens/<Lab ID>`) opens from the worklist (**Receive**), from **Next: Receipt** at check-in, or by scanning its label with **Scan label**. It has two parts.
+A specimen's receipt page (`.../lab/specimens/<Lab ID>`) opens from the worklist (**Receive**), from **Next: Receipt** at check-in or, where the lab offers **Scan label**, by scanning its label.
 
-### 1 Receipt at the lab
+### Patient and specimen
 
-- **Received by**: you, when saved.
-- **Lab receipt time**: "When the lab took the container from the counter." Enter the **Date** and **Time**, or select **Now**. It cannot be before the sample was dropped off or produced.
-- **Container photo**: **Take photo** of the labelled container (**Retake** to replace it). "The verifier checks it against the label details." The lab decides whether it is **Needed before receipt** or **Optional**.
-- **Days of abstinence**, checked against the lab's range.
+The page starts with the **Patient and specimen** card, marked **To receive** until the receipt is final:
+
+- the **Lab ID** ("Written on the container at check-in"), with its QR code where the lab offers **Scan label**;
+- the patient: name, ID, date of birth and sex, and the wife's name if given;
+- the order: the **Tests to perform**, the **Requesting doctor** and clinic, the **Abstinence** ("&lt;days&gt; day(s), recorded at check-in"), who **Transported by** where someone else brought the sample, and the **Check-in** ("Complete &lt;date and time&gt;, &lt;who&gt;", "Incomplete: &lt;reason&gt;" or "Not complete").
+
+The **Specimen comment** from check-in shows below, and someone with **Receive specimens** can change it (**Save comment**).
+
+### Receipt at the lab
+
+- **Lab receipt time**: enter the **Date** and **Time**, or select **Now**. It cannot be before the sample was dropped off or produced.
+- **Days of abstinence**, filled in from check-in. Where the lab checks the days at receipt, they are needed before accepting.
 - **Spillage**: **No** or **Yes**.
 - **Acceptance**, one of:
 
 | Choice | When |
 | --- | --- |
 | **Accept** | "Within the lab's abstinence range." |
-| **Accept with flag "Suboptimal"** | "Abstinence outside the lab range." The worklist shows the flag. |
-| **Reject with reason** | "Pick a coded reason from the list." Under **If rejected**, choose the **Reason (list)** from the lab's [Reject reasons](/cms/laboratory/setup#reasons-and-phrases), who told the requestor (**Requestor told by**), **How** (**Phone** or **Email**) and **When**. |
+| **Accept with flag "Suboptimal"** | "The patient signs a suboptimal specimen declaration." Selected to start with when the days are outside the lab's range. The worklist shows the flag. |
+| **Reject with reason** | "Pick a reason from the list." See [Rejecting a specimen](#rejecting-a-specimen). |
 
-Select **Record receipt**. A time entered later than the lab's threshold after the event is marked "Entered later" with who entered it and when. When the receipt is recorded, **Receipt recorded** offers **Continue with this patient** (to bench entry) or **Go to worklist**.
+The container photo is not taken at receipt: it is taken at the bench before the first test starts. See [Container photo](/cms/laboratory/bench#container-photo).
+
+Select **Record receipt**; the first thing still missing is named above it. A time entered later than the lab's threshold after the event is marked "Entered later" with who entered it and when. Once recorded, the card shows the **Received by** row (who, and when), the **Lab receipt time**, the **Acceptance** and, where they apply, the **Declaration**, the **Reason** and **Requestor told by**.
+
+### The suboptimal specimen declaration
+
+With **Accept with flag "Suboptimal"**, the patient signs a **Suboptimal specimen declaration**:
+
+1. Enter the **Reason**. Where check-in recorded days outside the lab's range, it is filled in as "Abstinence of &lt;days&gt; day(s)", and can be changed.
+2. The patient reads the declaration: "I, &lt;NAME&gt; (NRIC/Passport No: &lt;ID&gt;), understand that my specimen may be suboptimal (&lt;reason&gt;). &lt;lab wording&gt;". The lab's wording is the **Suboptimal specimen declaration wording** in [Lab settings](/cms/laboratory/setup#lab-settings) (default "I still wish to proceed with sample submission.").
+3. Add a **Comment** if needed (optional).
+4. The patient signs (**Patient signature**, **Place signature**). The pad stays locked until a reason is entered ("Enter the reason before the patient signs."), and the reason cannot change once signed. "The signature is compulsory."
+
+If the patient will not sign, select **Patient declines to sign: reject the specimen**: the acceptance changes to **Reject with reason** with the reason "Patient declined the suboptimal declaration".
+
+When someone else brought the sample, nobody signs: the card reads "The sample was transported by &lt;name&gt; (not the patient)." and only the **Reason** is needed.
+
+The recorded receipt shows the declaration, for example "Signed at receipt &lt;date and time&gt;. Reason: &lt;reason&gt;." or "Sample transported by &lt;name&gt;. Reason: &lt;reason&gt;.", with the comment if there is one.
+
+### Rejecting a specimen
+
+Under **Rejection**, choose the **Reason**: the lab's [Reject reasons](/cms/laboratory/setup#smart-phrases), then "Patient declined the suboptimal declaration" (not offered when someone else brought the sample), then **Other**. **Other** needs **Describe the reason**, and shows as "Other: &lt;text&gt;". Record who told the requestor (**Requestor told by**), **How** (**Phone** or **Email**) and **When**.
 
 A rejected specimen has no report.
 
-### 2 Specimen
+### The specimen card and next steps
 
-The specimen card shows the Lab ID, the patient's name and ID, the **Specimen age**, the **Tests ordered** (with **Open &lt;test&gt;** for each test at the bench), the **Requesting doctor** and the check-in, for example "Check-in complete &lt;date and time&gt;, &lt;who&gt;".
+Once the receipt is recorded, the **Specimen** card beside it shows the **Specimen age** and the next steps.
 
-The **Specimen age** counts from the lab receipt time for a sample produced at the lab, or from the stated production time for one brought in, and is "Fixed when the analysis starts."
+The **Specimen age** shows only once the receipt is final. It counts from the lab receipt time for a sample produced at the lab, or from the stated production time for one brought in, and is "Fixed when the analysis starts."
+
+Under **Next**, the page reads "Receipt recorded." and lists the **Tests ordered**, each with its state. **Open worksheet** opens a test at the bench for someone with **Perform tests** where there is work to do on it, and **Go to worklist** returns to the worklist. Nothing blocks the page: the next step is chosen there, or not at all.
+
+Someone with neither **Receive specimens** nor **Perform tests**, such as reception with only **Check in patients**, sees the list under **Tests**, with each test's state and no buttons.
 
 ### A witnessed receipt
 
-Where the lab has switched the receipt witness on, the receipt also shows **Witnessed by** ("A second lab person scans the label. The receiver cannot witness.") and the **Arrival scan**: select **Scan label** to scan the container's label first. After **Record receipt** it reads "Recorded: &lt;outcome&gt;. Waiting for the second person to witness it." and the receipt is "Saved when the second person witnesses": until then the specimen shows **Awaiting witness**, and it cannot leave the specimen received. **Amend** changes the recording before it is witnessed. See [Witnessing](/cms/laboratory/witnessing).
+Where the lab has switched the receipt witness on, the receipt also shows **Witnessed by** ("A second lab person scans the label. The receiver cannot witness.") and the **Arrival scan**: select **Scan label** to scan the container's label first. The arrival scan and the witness's scan are asked for whether or not the lab offers **Scan label** elsewhere.
 
-If the receipt witness is voided, "this specimen cannot be processed until the receipt is witnessed again": select **Redo the step**. Bench drafts are kept, but no test can be sent for verification or verified until the receipt is witnessed again.
+After **Record receipt** it reads "Recorded: &lt;outcome&gt;. Waiting for the second person to witness it." and the receipt is "Saved when the second person witnesses". Until then **Received by** reads "&lt;name&gt; (&lt;staff code&gt;), awaiting witness", the next steps read "Receipt waiting for witness. The receipt is not final until a second person witnesses it.", and no specimen age is shown. **Amend** changes the recording before it is witnessed. See [Witnessing](/cms/laboratory/witnessing).
+
+If the receipt witness is voided, the receipt reads **Awaiting witness**: "The receipt witness was voided, so this specimen cannot be processed until the receipt is witnessed again." Select **Redo the step**; the outcome recorded earlier carries over. Bench drafts are kept, but no test can be sent for verification or verified until the receipt is witnessed again.
 
 ## Related
 

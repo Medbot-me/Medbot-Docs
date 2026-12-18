@@ -98,6 +98,10 @@ An AI encounter is led by an assistant, not by staff. One **Start AI encounter**
 
 From the patient list you can also send one to several patients. Choose a care service in the sidebar, tick the patients, and select **Start AI encounter for n patients**. Patients without a phone number are skipped, and every outcome is listed.
 
+Sending to several patients is a [bulk send](/cms/administration/settings#bulk-sends). It counts towards the organisation's limit of patients reached by bulk send in any 24 hours (500 unless Medbot changed it), and a send that would go over it is refused with the reason. A send to more than 100 patients waits for an organisation admin: "Sending to n patients needs an organisation admin's approval. They have been asked. Keep this open and check again once they have approved it." Select **Check approval** once they have approved it, and the links go out. If the admin rejects it: "An organisation admin did not approve this. No links were sent."
+
+AI encounters started one patient at a time in a care service count towards the same limit. After 100 in 24 hours, the same person is asked to use the bulk start instead: "You have started this for 100 patients one at a time in 24 hours. Use bulk start for more; above 100 patients an organisation admin approves it."
+
 A journey step of an AI encounter kind in a service's visit can also be started by staff from the visit.
 
 ### AI encounters across services

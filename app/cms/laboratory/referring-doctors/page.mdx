@@ -37,10 +37,12 @@ An invitation that has expired, was withdrawn or was already used cannot be acce
 
 **Lab results** (`/lab-results`) shows "Showing released results of &lt;your clinic&gt;."
 
-- **Released results** lists your clinic's released reports. **All** or **New**: a report is new until you open or download it ("Nothing new. Every released result has been opened."). A report that a correction replaced is marked **Replaced**. **Older results** loads more.
+- **Released results** lists your clinic's released reports. **All** or **New**: a report is new until you open or download it ("Nothing new. Every released result has been opened."). The count beside **New** covers every new report, not only those on the page shown, and **New** pages through new reports only. An amended report is marked **Amended (v&lt;n&gt;)**, and a report that an amendment replaced is marked **Replaced**. **Older results** loads more.
 - **Search** by NRIC or FIN, passport, name or Lab ID ("No released result of your clinic matches that search").
-- A report opens with its values, its PDF to download, and its **Versions**. A corrected report reads, for example, "Corrected (v2). This report replaces version 1.", with its **Addendum** and **Reason**.
-- **Patient results over time** opens the patient's trend: a table, with **Show graph** for a graph. "Oldest to newest. Highlighted figures are below normal parameters. Cells marked Corrected were changed in a corrected version (v2) of that report; the link opens the version history." A cell reads **Not done** when the test or assay was ordered but not done, and **Not ordered** when it was never ordered.
+- A report opens with its values, its PDF to download, and its **Versions**. An amended report reads, for example, "Amended (v2). This report replaces version 1.", with its **Addendum** and **Reason** and **View version 1**. A replaced report says which amended version replaced it and when, with a link to that version.
+- **Patient results over time** opens the patient's trend: a table, with **Show graph** for a graph. The note above it reads, for example, "Oldest to newest. Highlighted figures are below normal parameters. Cells marked Amended were changed in an amended version (v2) of that report; the link opens the version history." It names the direction of the highlighted figures the table holds (below, above, or "outside normal parameters (below or above)"), and mentions amended cells only when there are any, with the real version number of each such report, for example "(v2, v3)". A cell reads **Not done** when the test or assay was ordered but not done or was canceled, and **Not ordered** when it was never ordered.
+
+Dates and times, on the list, the report, the trend and the patient's details, follow the date format and time zone of the lab that released the report.
 
 You see only the released results of your own clinic. Every list, search, open, trend and download is logged by the lab.
 

@@ -39,7 +39,7 @@ Each card shows the connector's kind, that it is **Personal**, and its status: *
 
 In a connector's settings you can change its **Name** and **MCP server URL**, **Replace the secret** (leave it blank to keep the current one), and choose the **Tools agents may call**. Tools that look like they change data (create, update, delete, send and so on) are tagged **action** and are unticked by default.
 
-Until you save the settings once, agents may call every tool the server lists, including action tools. Open **Settings**, choose the tools, and click **Save** to restrict them. Test the connection first if no tools are listed.
+Until you save the settings once, agents may call only the tools that read: every tool the server lists except those tagged **action**. To let agents use an action tool, open **Settings**, tick it, and click **Save**. Test the connection first if no tools are listed.
 
 Changing the URL or secret resets the status to **Not tested yet**. **Remove connector** deletes it; agents using it lose its tools.
 

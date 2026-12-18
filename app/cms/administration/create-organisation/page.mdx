@@ -1,6 +1,6 @@
 # Create an Organisation
 
-Any signed-in user can create an organisation. The creator becomes its first **administrator** automatically.
+Any signed-in user can create an organisation, except one whose account is only a patient's (see [How many you can create](#how-many-you-can-create)). The creator becomes its first **administrator** automatically.
 
 Reach the form from `/organisations/new`: from **Set up a new healthcare organisation** on the [first-sign-in screen](/cms/getting-started#if-you-have-no-organisation-yet), or from **Create organisation** on the [organisations screen](/cms/administration/switching#the-organisations-screen), the [welcome screen](/cms/administration/switching#the-welcome-screen) or the [sidebar switcher](/cms/administration/switching#the-sidebar-switcher).
 
@@ -16,8 +16,9 @@ Opening `/organisations/new` with an email address that is not verified yet send
 
 Each person may create **one** organisation (the deployment can raise this). The limit counts the active organisations you created yourself; your [friends and family organisation](/cms/administration/physician-family-organisation) does not count, and organisations you joined are not yours. Past the limit the form shows the reason the server gave and creates nothing. Medbot platform superadmins have no limit.
 
-Two more checks apply:
+Three more checks apply:
 
+- **A staff account.** An account made by signing up in the [patient app](/patient), and on no clinic's staff, no research team and not Medbot staff, is a patient's account only. It cannot create an organisation: the form shows "This is for clinic staff. Sign in with a staff account, or ask your clinic to invite you." Once a clinic adds the account to its staff, it can.
 - **At most 5 attempts an hour.** Creating organisations and research teams share one allowance of 5 an hour per person, refused attempts included. Past it, the server answers that there are too many requests; wait and try again.
 - **Your plan.** A new clinic is billed to your [billing account](/docs/plans-and-billing#clinics-and-billing-accounts) on its Medbot CMS plan. Where Medbot enforces plan limits, **Free** allows one clinic organisation per account; **Pro** and **Enterprise** have no limit. See [Plan](/cms/administration/settings#plan).
 
