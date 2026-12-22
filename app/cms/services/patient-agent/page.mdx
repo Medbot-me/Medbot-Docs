@@ -2,9 +2,22 @@ import { ImageZoom } from "nextra/components";
 
 # Patient Agent
 
-The patient agent is an AI agent that enrolled patients chat with **in the patient portal**, in their own time. In the portal it appears as "&lt;Service&gt; assistant". When the patient opens its chat, it can wait for them to write first, introduce itself and its purpose, or send an opening message you wrote, with options the patient can tap (set under **Patient chat** in the [agent's settings](/cms/services/agents#creating-an-agent)). After that it only ever **replies** to a message the patient sent. It never starts a conversation on its own.
+The patient agent is an AI agent that enrolled patients chat with **in the patient portal**, in their own time. In the portal it appears as "&lt;Service&gt; assistant". When the patient opens its chat, it can wait for them to write first, introduce itself and its purpose, or send an opening message you wrote, with options the patient can tap (set under **Patient chat** in the [agent's settings](/cms/services/agents#creating-an-agent)). An opening message you wrote is said word for word, in the portal, at the kiosk and in voice sessions alike. After that it only ever **replies** to a message the patient sent. It never starts a conversation on its own.
 
 Its replies stream into the portal as they are written. They can show lists and bold text, offer options to tap above the input, and show pictures from the service's content library or the YouTube videos you listed for it.
+
+## Question cards (kiosk)
+
+Under **Patient chat** in the agent's settings, a patient agent can also have two sets of questions the patient answers by tapping one option each:
+
+- **Questions to tap through first (kiosk)**: "After its opening, a session at the clinic kiosk shows these as a card: the patient taps one option for each, or skips them. The answers go into the conversation and at the top of the care team's note. Voice and portal sessions ask them in the conversation instead."
+- **Feedback when the session ends (kiosk)**: "Asked on a card once a kiosk session has ended. The care team sees the answers with the encounter."
+
+For each set, write a **Line above the questions** (for example "These help us explain what matters for your daily life."), then **Add question**: the question (for example "Do you currently drive?"), its **Options, one per line**, and when to ask it: **Always**, or only after a given answer to an earlier question.
+
+At the kiosk, in a typed session, the intake card (**A few quick questions**) follows the agent's opening in place of the input box; the patient answers and continues, or selects **Skip these questions**. The answers are said into the conversation as the patient's message, so the agent replies to them. The agent does not ask them again, and never uses them to recommend a treatment. Where no card can show (voice, the patient portal), the agent asks the questions itself. The feedback card (**How was this session?**, **Send my feedback**) follows the end of the session, on a device staff handed over and on the self-service kiosk's done screen. Each card is answered once.
+
+The care team's note for the session starts with the intake answers, and the encounter's transcript shows them, any questions left unanswered (or "Skipped by the patient."), what was covered and the feedback. See [AI Encounters](/cms/services/encounters#following-an-encounter).
 
 SMS, WhatsApp and email do not carry the conversation. They only tell a patient that something is waiting in the portal (see [Patient Notifications](/cms/services/patient-notifications)). If a patient replies to one of those messages, they get an automatic reply that points them to the portal, and their message lands in the Inbox for the care team.
 
@@ -126,7 +139,9 @@ A staff bar across the top holds the controls:
 
 In **Text**, the agent opens as it will for patients, with its introduction or opening message and the options to tap. An agent set to wait for the patient says so: send a message as the patient to start. Type messages as if you were that patient, or tap an option, and watch the replies stream in, with any pictures, videos or document walk-through the agent uses.
 
-**Voice** is for agents that run an in-clinic encounter, Health education or Financial counselling, and only while the service has that encounter switched on. For any other agent the preview says why there is no voice: "Patients speak with an agent in an in-clinic encounter, which only a Health education or Financial counselling agent runs. This agent's purpose is …; change it under Purpose and materials in the agent's settings to preview it by voice."
+An agent with [question cards](#question-cards-kiosk) shows the intake card after its opening, as the kiosk does; its opening then points to the card and offers no options to tap. **End session** ends a text preview and shows the feedback card, which also follows a voice preview once it ends. Nothing tapped on a preview's cards reaches a record; a saved preview conversation keeps the feedback, listed under **How it ended** on its review page.
+
+In **Voice**, the options to tap appear as they do in text, and the transcript is in larger type, as at the kiosk. **Voice** is for agents that run an in-clinic encounter, Health education or Financial counselling, and only while the service has that encounter switched on. For any other agent the preview says why there is no voice: "Patients speak with an agent in an in-clinic encounter, which only a Health education or Financial counselling agent runs. This agent's purpose is …; change it under Purpose and materials in the agent's settings to preview it by voice."
 
 **Nothing in a preview is sent to the patient or saved to their record or message history**: appointment bookings and escalations run in a simulated dry-run mode only.
 

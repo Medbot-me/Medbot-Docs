@@ -1,40 +1,87 @@
 import { ImageZoom } from "nextra/components";
 
-# Modes of Care
+# Service Modules
 
-A service's **Mode of care** says how it delivers care, and decides which tabs the [Workstation](/cms/services/workstation) shows. Set it when you create a service, or change it later with **Edit service details**. The mode appears as a badge next to the service's status, and as the **Mode** column in the Services list.
+A service is made of **modules**: the parts of Medbot it runs, such as appointments, a queue, consults, a results inbox or a patient agent. A module that is on shows its pages and tabs; a module that is off is hidden and refused everywhere (the sidebar, the [Workstation](/cms/services/workstation), the patient portal and Find Care). Its records are kept, and turning it back on shows them again.
 
-| Mode | What it means | Main board |
+Modules replace the **mode of care** a service used to choose (Outpatient, Inpatient, Remote, Hybrid or Laboratory) and the four switches under **Features** in its settings. Existing services kept everything they had: their modules were worked out from their old mode and switches.
+
+## The modules
+
+The modules come in four groups:
+
+| Group | Module | What it covers |
 | --- | --- | --- |
-| **Outpatient** | Patients book or walk in, join a queue for the day, and are seen in a consult. | **Queue** |
-| **Inpatient** | Patients are admitted to a ward, reviewed on ward rounds, and discharged. | **Census** (and **Rounds**) |
-| **Remote** | Patients are followed remotely: messages, portal sessions and video reviews, with no queue. | **Caseload** |
-| **Hybrid** | Patients come in for visits on the queue and are followed remotely from a caseload in between. | **Queue** (and **Caseload**) |
-| **Laboratory** | Specimens are received, worked and reported from a worklist, with no queue, appointments or consults. | **Worklist** |
+| **Patient flow** | **Appointments** | Booking from the Workstation, the patient portal and Find Care. |
+| | **Queue and check-in** | Tickets, check-in, rooms, displays and the day's session. Needs a clinic location. |
+| | **Visit steps** | Steps during a visit, such as vitals and screening. Needs the queue. |
+| | **Admissions and ward rounds** | A census of admitted patients, ward rounds, and admit, transfer and discharge. |
+| | **Caseload and remote reviews** | Patients ranked by who needs attention, reviewed remotely between visits. |
+| | **Video consults** | Join links for booked video consults. Needs appointments. |
+| **Patients and AI** | **Patient agent** | Replies to patients' messages, for staff to approve first. See [Patient Agent](/cms/services/patient-agent). |
+| | **Pre-visit history** | A history taken before a visit, on the portal or the kiosk. Needs appointments, the queue or the kiosk. |
+| | **Health education** | Education sessions about a patient's condition and care. |
+| | **Financial counselling** | Conversations about costs and coverage. |
+| | **Kiosk** | In-clinic AI encounters, by text or voice. Needs a clinic location. See [Kiosk Self-Service](/cms/services/kiosk). |
+| | **Find Care listing** | Patients find this service, and book it when Appointments is on. |
+| | **Appointment reminders** | Reminders before each booked visit. Needs appointments. |
+| **Clinical** | **Consult notes and orders** | The consult screen: notes, orders and prescriptions. Needs appointments, the queue, admissions or the caseload. |
+| | **Health plans** | Targets proposed to patients, and the plans patients send for review. See [Health Plans](/cms/services/health-plans). |
+| | **Results inbox** | Lab results reviewed and filed for this service. See [Diagnostic Results](/cms/clinical-care/diagnostic-results). |
+| | **Pharmacy (dispensary)** | The items it carries from the organisation's catalogue, stock, order sets and dosing rules. |
+| | **Care pathways** | Protocol-driven cycles, such as IVF. Only where the organisation has care pathways. See [IVF Cycles](/cms/services/ivf-cycles). |
+| | **Lab worklist** | Specimens received, worked and reported. Made together with the service's lab, and never switched afterwards. See [Laboratory](#laboratory). |
+| **Team and admin** | **Roster** | Shifts and who is on duty. See [Rostering](/cms/front-desk/rostering). |
+| | **Patient billing** | Charges, invoices and payment before a visit closes. Prices come from the organisation's catalogue. Needs consults, appointments or the pharmacy. |
 
-## Queues and appointments by mode
+Every service also has, whatever its modules, **Patients**, **Care team**, **Escalations**, **Content library**, **Agents** and **Configuration history**.
 
-Only a service has a queue, takes appointments and has a roster. The mode decides which of those a service has:
+A module that needs another shows it beside its name, for example **Needs Queue and check-in**. Turning a module on turns on what it needs, and turning one off turns off what can no longer stay on without it; the page says what else changed, for example "Visit steps turned off with Queue and check-in." A module that cannot be on in your organisation says why, for example "Queue and check-in needs a clinic location." or "Care pathways is not available to this organisation."
 
-| Mode | Queue | Appointments |
-| --- | --- | --- |
-| **Outpatient** | Yes | Yes |
-| **Inpatient** | No | No |
-| **Remote** | No | Yes, for example video reviews |
-| **Hybrid** | Yes | Yes |
-| **Laboratory** | No | No |
+Without the **Patient billing** module, a service records no payments: the queue's **Bill** column and the pay action are hidden, and no invoice is made for its encounters. Without the **Pharmacy** module, a service still prescribes, but carries no stock and dispenses nothing. Without the **Results inbox**, the service's results inbox and review rota are gone, and a result cannot be filed to it; a critical result already filed is still chased by the banner, which then opens the patient's chart.
 
-A service's **Queue**, **Session** and **Appointments** tabs on its Workstation are there only when its mode has them; opening the address of one that is not goes to the service's home. An Outpatient or Hybrid service can also turn its queue off with **Run a queue** in its **Queue and sessions** settings: it then has no Queue or Session tab, and opens on its **Patient list**. Any service can also turn off appointments, its roster, results or pharmacy under **Features** in its settings, which hides them without deleting their records; see [Service features](/cms/services/getting-started#service-features). Check-in and walk-ins are refused for a service with no queue, and a booking, a booking request or a rescheduled slot is refused for a service that takes no appointments. Every mode has a roster. See [Appointments](/cms/services/appointments#which-services-take-appointments) and [Rostering](/cms/front-desk/rostering#which-service-a-shift-is-for).
+## Changing a service's modules
 
-**Outpatient** used to be labelled **Clinic**; only the name changed. Services that existed before modes were introduced are **Outpatient**. Every mode also has an **Escalations** tab; see [Pre-visit History & Escalations](/cms/services/pre-visit-and-escalations#concerns-from-patients-not-booked-here).
+A Clinic Admin opens the service's settings (the gear beside its name in the sidebar) and chooses **Modules**: "Turn on what this service uses. Switching one turns on what it needs and off what needs it."
+
+1. Turn modules on or off. A changed module is marked **Not saved** until you save.
+2. Check **Runs like** and choose what the service **Opens on** (see below).
+3. Select **Save modules** ("Modules saved"), or **Discard changes**.
+
+The service's owner or an organisation admin can change these; anyone else sees them read only: "The service's owner or an organisation admin can change these." A module with live work under way may refuse to be turned off until that is dealt with, and says why: for example the queue while today's session is open, or admissions while patients are still admitted. Each save is recorded in the service's **Configuration history**.
+
+## Runs like
+
+Medbot describes each service by what its modules add up to. This **Runs like** label is shown in the **Services** list (the **Runs like** column, which replaced **Mode**), in the service's settings and on the new-service page:
+
+| Runs like | When |
+| --- | --- |
+| **Outpatient clinic** | It runs a queue. |
+| **Hybrid clinic** | It runs a queue and a caseload. |
+| **Booked clinic** | It takes appointments, with no queue. |
+| **Remote care** | It has a caseload, with no queue. |
+| **Inpatient ward** (or **Inpatient ward with a clinic**) | It admits patients (and also runs a queue). |
+| **Patient education** | It has a patient agent or health education, and no consults. |
+| **Patient programme** | Anything else. |
+| **Laboratory** | It is a laboratory. |
+
+## What a service opens on
+
+A service opens on one of its boards, chosen under **Opens on** in its **Modules** settings, or on the new-service page. The boards its modules give it are **Queue**, **Census**, **Caseload**, **Today's appointments** and, always, **Patient list**. Left unchosen, or if the chosen board's module is turned off, the service opens on the first of those it has, in that order. A service with none of the first four (an education programme, say) opens on its **Patient list**. The Workstation's tabs start with the board the service opens on. See [Role home pages](/cms/services/getting-started#role-home-pages).
+
+## Queues and appointments
+
+Only a service has a queue, takes appointments and has a roster. Check-in and walk-ins are refused for a service without the **Queue and check-in** module, and a booking, a booking request or a rescheduled slot is refused for a service without **Appointments**. See [Appointments](/cms/services/appointments#which-services-take-appointments) and [Rostering](/cms/front-desk/rostering#which-service-a-shift-is-for).
+
+The sections below describe each board. Their headings use the old mode names, which match the **Runs like** labels.
 
 ## Outpatient
 
-The **Queue**, **Session** and **AI encounters** tabs are covered on the [Workstation](/cms/services/workstation) page.
+A service with the **Queue and check-in** module has the **Queue**, **Session** and **AI encounters** tabs, covered on the [Workstation](/cms/services/workstation) page.
 
 ## Inpatient
 
-The **Census** board lists the service's admitted patients. Columns: **Bed**, **Patient**, **Admitted**, **Attending**, **Last round** and **Flags** (a **For discharge** badge marks patients expected to go home).
+A service with the **Admissions and ward rounds** module has a **Census** board, which lists the service's admitted patients. Columns: **Bed**, **Patient**, **Admitted**, **Attending**, **Last round** and **Flags** (a **For discharge** badge marks patients expected to go home).
 
 The toolbar has:
 
@@ -71,7 +118,7 @@ A **Wards** section lets you define the wards themselves; click **Save wards** t
 
 ## Remote
 
-The **Caseload** board ranks patients by how much attention they need. The **Show** filter offers **Needs attention**, **Scheduled today**, **Active sessions** and **All patients**.
+A service with the **Caseload and remote reviews** module has a **Caseload** board, which ranks patients by how much attention they need. The **Show** filter offers **Needs attention**, **Scheduled today**, **Active sessions** and **All patients**.
 
 Columns: **Patient**, **Flags**, **Scheduled** (for example a video review with a clinician, or a visit), **Last contact** and **Last review** (**In progress** or **Reviewed**).
 
@@ -83,12 +130,12 @@ Flags include **Escalation**, **Unanswered message**, **Session needs a person**
 
 ## Hybrid
 
-A Hybrid service sees patients in person on the clinic queue and follows them remotely between visits. Its Workstation has everything an Outpatient service has (**Queue**, **Patient list**, **Appointments**, **Referrals**, **Session** and **AI encounters**) plus a **Caseload** tab after **AI encounters**, at `/workstation/caseload`: "Patients followed remotely between visits, most in need of attention first."
+A service with both the queue and the caseload sees patients in person on the clinic queue and follows them remotely between visits. Its Workstation has everything an Outpatient service has (**Queue**, **Patient list**, **Appointments**, **Referrals**, **Session** and **AI encounters**) plus a **Caseload** tab after **AI encounters**, at `/workstation/caseload`: "Patients followed remotely between visits, most in need of attention first."
 
 The caseload works as it does for a [Remote](#remote) service, with the same filters, columns and flags, and **Start review** opens a remote review. The **Unanswered message needs attention after (hours)** setting applies here too.
 
-A Hybrid service cannot admit patients: it has no census, and admitting a patient to it is refused.
+A service without the **Admissions and ward rounds** module cannot admit patients: it has no census, and admitting a patient to it is refused.
 
 ## Laboratory
 
-A Laboratory service works specimens instead of patients: it has no Workstation, queue, session, appointments, admissions or caseload, no patient encounter to start, and no service agents or AI content library. Its pages are in the **Lab** section of the service's sidebar, starting with the **Worklist**, and its addresses for the Workstation open the service's **Overview**. A laboratory is made together with its lab from the onboarding services step, where lab management is switched on; **New service**, **Edit service details** and the platform directory do not offer the mode, and an existing service cannot be switched to it. See [Laboratory](/cms/laboratory).
+A Laboratory service (one with the **Lab worklist** module) works specimens instead of patients: it has no Workstation, queue, session, appointments, admissions or caseload, no patient encounter to start, and no service agents or AI content library. Its pages are in the **Lab** section of the service's sidebar, starting with the **Worklist**, and its addresses for the Workstation open the service's **Overview**. A laboratory is made together with its lab, from **New laboratory** or the onboarding services step, where lab management is switched on. The new-service page does not offer the **Lab worklist** module, and an existing service cannot be switched to or from it. See [Laboratory](/cms/laboratory).

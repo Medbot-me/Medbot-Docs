@@ -42,6 +42,10 @@ Superuser is not a real clinic role. It is an internal and testing account that 
 
 > **Note:** Platform administration screens are seen only by Medbot platform superadmins, a Medbot staff identity that is not a clinic role. No clinic role, including Clinic Admin, gives access. See [Platform Administration](/cms/administration/platform-administration).
 
+## Friends and family organisations
+
+In a [friends and family organisation](/cms/administration/physician-family-organisation#your-role) the owner is the only member and holds one role: doctor (once Medbot has checked their MCR), nurse, allied health professional or no clinical role. That role also passes every check this page gives to Clinic Admin, so the owner runs the organisation whatever they are. Clinical tasks that Clinic Admin does not hold are not widened: only the doctor prescribes. One exception: a nurse or allied health owner may add, change and remove problems on the problem list there.
+
 ## Permissions matrix
 
 Each row is one task. A cell reads **Yes**, **View only**, or **No**. Notes below a section cover any nuance, such as a view limited to a doctor's own patients.
@@ -310,7 +314,7 @@ Besides Medbot platform admins and the organisation's admins, a care service can
 
 Appointments and revocations are kept in the audit log. See [Service admins](/cms/laboratory/setup#service-admins).
 
-A service's **Features** (appointments, roster, lab results, pharmacy) are turned on or off by the service's owner or an organisation admin; anyone else sees them read-only. See [Service features](/cms/services/getting-started#service-features).
+A service's **Modules** (appointments, the queue, roster, results inbox, pharmacy, health plans and the rest) are turned on or off by the service's owner or an organisation admin; anyone else sees them read-only. See [Service Modules](/cms/services/modes-of-care#changing-a-services-modules).
 
 ## Laboratory
 
@@ -320,12 +324,14 @@ Some lab tasks follow rules of their own, whatever else a person holds:
 
 | Lab task | Who |
 | --- | --- |
-| [Amend a returned test](/cms/laboratory/bench#start-amend-and-the-time-of-examination) and send it again | Anyone with **Perform tests**, not only the person who sent it |
+| [Correct a returned test](/cms/laboratory/bench#start-correct-and-the-time-of-examination) and send it again | Anyone with **Perform tests**, not only the person who sent it |
 | [Verify or return a test](/cms/laboratory/reports-and-release#verify-or-return), or change its values while verifying | **Verify reports**, and never someone who sent that test for verification, at any send |
 | [Cancel a test](/cms/laboratory/bench#cancel-a-test), with a reason, until it is verified | Any lab staff member |
 | [Add a witness point](/cms/laboratory/setup#workflow-steps), and turn **Offer Scan label** on or off | **Lab admin** |
 | Choose the **Clinic for this report** in the Outbox when its new clinic was declined | **Lab admin** |
-| Verify an amended report | **Verify corrections**, and not the person who drafted it |
+| [Preview a report](/cms/laboratory/reports-and-release#preview-before-release), which its release needs first | Any lab staff member |
+| [Amend a released report](/cms/laboratory/reports-and-release#amendments) and issue the amended version with a Signing PIN, with no second verifier | **Amend released reports** |
+| Change the lab's [Idle lock](/cms/laboratory/setup#lab-settings) | **Lab admin** |
 
 ## Related
 

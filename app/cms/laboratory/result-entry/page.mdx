@@ -12,7 +12,7 @@ The semen analysis and the sperm function test are entered at the bench on the *
 ## Entering values
 
 - Type a number in each box. A calculated box shows its working, for example "mean total 76 ÷ 2 = 38.00", and its result. Where a calculated value may be replaced, select **Override** and type over it ("Overridden"); **Use calculated** goes back. Values that follow an override say so.
-- Some fields take a bound instead of a number: **&lt;1**, **&lt;0.1**, or the pH button **&gt;7**.
+- Some fields take a bound instead of a number: **&lt;1**, **&lt;0.1**, or the pH button **&gt;7**. pH takes no other bound.
 - A field that cannot have a value reads **NA** with its reason, such as "NA · too few sperm", "NA · no motile sperm" or "NA · not performed". **Enter value** takes it back to a typed value.
 - Where a field takes one, choosing **Abnormal** opens a **Description (optional)**.
 - **Volume** and **pH** show the lab range (for example "Lab range ≥ 1.4") and are flagged **Below lab range** or **Above lab range**; **Final Concentration** shows "Lab range total ≥ 16".
@@ -26,7 +26,7 @@ When you send with something still open, the fields concerned are highlighted; s
 
 The worksheet's cards follow the paper form:
 
-1. **Macroscopic**: **Appearance** (**Normal** or **Abnormal**, with a **Description (optional)** when abnormal), **Liquefaction** (**Normal** or **Abnormal**, no description), **Consistency** (**Normal** or **Viscous**), **Volume**, and **pH**, read from a colour strip as a whole number or **&gt;7**.
+1. **Macroscopic**: **Appearance** (**Normal** or **Abnormal**, with a **Description (optional)** when abnormal), **Liquefaction** (**Normal** or **Abnormal**, no description), **Consistency** (**Normal** or **Viscous**), **Volume**, and **pH**, read from a colour strip: a number with one decimal, such as 7.8, or **&gt;7**. pH starts empty; pressing **&gt;7** clears a typed number, and typing a number clears **&gt;7**. A whole pH prints as typed ("6", not "6.0"). In a lab whose pH field still takes whole numbers only, a typed 7.8 stays as typed and reads "The value has more decimals than this field takes."
 2. **Concentration counts**: choose the **Counting path**:
    - **Row replicate**: one row per count, each with a **Motile** and a **Total** reading. The worksheet starts with the lab's number of rows; **+ Row** adds one and **Remove row** takes one away.
    - **Full grid**: one **Grid motile** and **Grid total** reading.
@@ -81,7 +81,7 @@ The worksheet lists the ordered assays on the left (**Assays**) and opens the ch
 
 ### Starting the assays
 
-A sperm function test not yet started shows a card at the top with "3 assays ordered: DNA fragmentation assay, Hyaluronan binding, CatSper. Start them all with one start time, or start each assay on its own card." **Start all assays** starts every ordered assay at one time. Otherwise, **Start assay** on an assay's card starts that assay alone. An assay's entry is read only until it is started. The earliest assay start is the test's time of examination. Like a test, no assay starts until the specimen has its [container photo](/cms/laboratory/bench#container-photo).
+A sperm function test not yet started shows a card at the top with "3 assays ordered: DNA fragmentation assay, Hyaluronan binding, CatSper. Start them all with one start time, or start each assay on its own card." **Start all assays** starts every ordered assay at one time. Otherwise, **Start assay** on an assay's card starts that assay alone. Once some assays are started, the card stays with the count of those not started (for example "2 assays, not started") and **Start the rest**: "Not started yet: &lt;assays&gt;. Start them all with one start time, or start each assay on its own card." It goes once every ordered assay is started. Each assay card shows its own start time. An assay's entry is read only until it is started. The earliest assay start is the test's time of examination. Like a test, no assay starts until the specimen has its [container photo](/cms/laboratory/bench#container-photo).
 
 ### The proceed check
 
@@ -93,9 +93,9 @@ The check reads "Waiting for the semen analysis" until the semen analysis has it
 
 Each ordered assay has its own card:
 
-1. Its start line: who started it and when, with **Edit time** and **Undo start** (off once a value is entered). **Edit time** changes only that assay's start time; it cannot be in the future. The test's time of examination stays the earliest assay start.
+1. Its start line: who started it and when, with **Edit time** and **Undo start** (off once a value is entered). **Edit time** changes only that assay's start time; it cannot be in the future. It is offered only while the test is in progress or returned: once the test is sent for verification, "its start time stays as sent." The test's time of examination stays the earliest assay start.
 2. Enter its results:
-   - **DNA fragmentation**: type **No halo**, **Small halo** and **Medium halo** as percentages. **Big halo** comes last and is calculated as 100 minus the other three. If the three add up to more than 100, the card says so ("No halo, small and medium halo add to 105, more than 100.") and Big halo stays empty. The **DFI** is calculated, with **Override**.
+   - **DNA fragmentation**: type **No halo**, **Small halo** and **Medium halo** as percentages. **Big halo** comes last and is calculated as 100 minus the other three; Medbot works it out again whenever the halos are saved, so it always matches them. If the three add up to more than 100, the card says so ("No halo, small and medium halo add to 105, more than 100."), Big halo stays empty, and the halos are not saved or sent until you correct them. The **DFI** is calculated, with **Override**.
    - **Oxidative stress**: the **Level**, 1 to 4.
    - **HBA** and **CatSper Index (CI)**: a percentage.
 
@@ -110,11 +110,11 @@ Every ordered assay needs a value or Not done before sending; the line above **S
 
 ### When no assay is performed
 
-If every ordered assay is Not done, the test cannot be sent. **Send for verification** opens **No assay was performed** instead: "No assay was performed, so this test cannot be sent for verification. Use Cancel test and give the reason; it shows on the report." Choose the **Reason** from the lab's test not done reasons (the reason the assays share is chosen for you) and select **Cancel test**: the whole test ends **Not done** with that reason. **Back** returns to the worksheet.
+If every ordered assay is Not done, the test cannot be sent. **Send for verification** opens **No assay was performed** instead: "No assay was performed, so this test cannot be sent for verification. Use Cancel test and give the reason; it shows on the order form and the report." Type the **Reason** ("For example: not enough sample for this assay"); where the assays share a not-done reason, its words are filled in for you. Select **Cancel test**: the test is [canceled](/cms/laboratory/bench#cancel-a-test) with that reason, the same as **Cancel test** on the worklist. **Back** returns to the worksheet.
 
 ## What the verifier sees
 
-The verifier sees the values as sent, what was overridden, the warnings, the stop, the tie choice, where the remark term came from, the proceed check of each assay and whether it was run anyway, the open problems sent past and the reason given, the container photo, the scratch pad and the **Examination trail** (started, amend started, start undone, examination time changed, assay started, assay start undone, assay start time changed, stopped and stop undone). See [Review and verify](/cms/laboratory/reports-and-release#review-and-verify).
+The verifier sees the values as sent, what was overridden, the warnings, the stop, the tie choice, where the remark term came from, the proceed check of each assay and whether it was run anyway, the open problems sent past and the reason given, the container photo, the scratch pad and the **Examination trail** (started, correction started, start undone, examination time changed, assay started, assay start undone, assay start time changed, stopped and stop undone). See [Review and verify](/cms/laboratory/reports-and-release#review-and-verify).
 
 ## Related
 
