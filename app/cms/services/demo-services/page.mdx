@@ -11,19 +11,22 @@ To see a fully worked service before you set up your own, ask Medbot for a [demo
 ## Create a service from a template
 
 1. Open the context switcher at the top of the sidebar, select **All services** and click **New Service** (administrators can select **New service** in the switcher directly).
-2. Under **How to start this service**, choose a template instead of **Blank service**:
+2. On the **New service** page, choose a template under **Or start from a template**, or select **See all templates** to see every one on **Start from a template**. Specialty templates are marked **Specialty**:
 
-   | Template | Specialty | What it sets up |
-   | --- | --- | --- |
-   | **General practice** | Family medicine | A family clinic: pre-visit history before acute visits and chronic reviews, red flags for chest pain, stroke signs, breathing difficulty and low blood sugar, vaccination, foot screen and eye screening steps, and health education and financial counselling agents tuned for primary care. |
-   | **Cataract surgery** | Ophthalmology | An eye clinic and day surgery list: visual acuity, eye pressure, dilation and biometry steps, red flags for a painful red eye or worsening vision after surgery and for flashes, floaters or a curtain, a pre-operative history on the portal, and eye-drop, eye-shield and recovery education. |
-   | **IVF and assisted reproduction** | Reproductive medicine | A fertility centre: monitoring visits with scan and hormone blood-test steps, red flags for OHSS after the trigger, trigger errors and bleeding or pain, injection-technique and cycle-stage education, and written cost estimates from the clinic price list. |
+   | Template | Specialty | Built on | What it sets up |
+   | --- | --- | --- | --- |
+   | **General practice** | Family medicine | **Walk-in clinic**, plus video consults | A family clinic: pre-visit history before acute visits and chronic reviews, red flags for chest pain, stroke signs, breathing difficulty and low blood sugar, vaccination, foot screen and eye screening steps, and health education and financial counselling agents tuned for primary care. |
+   | **Cataract surgery** | Ophthalmology | **Booked clinic**, plus the results inbox | An eye clinic and day surgery list: visual acuity, eye pressure, dilation and biometry steps, red flags for a painful red eye or worsening vision after surgery and for flashes, floaters or a curtain, a pre-operative history on the portal, and eye-drop, eye-shield and recovery education. |
+   | **IVF and assisted reproduction** | Reproductive medicine | **Booked clinic**, plus care pathways, the pharmacy and the results inbox | A fertility centre: monitoring visits with scan and hormone blood-test steps, red flags for OHSS after the trigger, trigger errors and bleeding or pain, injection-technique and cycle-stage education, and written cost estimates from the clinic price list. |
 
-   The **IVF Andrology Laboratory** template is not one of these cards: it is offered on the onboarding services step and on **Add a laboratory**, linked from this page where your organisation may make a laboratory. See [Create a laboratory service](/cms/laboratory/setup#create-a-laboratory-service).
-3. The **Name** is pre-filled with the template's name; change it if you like. Choose the **Clinic location**. The page says: "The template sets the specialty, protocols, referral criteria, AI encounters, red flags, agents and visit steps. You can change any of them afterwards." Every template makes an **Outpatient** service; change the mode later with **Edit service details** if you need to.
-4. Click **Create from template**.
+   Only General practice runs a queue. Care pathways are left out where the organisation has none. The same page lists the five operating models (**Walk-in clinic**, **Booked clinic**, **Telehealth service**, **Health education programme** and **Inpatient ward**), which set how a service runs without adding written content; see [Templates](/cms/services/getting-started#templates). A laboratory is made from **New laboratory**, linked from the page where your organisation may make one; the **IVF Andrology Laboratory** template is offered there and on the onboarding services step. See [Create a laboratory service](/cms/laboratory/setup#create-a-laboratory-service).
+3. The **Modules** step opens with the template's modules turned on: "From &lt;template&gt;. Turn any module on or off." Check them, and what the service will open on, then select **Name and create**. See [Service Modules](/cms/services/modes-of-care).
+4. The **Name** is pre-filled with the template's name; change it if you like. Choose the **Clinic location**. The page says: "&lt;template&gt; adds its specialty, protocols, referral criteria, AI encounters, red flags, agents and visit steps. You can change any of them afterwards."
+5. Click **Create service**.
 
 The service opens on its page as a **draft**, skipping the setup wizard: see [Finish setting up](#finish-setting-up).
+
+A description you write on the **New service** page can also lead to a template: when it fits one, the **Modules** step suggests it, and **Add its content** adds the template's written content while keeping your modules.
 
 <ImageZoom src="/images/docs/services/demo-services/01-new-service-template-picker.png" alt="The New Service page with the template cards" />
 
@@ -45,10 +48,13 @@ A templated service stays a draft until you publish it. In place of the usual dr
 Medbot no longer makes demo organisations, demo services or demo patients inside the product. To let a clinic try Medbot before it sets up its own organisation, Medbot prepares a demo on its **staging** copy of Medbot, separate from the one clinics use for real patients:
 
 - **An organisation**, "Medbot Demo Clinic" unless another name is chosen. It is an ordinary organisation: everything you see there works as it would in your own.
-- **A service from each template**: general practice, cataract surgery and IVF, each left as a draft, and, where asked for, an **Andrology Laboratory** that is already published. The lab comes with its own team, whose lab admin can do every lab task, and with 44 synthetic patients, two in each of 22 situations from an unfinished check-in to an amended report, so you can start at any step. See [A demo lab on staging](/cms/laboratory/setup#a-demo-lab-on-staging).
+- **A service from each template**: general practice, cataract surgery and IVF, each left as a draft, and, where asked for, an **Andrology Laboratory** that is already published. The lab comes with its own team, whose lab admin can do every lab task, and with 50 synthetic patients, two in each of 25 situations from an unfinished check-in to an amended report, so you can start at any step. See [A demo lab on staging](/cms/laboratory/setup#a-demo-lab-on-staging).
+- **A cataract education service**, where asked for: a published cataract service set up for education before surgery, with leaflets and pictures of the lens options in its AI content library, a lens options counsellor with an opening, a video and [question cards](/cms/services/patient-agent#question-cards-kiosk), and ten synthetic patients listed for surgery. Seven are part-way through their education (a link sent and not opened, a session stopped part-way, sessions finished and waiting for review, sessions reviewed), so the whole journey shows at once; the other three are left for you to start.
 - **Each service's staff**: a cast with a doctor, a nurse and an administrator, for example Dr Aisha Rahman, Melissa Tan and Kumar Pillai in general practice, and Dr Jonathan Lim, Siti Nurhaliza, Grace Ho and Dr Ruth Tan in IVF. They are on each service's care team and rota.
 - **Synthetic patients**: their charts, past consults, today's visits and later ones, portal conversations, pre-visit histories and results, and for IVF each patient's cycle. A patient's story is dated from the day the demo is made, so it is current on that day.
 - **A sign-in for everyone**: each staff member and each patient (a patient's sign-in opens their own record in the patient app), so the people trying it can work as the doctor, the nurse, the administrator or a patient.
+
+Medbot can also add people from your own team to the demo organisation, each at their own email address, so they can try it as themselves: a new sign-in gets its own password, and an existing Medbot sign-in is left as it is.
 
 Medbot sends you the addresses of the staging Medbot CMS and patient app, the sign-ins and their password. No invitations or codes are sent, and the synthetic patients have no phone number or email, so nothing reaches a real person. Everything in it is synthetic, and anyone signed in as staff of the demo organisation sees all of it. The demo lasts until Medbot resets it; ask Medbot to reset and make it again to bring the patients' stories up to date.
 

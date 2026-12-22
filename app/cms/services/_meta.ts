@@ -2,7 +2,7 @@ export default {
   index: "Introduction",
   "getting-started": "Creating a Service",
   "demo-services": "Templates & Demos",
-  "modes-of-care": "Modes of Care",
+  "modes-of-care": "Service Modules",
   "care-team": "Staff",
   referrals: "Referrals",
   patients: "Patients & Cohort",

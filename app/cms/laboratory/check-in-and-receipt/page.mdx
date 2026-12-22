@@ -1,6 +1,6 @@
 # Check-in & Receipt
 
-Every specimen starts at the lab counter. Reception checks the patient in: the order and its tests, the referring doctor and who gets the report, the patient's identity, the order form (scanned, or generated as a PDF), the days of abstinence and the signed declaration. The specimen gets its **Lab ID** at check-in. Once check-in is complete, the lab receives the container (or rejects it), recording when it arrived, the days of abstinence and spillage.
+Every specimen starts at the lab counter. Reception checks the patient in: the order and its tests, the referring doctor and who gets the report, the patient's identity, the order form (scanned, or generated as a PDF), the days of abstinence and the signed declaration. The specimen gets its **Lab ID** at check-in. Once check-in is complete, the lab receives the container (or rejects it), recording when it arrived and any spillage.
 
 ## Who can do this
 
@@ -27,7 +27,7 @@ A new check-in starts with three steps on one page, each marked **Required**:
 
 Names and ID numbers are kept in capitals, whatever case is typed.
 
-Select **Save and continue**. A step that is not done turns red, and the first thing missing is named, such as "Choose at least one test." Once saved, the check-in opens on its own page with its steps, each ticked once done, and links to **New check-in** and **Worklist**. If you leave with something unsaved, you are asked to **Stay** or **Leave**.
+Select **Save and continue**. A step that is not done turns red, and the first thing missing is named, such as "Choose at least one test." Once saved, the check-in opens on its own page with its steps, each ticked once done, and links to **New check-in** and **Worklist**. If you leave with something unsaved, you are asked first: "Leave without saving?" See [Leaving an unfinished check-in](#leaving-an-unfinished-check-in).
 
 The check-in page shows the **Order form** beside the **Patient** and the **Days of abstinence**, with the **Declaration** and the **Label** below them, then the **Specimen comment** and the outcome.
 
@@ -65,7 +65,7 @@ Reception enters the **Days of abstinence** at check-in (0 to 60) and selects **
   - **Mark as suboptimal**: the step is done (**Done · suboptimal**) and the specimen goes ahead. "The patient signs the suboptimal declaration at receipt." See [The suboptimal specimen declaration](#the-suboptimal-specimen-declaration).
   - **Change day(s)** to correct a typing mistake.
 
-**Change** corrects the days until check-in is complete. The days become the specimen's days of abstinence, which receipt and the bench read.
+**Change** corrects the days until check-in is complete. The days become the specimen's days of abstinence, which receipt and the bench read. Check-in is the only place they are recorded: receipt shows them but does not ask for them.
 
 ### Declaration and consent
 
@@ -99,6 +99,16 @@ If a step cannot be finished, **Mark incomplete** asks **Why is check-in incompl
 
 Receipt waits until check-in is complete, in every lab: "Complete check-in before receipt." A check-in marked incomplete is completed later, once its steps are done.
 
+### Leaving an unfinished check-in
+
+If you leave a saved check-in that is neither complete nor marked incomplete, by a link or button in Medbot (the side navigation, another patient, **Worklist**), you are asked first: **This check-in isn't finished**: "Mark it incomplete so the patient shows on the worklist with the reason, keep editing, or discard it."
+
+- **Mark incomplete**: give the reason (**Why is check-in incomplete?**) and select **Save as incomplete**, as under **Mark incomplete** above.
+- **Keep editing**: stay on the check-in.
+- **Discard check-in**, only before the specimen has its Lab ID: "Discard this check-in? It will not reach the worklist. Files already uploaded and the discard itself are kept on record." Select **Discard** to confirm. A check-in with a Lab ID cannot be discarded: mark it incomplete instead.
+
+Closing or reloading the browser tab asks the browser's own question instead.
+
 ## Receipt
 
 A specimen's receipt page (`.../lab/specimens/<Lab ID>`) opens from the worklist (**Receive**), from **Next: Receipt** at check-in or, where the lab offers **Scan label**, by scanning its label.
@@ -109,14 +119,13 @@ The page starts with the **Patient and specimen** card, marked **To receive** un
 
 - the **Lab ID** ("Written on the container at check-in"), with its QR code where the lab offers **Scan label**;
 - the patient: name, ID, date of birth and sex, and the wife's name if given;
-- the order: the **Tests to perform**, the **Requesting doctor** and clinic, the **Abstinence** ("&lt;days&gt; day(s), recorded at check-in"), who **Transported by** where someone else brought the sample, and the **Check-in** ("Complete &lt;date and time&gt;, &lt;who&gt;", "Incomplete: &lt;reason&gt;" or "Not complete").
+- the order: the **Tests to perform**, the **Requesting doctor** and clinic, the **Days of abstinence** ("&lt;days&gt; (recorded at check-in)", or "Not recorded at check-in"), who **Transported by** where someone else brought the sample, and the **Check-in** ("Complete &lt;date and time&gt;, &lt;who&gt;", "Incomplete: &lt;reason&gt;" or "Not complete").
 
 The **Specimen comment** from check-in shows below, and someone with **Receive specimens** can change it (**Save comment**).
 
 ### Receipt at the lab
 
 - **Lab receipt time**: enter the **Date** and **Time**, or select **Now**. It cannot be before the sample was dropped off or produced.
-- **Days of abstinence**, filled in from check-in. Where the lab checks the days at receipt, they are needed before accepting.
 - **Spillage**: **No** or **Yes**.
 - **Acceptance**, one of:
 
@@ -126,7 +135,9 @@ The **Specimen comment** from check-in shows below, and someone with **Receive s
 | **Accept with flag "Suboptimal"** | "The patient signs a suboptimal specimen declaration." Selected to start with when the days are outside the lab's range. The worklist shows the flag. |
 | **Reject with reason** | "Pick a reason from the list." See [Rejecting a specimen](#rejecting-a-specimen). |
 
-The container photo is not taken at receipt: it is taken at the bench before the first test starts. See [Container photo](/cms/laboratory/bench#container-photo).
+The days of abstinence are not asked for at receipt: they come from check-in, read only. The container photo is not taken at receipt either: it is taken at the bench when the specimen's first test starts. See [Container photo](/cms/laboratory/bench#container-photo).
+
+A specimen whose every test was [canceled](/cms/laboratory/bench#cancel-a-test) cannot be received: "Every test of this specimen is canceled, so there is nothing to receive."
 
 Select **Record receipt**; the first thing still missing is named above it. A time entered later than the lab's threshold after the event is marked "Entered later" with who entered it and when. Once recorded, the card shows the **Received by** row (who, and when), the **Lab receipt time**, the **Acceptance** and, where they apply, the **Declaration**, the **Reason** and **Requestor told by**.
 
@@ -135,7 +146,7 @@ Select **Record receipt**; the first thing still missing is named above it. A ti
 With **Accept with flag "Suboptimal"**, the patient signs a **Suboptimal specimen declaration**:
 
 1. Enter the **Reason**. Where check-in recorded days outside the lab's range, it is filled in as "Abstinence of &lt;days&gt; day(s)", and can be changed.
-2. The patient reads the declaration: "I, &lt;NAME&gt; (NRIC/Passport No: &lt;ID&gt;), understand that my specimen may be suboptimal (&lt;reason&gt;). &lt;lab wording&gt;". The lab's wording is the **Suboptimal specimen declaration wording** in [Lab settings](/cms/laboratory/setup#lab-settings) (default "I still wish to proceed with sample submission.").
+2. The patient reads the declaration: "I, &lt;NAME&gt; (NRIC/Passport/FIN No: &lt;ID&gt;), understand that my specimen may be suboptimal (&lt;reason&gt;). &lt;lab wording&gt;". The lab's wording is the **Suboptimal specimen declaration wording** in [Lab settings](/cms/laboratory/setup#lab-settings) (default "I still wish to proceed with sample submission.").
 3. Add a **Comment** if needed (optional).
 4. The patient signs (**Patient signature**, **Place signature**). The pad stays locked until a reason is entered ("Enter the reason before the patient signs."), and the reason cannot change once signed. "The signature is compulsory."
 
@@ -147,7 +158,7 @@ The recorded receipt shows the declaration, for example "Signed at receipt &lt;d
 
 ### Rejecting a specimen
 
-Under **Rejection**, choose the **Reason**: the lab's [Reject reasons](/cms/laboratory/setup#smart-phrases), then "Patient declined the suboptimal declaration" (not offered when someone else brought the sample), then **Other**. **Other** needs **Describe the reason**, and shows as "Other: &lt;text&gt;". Record who told the requestor (**Requestor told by**), **How** (**Phone** or **Email**) and **When**.
+Under **Rejection**, choose the **Reason**: the lab's [Reject reasons](/cms/laboratory/setup#smart-phrases), then "Patient declined the suboptimal declaration" (not offered when someone else brought the sample), then the lab's **Other**, the only Other on the list. **Other** needs **Describe the reason**, and shows as "Other: &lt;text&gt;". Record who told the requestor (**Requestor told by**), **How** (**Phone** or **Email**) and **When**.
 
 A rejected specimen has no report.
 
