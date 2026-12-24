@@ -1,4 +1,6 @@
 export default {
   index: "Introduction",
-  ivf: "IVF & Assisted Reproduction",
+  "friends-and-family": "Friends & Family Health Records",
+  ivf: "Assisted Reproduction (IVF)",
+  "family-medicine": "Family Medicine",
 };

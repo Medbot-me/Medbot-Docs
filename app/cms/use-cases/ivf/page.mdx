@@ -1,8 +1,8 @@
 import { ImageZoom } from "nextra/components";
 
-# IVF & Assisted Reproduction
+# Assisted Reproduction Health Service (IVF)
 
-This guide walks through every IVF feature of Medbot CMS, from the cycles board to the patient's **My cycle** in the patient app. It follows the **Orchard Fertility Centre** patients in a [demo on staging](/cms/services/demo-services#trying-medbot-with-a-demo) that Medbot prepares for you, so you can follow it on your own or use it to show Medbot to a clinic.
+This use case is a fertility centre that runs its treatment cycles in Medbot. It walks through every IVF feature of Medbot CMS, from the cycles board to the patient's **My cycle** in the patient app. It follows the **Orchard Fertility Centre** patients in a [demo on staging](/cms/services/demo-services#trying-medbot-with-a-demo) that Medbot prepares for you, so you can follow it on your own or use it to show Medbot to a clinic.
 
 The demo gives you:
 
@@ -18,7 +18,7 @@ The demo gives you:
 
 - **Getting the demo.** Ask Medbot for an IVF demo. Medbot sends you the addresses of the staging Medbot CMS and patient app, the sign-ins below, and their password.
 - **What you need.** A browser for Medbot CMS, and a second browser profile or private window for the patient app, so you can be signed in as a staff member and a patient at the same time.
-- **The demo day.** The patients' story is dated from the day Medbot makes the demo. "Today" in this guide is that day. For a demonstration, ask for the demo to be made, or reset and made again, on the morning of it, so that "tonight", "tomorrow" and "this week" mean what they say.
+- **The demo day.** The patients' story is dated from the day Medbot makes the demo. "Today" in this guide is that day. For a demonstration, ask for the demo to be made, or reset and made again, on the morning of it, so that "tonight", "tomorrow" and "this week" mean what they say. The pictures here come from more than one demo day, so their dates differ from each other and from yours.
 
 ## Step 1: The IVF service
 
@@ -30,15 +30,15 @@ The demo's **IVF and assisted reproduction** service was made from the IVF templ
 
 It also sets up the visit steps **Ultrasound scan**, **Hormone blood test** and **Nurse call with plan**.
 
-The service is a **draft**. It works as one: the care team and the patients are already in it. To publish it, fill in its care scope and select **Mark setup complete** on the **Finish setting up** card (see [Finish setting up](/cms/services/demo-services#finish-setting-up)).
+The service is a **draft**: only its staff see it, and it works as one, with the staff and the patients already in it. Its owner publishes it with **Publish service** on the **Finish setting up** card (see [Finish setting up](/cms/services/demo-services#finish-setting-up)). You do not need to publish it for this guide.
 
 ### What the demo sets up
 
 Besides the patients' charts, appointments, notes and portal records, the Orchard patients come with:
 
-- **IVF cycle tracking turned on for this service.** The service has a **Protocols** page, a **Cycles** tab on its Workstation and a **Cycle** part on each patient's page.
-- **The care team**, with sign-ins (below), on the service's care team and rota.
-- **Dr Lim's protocols**: **Antagonist protocol (Dr Lim)** version 2, which superseded version 1, plus derived **IUI**, **Frozen embryo transfer** and **Stimulation only** protocols. All are shared with the nurse.
+- **IVF cycle tracking turned on for this service.** The service has a **Protocols** page, a **Cycles** tab on its **Patients** page and a **Cycle** part on each patient's page.
+- **The staff**, with sign-ins (below), on the service's **Staff** page and rota.
+- **Dr Lim's protocols**: **Antagonist protocol (Dr Lim)** version 2, which superseded version 1, plus derived **IUI**, **Frozen embryo transfer** and **Stimulation only** protocols. All are shared with the nurse, to use but not to change.
 - **The clinic calendar**: opening hours and capacity (6 egg retrievals and 12 scans a session), and a day of leave for Dr Lim on the first Saturday at least three days ahead.
 - **Fertility medicines in the formulary**, such as follitropin alfa and cetrorelix, so dictated doses can be checked against it.
 - **A message approval policy**, so a nurse approves each plan-change message before the patient sees it.
@@ -48,7 +48,7 @@ Besides the patients' charts, appointments, notes and portal records, the Orchar
 
 ## Step 2: Sign in as the cast
 
-Every member of the care team and every patient has a sign-in. They all use the one password Medbot sends you. The addresses are plus-addresses of the email Medbot made the demo with, for example `you+orchard-lim@…`; Medbot tells you each one. The care team signs in to **Medbot CMS**. The patients sign in to the **patient app**, each to their own record.
+Every member of the care team and every patient has a sign-in. They all use the one password Medbot sends you. The addresses are plus-addresses of the email Medbot made the demo with, for example `you+orchard-lim@…`; Medbot tells you each one. The care team signs in to **Medbot CMS**. The patients sign in to the **patient app**, each to their own record: their addresses use their full name, such as `you+orchard-hui-min-koh@…`, except Mei Lin Tan's, which is `you+orchard-mei-lin@…`.
 
 | Sign in as | Role | Use them to show |
 | --- | --- | --- |
@@ -59,7 +59,7 @@ Every member of the care team and every patient has a sign-in. They all use the 
 
 The demo organisation also has its own administrator sign-in (`you+demo-owner@…`).
 
-- **Care team:** go to Medbot CMS, sign in with the address and the password. In the context switcher, choose **Medbot Demo Clinic**, a role and the **IVF and assisted reproduction** service. Doctors and nurses land on the service's Workstation.
+- **Care team:** go to Medbot CMS, sign in with the address and the password. In the context switcher, choose **Medbot Demo Clinic**, a role and the **IVF and assisted reproduction** service. Doctors and nurses land on the service's **Patients** page, on the **Patient list** tab.
 - **Patients:** go to the patient app and sign in the same way, for example as `you+orchard-mei-lin@…` for Mei Lin Tan.
 
 ### The fourteen cycles
@@ -84,25 +84,25 @@ Each section below follows one feature, using the patient whose story shows it b
 
 | Part | Sign in as | Where |
 | --- | --- | --- |
-| [The cycles board](#the-cycles-board) | Dr Lim or Siti | Workstation → **Cycles** |
+| [The cycles board](#the-cycles-board) | Dr Lim or Siti | **Patients** → **Cycles** |
 | [Protocols](#protocols) | Dr Lim, then Dr Ruth Tan | The service's **Protocols** page |
 | [A patient's cycle](#a-patients-cycle) | Dr Lim | Mei Lin Tan → **Cycle** |
 | [Change the plan](#change-the-plan) | Dr Lim, then Siti | Mei Lin Tan → **Cycle**, then **Notifications** |
 | [Doses at home](#doses-at-home) | Mei Lin Tan (patient app), then Siti | **My cycle**, then Sarah Goh in **Notifications** |
 | [A new cycle starts](#a-new-cycle-starts) | Amanda Wong (patient app), then Siti and Dr Lim | **My cycle**, then Amanda Wong → **Cycle** |
-| [Monitoring scans and results](#monitoring-scans-and-results) | Siti | Mei Lin Tan → **Photos** and **Results** |
+| [Monitoring scans and results](#monitoring-scans-and-results) | Siti | Mei Lin Tan → **More** → **Photos**, and **Results** |
 | [The patient's My cycle](#the-patients-my-cycle) | Mei Lin Tan (patient app) | **My cycle** |
-| [Red flags and escalations](#red-flags-and-escalations) | Hui Min Koh (patient app), then Siti and Dr Lim | **Log** → **Log a symptom**, then the board and **Notifications** |
+| [Red flags and escalations](#red-flags-and-escalations) | Hui Min Koh (patient app), then Siti and Dr Lim | **Log something** → **Symptom**, then the board and **Notifications** |
 | [The cycle summary](#the-cycle-summary) | Dr Lim or Siti | Mei Lin Tan → **Cycle** |
 | [Oversight: AI policy, data and audit](#oversight-ai-policy-data-and-audit) | Grace Ho | **AI policy**, organisation settings, a patient's **Audit log** |
 
 ## The cycles board
 
-The **Cycles** tab of the service's Workstation puts every running cycle on one board. Open it as **Dr Lim**: **Workstation** → **Cycles**. It has three views: **Board**, **Tomorrow** and **Weekly review**. The header links to **How the Cycles tab works**, this section.
+The **Cycles** tab puts every running cycle on one board. Open it as **Dr Lim**: select **Patients** in the sidebar, then the **Cycles** tab, beside **Patient list**, **Appointments**, **Referrals**, **AI encounters**, **Escalations** and **Health plans**. It has three views: **Board**, **Tomorrow** and **Weekly review**. **How the Cycles tab works** opens this section.
 
 <ImageZoom src="/images/cms/use-cases/ivf/06-cycles-board.png" alt="The Cycles board with its tiles, filter chips and fourteen cycles" />
 
-**The tiles** count the day at a glance: **Active cycles** (14), **Scans today**, **Triggers this week** (5), **Needs attention** (2), **Open escalations** (0) and **Unconfirmed doses** (1). Click **Active cycles**, **Scans today**, **Triggers this week** or **Needs attention** to filter the board by it. A count that needs action shows in red. A note above the tiles says when the clinic is closed, for example "Clinic closed Sun 22 Nov (weekly hours)".
+**The tiles** count the day at a glance: **Active cycles** (14), **Scans today**, **Triggers this week** (5), **Needs attention** (2), **Open escalations** (0, or 1 once you have done [Red flags and escalations](#red-flags-and-escalations), as in the picture) and **Unconfirmed doses** (1). Click **Active cycles**, **Scans today**, **Triggers this week** or **Needs attention** to filter the board by it. A count that needs action shows in red. A note above the tiles says when the clinic is closed, for example "Christmas Day: public holiday, clinic closed Fri 25 Dec" and "Clinic closed Sun 27 Dec (weekly hours)".
 
 **The filter chips** narrow the board: **All cycles**, **Trigger likely this week**, **Scans today**, **Scans tomorrow**, **Needs attention**, **Needs decision**, **OHSS watch** and **Missing records**. **Save a filter** keeps your own combination, such as "trigger within 3 days and missing records", for everyone in the clinic.
 
@@ -115,9 +115,9 @@ Try these with the Orchard set:
 
 Each row shows the patient, the **Kind** (IVF, IUI, FET or Stim only), the cycle and stimulation **Day** ("CD6 · S5"), the **Last monitoring** (follicles, lead follicle, E2 and lining), the **Next action**, the **Trigger** date (an estimate is marked "(est.)") and the **Attention** badges, most urgent first. **Board settings** chooses the columns and the weekly review schedule.
 
-**Click a row** to open its side sheet. For Mei Lin it explains, in full, why the antagonist is due, lists what is next (scans, the estimated trigger and egg retrieval), her last monitoring, the plan in force ("Version 1, approved ... Protocol version 2.", "Today's doses: 0 of 1 confirmed.") and the care team. **Open the patient's cycle** takes you to her chart.
+**Click a row** to open its side sheet. For Mei Lin it explains, in full, why the antagonist is due, lists what is next (scans, the estimated trigger and egg retrieval), her last monitoring, the plan in force ("Version 1, approved ... Protocol version 2.", "Today's doses: 0 of 1 confirmed.") and the **Staff** on the cycle. **Open the patient's cycle** takes you to the **Cycle** part of her page.
 
-<ImageZoom src="/images/cms/use-cases/ivf/07-cycle-row-sheet.png" alt="The side sheet for Mei Lin Tan: Antagonist start due, the next activities, the estimated trigger and egg retrieval, and the plan" />
+<ImageZoom src="/images/cms/use-cases/ivf/07-cycle-row-sheet.png" width={520} alt="The side sheet for Mei Lin Tan: Antagonist start due, the next activities, the estimated trigger and egg retrieval, and the plan" />
 
 ### Tomorrow
 
@@ -141,7 +141,7 @@ Below the board, **Ask about the clinic** answers questions from the board and n
 
 ## Protocols
 
-A protocol is its doctor's own. Open the service's **Protocols** page (the **Protocols** button in the service's header) as **Dr Lim**. The library lists **Antagonist protocol (Dr Lim)** at **v2 approved**, and the derived **Frozen embryo transfer**, **IUI** and **Stimulation only** protocols. Each card shows its owner and who it is shared with ("shared with Siti Nurhaliza (use only)"), how many **Prerequisites**, **Activities**, **Parameters adopted** and **Rules adopted** it has, and its **Versions**: version 1 was the conservative baseline, superseded by version 2, on which nine cycles are running.
+A protocol is its doctor's own. Open the service's **Protocols** page as **Dr Lim**: select **Setup** in the sidebar (**Overview** for an administrator), then **Protocols** at the top of the service's page. The library lists **Antagonist protocol (Dr Lim)** at **v2 approved**, and the derived **Frozen embryo transfer**, **IUI** and **Stimulation only** protocols. Each card shows its owner and who it is shared with ("shared with Siti Nurhaliza (use only)"; nurses of the demo's other services may be named too), how many **Prerequisites**, **Activities**, **Parameters adopted** and **Rules adopted** it has, and its **Versions**: version 1 was the conservative baseline, superseded by version 2, on which nine cycles are running.
 
 <ImageZoom src="/images/cms/use-cases/ivf/10-protocol-library.png" alt="The protocol library with Dr Lim's antagonist, frozen embryo transfer, IUI and stimulation-only protocols" />
 
@@ -166,7 +166,7 @@ Sign in as **Dr Ruth Tan** and open **Protocols**: "No protocol you can use yet"
 
 ## A patient's cycle
 
-Open **Mei Lin Tan** from the board, as **Dr Lim**. Her page opens on the **Cycle** part. Use the expand button at the top of the panel to give it the full width.
+Open **Mei Lin Tan** from the board, as **Dr Lim**. Her page opens on the **Cycle** part. The parts of a patient's page are listed down its left side: **Patient**, **Overview**, **Notes**, **In this service**, **AI encounters**, **Cycle**, **Messages**, **Appointments**, **Health plan**, **Service** and **More** (problems, results, photos, documents and, for administrators, the audit log). The note editor is beside the part you have open, with **Medications** and **Orders** below it. Use the expand button at the top of the panel to give the cycle the full width.
 
 **Before the consult** is what to read before seeing her: the cycle (IVF cycle 1, stimulating, cycle day 6, the protocol and the responsible doctor), the open issues in full, the **Plan versions** with the doctor's reason, her **Results** table (follicles, lead follicle and E2 by date), the estimated trigger and egg retrieval, and anything she **Asked the assistant since the last visit**.
 
@@ -210,13 +210,15 @@ Only a doctor can confirm a plan. AI reads the dictation; nothing changes until 
 
 As **Dr Lim**, open **Notifications** (the bell at the top of the screen). **Treatment plan version 2: sign the medication orders** lists the drafted orders: cetrorelix 0.25 mg, and follitropin alfa 150 IU, which replaces the current order.
 
-<ImageZoom src="/images/cms/use-cases/ivf/16-task-inbox-doctor.png" alt="Dr Lim's tasks (earlier Task Inbox layout) with the message to the patient, the medication orders to sign, and Hui Min Koh's OHSS watch" />
+<ImageZoom src="/images/cms/use-cases/ivf/16-notifications-doctor.png" alt="Dr Lim's Notifications before the plan change, with Hui Min Koh's OHSS watch and Mei Lin Tan's antagonist due, each with Review" />
 
-1. Click **Open the orders to review and sign**. The consult opens with the orders panel listing the **Unsigned medications**.
+Before the plan change, the page shows only the tasks the rules raised for Dr Lim: Hui Min Koh's OHSS watch and Mei Lin's antagonist. **Review** opens a task where it is. The tabs narrow the list to **General** or one service, and to **Pings**, **Tasks** or **Patient messages**.
+
+1. Select **Review** on the task, then **Open the orders to review and sign**. The consult opens with the orders panel listing the **Unsigned medications**.
 2. Click **Review and sign**. **Sign 2 orders?** shows each order with its safety checks, for example "Already taking Follitropin alfa 300 IU pre-filled pen" and the allergy status not being recorded.
 3. Choose what happens **After signing** (**Finish the encounter** or **Keep the encounter open**) and click **Sign and finish encounter**, or **Keep as drafts**.
 
-<ImageZoom src="/images/cms/use-cases/ivf/16b-sign-orders.png" alt="The Sign 2 orders dialog for cetrorelix and follitropin alfa, with its safety warnings and the After signing choice" />
+<ImageZoom src="/images/cms/use-cases/ivf/16b-sign-orders.png" width={520} alt="The Sign 2 orders dialog for cetrorelix and follitropin alfa, with its safety warnings and the After signing choice" />
 
 Signing is the one place an order becomes active, so the safety checks run there. Ordering must be turned on for your deployment; see [Prescribing & Medications](/cms/clinical-care/prescribing).
 
@@ -232,11 +234,11 @@ Edit it if needed, then click **Approve and send**. "Nothing is sent until you a
 
 Patients confirm each dose in the patient app, and Medbot follows up any that are missed.
 
-**Confirming tonight's doses.** Sign in to the patient app as **Mei Lin Tan** and open **My cycle**. **Tonight** lists her two injections with their window: "Cetrorelix 0.25 mg, Injection under the skin, between 19:00 and 21:00" and "Follitropin alfa 150 IU". Plan version 2 is already in force. Tap **I've done both**. Each dose shows "Done at" the time, and "All done for tonight. Thank you." On her **Stimulation chart** in the CMS, tonight's doses turn **confirmed**.
+**Confirming tonight's doses.** Sign in to the patient app as **Mei Lin Tan** and open **My cycle**. Before the plan change, **Tonight** lists one injection, follitropin alfa 225 IU, with **I've done it**. After it, **Tonight** lists two, with their window: "Cetrorelix 0.25 mg, Injection under the skin, between 19:00 and 21:00" and "Follitropin alfa 150 IU". Plan version 2 is already in force. Tap **I've done both**. Each dose shows "Done at" the time, and "All done for tonight. Thank you." On her **Stimulation chart** in the CMS, tonight's doses turn **confirmed**.
 
 <ImageZoom src="/images/cms/use-cases/ivf/28-portal-doses-done.png" width={360} alt="My cycle on a phone: tonight's cetrorelix and follitropin alfa confirmed, and plan version 2" />
 
-**A missed dose.** **Sarah Goh** never confirmed last night's follitropin. An hour after the window closed, the **Dose not confirmed** rule raised **Dose unconfirmed** on the board and a task for the nurse. As **Siti**, find **Dose not confirmed: Follitropin alfa 75 IU** in **Notifications**: "The patient was reminded and has not tapped "I've done it". Call to check whether the dose was taken, and record what happened." After calling, click **Patient took the dose** or **Dose missed**. **Open the patient's cycle** goes to her chart.
+**A missed dose.** **Sarah Goh** never confirmed last night's follitropin. An hour after the window closed, the **Dose not confirmed** rule raised **Dose unconfirmed** on the board and a task for the nurse. As **Siti**, find **Dose not confirmed: Follitropin alfa 75 IU** in **Notifications** and select **Review**: "The patient was reminded and has not tapped "I've done it". Call to check whether the dose was taken, and record what happened." After calling, click **Patient took the dose** or **Dose missed**. **Open the patient's cycle** goes to her chart.
 
 ## A new cycle starts
 
@@ -256,11 +258,11 @@ A patient can also phone it in. On her **Cycle** in the CMS, a nurse or doctor e
 
 ### Confirm the proposed schedule
 
-Medbot projects the cycle's visits from the protocol and the clinic calendar, and asks the nurse to check them. As **Siti**, **Notifications** has **Period reported: CD1 Sat 21 Nov. Confirm the schedule.** with **Confirm as proposed**, or **Open the schedule to adjust dates**, which opens Amanda's **Proposed schedule**.
+Medbot projects the cycle's visits from the protocol and the clinic calendar, and asks the nurse to check them. As **Siti**, **Notifications** has a task such as **Period reported: CD1 Thu 24 Dec. Confirm the schedule (1 needs a decision).** **Review** shows **Confirm as proposed**, **Dismiss**, **Resolve with a note** and **Ask the agent**, and **Open the schedule to adjust dates**, which opens Amanda's **Proposed schedule**.
 
-<ImageZoom src="/images/cms/use-cases/ivf/19-proposed-schedule.png" alt="The Proposed schedule for Amanda Wong, with visits moved for a Sunday closure and Dr Lim's leave, estimates and Confirm schedule" />
+<ImageZoom src="/images/cms/use-cases/ivf/19-proposed-schedule.png" alt="The Proposed schedule for Amanda Wong, with a visit moved for a public holiday, one that needs a decision, estimates and Confirm schedule" />
 
-Each visit shows its date, cycle day and stimulation day, as a **Confirmed date** or an **Estimate**. Visits that fell on a closed day or the doctor's leave are already **Moved**, with the reason: "Sun 22 Nov: the clinic is closed on Sundays", "Sat 28 Nov: Jonathan Lim is on leave". **Confirm** or **Leave out** each one, add a **Note (optional)**, and click **Confirm schedule**. Only a doctor or nurse can confirm a schedule. The patient then sees the visits in **My cycle** to confirm.
+Each visit shows its date, cycle day and stimulation day, as a **Confirmed date** or an **Estimate**. A visit that fell on a closed day or the doctor's leave is already **Moved**, with the reason: "Fri 25 Dec: public holiday, Christmas Day. Moved to Sat 26 Dec (CD3)". Where no day within the protocol's allowance works, the visit is marked **Needs decision** and says why ("Sat 2 Jan: Jonathan Lim is on leave", "Sun 3 Jan: the clinic is closed on Sundays"): choose a day, or leave it as an estimate for the doctor. **Confirm** or **Leave out** each one, add a **Note (optional)**, and click **Confirm schedule**. Only a doctor or nurse can confirm a schedule. The patient then sees the visits in **My cycle** to confirm.
 
 The schedule also says what it could not place yet: "Not scheduled: fsh dose (The plan has no fsh medication yet)". Amanda has no plan.
 
@@ -276,7 +278,7 @@ Type or say, for example, "Antagonist protocol, Gonal-f 225 units nightly from d
 
 The nurse files each monitoring visit's measurements, and the rules re-check the cycle as they arrive.
 
-**Ultrasound.** As **Siti**, open Mei Lin's chart → **Photos** and open an **Ultrasound** image.
+**Ultrasound.** As **Siti**, open Mei Lin's page → **More** → **Photos** and open an **Ultrasound** image. The filters are **All**, **Clinical**, **Documents** and **Ultrasound**.
 
 - **Measurements** opens **File ultrasound measurements**: **Right ovary follicles (mm)** and **Left ovary follicles (mm)** as diameters separated by commas (for example "13, 11, 10, 9, 8", or "none"), **Endometrium (mm)** and the **Scan time**. Tick "Not yet read by the doctor" to show a value on the chart without the rules counting it. Click **Save to chart**: "The numbers you enter are the record."
 - **Release to patient** shares the image with the patient, under **Scan images** in her **My cycle**. **Withdraw from patient** takes it back. Only doctors and nurses can measure or release.
@@ -289,11 +291,11 @@ Once released, the patient sees the image under **Scan images** in **My cycle**:
 
 A scan printout can also be photographed from a phone with **Add photos** → **Ultrasound**. See [Clinical Photos](/cms/clinical-care/clinical-photos#ultrasound-photos).
 
-**Hormone results.** File an E2 or LH result on **Results** with **File result**: see [Diagnostic Results](/cms/clinical-care/diagnostic-results). Filed results appear on the stimulation chart and in **Before the consult**, and the rules run again: a lead follicle at the antagonist threshold raises **Antagonist start due**, three follicles at 17 mm raise **Trigger criteria met**, and a high count or E2 at the trigger starts the **OHSS watch**.
+**Hormone results.** File an E2 or LH result on **Results** (in the sidebar) with **File result**; the **Fertility monitoring (E2, LH, P4)** button fills in the rows: see [Diagnostic Results](/cms/clinical-care/diagnostic-results). Filed results appear on the stimulation chart and in **Before the consult**, and the rules run again: a lead follicle at the antagonist threshold raises **Antagonist start due**, three follicles at 17 mm raise **Trigger criteria met**, and a high count or E2 at the trigger starts the **OHSS watch**.
 
 ## The patient's My cycle
 
-Sign in to the patient app as **Mei Lin Tan**. The home screen's **My cycle** card says what needs doing ("Tonight: 2 medicines to confirm"). **My cycle** has:
+Sign in to the patient app as **Mei Lin Tan**. The home screen's **My cycle** card says where she is and what needs doing ("Day 6", "Tonight: 1 medicine to confirm"). Along the bottom of the app are **Home**, **Chats**, **Health**, **Appointments** and **Notifications**. **My cycle** has:
 
 - **The cycle**: "Day 6 of your cycle", the stage in plain words ("Stimulation") and when day 1 was
 - **Tonight**: the doses to confirm
@@ -303,7 +305,7 @@ Sign in to the patient app as **Mei Lin Tan**. The home screen's **My cycle** ca
 - **Scan images**: the images a nurse has released. "These are pictures of your scan, released by your nurse. They are not the scan itself and are not a diagnosis."
 - **Your diary**: **How you feel** (bloating, tummy pain, bleeding, nausea or breathlessness) and **Weight and tummy measurement**, each morning, with "Severe tummy pain, trouble breathing, heavy bleeding or fainting: call 995 or go to the nearest emergency department now."
 
-<ImageZoom src="/images/cms/use-cases/ivf/21-portal-my-cycle.png" width={360} alt="Mei Lin Tan's My cycle on a phone: day 6, tonight's doses, plan version 2, her visits, coming up, scan images and her diary" />
+<ImageZoom src="/images/cms/use-cases/ivf/21-portal-my-cycle.png" width={360} alt="Mei Lin Tan's My cycle on a phone: day 6, tonight's dose, plan version 1, her visits and what is coming up" />
 
 Her care team's assistant in **Chats** and **Ask Medbot** answers dose and visit questions from her plan, and leaves anything about results to her nurse. See [Patient Agent](/cms/services/patient-agent).
 
@@ -311,8 +313,8 @@ Her care team's assistant in **Chats** and **Ask Medbot** answers dose and visit
 
 **Hui Min Koh** is three days after egg retrieval, on the OHSS watch. This shows what happens when a patient reports a warning sign.
 
-1. In the patient app, as **Hui Min Koh**, open **Log** → **How you feel** (or **My cycle** → **Your diary** → **How you feel**). **Bloating** is the first choice for an IVF patient.
-2. Choose **Something else** and describe it: "Very swollen, 2 kg heavier since yesterday, hard to breathe lying down". Tap **Save symptom**.
+1. In the patient app, as **Hui Min Koh**, select **Log something** on **Home**, then **Symptom** (or **My cycle** → **Your diary** → **How you feel**). The page starts with "Emergency? Call 995. Nobody watches this log in real time." **Bloating**, **Stomach pain** and **Vaginal bleeding** come first for an IVF patient.
+2. Choose **Something else** and fill in **Describe it**, which is required: "Very swollen, 2 kg heavier since yesterday, hard to breathe lying down". Tap **Save symptom**.
 3. The service's red-flag rules match it at once, before any AI is involved. **Please read this**: "This may need urgent medical attention. Please call 995 or go to your nearest emergency department now. I've alerted your care team." with **Call 995** and **I understand, continue**.
 
 <ImageZoom src="/images/cms/use-cases/ivf/23-portal-red-flag.png" width={360} alt="The red-flag notice on a phone after a diary entry, with Your care team has been alerted and Call 995" />
@@ -320,12 +322,12 @@ Her care team's assistant in **Chats** and **Ask Medbot** answers dose and visit
 On the care team's side:
 
 - The board's **Open escalations** tile turns to 1, and Hui Min's row moves to the top with **Escalation open**.
-- The nurse's **Notifications** has **EMERGENCY — Red flag for Hui Min Koh**, with the rule it matched and her words.
-- Her page's **In this service** part has an **Escalations** card, with **Acknowledge** and **Resolve**. Resolving asks for a **Resolution note (optional)**: what was done, and what happens next. Resolving either the task or the escalation resolves both.
+- The nurse's **Notifications** has **Severe trouble breathing (emergency): Hui Min Koh**. **Review** shows what she wrote, what to do ("call them now. If it may be an emergency, have them call 995 or go to the nearest emergency department"), the service's own guidance for that sign, and her phone number or that there is none on file. **Resolve**, **Resolve with a note**, **Ask the agent** and **Redirect to doctor** are beside it.
+- Her page's **In this service** part has an **Escalations** card with the same detail, and **Acknowledge** and **Resolve**. Resolving asks for a **Resolution note (optional)**: what was done, and what happens next. Resolving either the task or the escalation resolves both.
 
 <ImageZoom src="/images/cms/use-cases/ivf/24-board-escalation.png" alt="The cycles board with one open escalation and Hui Min Koh's row at the top marked Escalation open and OHSS watch" />
 
-<ImageZoom src="/images/cms/use-cases/ivf/25-escalations-card.png" alt="The Escalations card on Hui Min Koh's page with an open Emergency red flag and Acknowledge and Resolve" />
+<ImageZoom src="/images/cms/use-cases/ivf/25-escalations-card.png" width={520} alt="The Escalations card on Hui Min Koh's page with an open Emergency red flag and Acknowledge and Resolve" />
 
 Red-flag screening runs on the diary, the service's chat, Ask Medbot and SMS. The template's rules cover possible OHSS, breathlessness, little urine, vomiting, severe pain, heavy bleeding, fever, fainting, a swollen leg and trigger injection problems. See [Pre-visit History & Escalations](/cms/services/pre-visit-and-escalations).
 
@@ -340,11 +342,11 @@ On a patient's **Stimulation chart**:
 
 Sign in as **Grace Ho**, the admin.
 
-- **AI policy** (the gear beside the organisation's name in the sidebar, then **Open AI policy**) decides which AI providers and regions the organisation's AI may use, and its default model. It covers the plan and protocol dictation, **Ask about the clinic**, the review pack's summary and the patient assistant. See [AI Policy](/cms/administration/ai-policy).
+- **AI policy** (in the organisation's settings, **AI policy** → **Open AI policy**) decides which AI providers and regions the organisation's AI may use, and its default model. It covers the plan and protocol dictation, **Ask about the clinic**, the review pack's summary and the patient assistant. See [AI Policy](/cms/administration/ai-policy).
 - **Where your data lives**, from the organisation's **Settings** (**See where your data lives**), lists where the clinical record, the database and files are kept, and who handles them.
-- A patient's **Audit log** (on the patient's chart, for administrators) lists every chart read, change, approval and message. For Mei Lin it shows Siti approving the message, the agent sending it with the plan version, and each dose she confirmed. Filter it with **Action**.
+- A patient's **Audit log** (the patient's page → **More** → **Audit log**, for administrators) lists every chart read, change, approval and message, newest first, with who did it, the outcome and the plan version. For Mei Lin it shows each chart read by the staff, each dose she confirmed and, once you have changed her plan, Siti approving the message and the agent sending it. Filter it by **Action** and dates.
 
-<ImageZoom src="/images/cms/use-cases/ivf/26-audit-log.png" alt="Mei Lin Tan's audit log with the approved and sent message, the plan version and the confirmed doses" />
+<ImageZoom src="/images/cms/use-cases/ivf/26-audit-log.png" alt="Mei Lin Tan's audit log on her page, with the time, actor, action, resource, outcome and plan version of each entry" />
 
 ## Reset the demo
 
@@ -356,6 +358,7 @@ In your own organisation, make the service from the **IVF and assisted reproduct
 
 ## Troubleshooting
 
+- **Signed out while you were showing something.** Medbot CMS locks after 15 minutes without activity. Sign in again.
 - **No Cycles tab, Protocols page or Cycle part.** Check that you are in the **IVF and assisted reproduction** service, not at Org Level or in another service. If it is still missing, tell Medbot: the demo may not have finished loading.
 - **The numbers differ from this guide.** The story is dated from the day the demo was made, and the board reads the real clock. Ask Medbot to reset and make the demo again on the morning of a demonstration.
 - **A sign-in does not work.** Check the address and the password Medbot sent; after a reset, use the password Medbot sent with it.
@@ -365,5 +368,6 @@ In your own organisation, make the service from the **IVF and assisted reproduct
 
 - [Service Templates and Demos](/cms/services/demo-services): the service templates and demos on staging
 - [IVF Cycles](/cms/services/ivf-cycles): the feature reference
+- The other use cases: [Family Medicine](/cms/use-cases/family-medicine) and [Friends and Family Health Records](/cms/use-cases/friends-and-family)
 - [Workstation](/cms/services/workstation), [Patient Agent](/cms/services/patient-agent) and [Pre-visit History & Escalations](/cms/services/pre-visit-and-escalations)
 - [Prescribing & Medications](/cms/clinical-care/prescribing), [Clinical Photos](/cms/clinical-care/clinical-photos) and [Diagnostic Results](/cms/clinical-care/diagnostic-results)

@@ -56,15 +56,15 @@ and you go straight into the setup wizard. The organisation's first service beco
 | **Health education programme** | "An assistant teaches and answers questions. No consults." | **Patient list** |
 | **Inpatient ward** | "Patients are admitted, seen on rounds and discharged." | **Census** |
 
-The specialty templates (**General practice**, **Cataract surgery**, and **IVF and assisted reproduction**) each build on an operating model and add their written content; see [Service Templates and Demos](/cms/services/demo-services). A [friends and family organisation](/cms/administration/physician-family-organisation#services) has its own template instead.
+The specialty templates (**General practice**, **Cataract surgery**, and **IVF and assisted reproduction**) each build on an operating model and add their written content; see [Service Templates and Demos](/cms/services/demo-services). A [friends and family organisation](/cms/administration/physician-family-organisation#the-service-and-its-settings) comes with its one service already made, so no template is offered there.
 
 ### Your organisation's first service
 
 When someone sets up a new organisation in the first-sign-in flow (see [Getting Started](/cms/getting-started)), its first administrator is asked to set up its first service at `/onboarding/services`: **Set up your first service**. The step appears only while the organisation has no services. "Only the first administrator sees this step. The service is published when it is made, ready for your team and patients. You can change any of it later, and add more services from Services."
 
 1. Under **Start from**, choose **Basic service** ("Only the essentials. You choose the care setting, specialty and everything after.") or one of the specialised templates.
-2. Under **Service details**, fill in or check the **Service name**, the **Care setting** (**Outpatient**, **Inpatient**, **Remote** or **Hybrid**, which sets the service's starting [modules](/cms/services/modes-of-care)), the **Specialty** and **Where care happens** (optional). A template fills these in for you ("Filled from the &lt;template&gt; template. You can change any of it."), and anything you change is saved onto the service it makes.
-3. For a care service, fill in **What this service looks after**: "Red-flag alerts and Ask Medbot referrals reach the service for these. Choose at least one condition or symptom; you can change them, and who gets alerts, in the service's settings." Add the **Conditions you treat** and the **Symptoms you assess, even before a diagnosis**.
+2. Under **Service details**, fill in or check the **Service name**, **How it runs** (**Walk-in clinic**, **Booked clinic**, **Telehealth service**, **Health education programme** or **Inpatient ward**, which sets the service's starting [modules](/cms/services/modes-of-care)), the **Specialty** and **Where care happens** (optional). A template fills these in for you ("Filled from the &lt;template&gt; template. You can change any of it."), and anything you change is saved onto the service it makes.
+3. For a care service, fill in **What this service offers**: describe in your own words what the service offers and who it is for. "Medbot reads this to decide which patients' warning signs and Ask Medbot referrals reach your service". You can change it, and who gets alerts, in the service's settings.
 4. Click **Create service**, or **Skip for now**.
 
 The service is made and **published**, so your team and patients can use it straight away, and the flow goes on to its team step. Each colleague you invite there also joins the first service's staff: "They also join &lt;service&gt;'s staff, so you don't need to add them there." If someone could not be added, a message says they were not added to the service's staff, and you can add them from the service's **Staff** page. If the service was made but could not be published, the team step says "&lt;service&gt; was made but could not be published yet. Finish it from its setup."
@@ -86,7 +86,7 @@ Add people from your organisation to the service. Each joins with the role or ro
 Plain-language rules every agent in this service follows, each starting from a default written for the service's name and specialty:
 
 - **Protocols and instructions**: who does what, when to escalate, and what agents should tell patients. Medbot turns it into the agent context that every service agent run is given. See [Service Context & Content](/cms/services/context-and-content).
-- **What this service looks after**: the **Conditions you treat** and the **Symptoms you assess, even before a diagnosis**, and the patients you do not see (**Patients you don't see**). It decides which red-flag alerts and Ask Medbot referrals reach the service: Medbot will not alert you about, or suggest your service to, the patients you exclude. **Required before you publish**: a service that lists nothing it looks after cannot be published (a demo service is exempt), and the publish buttons say so and link here. Setting it needs the service's owner or a Clinic Admin.
+- **What this service offers**: a description, in your own words, of what the service offers and who it is for, and the age groups you do not see (**Patients you don't see**). Medbot reads it to decide which red-flag alerts and Ask Medbot referrals reach the service, and will not alert you about, or suggest your service to, the patients you exclude. **Required before you publish**: a service with no description cannot be published. Setting it needs the service's owner or a Clinic Admin.
 - **Referral criteria**: which referrals the service accepts. The screening agent drafts a verdict against them; a person always decides. See [Referrals](/cms/services/referrals#referral-criteria).
 - **When a patient is added**: the enrolment notice and the onboarding agent. See [Patients & Cohort](/cms/services/patients#what-happens-when-a-patient-is-added).
 
@@ -106,7 +106,7 @@ Select **Publish service** to publish (from `draft` to `published`), or **Keep a
 
 ## 3. Continue setup later
 
-If you left the wizard, the **Services** list shows a **Continue setup** link next to your own drafts, and a service made from a template shows a **Finish setting up** card on its page, with **Mark setup complete**.
+If you left the wizard, the **Services** list shows a **Continue setup** link next to your own drafts, and a service made from a template shows a **Finish setting up** card on its page, with **Publish service**.
 
 ## 4. The service page
 

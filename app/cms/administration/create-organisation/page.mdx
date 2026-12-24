@@ -82,19 +82,23 @@ The API refuses SmartCMS modules for any country other than Singapore.
 
 ## After creating
 
-The new organisation becomes the current one, and two optional steps follow. Both can be done later.
+The new organisation becomes the current one, and a few optional steps follow. All can be done later.
 
 ### Set up your first service
 
 `/onboarding/services` opens with "&lt;Organisation&gt; created" and **Set up your first service**: "Start from a basic service or a specialised template. A template fills in the details below and configures visit steps, red flags, education and agents for its area. Choose Laboratory to set up a lab that works specimens from a worklist." It is shown to an administrator while the organisation has no services.
 
 1. Under **Start from**, choose **Basic service** ("Only the essentials. You choose the care setting, specialty and everything after.") or one of the specialised templates.
-2. Under **Service details**, enter or check the **Service name**, the **Care setting** (Outpatient, Inpatient, Remote or Hybrid), the **Specialty**, and **Where care happens** (optional). A template fills these in ("Filled from the &lt;template&gt; template. You can change any of it."), and your changes are saved onto the service it makes.
+2. Under **Service details**, enter or check the **Service name**, **How it runs** (Walk-in clinic, Booked clinic, Telehealth service, Health education programme or Inpatient ward), the **Specialty**, and **Where care happens** (optional). A template fills these in ("Filled from the &lt;template&gt; template. You can change any of it."), and your changes are saved onto the service it makes.
 3. **AI settings** is optional and starts closed, marked **Recommended defaults**: "Medbot applies these unless you change them, here or later in the service's settings." Open it to change the **Patient agent in the portal** and who it **Hands over to**, **Pre-visit history**, **Education and counselling**, the **Fit check when a patient is added**, and **Agent messages to patients** (whether routine replies are sent as drafted, or staff approve each). Once changed it reads **Changed**.
-4. For a care service, choose at least one of the **Conditions you treat** or the **Symptoms you assess, even before a diagnosis**, under **What this service looks after**. Red-flag alerts and Ask Medbot referrals reach the service for these.
+4. For a care service, fill in **What this service offers**: describe in your own words what the service offers and who it is for. "Medbot reads this to decide which patients' warning signs and Ask Medbot referrals reach your service". You can change it, and who gets alerts, in the service's settings.
 5. Select **Create service**, or **Skip for now**.
 
 "Only the first administrator sees this step. The service is published when it is made, ready for your team and patients. You can change any of it later, and add more services from Services." See [Getting Started with Services](/cms/services/getting-started) and [Modes of Care](/cms/services/modes-of-care).
+
+### Clinic location and rooms
+
+Where the first service runs a queue, `/onboarding/rooms` asks for the rooms patients are called to. It suggests **Consult 1**, **Consult 2** and **Triage**, each with a short code. Change them, use **Add another room**, and select **Add 3 rooms and continue**, or **Skip for now**. You can add more later under [Clinic locations](/cms/administration/settings#clinic-locations).
 
 ### Add your team
 

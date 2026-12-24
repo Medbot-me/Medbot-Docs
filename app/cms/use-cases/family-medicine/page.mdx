@@ -1,0 +1,314 @@
+import { ImageZoom } from "nextra/components";
+
+# Family Medicine Health Service
+
+This use case is a family clinic, also called a GP clinic, that runs its day in Medbot: acute visits, chronic disease reviews, prescriptions, medical certificates, results and bookings from the patient app. It has two halves:
+
+- [Part 1: Set up the clinic](#part-1-set-up-the-clinic), from an empty organisation to a published service with rooms, staff, hours and medicines
+- [Part 2: Run a clinic day](#part-2-run-a-clinic-day), following patients from check-in to follow-up as the nurse, the doctor and the front desk
+
+Everything rests on the **General practice** template. It fills in a working service so that you start from sensible defaults:
+
+| The template sets up | For example |
+| --- | --- |
+| **How the service runs** | A **Walk-in clinic**: a queue, visit steps, consults, appointments, video consults, results, the pharmacy, a roster and patient billing |
+| **Protocols and instructions** | Vital signs at every acute visit; reviews every 3 to 6 months when stable; HbA1c every 3 months until at target, then every 6 months; a yearly foot screen and retinal photo for diabetes |
+| **Health questions** | A history taken in the patient app before acute visits and chronic disease reviews |
+| **Red flags** | Chest pain, signs of a stroke, breathing difficulty, low blood sugar and foot wounds |
+| **Visit steps** | Vaccination, **Diabetic foot screen** and **Retinal photography**, beside the usual vitals, tests and consult |
+| **Agents** | Health education and financial counselling written for primary care |
+
+> **Clinical content is a starting point.** Read the protocols, red flags and targets the template fills in, and change them to your clinic's own practice, before you see real patients.
+
+> **Synthetic data only.** Every patient, doctor and clinic on this page is made up.
+
+## Two ways to follow this guide
+
+- **In your own organisation.** Start at Part 1. The names below (Kallang Family Clinic) are examples.
+- **In a demo.** Ask Medbot for a [demo on staging](/cms/services/demo-services#trying-medbot-with-a-demo) with general practice, and go to Part 2. It comes with seven patients in the middle of a morning clinic, and these sign-ins:
+
+| Sign in as | Role | Use them to show |
+| --- | --- | --- |
+| **Dr Aisha Rahman** (`you+gp-rahman@…`) | Doctor | Consults, prescriptions, health plans, signing off results |
+| **Melissa Tan** (`you+gp-tan@…`) | Nurse | Vital signs and visit steps |
+| **Kumar Pillai** (`you+gp-kumar@…`) | Admin | The front desk, formulary, staff and settings |
+
+A new demo leaves three things for you to do, all in Part 1:
+
+- add medicines to the [formulary](#5-add-medicines), which starts empty
+- add the doctor's [licence number](#4-invite-your-team), without which medical certificates cannot be issued
+- give the doctor [bookable hours](#6-set-hours-and-cover)
+
+## Part 1: Set up the clinic
+
+You do this as the organisation's administrator.
+
+### 1. Create the organisation
+
+1. Sign in to Medbot CMS and choose **Set up a new healthcare organisation**.
+2. **Organisation details**: enter the **Organisation name**, **Country** and **Time zone**. Leave **Also create a friends and family organisation** off unless you want one for [your own family's records](/cms/use-cases/friends-and-family).
+3. **Singapore integrations** (optional): if you claim through SmartCMS, **Use GP starter** chooses CHAS, MediSave, the immunisation registry and disease notification. Tick nothing if you are not ready; you can add them later. See [SmartCMS](/cms/smartcms).
+4. **Public profile** (optional): the address, phone and a few words about the clinic, which patients see in **Find care**. Turn on **Connect to the patient portal**, and **Take bookings from Find care** if patients may ask for appointments.
+5. Select **Create Kallang Family Clinic** (the button uses your clinic's name).
+
+<ImageZoom src="/images/cms/use-cases/family-medicine/01-organisation-details.png" alt="Organisation details for Kallang Family Clinic: name, country and time zone" />
+
+See [Create an Organisation](/cms/administration/create-organisation) for each field.
+
+### 2. Create the service
+
+1. On **Set up your first service**, choose **General practice** under **Start from**.
+2. Under **Service details**, check the **Service name**, for example "GP Consultation", **How it runs** (**Walk-in clinic**) and the **Specialty**.
+3. Under **What this service offers**, describe it in your own words: "Walk-in and booked GP care for all ages: coughs, colds, fever, stomach upsets and other new or worsening problems, and follow-up of diabetes, high blood pressure and high cholesterol." Medbot uses this to decide which warning signs and requests reach you.
+4. Select **Create service**.
+
+<ImageZoom src="/images/cms/use-cases/family-medicine/02-first-service.png" alt="Set up your first service, with General practice chosen" />
+
+This first service is published as soon as it is made. A service you add later, from **New Service**, starts as a draft: see [Create a service from a template](/cms/services/demo-services#create-a-service-from-a-template).
+
+### 3. Add rooms
+
+The queue calls each patient to a room. **Clinic location and rooms** suggests **Consult 1**, **Consult 2** and **Triage**, each with a short code. Change them to match your clinic and select **Add 3 rooms and continue**.
+
+<ImageZoom src="/images/cms/use-cases/family-medicine/03-rooms.png" alt="Clinic location and rooms with Consult 1, Consult 2 and Triage" />
+
+### 4. Invite your team
+
+On **Add your team**, enter each colleague's **Email**, name and **Role**, and select **Send invitation**. They join the service's staff as well.
+
+- Enter a doctor's **Medical License Number** (the MCR number). Without it they cannot issue medical certificates.
+- Enter a nurse's registration number.
+- A receptionist needs neither.
+
+<ImageZoom src="/images/cms/use-cases/family-medicine/04-team.png" alt="Add your team: email, name, role and medical license number, with Send invitation" />
+
+**Choose where to start** then opens the service. To add a licence number to someone already on the team, go to **Org Level** → **Staff**, open **Actions** on their row and choose **Edit registration**. See [Staff](/cms/administration/staff).
+
+### 5. Add medicines
+
+A doctor can only prescribe what is in the service's formulary, and a new clinic's is empty.
+
+1. In the service, open **Pharmacy** → **Formulary** and select **Add medication**.
+2. Search by generic or brand name. The results come from the Health Sciences Authority's register of medicines sold in Singapore.
+3. Choose one and check the details on the right. Add the **Active ingredients** if they are missing: the allergy and duplicate checks use them.
+4. Select **Create medication**, and repeat.
+
+<ImageZoom src="/images/cms/use-cases/family-medicine/11-add-medicine.png" alt="Add a medication, with paracetamol 500 mg chosen from the HSA register and its details" />
+
+See [Formulary](/cms/pharmacy/formulary).
+
+### 6. Set hours and cover
+
+Three things sound alike and do different jobs. All are in the service's sidebar.
+
+| Set this | Where | What it does |
+| --- | --- | --- |
+| **Availability** | **Staff** | The times patients can be booked with each doctor. Without it there are no times to book. |
+| **Roster** | **Roster** | Who works which shift. It does **not** create bookable times. |
+| **Coverage / rota** | **Staff** | Who is told when a patient reports something worrying. **Fill coverage from roster** copies it from the roster; fill it again when the roster changes. |
+
+For **Availability**, select **Add availability**, choose the **Staff member**, **Days**, **Times** and **Slot length**, and use **Add another time** for an afternoon clinic.
+
+### 7. Check the settings
+
+Select the gear beside the service's name.
+
+- **Queue and sessions**: the ticket prefix, when the session closes, whether it starts at the first check-in, whether new patients are shared among the doctors on duty, and **Self check-in**. Select **Save queue settings**.
+- **What this service offers**: your description, the age groups you do not see, and whether and how you are alerted to warning signs.
+- **Modules**: turn off what you do not use, for example the pharmacy if you do not dispense. See [Service Modules](/cms/services/modes-of-care).
+
+If you charge for visits, set your prices first: go to **Org Level** → **Billing** → **Billable services** and select **Add service**. See [Billing](/cms/billing).
+
+## Part 2: Run a clinic day
+
+This half follows four patients of the demo's morning clinic:
+
+| Patient | Why they are here | Shows |
+| --- | --- | --- |
+| **Marcus Lee**, 34 | Two days of fever and sore throat; allergic to penicillin | An acute visit from start to finish |
+| **Siti Nurhaliza Rahman**, 55 | New type 2 diabetes, settling on metformin | Prescribing and ending a consult |
+| **Ah Kow Tan**, 64 | Diabetes and high blood pressure | A result and a health plan |
+| **Rajesh Kumar Subramaniam**, 68 | Diabetes and kidney disease; reported chest tightness before the visit | A red flag |
+
+The set also has **Fatimah Ismail**, **Nur Aisyah Hamzah** and **Kok Leong Tan** for you to explore.
+
+### Open the session
+
+As the front desk or an administrator, open **Patients** → **Session** and select **Start today's session**, unless the service starts it at the first check-in. The tab shows who is on duty, the rooms, the waiting-room displays and the counts for the day.
+
+### Check patients in
+
+The front desk works from **Patients** → **Queue**.
+
+- **A patient with an appointment**: select **Check in** on their row.
+- **A walk-in**: select **Add to queue**, then scan their clinic card, search for them or select **Register new patient**.
+
+Each gets a ticket number. From the same list the front desk can **Call** a patient, **Show ticket**, **Change lead** (the clinician seeing them) and, later, **Take payment**.
+
+<ImageZoom src="/images/cms/use-cases/family-medicine/17-front-desk.png" alt="The Queue as the front desk sees it, with tickets, clinician, bill, status and Check in, Call and Take payment" />
+
+See [Reception & Queue](/cms/front-desk/reception-queue).
+
+### Take vital signs
+
+Sign in as **Melissa Tan**, the nurse.
+
+1. On **Queue**, select **Open visit** on Marcus Lee's row. **Today's steps** lists what the visit needs: registration is already done, and vitals, investigations, the consult, health education and a follow-up are waiting.
+
+<ImageZoom src="/images/cms/use-cases/family-medicine/06-visit-steps.png" width={480} alt="Marcus Lee's visit steps: Registration done, then Vitals, Investigations, Consult, Health education and Follow-up appointment" />
+
+2. Under **Vitals**, select **Start vitals**, then **Record vitals**.
+3. Enter what you measured and leave the rest blank. Medbot marks each value as normal, high or low, and works out the BMI. Marcus's temperature, 38.4 °C, shows **High**.
+4. Select **Save vitals**. The step completes itself, and the doctor sees the values in the consult.
+
+<ImageZoom src="/images/cms/use-cases/family-medicine/07-vitals.png" width={520} alt="Record vitals for Marcus Lee, with a temperature of 38.4 marked High" />
+
+If someone goes home early, use **Patient left before finishing** at the bottom of the steps, so that the queue stays right.
+
+### See the patient
+
+Sign in as **Dr Aisha Rahman**. The **Queue** shows each patient with the suggested next step, and a banner if a patient raised something in the patient app.
+
+<ImageZoom src="/images/cms/use-cases/family-medicine/05-queue.png" alt="The Queue as the doctor sees it, with Start consult, Resume consult, an urgent notification and a banner about a patient's issue" />
+
+Select **Start consult** for Marcus Lee.
+
+<ImageZoom src="/images/cms/use-cases/family-medicine/08-consult.png" alt="The consult for Marcus Lee: the patient panel with a penicillin allergy, the note, and Add problem, Issue medical certificate and End consult" />
+
+- **On the left**, the patient: the allergy badge, problems, medicines, results, earlier notes and today's vital signs.
+- **In the middle**, your note. Type it, dictate it, or select **Record encounter** to have Medbot draft it from the conversation. Ask the patient before you record. It saves as you go.
+- **At the bottom**, **Medications** and **Orders**.
+- **At the top**, **Add problem**, **Issue medical certificate** and **End consult**.
+
+**Add the diagnosis.** Select **Add problem**, search for the code or its words, such as "J06.9" or "upper respiratory", and select **Add to problem list**.
+
+<ImageZoom src="/images/cms/use-cases/family-medicine/09-add-problem.png" width={520} alt="Add problem with the code J06.9, acute upper respiratory infection" />
+
+**Issue a medical certificate.** Select **Issue medical certificate**, choose the **Leave type** and the dates, check the number of days, and select **Issue certificate**. It gets its own number and is kept in the patient's **Documents**. Only a doctor can issue one. See [Documents & Certificates](/cms/clinical-care/documents-and-certificates).
+
+<ImageZoom src="/images/cms/use-cases/family-medicine/10-medical-certificate.png" width={520} alt="Issue medical certificate: outpatient medical leave for two days" />
+
+### Prescribe
+
+Open the consult for **Siti Nurhaliza Rahman**, whose metformin is going up.
+
+1. In **Medications**, below the note, search for the medicine by name.
+2. Enter **Each dose**, the **Frequency** (such as BD, twice a day) and the **Duration**. Check the **Quantity to supply**.
+3. Select **Add to drafts**. Nothing is prescribed yet. Add any other medicines.
+
+<ImageZoom src="/images/cms/use-cases/family-medicine/12-prescribe.png" alt="The Medications panel with metformin 500 mg drafted and Review and sign" />
+
+4. Select **Review and sign**. Medbot shows each medicine with its safety checks. Read every warning: here, no allergy status is recorded, so ask Siti and select **Record no known drug allergies** if that is the answer. "This drug can't be fully checked" means that its active ingredients are missing from the formulary.
+5. Under **After signing**, choose **Close the visit**, **Send the patient on to** a colleague, or **Keep the visit with me**. Choose the last one if you want to plan next steps with **End consult**.
+6. Select **Sign**.
+
+<ImageZoom src="/images/cms/use-cases/family-medicine/13-sign.png" width={520} alt="Sign 1 order for metformin, with a warning that allergy status is not recorded and the choice of what happens after signing" />
+
+Medicines you dispense yourselves go to your dispensary. For one to be filled elsewhere, select **Print prescription slip**. See [Prescribing & Medications](/cms/clinical-care/prescribing).
+
+### End the consult
+
+Select **End consult**. Medbot reads your plan and proposes the next steps: tests, financial counselling, health education, medicine collection, a follow-up appointment, a vaccination, a foot screen, retinal photography and more.
+
+1. Tick what should happen and untick what should not. "Nothing reaches the patient until you confirm."
+2. Leave **Propose a health plan next** ticked for a patient with a long-term condition.
+3. Select the button at the bottom, such as **Confirm 1 step and end consult**.
+
+<ImageZoom src="/images/cms/use-cases/family-medicine/14-end-consult.png" width={520} alt="End consult: next steps for Siti, with vaccination, foot screen, retinal photography and Propose a health plan next" />
+
+The patient's row on the queue changes to **After consult**. The front desk takes payment and finishes the visit once the steps are done. In the patient app, the patient sees "Your visit is complete."
+
+### Agree a health plan
+
+For **Ah Kow Tan**, open his page → **Health plan**.
+
+1. Under **Start a health plan**, choose a template: **Cholesterol and weight**, **Blood pressure at home**, **Pre-diabetes** or **Diabetes**. **Suggest from results** proposes targets from recent results with AI.
+2. Check the **Medical targets**, such as HbA1c of 7.0% or lower, and the **Lifestyle goals**, such as 150 minutes of exercise a week. Change any number. The page names the guideline the targets come from.
+3. Add a note and select **Send to patient**.
+
+<ImageZoom src="/images/cms/use-cases/family-medicine/15-health-plan.png" alt="Start a health plan for Ah Kow Tan from the Diabetes template, with an HbA1c target and an exercise goal" />
+
+Nothing starts until the patient accepts it in the patient app. They can pause a medical target but not change it. See [Health Plans](/cms/services/health-plans).
+
+### Act on a red flag
+
+**Rajesh Kumar Subramaniam** is booked for later this morning. Answering the health questions at home, he mentioned chest tightness on exertion. Medbot told him what to do, and told the clinic. His row on the queue shows **Urgent**.
+
+1. Open his page → **In this service**. The **Escalations** card shows the red flag and what he reported.
+2. Call him. Do not wait for the appointment.
+3. Select **Acknowledge** to show that someone has it, and **Resolve** with a note once it is dealt with.
+
+<ImageZoom src="/images/cms/use-cases/family-medicine/16-red-flag.png" width={520} alt="The Escalations card for Rajesh with an urgent red flag for exertional chest tightness, Acknowledge and Resolve" />
+
+His answers are also a draft history on his chart, marked as an unsigned draft by Medbot. Check it with him before you rely on it. See [Pre-visit History & Escalations](/cms/services/pre-visit-and-escalations).
+
+> A template's red flags catch some warning signs, not all. They do not replace asking the patient, and nobody watches the patient app between visits unless your clinic arranges it.
+
+### File and sign off a result
+
+**File it.** On **Results**, select **File result**. Choose the patient and who ordered the test, attach the report, and enter the values. A preset such as **Diabetic panel** fills in the rows. Select who should review it and file it.
+
+<ImageZoom src="/images/cms/use-cases/family-medicine/18-file-result.png" alt="File an incoming result: a diabetic panel for Ah Kow Tan with HbA1c and fasting glucose" />
+
+**Sign it off.** The doctor finds it under **Needs review** or **For me**.
+
+1. Open the result and read the values and flags.
+2. **Explain to patient** drafts a plain explanation for you to check.
+3. Select **Sign off**, say **What should happen next?**, check what the patient will read, and select **Sign off** again.
+
+<ImageZoom src="/images/cms/use-cases/family-medicine/19-sign-off.png" width={520} alt="A diabetic panel awaiting review, with abnormal values, Explain to patient and Sign off" />
+
+See [Diagnostic Results](/cms/clinical-care/diagnostic-results).
+
+### Take a booking from the patient app
+
+**The patient asks.** In the patient app, Marcus opens **Find care**, chooses the clinic, and picks the service, a preferred date, a time of day and a reason. He agrees to share his name, date of birth and contact details, and taps **Send request**. "Request sent. Kallang Family Clinic will confirm a time with you here."
+
+<ImageZoom src="/images/cms/use-cases/family-medicine/20-portal-request.png" width={360} alt="Booking at Kallang Family Clinic on a phone: service, preferred date, time of day and reason" />
+
+**The clinic answers.** The front desk opens **Patients** → **Appointments** → **Booking requests**.
+
+1. Find the patient's record and select **Link record**, or **Register from this request** for someone new. Check that it is the right person before you link.
+2. Set the exact date and time, and the **Assigned clinician**.
+3. Select **Accept and book**. **Counter-propose** offers another time, and **Reject** declines.
+
+<ImageZoom src="/images/cms/use-cases/family-medicine/21-booking-request.png" alt="A booking request from Marcus Lee, with the patient record to link or register and the exact appointment time" />
+
+A request form does not know about public holidays, so check the date. To book for a patient at the desk or on the phone, use **Book appointment** on the same tab. See [Appointments](/cms/front-desk/appointments).
+
+### Close the day
+
+1. On **Queue**, check that nobody is left waiting. For a visit someone forgot to finish, select **Done**.
+2. As the doctor, check **Notifications** and **Results** → **Needs review**, and sign any unsigned notes.
+3. On **Session**, select **Close today's session**, or let it close by itself at the time in the settings.
+
+## Who can do what
+
+| Task | Front desk | Nurse | Doctor | Admin |
+| --- | --- | --- | --- | --- |
+| Check in, call and take payment | Yes | | | Yes |
+| Record vital signs | | Yes | Yes | Yes |
+| File an incoming result | Yes | Yes | Yes | Yes |
+| Write a consult note | | | Yes | Yes |
+| Sign off a result, issue a medical certificate | | | Yes | |
+| Add medicines, rooms, staff and settings | | | | Yes |
+
+This is a summary. [Roles and Permissions](/cms/roles-and-permissions) has the full list.
+
+## Troubleshooting
+
+- **"Your account is missing a linked practitioner profile or medical license number."** The doctor has no licence number, so no medical certificate can be issued. An admin adds it on **Org Level** → **Staff** → **Actions** → **Edit registration**.
+- **A medicine is not found when prescribing.** It is not in this service's formulary. [Add it](#5-add-medicines).
+- **There are no times to book.** Nobody has [availability](#6-set-hours-and-cover). The roster does not create it.
+- **A warning sign reached nobody.** Check **Coverage / rota** on **Staff**, and **What this service offers** in the settings.
+- **Take payment has nothing to charge.** The visit needs a priced service. Add one in **Billable services**.
+- **Nobody can find the clinic in Find care.** The service must be published, and the clinic's public profile must take bookings.
+- **"Suggest from results" or "Explain to patient" fails.** These need an AI model that the organisation's [AI policy](/cms/administration/ai-policy) allows, and AI credits.
+- **You were signed out.** Medbot CMS locks after 15 minutes without activity. Select **Sign in again**.
+
+## Related pages
+
+- [Service Templates and Demos](/cms/services/demo-services) and [Creating a Service](/cms/services/getting-started)
+- Guides by role: [Receptionist](/cms/guides/receptionist), [Nurse](/cms/guides/nurse), [Doctor](/cms/guides/doctor) and [Admin](/cms/guides/admin)
+- [Workstation](/cms/services/workstation), [Rostering](/cms/front-desk/rostering) and [Vitals](/cms/clinical-care/vitals)
+- The other use cases: [Assisted Reproduction](/cms/use-cases/ivf) and [Friends and Family Health Records](/cms/use-cases/friends-and-family)
