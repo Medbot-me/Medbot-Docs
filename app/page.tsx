@@ -4,6 +4,7 @@ import {
   BinocularsIcon,
   BotIcon,
   FlaskConicalIcon,
+  HeartHandshakeIcon,
   HeartPulseIcon,
   HospitalIcon,
   MicroscopeIcon,
@@ -11,6 +12,7 @@ import {
   NotebookTextIcon,
   PencilLineIcon,
   SliceIcon,
+  StethoscopeIcon,
   TabletsIcon,
 } from 'lucide-react';
 import Link from 'next/link';
@@ -183,8 +185,20 @@ export default function Page() {
             <FeatureRow
               icon={FlaskConicalIcon}
               title="IVF and assisted reproduction"
-              description="Set up a demo fertility centre in Medbot CMS with fourteen treatment cycles, then follow them from the cycles board to the patient's My cycle."
+              description="Follow fourteen treatment cycles in a demo fertility centre, from the cycles board to the patient's My cycle."
               href="/cms/use-cases/ivf"
+            />
+            <FeatureRow
+              icon={StethoscopeIcon}
+              title="Family medicine"
+              description="Set up a family clinic in Medbot CMS, then run a clinic day from check-in to follow-up."
+              href="/cms/use-cases/family-medicine"
+            />
+            <FeatureRow
+              icon={HeartHandshakeIcon}
+              title="Friends and family health records"
+              description="Keep the health records of up to ten people close to you in a small, free organisation of your own."
+              href="/cms/use-cases/friends-and-family"
             />
             <FeatureRow
               icon={SliceIcon}

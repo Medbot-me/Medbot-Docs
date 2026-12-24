@@ -1,106 +1,138 @@
 # Friends & Family Organisation
 
-A **friends and family organisation** is a small Medbot CMS organisation of your own, for the health records of yourself, your family and your friends. Anyone signed in can have one, on every [plan](/docs/plans-and-billing) including Free, with no time limit. Only you sign in to it. It is not a way to run a practice: a clinic uses an ordinary [organisation](/cms/administration/create-organisation).
+A **friends and family organisation** is a small Medbot CMS organisation of your own, for the health records of yourself, your family and your friends. Anyone signed in can have one, free on every [plan](/docs/plans-and-billing), with no time limit. Only you sign in to it. It is not a way to run a practice: a clinic uses an ordinary [organisation](/cms/administration/create-organisation).
 
-You hold **one role** there, which also runs the organisation: **doctor** once Medbot has checked your MCR, otherwise **nurse**, **allied health professional** or **no clinical role**, as you say (see [Your role](#your-role)). If you are a doctor, Medbot can check your MCR against the SMC register. Once it is verified you are the organisation's **doctor**, so you can care for the people in it under the Singapore Medical Council's Ethical Code and Ethical Guidelines on care for yourself and those close to you (ECEG B1): routine continued care of stable conditions, minor conditions, and urgent care when no other doctor is available in time; no controlled or dependence-forming drugs; no psychiatric care; and no medical certificates. Prescriptions are filled at an outside pharmacy.
+This page is the reference. For a walkthrough with pictures, from signing up to a visit, a prescription and the patient's phone, see the use case [Managing Friends and Family Health Records](/cms/use-cases/friends-and-family).
 
-> **Not switched on yet.** Medbot turns friends and family organisations on once its clinical lead has signed off the drug lists below. Until then, the card says "The friends and family organisation is not available yet." MCR verification can already be requested.
+> **Availability.** Medbot switches friends and family organisations on for each deployment (off by default). The list of medicines that cannot be prescribed is a draft waiting for sign-off by Medbot's clinical lead. Where it is off, the page says "The friends and family organisation is not available yet."
 
-This organisation was called the *physician family organisation*, and only doctors could have one.
+## At a glance
+
+- One per person, with one ready-made service. It does not count towards the one organisation you may create.
+- Up to 10 people, yourself included.
+- You are its only member. Nobody else can be invited, and there is no join code.
+- Hosted by Medbot: nothing to set up.
+- Its AI usage is billed to your own account, and its limits follow your own plan.
+- It cannot be closed from the CMS, and its service cannot be deleted, because it holds your patients' records.
+
+A family member or friend who wants to see their own record is [invited to the patient app](#inviting-someone-to-the-patient-app). They do not join the organisation.
 
 ## Creating one
 
-You create it in Medbot CMS, from **Organisations** (`/organisations`, also **Manage organisations** in the [sidebar switcher](/cms/administration/switching#the-sidebar-switcher)). The **Friends and family organisation** card says: "A small organisation of your own for the health records of yourself, your family and your friends, free on every plan. Only you sign in to it. If you are a doctor, have Medbot check your MCR…"
+There are three ways in:
 
-1. Select **Create my friends and family organisation**. No MCR is needed. Medbot makes the organisation, named after you, for example "Nadia's friends and family", with you as its only member.
-2. Select **Open it** to start working in it. The organisation also appears in your list of organisations, and in the switcher, like any other.
+- **When you first sign in.** On **Welcome to Medbot CMS**, choose **Care for my family and friends**, then **Set up my friends and family organisation**.
+- **From Organisations** (`/organisations`, also **Manage organisations** in the [sidebar switcher](/cms/administration/switching#the-sidebar-switcher)). Fill in the **Friends and family organisation** card and select **Create my friends and family organisation**.
+- **While you [create a clinic](/cms/administration/create-organisation#step-1-organisation-details).** Turn on **Also create a friends and family organisation** on the first step.
 
-You can also make one while you [create a clinic](/cms/administration/create-organisation#step-1-organisation-details): turn on **Also create a friends and family organisation** on the first step.
+Medbot names it after you, for example "Rachel's friends and family", and makes its service, "Rachel's family care", at the same time. The service is ready to use: there is no template to choose and nothing to publish.
 
-On a dedicated deployment, where only a platform administrator sets organisations up, the card says "Your administrator sets organisations up on this Medbot." instead of offering to create one.
-
-### If you are a doctor
-
-1. On the same card, enter your MCR under **A doctor? Your MCR number (optional)** and select **Submit for checking**. You can do this before or after creating the organisation.
-2. The card shows **Waiting for review**: "Medbot is checking &lt;MCR&gt; against the SMC register. Once it is verified you get the doctor role in your organisation." A Medbot administrator checks your number and name against the SMC register.
-3. Once it shows **MCR verified**, creating the organisation makes you its doctor straight away. If the organisation already exists, the card says "Your MCR is verified. Become its doctor to prescribe there; it replaces the role you hold." Select **Become its doctor**.
-
-If the check is rejected or later revoked, the card shows **Not verified** or **Verification revoked** with Medbot's note, and **Submit again**. A rejected or revoked MCR also takes the doctor role away: you go back to no clinical role, and can choose another on the card.
+On a dedicated deployment, where only a platform administrator sets organisations up, the card says "Your administrator sets organisations up on this Medbot."
 
 ### Your role
 
-Once the organisation exists, the card says **Your role there:** and the role you hold. If you are not its doctor, choose **What you are**:
+You say what you are when you create it: **No clinical role**, **Doctor** (with your MCR number), **Nurse** (with your SNB number) or **Allied health professional** (with your profession). Whatever you choose, you also run the organisation, as an admin would.
 
-- **Nurse**, with your **SNB number**
-- **Allied health professional**, with your profession
-- **No clinical role**
+- **Only a doctor prescribes.** Another role is told: "Only a doctor prescribes in a friends and family organisation, so there is nobody to sign this. If you are a doctor, choose Doctor and give your MCR number on the Organisations page."
+- **A nurse or an allied health professional keeps the problem list**, as a doctor does. With no clinical role you cannot.
+- You hold one role only. To change it, select **Change** beside **You are there as** on the **Organisations** page. Once your MCR is verified, your role stays **Doctor**.
 
-and select **Save my role**. The role you choose is your own word: Medbot does not check an SNB number or a profession. Whatever it is, it also lets you run the organisation, as an admin would. What each role may do follows the organisation's ordinary rules, with these differences:
+Medbot does not check an SNB number or a profession.
 
-- **Only the doctor prescribes.** Another role sees, in place of the prescription composer: "Only a doctor whose MCR Medbot has checked prescribes in a friends and family organisation, so there is nobody to sign this. Ask Medbot to check your MCR from the Organisations page."
-- **A nurse or an allied health professional keeps the problem list**, adding, changing and removing problems as a doctor does. With no clinical role you cannot.
-- You hold one role only: a second role, and prescriber authorisation, cannot be added.
+### The MCR check
 
-What you get:
+Medbot checks a doctor's MCR number against the SMC register by hand and emails the result. The check does not hold you up: "You can prescribe meanwhile."
 
-- One per person. It does not count towards the one organisation you may create.
-- Hosted by Medbot: nothing to set up.
-- You are its only member, with one role (above), which also runs the organisation.
-- Up to 10 people: "A friends and family organisation holds up to 10 people: yourself, family and friends."
-- Its AI usage is billed to your own account, and its limits follow your own plan.
+| Badge | What it means | What you can do |
+| --- | --- | --- |
+| **MCR being checked** | Medbot has not finished the check. | Carry on. Correct the number with **Change** if it is wrong. |
+| **MCR verified** | The number is on the register under your name. | Nothing. Your slips, letters and notes no longer carry the warning. |
+| **MCR not verified** | The check failed. The reason is shown. | Correct the number, or select **Check it again**. |
+| **MCR no longer verified** | An earlier check was withdrawn. The reason is shown. | Select **Check it again**. |
 
-A family member or friend who wants to see their own record signs in to [Medbot Health](/patient) and can give you [caregiver access](/patient/caregivers); they do not join the organisation.
+While your MCR is not verified, for any of these reasons, you keep the doctor role and can still prescribe. Your slips, letters and notes say that the MCR is not verified, and a slip asks the pharmacist to check it.
 
-## Patients: yourself and family
+## The rules a doctor works under
 
-**Patients** heads the list **Yourself and family**: "This organisation is for you and those close to you (SMC ECEG B1): no controlled or dependence-forming drugs, no psychiatric care and no medical certificates. Prescriptions are filled at an outside pharmacy." With nobody yet: "No one registered yet. Start by registering yourself."
+The organisation follows the Singapore Medical Council's Ethical Code and Ethical Guidelines on care for yourself and those close to you (ECEG B1):
 
-To add someone:
+- routine continued care of stable conditions, minor conditions, and urgent care when no other doctor is available in time
+- no controlled or dependence-forming drugs, no psychiatric care and no medical certificates
+- an outside pharmacy fills what you prescribe
 
-1. Select **Register yourself or family**. The page says "Only yourself and those close to you can be patients here."
-2. Choose **Who this patient is to you**: **Myself** (once), **Spouse or partner**, **Parent**, **Child**, **Sibling**, **Grandparent**, **Grandchild**, **Other close family** or **Friend**.
-3. Fill in the identity fields and register.
+## The people you look after
 
-Each patient's relationship to you is recorded. There is no anonymous registration, no self-registration invite and no CSV seeding here.
+**Patients** opens on the **Patient list**, headed **Yourself, family and friends**, with a count such as "4 of 10 people". Its other tabs are **Caseload**, **AI agents**, **Health plans** and **Escalations**.
+
+Select **Add person** (or **Register yourself** and **Add family or a friend** on an empty list). Only two things are required: who they are to you (**Myself**, **Spouse or partner**, **Parent**, **Child**, **Sibling**, **Grandparent**, **Grandchild**, **Other family** or **Friend**) and a given name.
+
+- **Temporary ID.** Without an NRIC, FIN or passport number, the person gets a temporary ID that cannot be mistaken for one. Add the real one later with **Add ID and date of birth** on the chart; the chart stays the same. Medbot warns you if the number belongs to someone you already added.
+- **Before a first prescription** you need both the identity number and the date of birth. Medbot asks for them when you sign.
+- **Without a date of birth**, doses and ranges that depend on age are not checked.
+- Adding someone does not message them.
+
+There is no self-registration invite and no CSV loading here. The relationship is shown beside the name on the chart.
 
 ## Visits: the care category
 
-Starting an encounter (from the patient's chart, the patient list or a teleconsult) asks for a **Care category**, "Care for yourself, family and friends is limited to these (SMC ECEG B1).":
+Every visit starts by asking for its **Care category**, and none starts without one:
 
 - **Stable condition (routine continued care)**
 - **Minor condition**
 - **Urgent, no other doctor available in time**
 
-The category is recorded on the encounter, and a prescription cannot be signed without it.
+The category is kept with the visit and its note, and shown at the top of the chart while the visit is open. **End visit…**, in **Actions**, proposes next steps and a follow-up date read from your plan, and signs the visit's note.
 
-## Services
-
-A friends and family organisation's services are made from its own template, **Friends and family**: "booked and video visits and remote reviews for the people you care for, with no queue, team, stock or fees." It is the only template offered there, and the other templates are not. A service made from it has appointments, video consults, a caseload, consults, health plans and a results inbox, and opens on its **Patient list**. See [Creating a Service](/cms/services/getting-started).
-
-Its services cannot have the queue and check-in, visit steps, admissions, the kiosk, a Find Care listing, financial counselling, the pharmacy, a lab, a roster or patient billing: the **Modules** settings and the **New service** page show these as "&lt;module&gt; is not part of a friends and family organisation." See [Service Modules](/cms/services/modes-of-care).
-
-A service has no team: you are put on each service you make, and nobody else can be added. Its **Staff** page is not there, and its sidebar has no **Staff**; your bookable hours are on its own **Availability** page instead (`/services/<service>/availability`). The setup wizard's **Staff** step is read only, and the **Finish setting up** card asks for no staff.
+**Advise emergency care…**, in **Actions**, does not start a visit. It gives you words to read out and keeps a signed note of what was described, how you told them and when. Medbot contacts nobody.
 
 ## Diagnoses
 
-Mental and behavioural disorders cannot be recorded on the problem list, whatever your role: "Mental and behavioural disorders (ICD-10 chapter F) cannot be recorded here: the SMC ethical guidelines do not allow you to provide psychiatric care to yourself or those close to you. Refer to another doctor."
+Every problem needs a diagnosis code here. Mental and behavioural disorders cannot be recorded, whatever your role: "Mental and behavioural disorders (ICD-10 chapter F) cannot be recorded here: the SMC ethical guidelines do not allow you to provide psychiatric care to yourself or those close to you. Refer to another doctor."
 
 ## Prescribing
 
-- **Only the doctor.** Only an owner whose MCR Medbot has verified drafts, signs or stops a prescription (see [Your role](#your-role)).
-- **Blocked medicines.** Drafting or signing a prescription refuses a medicine in a blocked class, for example: "&lt;medicine&gt; is in hypnotics and sedatives: … which the SMC ethical guidelines do not allow you to provide to yourself or those close to you. Refer to another doctor." The blocked classes cover opioids, drugs used in addictive disorders, benzodiazepine antiepileptics, hypnotics and sedatives, psychostimulants and anti-obesity products (dependence), and antipsychotics, anxiolytics and antidepressants (psychiatric care). The list is a draft awaiting the clinical lead's sign-off.
-- **Medicines with no class on record** are refused too: "&lt;medicine&gt; has no drug class on record, so it cannot be checked against the SMC ethical guidelines…"
-- **A slip for any pharmacy.** A signed prescription is printed as a slip the patient takes to any pharmacy: "Take this prescription to any pharmacy to have it filled. Nothing was dispensed with it." There is no stock, inventory or dispensing.
-- **Medicines.** The organisation's formulary is in the sidebar as **Medicines**, and every service uses all of it.
-- **Signing makes it active.** A prescription becomes active only by being signed.
+- **Your medicine list.** The organisation's formulary is in the sidebar as **Medicines**. Add a medicine there before you prescribe it for the first time.
+- **Blocked medicines.** Medbot refuses medicines in these classes and offers **Write a referral letter**:
+  - dependence: opioids, opium-based cough suppressants, drugs used in addictive disorders, benzodiazepine antiepileptics, hypnotics and sedatives, psychostimulants, and anti-obesity products
+  - psychiatric care: antipsychotics, anxiolytics, antidepressants, and their combinations
+- **Medicines with no class on record** are refused too, because they cannot be checked.
+- **Signing makes it active.** Nothing is prescribed until you sign.
+- **A slip for any pharmacy.** **Print prescription slip** prints your name, MCR number and phone number, and says: "Take this prescription to any pharmacy to have it filled. Nothing was dispensed with it." While your MCR is not verified it adds: "The prescriber's MCR has not been verified by Medbot. Pharmacist: please check the MCR number on the SMC register and confirm the prescriber's details before dispensing." You can print it again from the person's **Medications**.
+
+## Inviting someone to the patient app
+
+In **Actions**, **Portal invite** emails an invitation, or creates a link to copy. It needs the person's given name, family name and own email address. The link works once, for one week. The patient app then calls you by name ("Connected to Dr Rachel Tan") rather than as a clinic, and has no **Appointments** tab when you are the only one connected.
+
+**Ask &lt;name&gt; some questions…** sends a set of health questions at any time, with no visit or appointment. The answers reach you once the person has checked and sent them. A request nobody opens closes after 14 days, and **Withdraw the questions** takes one back.
+
+## Alerts and warning signs
+
+If someone reports a warning sign to **Ask Medbot** or in their answers to your questions, Medbot tells them at once to call 995 or go to an emergency department, and tells you. The alert is in your **Inbox**, on the bell and under **Patients** → **Escalations**, with their words, what to do and their phone number.
+
+- Nobody expects you to be watching, and the person is told so: "They may not see this straight away. Don't wait for them to call."
+- Symptoms saved in the health log are **not** sent to you. The log says so.
+- **Care and alerts**, in the service's settings, turns alerts off, limits them to what you are treating now, or leaves out people under 12, 16 or 18. The person is still told how to get help.
+
+## The service and its settings
+
+The organisation has the one service made with it. "Its settings can be changed, but no other can be added." The gear beside its name opens **General**, **Modules**, **Patient agent**, **Health education**, **Health questions**, **Patient notifications**, **When a patient is added**, **Care and alerts** and **Configuration history**.
+
+[Organisation settings](/cms/administration/settings) has **General**, **Plan**, **Features**, **AI policy**, **AI credits** and **Data location**.
 
 ## What is not offered
 
-In a friends and family organisation the CMS does not show:
+| Not offered | What Medbot says or does instead |
+| --- | --- |
+| Appointments and video consults | "Start a visit when you see the patient, or set a follow-up date." |
+| Billing | "Nothing is charged in a friends and family organisation." |
+| Medical certificates | "Medical certificates cannot be issued from a friends and family organisation." |
+| Referrals into the service | It takes none. You can still write a referral letter to another doctor. |
+| Stock and dispensing | "Prescriptions are filled at an outside pharmacy." |
+| Other staff, rosters and the queue | You are its only member. |
+| SmartCMS, the join code and CSV loading | Not shown in the settings. |
 
-- **Staff**, **Inventory** and **Stock** in the sidebar, at Org Level and in each service; adding staff and access requests on **Staff**
-- SmartCMS modules, the join code and CSV seeding in [Organisation settings](/cms/administration/settings)
-- self-registration invites for patients
-- issuing a medical certificate
+## Related pages
 
-The API refuses these too, along with other members, role grants and join requests, for example: "A friends and family organisation has one member: the person who made it."
+- [Managing Friends and Family Health Records](/cms/use-cases/friends-and-family): the walkthrough
+- [Caregivers](/patient/caregivers): how someone lets a relative see their record in the patient app
+- [Roles and Permissions](/cms/roles-and-permissions#friends-and-family-organisations)

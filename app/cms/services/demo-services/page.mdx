@@ -6,7 +6,7 @@ A **service template** is a service that comes configured for one clinical area:
 
 To see a fully worked service before you set up your own, ask Medbot for a [demo on staging](#trying-medbot-with-a-demo): a separate copy of Medbot with a ready-made clinic and synthetic patients.
 
-> **Step-by-step guides.** [Use Cases](/cms/use-cases) walks through what a templated service does, feature by feature. Start with [IVF & Assisted Reproduction](/cms/use-cases/ivf).
+> **Step-by-step guides.** [Use Cases](/cms/use-cases) walks through what a templated service does, step by step: [Family Medicine](/cms/use-cases/family-medicine) for **General practice**, and [Assisted Reproduction](/cms/use-cases/ivf) for **IVF and assisted reproduction**.
 
 ## Create a service from a template
 
@@ -32,16 +32,17 @@ A description you write on the **New service** page can also lead to a template:
 
 ### Finish setting up
 
-A templated service stays a draft until you publish it. In place of the usual draft banner, its owner sees a **Finish setting up** card: "This service is a draft. The template filled in most of it; finish the rest, or mark setup complete whenever you are ready." Each row is ticked once done, and links to its wizard step:
+A templated service stays a draft until you publish it. Its owner sees a **Finish setting up** card on its page: "This service is a draft: only its staff see it." Each row is ticked once done, and links to the page that does it:
 
 | Row | What it asks for |
 | --- | --- |
 | **Protocols, referral criteria and the patient agent** | "Filled in by the template. Review or change them anytime." (**Review**) |
 | **Staff** | "Add the people from your organisation who run this service." (**Add staff**) |
-| **Patients** | "Add patients from your organisation's patient directory." (**Add patients**) |
+| **Bookable hours**, for a service that takes bookings | "When each person can be booked. Without them there are no times to book." (**Add hours**) |
+| **Patients** | "Add someone from your patient list, or register a new patient." (**Add patients**) |
 | **AI content library** (optional) | "Documents for this service's agents to draw on." (**Add content**) |
 
-"You can publish now and finish the rest later." Select **Mark setup complete** to publish the service at any time; once everything is in place the card says "Everything this service needs is in place. Mark setup complete to publish it." Publishing needs the service's care scope (the conditions and symptoms it looks after), as any service does: if it is missing, the button says why and links to the step that sets it.
+"You can publish now and finish the rest later." Select **Publish service** at any time; once everything is in place the card says "Everything this service needs is in place. Publish it when you are ready." Publishing needs a description under **What this service offers**, as any service does. The template fills one in; if it is empty, the first row says "Say what this service offers. It is needed before you publish."
 
 ## Trying Medbot with a demo
 
@@ -58,6 +59,6 @@ Medbot can also add people from your own team to the demo organisation, each at 
 
 Medbot sends you the addresses of the staging Medbot CMS and patient app, the sign-ins and their password. No invitations or codes are sent, and the synthetic patients have no phone number or email, so nothing reaches a real person. Everything in it is synthetic, and anyone signed in as staff of the demo organisation sees all of it. The demo lasts until Medbot resets it; ask Medbot to reset and make it again to bring the patients' stories up to date.
 
-The demo services are drafts: to publish one, fill in its care scope, as for any service.
+The demo services are drafts: to publish one, select **Publish service** on its **Finish setting up** card, as for any service. A demo general practice service starts with an empty formulary, no bookable hours and no licence number for its doctor; [Family Medicine](/cms/use-cases/family-medicine#two-ways-to-follow-this-guide) says how to add them.
 
 > **Earlier demos.** Demo organisations made inside Medbot CMS have been closed, and the **Demo patients** panel, the demo sign-ins and the **Demo** chips and banners are gone. A service made from a template is always an ordinary service.
