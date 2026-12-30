@@ -8,16 +8,16 @@ Vitals are a patient's measurements taken during a visit: blood pressure, heart 
 
 | Task | Clinic Admin | Receptionist | Doctor | Nurse |
 | --- | --- | --- | --- | --- |
-| See vitals and their history | Yes | Yes | Yes | Yes |
+| See vitals and their history | Yes | No | Yes | Yes |
 | Record vitals | Yes | No | Yes | Yes |
 | Correct a reading | Yes | No | Yes | Yes |
 
-Receptionists see readings and the **Corrected** labels but have no **Record vitals** or **Correct** buttons.
+Vitals are not shown to Receptionists, Patient service associates or Allied health professionals.
 
 ## Recording vitals
 
 1. Open the patient's chart and select **Encounters**.
-2. On the open encounter's row, select **Record vitals**.
+2. On the encounter in progress, or on another encounter that is still open, select **Record vitals**. While an encounter is in progress, the **Vitals** card on **Overview** has the button too, and so does the visit panel on the [Workstation](/cms/services/workstation).
 3. Fill in the measurements you took. Leave the others blank.
 4. Select **Save vitals**.
 
@@ -40,19 +40,21 @@ You can record vitals on an encounter that is **Planned**, **Arrived**, **Triage
 
 Blood pressure needs both numbers. Choose the **Site** (**Right arm**, **Left arm**, **Right leg** or **Left leg**) and **Position** (**Sitting**, **Supine** or **Standing**). They default to right arm and sitting.
 
-The dialog checks entries as you save. You may see "Systolic of 300 looks implausible (expected 50-260).", "Enter both systolic and diastolic, or neither.", "Enter at least one measurement." or "Pain score must be a whole number."
+To check for a drop in blood pressure on standing, select **Add standing BP** (not offered when the position is **Standing**). Take it within 3 minutes of standing, then enter **Standing systolic (mmHg)** and **Standing diastolic (mmHg)**. The dialog shows the change, for example "Change on standing: drop 10/6 mmHg", and a **Postural drop** flag when systolic falls by 20 mmHg or more, or diastolic by 10 mmHg or more. The standing reading is kept with the sitting or supine one it is compared with, so enter both.
+
+The dialog checks entries as you save. You may see "Systolic of 300 looks implausible (expected 50-260).", "Enter both systolic and diastolic, or neither.", "Enter both standing systolic and diastolic, or neither.", "Enter at least one measurement." or "Pain score must be a whole number."
 
 When you enter weight and height together, the app calculates BMI from those two numbers and stores it. It never combines a new weight with an older height.
 
 ### Screening flags
 
-Beside blood pressure, heart rate, temperature, respiratory rate and SpO₂ the dialog and the chart show a flag: **Normal**, **Low**, **High**, **Critical low** or **Critical high**. Hover over a flag on the chart to see the range used. Flags use age-based ranges, including children's ranges for heart rate, respiratory rate and blood pressure. They are screening prompts. They are not diagnoses and not percentile assessments for children.
+Beside blood pressure, heart rate, temperature, respiratory rate and SpO₂ the dialog and the chart show a flag: **Normal**, **Low**, **High**, **Critical low** or **Critical high**. Hover over a flag on the chart to see the range used. Flags use age-based ranges, including children's ranges for heart rate, respiratory rate and blood pressure. When the patient has no birth date on file and the range depends on age, the flag says **Age not recorded**, unless the reading would be flagged the same way at every age. They are screening prompts. They are not diagnoses and not percentile assessments for children.
 
 When a heart rate and a temperature of 38.0 °C or higher are recorded together, the heart rate card can add a note: **Proportionate to fever**, **Tachycardia disproportionate to fever** or **Relative bradycardia (pulse-temp dissociation)**. It compares the heart rate with the rate expected for that temperature, using the patient's earlier readings without fever when there are any. It also lists reasons the comparison may not apply, such as beta blockers, a pacemaker, recent fever medicine, pain or anxiety. The note says it is a screening aid for clinician awareness and not diagnostic.
 
 ## Reading vitals on the chart
 
-The **Vitals** card on **Overview** shows the latest value of each measure with its date, and the site and position for blood pressure. A reading from an earlier visit carries a **From previous encounter** badge while a newer encounter is open. Cards with three or more readings show a trend line of up to 20 readings.
+The **Vitals** card on **Overview** shows the latest value of each measure with its date, and the site and position for blood pressure, with the standing reading where one was taken. A reading from an earlier visit carries a **From previous encounter** badge while a newer encounter is open. Cards with three or more readings show a trend line of up to 20 readings.
 
 <ImageZoom src="/images/cms/vitals/02-vitals-panel.png" alt="The Vitals card with blood pressure, heart rate, temperature and other readings, flags and trend lines" />
 _The Vitals card_
@@ -62,7 +64,7 @@ Select **View history** on a card to list every reading, newest first.
 ## Correcting a reading
 
 1. Select **View history** on the card, then **Correct** beside the reading.
-2. Enter the corrected value (for blood pressure, both numbers) and optionally a **Reason (optional)**.
+2. Enter the corrected value (for blood pressure, both numbers, and the standing reading if there is one) and optionally a **Reason (optional)**.
 3. Select **Save correction**.
 
 <ImageZoom src="/images/cms/vitals/03-correct-reading-dialog.png" alt="The Correct Heart rate dialog with the corrected value and reason fields" />

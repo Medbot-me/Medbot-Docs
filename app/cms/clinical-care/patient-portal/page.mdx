@@ -1,5 +1,3 @@
-import { ImageZoom } from "nextra/components";
-
 # Patient Portal
 
 The patient portal is the patient-facing side of Medbot. A clinic's patients sign in to their own Medbot account to ask questions about their record, message the clinic, request appointments, read visit summaries and results, and keep their details current. It is not an emergency service. Portal messaging is for non-urgent contact only.
@@ -23,16 +21,15 @@ Inviting a patient to self-register is covered in [Patient Records & Consent](/c
 
 ### A patient who already has a chart
 
-Open the patient's chart and select **Portal invite** among the chart's actions at the top of **Overview** (on a phone, in the bar at the bottom of the screen). Medbot makes a link for the patient to open after signing in to the patient app. The link connects their Medbot account to this chart.
+Open the patient's chart and select **Portal invite** in the **Actions** menu. The **Patient portal invite** window makes an invite that connects the patient's Medbot account to this chart. The patient uses the email on their chart, so check it is right first. Without one, the window says the patient cannot use an invite yet: add their email with **Edit contact**.
 
-<ImageZoom src="/images/cms/patient-portal/01-portal-invite.png" alt="The Patient portal invite window showing a link to copy and the date it expires" />
-_A portal invite link_
-
-- The window **Patient portal invite** shows the link once, with a copy button. A lost link cannot be shown again, so make a new one.
-- The link works once and expires after a week. The window shows the expiry date.
+- **Email the invite** sends it to the email on the chart. If the email cannot be sent, the window shows the link for you to share instead.
+- **Create a link to copy** shows the link once, with a copy button. A lost link cannot be shown again, so make a new invite.
+- An invite works once and expires after a week. The window shows the expiry date.
+- If the patient's account is already connected to this chart, the window says so and no invite is needed.
 - Clinic Admins, receptionists, doctors, and nurses can make one. These are the roles that can edit a patient's contact details.
 
-After the patient opens the link and signs in, their **Profile** in the patient app lists your clinic under **Connected clinics**. They confirm that Medbot may keep a copy of their records from your clinic, and the clinic then shows as **Syncing**. The patient's **Chats** then has a **The clinic** thread.
+The patient opens the link. A patient with no Medbot account sets a password and enters a code sent to their email; one who has an account signs in. They agree there to connect your clinic, which then shows as **Connected** under **Connected clinics** in their **Profile**. It may show as **Syncing…** for the first few minutes. The patient's **Chats** then has a **The clinic** thread. For the patient's side, see [Clinic invites](/patient/invites#clinic-invites).
 
 A patient can also connect on their own, without an invite. They name the clinic and enter their identifier and date of birth, then a code sent to the contact the clinic holds. Staff do nothing for that path.
 
@@ -46,10 +43,10 @@ Select **Invite to self-register** on the **Patients** page. The patient fills i
 | --- | --- |
 | Requests an appointment | [Appointments: Booking requests](/cms/front-desk/appointments#responding-to-portal-booking-requests). Staff accept, reject, or propose another time. The patient answers a new proposal from their own request. |
 | Messages the clinic | [Clinic Messaging](/cms/clinical-care/messaging). One thread per patient, answered by Clinic Admins and receptionists. |
-| Raises a red flag through Ask Medbot | The same clinic inbox. Medbot passes it to staff rather than answering. When the patient has several clinics connected, every one of them gets it. |
+| Raises a red flag through Ask Medbot | The clinic inbox, and an urgent task for the service's clinicians. Medbot alerts the linked service best placed to help, not every clinic. See [Red flags](/cms/clinical-care/patient-concerns#red-flags). |
 | Records a history of a warning sign after Ask Medbot's emergency reply, and sends it to the clinic | The same clinic inbox, as a patient message headed "[AI encounter shared by the patient]" that names the warning sign. See [Red flags](/cms/clinical-care/patient-concerns#red-flags). |
-| Says something worrying in Ask Medbot, short of a red flag | [Patient Concerns](/cms/clinical-care/patient-concerns#patient-concerns), for the clinic's doctors and nurses. This is on by default; the patient can turn it off per clinic. |
-| Shares chats or scanned results with the clinic | The [Shared by patient](/cms/clinical-care/patient-concerns#shared-by-patient) tab on the chart, at the level the patient chose. |
+| Says something worrying in Ask Medbot, short of a red flag | [Patient concerns](/cms/clinical-care/patient-concerns#patient-concerns), on the service's **Escalations** tab, for its clinical staff. This is on by default; the patient can turn it off per clinic. |
+| Shares chats or scanned results with the clinic | The [Shared by patient](/cms/clinical-care/patient-concerns#shared-by-patient) section of the chart, at the level the patient chose. |
 | Reads a result | Nothing to do, but what the portal shows depends on your sign-off. See below. |
 | Updates contact details or consent | The patient's own chart and consent record. |
 
@@ -119,7 +116,7 @@ A caregiver who can make changes may message the clinic, request appointments an
 
 Three differences matter for staff who knew the old `/portal`.
 
-**Patients sign in to Medbot, not to your clinic.** A patient has one Medbot account. Instead of a clinic-issued login, they hold a link to your clinic. They agreed to that link and can stop it at any time. The invite creates the link. It does not create a password.
+**Patients sign in to Medbot, not to your clinic.** A patient has one Medbot account. Instead of a clinic-issued login, they hold a link to your clinic. They agreed to that link and can stop it at any time. The invite creates the link. A patient who has no account yet sets their own password when they open it.
 
 **A portal patient may not be only your patient.** A patient can connect several clinics to one account. Their record then carries entries from all of them, each tagged with the clinic it came from. Your clinic still sees only its own chart and records in the CMS. The patient sees more than that.
 

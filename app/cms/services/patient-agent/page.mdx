@@ -41,12 +41,12 @@ Rewrite the default **Patient agent**, or create another service agent with **Au
 
 ### 2. Settings
 
-On the service's **Settings**, the **Patient agent** card:
+In the service's settings, under **Patient agent**:
 
 - **Let enrolled patients chat with this service's patient agent in the patient portal**: the on switch.
 - **Where patients can chat**: **Patient portal** is **Chat**. **WhatsApp** and **SMS** show **Notifications only**.
 - **Patient agent**: a dropdown of this service's active Patient-audience agents. If there are none, it points you to the Agents page.
-- **Escalation role**: which organisation role (Admin, Doctor, Nurse or Receptionist) is notified on a red flag, a failed turn or a hand-off. It is resolved through [Coverage](/cms/services/care-team#coverage--rota) to whoever is covering that role right now.
+- **Escalation role**: which organisation role (Admin, Doctor, Nurse or Receptionist) is notified on a red flag, a failed turn or a hand-off. It is resolved through [Coverage / rota](/cms/services/care-team#coverage--rota) to whoever is covering that role right now.
 - **Emergency number**: e.g. `995`.
 - **Emergency message**: a template, seeded with a default, that must keep the `{emergencyNumber}` placeholder. Sent immediately and unedited whenever the red-flag screen fires.
 - **Offer education & counselling sessions proactively**: lets a staff service agent message patients to ask whether they would like to go through a counselling protocol from the content library, based on where they are in their care. The patient agent still never starts a conversation; it handles the reply.
@@ -63,7 +63,7 @@ A patient agent can call linked workflow subagents, but only those set to let th
 
 ## Message approval policy
 
-On the service's **Settings**, the **Message approval policy** card decides "which patient messages an agent may send as drafted, which wait for staff to approve, and which a person always writes." It applies to every agent in the service, the patient agent included. Only the service owner or a clinic admin can change it.
+In the service's settings, **Message approval policy**, under **Patient agent**, decides "which patient messages an agent may send as drafted, which wait for staff to approve, and which a person always writes." It applies to every agent in the service, the patient agent included. Only the service owner or a clinic admin can change it.
 
 Each kind of message has its own setting:
 
@@ -93,7 +93,7 @@ Approving an agent's drafted message is recorded in the audit log under your nam
 
 ## Configuration history
 
-The **Configuration history** card on **Settings** lists every change to the service's agent prompts and settings, approval policy, red-flag rules, content and instructions. Each version shows its number, when it took effect, who made it, and what changed. The first entry is the configuration as it stood when history began. Every agent run and every message an agent sends records the version it ran under, so you can tell which setup produced a given message.
+**Configuration history**, in the service's settings, lists every change to the service's agent prompts and settings, approval policy, red-flag rules, content and instructions. Each version shows its number, when it took effect, who made it, and what changed in words, for example that messages from an agent are no longer reviewed before they are sent. The first entry is the configuration as it stood when history began. Every agent run and every message an agent sends records the version it ran under, so you can tell which setup produced a given message.
 
 ## Safety design
 
@@ -106,7 +106,7 @@ A few things are true regardless of settings, and are not configurable away:
 
 ## Drafts awaiting review
 
-The patient agent replies in the portal directly. If a patient has an older stored reply that was drafted for review, a **Draft awaiting review** card appears at the top of their page (above the tabs, so it is never missed):
+The patient agent replies in the portal directly. If a patient has an older stored reply that was drafted for review, a **Draft awaiting review** card appears at the top of their page in the service, above everything else, so it is never missed:
 
 1. Read the drafted reply, along with its detected **intent** and **triage band** badges.
 2. Either:
@@ -117,14 +117,15 @@ The patient agent replies in the portal directly. If a patient has an older stor
 
 ## Escalations
 
-An **Escalations** card on the patient's page (General tab) lists everything the patient agent has flagged: a **Red flag**, an **Agent-flagged triage**, a failed turn (**Agent turn failed**), an **Out of scope hand-off**, or something **Staff flagged** manually. Each shows its severity, status, and timestamp.
+An **Escalations** card under **In this service** on the patient's page lists everything raised about them: a **Red flag**, an **Agent-flagged triage**, a failed turn (**Agent turn failed**), an **Out of scope hand-off**, a **Patient-raised concern**, or something **Staff flagged** manually. Each shows how soon it needs someone (**Emergency**, **Urgent**, **See soon** or **Routine**), its status, and when it was raised.
 
 - Click **Acknowledge** to mark an open escalation as seen.
 - Click **Resolve** once it's been handled. A **Resolution note (optional)** box opens ("What was done, and what happens next."). Select **Resolve escalation**. The note shows on the card afterwards.
+- A concern the patient sent through Ask Medbot has **Reply in Escalations** instead of **Resolve**: answering it there tells the patient and closes it. See [The Escalations inbox](/cms/services/pre-visit-and-escalations#the-escalations-inbox).
 
 Each escalation also raises a task in the covering role's [Notifications](/cms/notifications) and on the service page. Resolving either one resolves both. Whoever resolves it is recorded.
 
-If no one was actively covering the configured escalation role at the time, the card notes that the service owner was notified instead as a fallback — a visible signal that the rota needs attention.
+If no one was covering the configured escalation role at the time, the card says "No one was rostered when this came in, so the service owner was told instead." It is a sign that the service's coverage needs attention.
 
 ## Preview chat
 

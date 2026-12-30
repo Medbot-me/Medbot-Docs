@@ -9,7 +9,7 @@ The **Appointments** tab is the fourth tab, on a phone and on a computer. It cov
 - [requests you send to the clinic](#booking-or-asking-for-an-appointment), and [where every request stands](#your-requests)
 - [appointments your clinic offers you](#offers-from-your-clinic)
 - [the check-in before an offered appointment](#pre-visit-check-in)
-- [telling Medbot about your visit](#telling-medbot-about-your-visit) before a booked one
+- [answering health questions](#telling-medbot-about-your-visit) before a booked one
 - [past and cancelled appointments](#past-and-cancelled-appointments), and [booking again](#book-again)
 
 **Visits**, your record of past visits, is in the menu, under **Care**, with a stethoscope icon:
@@ -23,7 +23,7 @@ To check in by scanning a QR code, or to show the front desk who you are, see [C
 
 Open **Visits** from the menu, under **Care**. It lists your completed visits, newest first. Each row shows **Clinic visit** and the date. With no visits yet, it says "No visits recorded".
 
-Above the list, an **Appointments** card ("Upcoming appointments and your requests") opens the [Appointments](#appointments) tab. Today's visit is no longer on this screen. It is at the top of **Appointments**.
+Above the list, an **Appointments** card ("Upcoming appointments and your requests") opens the [Appointments](#appointments) tab. Today's visit is at the top of that tab.
 
 Opening a visit shows its **Visit summary**:
 
@@ -36,16 +36,16 @@ Nothing here can be edited. If something on a visit looks wrong, [message the cl
 
 ## Today's visit
 
-On the day of an appointment, the **Today's visit** card appears at the top of **Appointments**, and on **Home**. Its second line tells you what to do next:
+On the day of an appointment, the **Today's visit** card appears at the top of **Appointments**, and on **Home**. It shows where you are:
 
 | Card says | Where you are |
 | --- | --- |
-| **Register your arrival** | You have not registered yet. |
-| **Track your queue number** | You are checked in and waiting. |
+| "Your appointment today at" and the time | You have not registered yet. Register from the card. |
+| **Your queue number**, with how many are ahead of you, or "You are next." | You are checked in and waiting. |
 | **It is your turn** | Reception has called you to a room. |
-| **View your visit summary** | Your visit is complete. |
+| "Your visit is complete." | Your visit is over. When your clinician has sent a summary, the card adds "View your visit summary." |
 
-The card shows your earliest appointment of the day (Singapore time) at any connected clinic, and names its location. Teleconsults are not included. If you open the screen with no appointment today, it says "No appointment today", with a link to **Request an appointment**.
+The card shows your earliest appointment of the day (Singapore time) at any connected clinic, and names its location. If you have a second one that day, it shows after the first is finished. Teleconsults are not included. If you open the screen with no appointment today, it says "No appointment today", with a link to **Request an appointment**.
 
 The card also opens your [clinic card](/patient/clinic-card), which you can show at the front desk instead of registering here.
 
@@ -65,7 +65,7 @@ If Medbot could not get your location, it says "Could not get your location. Use
 
 ### Following the queue
 
-Once you are registered, **Today's visit** becomes a live queue tracker. It refreshes by itself every few seconds while the screen is open, so you do not need to reload it.
+Once you are registered, **Today's visit** becomes a live queue tracker. It refreshes by itself every few seconds while the screen is open, so you do not need to reload it. If the updates stop, it says "This screen has stopped updating. We're trying again. If you're at the clinic, listen for your number or ask the front desk."
 
 - **Your queue number**, in large type.
 - **Ahead of you**: how many people are before you.
@@ -133,20 +133,32 @@ If Medbot could not reach one of your clinics, a notice says so: "We could not r
 
 **Upcoming** lists the appointments you have booked or the clinic has booked for you, at every clinic you are connected to and for your services. Each card shows the date, who you will see, the clinic or service and where, the reason, and a status: **Booked**, or **Change requested** if you have asked to move it. A follow-up after a visit says **Follow-up visit**. With none, it says "No upcoming appointments."
 
+### Joining a video visit
+
+An appointment held by video says **Video visit**. You join it from its card:
+
+- Before the clinic has sent you the link: "The clinic sends you a link to join before the visit."
+- Once it has: "You can join from" a date and time, which is 15 minutes before the start.
+- From then on: **Join the video visit**.
+
+You can also open the link the clinic sent you. See [Teleconsult join links](/patient/invites#teleconsult-join-links). A caregiver needs "Can make changes" access to join from here.
+
 ### Cancelling an appointment
 
 Select **Cancel appointment** on a card. Confirm with **Cancel appointment** again, or choose **Keep appointment**. You can add a **Reason** ("Reason (optional)"). The clinic is told straight away and the time can be offered to someone else.
 
-You can cancel online until the clinic's cutoff, which the card shows: "You can cancel online until" a date and time. Each clinic sets its own cutoff, from 0 to 168 hours before the appointment, and 24 hours if it has not chosen. After it, the card says "Online cancellation has closed. To cancel, call the clinic on" the clinic's number. If you have already registered your arrival, the card says "Speak to the front desk to make any change."
+You can cancel online until the clinic's cutoff, which the card shows: "You can cancel online until" a date and time. Each clinic sets its own cutoff, from 0 to 168 hours before the appointment, and 24 hours if it has not chosen. After it, the card says "Online cancellation has closed. To cancel, call the clinic on" the clinic's number, with a **Message the clinic** link. If you have already registered your arrival, the card says "Speak to the front desk to make any change."
 
-An appointment you booked with a service can be cancelled the same way, with a plain confirmation: "Cancel your appointment on" the date. A caregiver needs "Can make changes" access.
+An appointment you booked with a service is cancelled the same way, with the same cutoff. A caregiver needs "Can make changes" access.
 
 ### Changing the time
 
-Select **Change time** on a card. The page, **Change appointment time**, shows the current appointment.
+Select **Change time** on a card. The card says how it works: "You can move this visit yourself to another open time." or "The clinic sets the times for this visit. If you ask for another time, it stays booked until the clinic confirms." The page, **Change appointment time**, shows the current appointment.
 
-- **At a clinic.** Tell the clinic when suits you better: choose a **Preferred date** and **Time of day**, add a reason if you like, and select **Send request**. Your current appointment stays booked until the clinic confirms the new time. The card says "You asked to move this appointment. It stays booked until the clinic confirms a new time." The clinic can confirm, suggest another time, or decline. If it suggests one, you accept or decline it, as for any [proposed time](#responding-to-a-proposed-time).
+- **At a clinic.** Tell the clinic when suits you better: choose a **Preferred date** and **Time of day**, give the **Reason for the visit**, which is filled in from the appointment when it has one, and select **Send request**. Your current appointment stays booked until the clinic confirms the new time. The card says "You asked to move this appointment. It stays booked until the clinic confirms a new time." The clinic can confirm, suggest another time, or decline. If it suggests one, you accept or decline it, as for any [proposed time](#responding-to-a-proposed-time).
 - **With a service.** Pick a new time from its open times, then select **Move appointment**. It moves as soon as you confirm.
+
+If the clinic does not take requests online, the page says so, with **Call** and the clinic's number, and **Message the clinic**.
 
 Under **Other options**, **Cancel this appointment instead** cancels it, and "Feeling worse or have a new symptom?" links to **Ask Medbot**.
 
@@ -173,7 +185,7 @@ Before booking again after a visit that was completed, Medbot checks whether you
 | --- | --- |
 | **Appointment request** | Sent to a clinic you are connected to, which confirms a time or suggests another. This also covers a **Change of time** and a **Book again** request. |
 | **Request to join a clinic** | Asks a clinic on Medbot to take you on. If it accepts, it offers you a time. See [Ask a clinic to see you](/patient/connected-clinics#ask-a-clinic-to-see-you). Its status is **Awaiting the clinic**, **Accepted** or **Declined**. |
-| **Contact request** | Medbot passes your details to a provider that is not on Medbot. They contact you directly, and no appointment is booked here. See [Find Care](/patient/find-care#ask-them-to-contact-you). This was called a referral request. |
+| **Contact request** | Medbot passes your details to a provider that is not on Medbot. They contact you directly, and no appointment is booked here. See [Find Care](/patient/find-care#ask-them-to-contact-you). |
 
 You can withdraw an appointment request the clinic has not yet answered, or a contact request that is still open: select **Withdraw**, and confirm "Withdraw this request?" with **Withdraw** or **Keep request**. Closed requests are hidden. Select **Show N closed requests** to see them. With nothing open, the list says "You have no open requests."
 
@@ -183,15 +195,15 @@ A caregiver does not see the person's contact requests here, because they are th
 
 Select **Request an appointment** (or **New request**). The **Request an appointment** form starts with **Clinic**. Pick one of your connected clinics ("Select a clinic").
 
-If the clinic has services you can book, **What do you need?** lists one card for each service, and **I'm not sure** ("Send your request to the clinic. Their team will choose the right service and offer you a time.").
+If the clinic has services you can book, **What do you need?** lists one card for each service, and **I'm not sure** ("Send your request to the clinic. Their team will choose the right service and offer you a time."). Choose one. With only one service, it is already chosen. A service that is not held at the clinic says "By video or phone, not at the clinic".
 
-**Book with a service** you are enrolled in. Medbot shows "Finding open times…", then **Pick a time**. Open times are grouped by day, and hovering a time shows who you will see. Add a **Reason for the visit (optional)**, then select **Book appointment**. Your appointment is confirmed as soon as you book it. You can cancel it later from your appointments. If the service has nothing free in the next two weeks, the form says so and suggests asking the clinic instead.
+**Book with a service** you are enrolled in. Medbot shows "Finding open times…", then **Pick a time**. Open times are grouped by day, and hovering a time shows who you will see. Add a **Reason for the visit (optional)**, then select **Book appointment**. Your appointment is confirmed as soon as you book it. You can cancel it later from your appointments. If the service has nothing free in the next two weeks, the form says so and suggests asking the clinic for a general appointment instead.
 
 **I'm not sure**, or a clinic with no services to pick. Fill in:
 
 1. **Location**, if the clinic has more than one
 2. **Preferred date**
-3. **Time of day**: **Morning**, **Afternoon** or **Evening**
+3. **Time of day**: **Morning**, **Afternoon** or **Evening**. If the clinic has set opening hours for the location, only the times it is open that day are offered. On a day it is closed: "The clinic is closed that day. Choose another date." Public holidays are not taken into account.
 4. **Reason for the visit**
 
 Select **Send to** the clinic (or **Submit request**). This is a request, not a confirmed booking: "No time is held yet. The clinic's team reads your note, chooses the service and offers you a time to accept." The clinic answers in the portal.
@@ -202,7 +214,7 @@ You can also ask [Ask Medbot](/patient/ask-medbot#book-change-or-cancel-an-appoi
 
 ### Before your visit
 
-If a service you booked asks questions first, a **Before your visit** section on this page has **Start** or **Continue**. See [Telling Medbot about your visit](#telling-medbot-about-your-visit). Do not confuse it with the five-question [check-in](#pre-visit-check-in) that has the same title.
+If a service you booked asks questions first, a **Before your visit** section on this page lists **Health questions from** the service, with **Start** or **Continue**. See [Telling Medbot about your visit](#telling-medbot-about-your-visit). Do not confuse it with the five-question [check-in](#pre-visit-check-in) that has the same title.
 
 ### What happens to a general request
 
@@ -222,7 +234,7 @@ Staff review it from the CMS's [Appointments → Booking requests](/cms/front-de
 
 ### Responding to a proposed time
 
-When staff suggest a different time, the request shows "The clinic proposed" and the date and time, with any note from the clinic. Select **Accept proposed time** or **Decline proposed time**. Accepting creates the appointment at the clinic. Declining closes the request without one.
+When staff suggest a different time, the request shows "The clinic proposed" and the date and time, what it is for and who with, when known, and any note from the clinic. Select **Accept proposed time** or **Decline proposed time**. Accepting creates the appointment at the clinic. Declining closes the request without one.
 
 ### A reminder's change link
 
@@ -239,7 +251,7 @@ Some services, such as a specialist referral, offer you an appointment instead o
 
 The clinic tells you about an offer by SMS or WhatsApp. That message only carries a link. The date, time and place are only shown in the portal. Home also shows a card, for example "Sunrise Diabetes Service has offered you an appointment" with an **Open** button.
 
-If the clinic invited you and you have not confirmed your link to it yet, you see "Confirm your link with" the clinic "to see the appointment it has offered you." Select **Confirm** first. Only the patient can do this, not a caregiver.
+If the clinic invited you and you have not confirmed your link to it yet, you see "Confirm your link with" the clinic "to see your records and any appointment it has offered." Select **Connect** first. Only the patient can do this, not a caregiver.
 
 ### Answering an offer
 
@@ -301,7 +313,7 @@ If an answer is not accepted, the screen tells you why:
 
 ## Telling Medbot about your visit
 
-When you book a visit with a service that asks for it, Medbot invites you to answer a few questions beforehand, so your care team can read them before you arrive. This is covered on its own page: [Pre-visit History](/patient/pre-visit-history).
+When you book a visit with a service that asks for it, Medbot invites you to answer a few health questions beforehand, so your care team can read them before you arrive. This is covered on its own page: [Pre-visit History](/patient/pre-visit-history).
 
 ## Caregivers
 
@@ -315,6 +327,7 @@ A [caregiver](/patient/caregivers) sees the same Appointments and Visits screens
 | Register when you arrive | No | Yes |
 | Show the person's [clinic card](/patient/clinic-card#show-a-family-members-card) | No | Yes |
 | Book with a service, or cancel a booking or appointment | No | Yes |
+| Join a video visit from its card | No | Yes |
 | Make an appointment request, ask to change a time or book again, or accept or decline a proposed time | No | Yes |
 | Answer an offer from the clinic | No | Yes |
 | Fill in a pre-visit check-in | No | Yes |
@@ -322,8 +335,9 @@ A [caregiver](/patient/caregivers) sees the same Appointments and Visits screens
 
 ## Notifications
 
-Visits sends these notifications to the [Notifications](/patient/notifications) tab:
+Visits and appointments send these notifications to the [Notifications](/patient/notifications) tab:
 
+- **Your appointment is booked**, **Your appointment has been moved** or **Your appointment is cancelled**, when the clinic books, moves or cancels an appointment for you, or accepts your request
 - **It is your turn**, if you turned on **Notify me when it is my turn**
 - **Your visit summary is ready**
 

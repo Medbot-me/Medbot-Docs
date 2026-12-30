@@ -1,6 +1,26 @@
 # Invites & Join Links
 
-Two portal screens sit outside the five-tab bar, because both are reached *before* the person has a linked account. In both cases the link itself is the whole credential.
+These portal screens sit outside the five-tab bar. Each one opens from a link the clinic sends, and is reached *before* the person has a linked account.
+
+## Clinic invites
+
+For a patient the clinic already has a chart for. Staff send the invite from the CMS. The page says which clinic invited you.
+
+**If you have no Medbot account:**
+
+1. Use the email the clinic has for you. The page shows it partly hidden.
+2. Choose a password and tick "Connect &lt;clinic&gt; to my Medbot account."
+3. Select **Set password and connect**, then enter the code Medbot emails you.
+
+You are signed in, and the clinic is connected. You are not asked for permission again.
+
+**If you have an account**, sign in and select **Connect**. The email on your account must be the one the clinic has for you. If it is not, the page explains what to do, with **Not you? Sign out**. When the clinic has both addresses for you, you can select **Carry on with this email**.
+
+If the clinic has no email for you, the link cannot be used. Ask the clinic to add your email, then open the link again.
+
+If the page says **This invite link no longer works**, it has been used already or has expired. If you have set up your account, sign in. If not, ask the clinic for a new invite.
+
+In the [mobile app](/patient/mobile-app), open the link while you are signed in and the clinic is connected.
 
 ## Self-registration
 
@@ -8,7 +28,7 @@ For a patient the clinic has never seen — no chart, so nothing to link to.
 
 1. Staff issue a self-registration invite from the CMS.
 2. The patient opens the link. It is public: no sign-in is required, and none exists yet.
-3. The patient fills in the registration form, which creates their chart at that clinic.
+3. The patient fills in the registration form, which creates their chart at that clinic. Once both names are typed, **Your name as written on your identity document** asks which order they go in.
 4. On success the portal sends them straight into sign-up, and the new account links itself to the chart the moment it exists — so the patient lands on their own record in one pass rather than having to find the connect screen afterwards.
 
 The self-registration route is rate-limited, since it is reachable without any account.
@@ -19,8 +39,10 @@ For a video consultation, where the person joining may have no Medbot account at
 
 Staff issue a join link from the appointment in the CMS. Opening it resolves the consultation room directly from the token; no sign-in step stands between the attendee and the room. Once the room is ready, the patient's arrival is reported back to the clinic so staff see them waiting.
 
+A patient with a Medbot account can also join from the appointment's card. See [Joining a video visit](/patient/visits#joining-a-video-visit).
+
 In the [mobile app](/patient/mobile-app), a join link opens this page in the phone's browser, where the call runs.
 
 ## Why these are not tabs
 
-Every other portal screen answers "what does a linked patient see". These two exist for people who are not linked yet — a not-yet-registered patient, or a video-consult attendee who never will be. They are one-time utility flows, not part of the portal's own navigation, and they expire once used.
+Every other portal screen answers "what does a linked patient see". These exist for people who are not linked yet — an invited or not-yet-registered patient, or a video-consult attendee who never will be. They are one-time utility flows, not part of the portal's own navigation, and they expire once used.

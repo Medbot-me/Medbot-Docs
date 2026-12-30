@@ -17,7 +17,7 @@ Which tabs a service has depends on its [modules](/cms/services/modes-of-care). 
 | With **Caseload and remote reviews**, no queue | **Caseload**, **Patient list**, **Appointments**, **Referrals**, **Escalations**, **Health plans** |
 | With none of these (a booked clinic or an education programme) | **Patient list**, **Appointments**, **Referrals**, **AI encounters**, **Escalations**, **Health plans** |
 
-**Appointments** is there only with the **Appointments** module, and **Health plans** only with the **Health plans** module. A service with IVF cycles turned on also has a **Cycles** tab: see [IVF Cycles](/cms/services/ivf-cycles). **Escalations** is described in [Pre-visit History & Escalations](/cms/services/pre-visit-and-escalations), **Health plans** in [Health Plans](/cms/services/health-plans), **Appointments** in [Appointments](/cms/services/appointments) and **Referrals** in [Referrals](/cms/services/referrals). For the census, rounds and caseload see [Service Modules](/cms/services/modes-of-care).
+**Appointments** is there only with the **Appointments** module, and **Health plans** only with the **Health plans** module. A service with IVF cycles turned on also has a **Cycles** tab: see [IVF Cycles](/cms/services/ivf-cycles). **Escalations** is described in [Health Questions & Escalations](/cms/services/pre-visit-and-escalations), **Health plans** in [Health Plans](/cms/services/health-plans), **Appointments** in [Appointments](/cms/services/appointments) and **Referrals** in [Referrals](/cms/services/referrals). For the census, rounds and caseload see [Service Modules](/cms/services/modes-of-care).
 
 The first tab is the board the service opens on (**Opens on**, in its **Modules** settings; see [What a service opens on](/cms/services/modes-of-care#what-a-service-opens-on)), and is where the page opens. Older addresses for the service's queue, appointments, referrals and patients open the matching tab. The organisation's old queue and Workstation addresses (`/queue`, `/patients/queue`, `/workstation`) open the Queue tab of the service the CMS is set to, or the service picker (**Where are you working today?**) when none is set: the organisation has no queue of its own.
 
@@ -27,6 +27,7 @@ Only a service has a queue. A service that runs one has its own **clinic locatio
 
 - a patient checked in at reception, who **checked themselves in** on the patient portal, or who checked in at the kiosk joins the queue
 - a patient with a booked appointment (including one booked by the patient in the portal) shows as **Not yet arrived** until they arrive
+- a patient whose visit the clinician has finished, but whose bill is still to be paid, stays on the front desk's list as **Waiting to pay**
 - check-in is refused while the service's session has not started ("Today's session for &lt;service&gt; hasn't started") or after it has closed ("&lt;service&gt; has closed for today")
 - starting a step that maps to a queue stage (nurse, doctor, investigations, dispensary) moves the patient to that stage
 - finishing the visit takes the patient's number off the queue and the waiting-room screen
@@ -56,11 +57,11 @@ The board refreshes itself every few seconds, and shows how fresh it is. **Refre
 
 | Control | Options |
 | --- | --- |
-| **Day** | **Today** or **Tomorrow**. Tomorrow is a read-only list of who is booked, with their appointment, doctor and pre-visit status. |
+| **Day** | **Today** or **Tomorrow**. Tomorrow is a read-only list of who is booked, with their appointment, doctor and health questions status. |
 | **Show** | **This service's patients** (the cohort) or **Everyone in today's queue** (**Everyone booked tomorrow** on the Tomorrow view) |
 | **Filter** | **All patients**, **Waiting**, **In progress**, **Escalated**, **Completed**, **Not arrived**, each with a count |
 | **I am running** | Choose the step you are running today, for example **Running Vitals**. Patients waiting for it are marked **Waiting for you** and listed first, and a line says how many are waiting. **Not running a step** turns it off. |
-| **My room** | Choose the room you are working in. The room today's session gives you is chosen for you. |
+| **My room** | Choose the room you are working in. The room today's session gives you is chosen for you; otherwise it starts on the room you last chose, or the only room there is. |
 
 Click the **Queue** or **Appointment** column header to sort. The board fits its card from a 1280-pixel window up. Below the widest screens, the **AI encounters** and **Progress** columns start hidden: turn them on from the **View** menu. Row actions wrap rather than run off the card, and remarks stay visible.
 
@@ -70,7 +71,7 @@ Click the **Queue** or **Appointment** column header to sort. The board fits its
 | **Patient** | Name, with sex and age under it, the masked ID and a **Video** badge for a video visit. |
 | **Remarks** | The front desk's remarks for the visit. |
 | **Appointment** | The booked time. |
-| **Notifications** | An **Urgent** or **Acknowledged** escalation, and unanswered portal **Message**s. |
+| **Notifications** | An escalation, by how soon it needs someone (**Emergency**, **Urgent**, **See soon** or **Routine**) or **Acknowledged**, and unanswered portal **Message**s. |
 | **AI encounters** | The patient's AI encounters for this visit. |
 | **Progress** | How many steps are left, of how many. Hover for the breakdown. |
 | **Now and suggested next** | The current step, and the steps that usually come next. |
@@ -83,7 +84,7 @@ Banners at the top say when:
 Row actions:
 
 - **Mark arrived** checks in a patient who is booked but not yet here.
-- **Add to service** enrols a patient from the queue into this service's cohort.
+- **Add to service** adds a patient from the queue to this service's patient list.
 - **Call** (then **Call again**) calls the patient to your room. Choose **My room** first, otherwise the button explains "Choose "My room" above to call patients to it".
 - **Start consult** opens the consult, and also calls the patient in when you have chosen **My room**. If two people start the same consult at once, only one consult note is kept: the other is opened on the consult that won.
 - **Join**, on a video visit whose patient has joined or been checked in, opens the video room (`/teleconsult/<appointment>`). It is how a clinician enters a video visit. A video visit's consult is recorded as a virtual encounter.
@@ -96,12 +97,13 @@ Row actions:
 **Open visit** opens a side panel for the patient's visit:
 
 - the queue number and appointment time, and whether the patient is **Waiting to be called**, **Called to &lt;room&gt;**, or **Called, did not come: in the Missed Queue**, with **Call**, **Call again** and **Did not come**
-- **Escalation**, if there is one, with **Acknowledge** and **Resolve**. Resolving asks for an optional resolution note.
+- **Escalation**, if there is one, with **Acknowledge** and **Resolve**. Resolving asks for an optional resolution note. A concern the patient sent through Ask Medbot has **Reply in Escalations** instead of **Resolve**.
 - **Unanswered portal message**, if the patient is waiting on a reply.
 - **Today's steps**: every step of the visit with its status and who started or completed it. For a step not yet started: **Start** followed by the step name in lower case (for example **Start vitals**), or for a step the patient can do with the AI assistant, **Start AI encounter** (on a clinic device, see [AI Encounters & Kiosk](/cms/services/encounters#in-the-clinic-the-kiosk)) or **Start with staff**. A step under way has **Skip**, and an AI session has **View session**.
+  - **Start vitals** opens **Record vitals** straight away for the roles that record vitals. Saving the readings completes the step and shows them under it. **Record vitals** on the step opens it again.
   - The consult step has **Start clinical consult**, or **Resume clinical consult** once started. If you have chosen **My room** and the consult has not started, **Start consult and call in** also calls the patient.
 - **Add next steps**: the steps to add to the visit, grouped as **Already planned**, **Usually next** (the usual next steps of the step just completed and of the steps done) and **Other steps** from the service's catalogue. Tick them and select **Add step** (or **Add &lt;N&gt; steps**). Nothing is added until you confirm.
-- **Finish visit**: finishes the visit even if some steps have not started. The dialog names the steps that will be skipped, and "Finishing takes the patient's number off the queue and the waiting-room screen, and shows them their visit summary."
+- **Finish visit**: finishes the visit even if some steps have not started. The dialog names the steps that will be skipped, and "Finishing takes the patient's number off the queue and the waiting-room screen, and shows them their visit summary." If the bill is still to be paid, the front desk takes payment.
 - **Record that the patient left**, with a reason, for a patient who left before the visit was finished.
 
 ## The Patient list tab
@@ -110,7 +112,7 @@ Row actions:
 
 Each row has one split button. Its main part does your role's most likely action: **Start Encounter** for a clinician, otherwise **Add to queue**, **Book appointment** or **View patient**. The chevron lists the rest of what your role can do from here:
 
-- encounter options, and **Start AI encounter** (see [Starting an encounter from the Workstation](#starting-an-encounter-from-the-workstation))
+- **Start encounter with options…**, and **Start AI encounter** (see [Starting an encounter from the Workstation](#starting-an-encounter-from-the-workstation))
 - **Add to queue** (for the front desk, in a service that runs a queue), or **In today's queue**
 - **Book appointment**
 - **View patient** and **Edit patient details** (the patient's contact details)
@@ -122,7 +124,7 @@ Selecting the row itself opens the patient.
 
 ### Starting an encounter from the Workstation
 
-**Start Encounter** opens the record the service's mode calls for: in a service that runs a queue, it checks the patient in as a walk-in and opens the consult (the patient's appointment today, if they have one); in a clinic with its queue off, a consult with no visit; in a Remote service, a review. An inpatient's encounter stays a ward round. The button starts the common case straight away; the chevron beside it opens **More options**: **Encounter class**, **Priority** (only a priority where the service runs a queue) and **Reason (optional)**.
+**Start Encounter** opens the record the service's mode calls for: in a service that runs a queue, it checks the patient in as a walk-in and opens the consult (the patient's appointment today, if they have one); in a clinic with its queue off, a consult with no visit; in a Remote service, a review. An inpatient's encounter stays a ward round. The button starts the common case straight away; **Start encounter with options…** in the menu beside it asks for the **Encounter class**, **Priority** (only a priority where the service runs a queue) and **Reason (optional)**.
 
 Clinic Admins, doctors, nurses and allied health professionals start encounters. A patient service associate's button reads **Start financial counselling** and starts manual financial counselling, recorded on the consult screen.
 
@@ -132,11 +134,11 @@ A service that runs a queue has a **Session** tab: its day, from start to close.
 
 - **Start today's session**: puts the staff rostered today for the service on duty and opens check-in. If the service starts its day by itself, the first check-in or booking starts it instead.
 - **At a glance**: **Waiting**, **With a clinician**, **Seen**, **Missed Queue** and **Booked, not arrived**.
-- **Who is on duty** (**On duty now** once open): each person's **Room**, what they are doing **Now** (with a patient, **Free** or **Off duty**), **Seen today**, an **On duty** switch, and for doctors **Takes check-ins**, with **Next check-in** beside the doctor the next patient goes to. Add someone who is not on the roster from **Someone not on the roster**. "Changes apply straight away: the next check-in skips anyone off duty or not taking check-ins. Each clinician's room is where their Call sends patients."
-- **Rooms at &lt;location&gt;**: each room, who has it, and a switch to mark it unavailable, with a note ("Why it can't be used, e.g. Doppler out for repair"). A room another service is using today shows who has it. Rooms are added in [Organisation Settings](/cms/administration/settings).
+- **Who is on duty** (**On duty now** once open): each person's **Room**, what they are doing **Now** (with a patient, **Free** or **Off duty**), **Seen today**, an **On duty** switch, and for doctors **Takes check-ins**, with **Next check-in** beside the doctor the next patient goes to. Add someone who is not on the roster from **Someone not on the roster**. "Changes apply straight away: the next check-in skips anyone off duty or not taking check-ins." Who is on duty stays as set here until the session closes, whatever the roster's shift times. Each clinician's room is where their **Call** sends patients; two people on duty in the same room show as **Shared with &lt;name&gt;**.
+- **Rooms at &lt;location&gt;**: each room, who has it, and a switch to mark it unavailable, with a note ("Why it can't be used, e.g. Doppler out for repair"). A room another service is using today shows who has it. Rooms are added in the service's settings, under [Location and rooms](/cms/services/getting-started#location-and-rooms).
 - **Displays**: the waiting-room screens, room-door screens and check-in QR codes at the location that show this service, with whether each is **Online**, **Offline** or **Never connected**. A Clinic Admin adds a display, chooses the services a waiting-room screen shows, and revokes one. See [Display Boards](/cms/front-desk/display-boards).
 - **Self check-in**: "One code for the location. Patients scan the counter QR or enter the code, then choose &lt;service&gt; from the services open now."
-- **Close today's session**: lists each patient still in the queue (**Booked, not arrived**, **Waiting**, **With a clinician** or **In the Missed Queue**) with a choice of **Keep the visit open**, **Mark as left** or **Book for tomorrow**. **Reopen session** opens it again the same day. A session also closes by itself at the time set in the service's settings, or at midnight.
+- **Close today's session**: lists each patient still in the queue (**Booked, not arrived**, **Waiting**, **With a clinician** or **In the Missed Queue**) with a choice of **Keep the visit open**, **Mark as left** or, where the clinic has a next open day, **Book for &lt;that day&gt;**, for example **Book for Mon 5 Jan**. **Reopen session** opens it again the same day. A session also closes by itself at the time set in the service's settings, or at midnight.
 
 ### Patient steps
 
@@ -168,11 +170,15 @@ Under the session is **Patient steps**: the service's catalogue of the steps a v
 
 The columns are **Patient**, **Encounter**, **Status**, **Started** and **Last activity**. Select a column header to sort, and move between pages at the foot of the table. The search, filters, sort and page stay in the page's address, so a link to it opens the same view. With nothing to show it says "No AI encounters yet. Start one from a patient's row."
 
-History-taking rows keep their actions: **Open note** once the patient has sent it, **Offer at kiosk** (see [Kiosk Self-Service](/cms/services/kiosk#sending-a-session-to-the-kiosk)) and **Cancel**. See [Pre-visit History & Escalations](/cms/services/pre-visit-and-escalations).
+History-taking rows keep their actions: **Open note** once the patient has sent it, **Offer at kiosk** (see [Kiosk Self-Service](/cms/services/kiosk#sending-a-session-to-the-kiosk)) and **Cancel**. See [Health Questions & Escalations](/cms/services/pre-visit-and-escalations).
 
 ## The clinical consult
 
-**Start clinical consult** opens the consult screen for the visit: Medbot's notes editor, with the patient's note for this visit, under the service's breadcrumb. Beside the note are the patient's chart and **Orders** and **Medications** tabs, where you draft and sign prescriptions, lab and imaging orders and service orders (see [Orders & Order Sets](/cms/clinical-care/orders-and-order-sets)). If the patient did a pre-visit history, a **Pre-visit history** section offers **Add to note** and **Open full note**, and a pre-visit check-in summary offers **Add to note**.
+**Start clinical consult** opens the consult screen for the visit: Medbot's notes editor, with the patient's note for this visit. Beside the note are the patient's chart and **Orders** and **Medications** tabs, where you draft and sign prescriptions, lab and imaging orders and service orders (see [Orders & Order Sets](/cms/clinical-care/orders-and-order-sets)). If the patient answered the health questions before the visit, a section beside the note offers **Add to note** and **Open full note**, and a pre-visit check-in summary offers **Add to note**.
+
+- **Add problem** and **Issue medical certificate**, on the bar above the note, record them without leaving the consult, for the roles that may.
+- Select a result in the patient's chart to read it, and to sign it off if you may review it.
+- In a remote review of a booked video visit, **Join video** opens the call in a new tab.
 
 - The note **saves automatically**.
 - **Record** the consult with the [encounter recorder](/cms/services/encounter-recording). On this screen it transcribes every 45 seconds, and a **Transcript** pane beside the note shows the conversation almost live. Pause and resume without losing the microphone.
@@ -182,15 +188,17 @@ History-taking rows keep their actions: **Open note** once the patient has sent 
 
 Click **End consult** when you are done. Medbot reads your plan in the note and proposes next steps, but **nothing reaches the patient until you confirm**. The dialog **End consult: next steps for &lt;patient&gt;** shows:
 
-- the rationale, and a checklist of proposed steps. Each carries a badge: **Portal**, **Kiosk**, **In clinic** or **Task**. Untick anything that should not happen.
+- the rationale, and a checklist of proposed steps. Each carries a badge: **Portal**, **Kiosk**, **In clinic** or **Task**. Tick what should still happen and untick what should not. A step already on the visit says so; unticked, it is dropped.
 - **Add another step**, to add one of the service's other journey steps yourself.
-- **Unsigned orders**: any prescription, lab, imaging or service drafts. "Drafts are not sent. Sign them on the Orders and Medications tabs before you end the consult."
-- **Tell the patient by SMS or WhatsApp that steps are waiting, with a portal link only.** This is disabled if the patient is not on the portal. Its starting value comes from your Workstation settings.
-- **Propose a health plan next**, when the patient is on the portal. Ending the consult then opens the patient's **Health plan** tab with targets suggested from their recent results, to check and send. See [Health Plans](/cms/services/health-plans#from-the-end-of-a-consult).
+- **Unsigned orders**: any prescription, lab, imaging or service drafts. "Drafts are not sent." Sign them on the **Orders** and **Medications** tabs before you end the consult.
+- **Tell the patient by SMS or WhatsApp that steps are waiting, with a portal link only.** It shows the number it goes to, partly hidden. It cannot be ticked when the patient has no phone number on file, is not on the portal, or has no step waiting. It starts unticked unless your Workstation settings say otherwise.
+- **Propose a health plan next**, when the patient is on the portal. Ending the consult then opens **Health plan** on the patient's page with targets suggested from their recent results, to check and send. See [Health Plans](/cms/services/health-plans#from-the-end-of-a-consult).
 
 <ImageZoom src="/images/docs/services/workstation/01-end-consult-dialog.png" alt="The End consult dialog where Medbot read the plan and proposes next steps, each marked In clinic or Kiosk" />
 
-Click **Confirm &lt;N&gt; step(s) and end consult** (or **End consult with no new steps**). Medbot adds the steps, completes the consult step and shows "Consult ended". If notifying the patient fails, the consult still ends.
+Click **Confirm &lt;N&gt; step(s) and end consult** (or **End consult with no new steps**). Medbot adds the steps, completes the consult step and shows "Consult ended". With steps ticked, the patient stays in the queue for them. With none left, the visit finishes and the patient comes off the queue; if a bill is still to be paid, they stay on the front desk's list to pay. If notifying the patient fails, the consult still ends.
+
+Ending a remote review works the same way (**End review: next steps for &lt;patient&gt;**), with two more choices. If you tick the follow-up step, choose the day under **Follow up on**; Medbot fills it in when your plan names one, and a follow-up task is due that day. **Refer to another service** gives that service's staff a task to book the patient in, with what the referral is for.
 
 ## Settings
 
@@ -198,11 +206,11 @@ Click **Confirm &lt;N&gt; step(s) and end consult** (or **End consult with no ne
 
 The gear at the end of the tab row opens **Workstation settings** over the page:
 
-- For a service that runs a queue: **Default to only my assigned patients**, **When ending a consult, tell the patient about new steps by default**, and **Set this service's requeue places** (**Requeue places**, 1 to 20: "A requeued patient of this service goes after this many patients who are ready to be seen"). Otherwise requeue follows the organisation's default. A doctor's own setting still applies to their patients.
+- For a service that runs a queue: **Default to only my assigned patients**, **When ending a consult, start with "Tell the patient by SMS or WhatsApp" ticked**, and **Set this service's requeue places** (**Requeue places**, 1 to 20: "A requeued patient of this service goes after this many patients who are ready to be seen"). Otherwise requeue follows the organisation's default. A doctor's own setting still applies to their patients.
 - For a service that admits patients: **Wards this service rounds on**, **Census order**, and the **Wards** at the service's clinic location.
 - For a service with a caseload: **Unanswered message needs attention after (hours)**.
 
-Click **Save settings**. The service's clinic location is set in the service's settings, under **General**.
+Click **Save settings**. The service's clinic location and rooms are set in the service's settings, under **Location and rooms**.
 
 ### Queue and sessions settings
 
@@ -210,7 +218,7 @@ A Clinic Admin sets how the service runs its queue in the service's settings (th
 
 | Setting | What it does |
 | --- | --- |
-| **Queue prefix** | Up to six characters. Numbers read &lt;prefix&gt;001, &lt;prefix&gt;002 and restart each day. It must differ from the other services at the service's clinic location. |
+| **Queue prefix** | Up to six characters. Numbers read &lt;prefix&gt;001, &lt;prefix&gt;002 and restart each day. Left empty, Medbot makes one from the service's name when you save. It must differ from the other services at the service's clinic location. |
 | **Close the session automatically at** | **Midnight** or a time. Anyone still waiting keeps their visit, and the session can be reopened until midnight. |
 | **Start the session at the first check-in** | Uses today's roster for who is on duty. Off: check-in stays closed until the front desk starts the session. |
 | **Share new patients among doctors on duty** | Check-in assigns doctors who take check-ins in turn. Off: the front desk picks a doctor for each patient. |

@@ -11,10 +11,10 @@ Record a patient's drug allergies on the **Allergies** card at the top of the ch
 | Edit, resolve or mark an allergy entered in error | No | No | Yes | No |
 | Draft a prescription and see its allergy alerts | Yes | No | Yes | Yes |
 | Override an allergy alert and sign a prescription | Yes | No | Yes | No |
-| See the **Allergy alert overridden** badge on an order | Yes | Yes | Yes | Yes |
+| See the **Allergy alert overridden** badge on an order | Yes | No | Yes | Yes |
 | Open the Medication safety report | Yes | No | No | No |
 
-Receptionists do not see the **Allergies** card. Clinic Admins see it read-only. Nurses can add allergies but have no **Edit**, **Resolve** or **Entered in error** buttons.
+Receptionists do not see the **Allergies** card. Clinic Admins see it read-only. Nurses can add allergies but cannot edit, resolve or mark one entered in error.
 
 ## The Allergies card
 
@@ -23,6 +23,8 @@ The card always says where the patient's drug allergies stand:
 - **Allergy status not recorded**: nobody has recorded allergies or "No known drug allergies" yet. Doctors and nurses see "Ask the patient about drug allergies, then add them or confirm there are none." If only non-drug allergies (for example a food allergy) are listed, it says **Drug allergy status not recorded**.
 - **No known drug allergies**: the patient was asked and has none, with who recorded it and when.
 - The list of current allergies.
+
+If the patient entered an allergy in the Medbot app and shared it with your clinic, the card says "The patient reported an allergy in Medbot. Ask them about it, then add it." The allergy is listed under **Reported by the patient in Medbot, not on this list**. Doctors and nurses select **Add to allergy list**, which opens the form filled in from what the patient wrote: check it with them and choose the category. Until then, prescribing checks do not use it, and the **No known drug allergies** button is not offered.
 
 Each allergy shows its name, a risk badge (**High risk**, **Low risk** or **Risk not assessed**), and whether it is **Unconfirmed** or **Confirmed**. Below that are its type, how it is coded, its category, **Reactions**, **Onset**, who **Recorded** it and when, and any notes. An allergy entered as free text is marked **Free text, may not be matched automatically**.
 
@@ -57,7 +59,7 @@ When the card says **Allergy status not recorded**, ask the patient. If they hav
 
 You do not need to remove it if a drug allergy turns up later. Saving a drug allergy resolves it automatically, and the form says "Saving this resolves the recorded "No known drug allergies" statement."
 
-A doctor can select **Entered in error** on a "No known drug allergies" that was recorded by mistake. The card goes back to **Allergy status not recorded**.
+A doctor can open the **More** menu (three dots) and select **Entered in error…** on a "No known drug allergies" that was recorded by mistake. The card goes back to **Allergy status not recorded**.
 
 ## Allergies the patient reported at registration
 
@@ -71,21 +73,21 @@ Until then, the prescribing check also reads the patient's words, and labels any
 
 ## Correcting an allergy
 
-Doctors see three buttons on each current allergy.
+Doctors can change each current allergy with the **Edit** and **Resolve** buttons and the **More** menu (three dots).
 
 - **Edit** opens **Edit allergy**. Change what is wrong, optionally **Add a note**, and select **Save changes**. What changed, and who changed it, is added to the record's notes. You can also set **Verification** to **Refuted** here.
 - **Resolve** opens **Resolve allergy**, for an allergy the patient no longer has. Optionally give a **Reason (optional)** and select **Resolve allergy**.
-- **Entered in error** opens **Mark entered in error**, for a record that should not have been made. Optionally say **What was wrong (optional)** and select **Mark entered in error**.
+- **Entered in error…**, in the **More** menu, opens **Mark entered in error**, for a record that should not have been made. Optionally say **What was wrong (optional)** and select **Mark entered in error**.
 
 Resolved and entered-in-error records stay in the history and no longer count as allergies. If a colleague changed the allergy after you opened it, you see "This record changed since you opened it. The list was reloaded; check it and try again."
 
 ## Allergy alerts when prescribing
 
-> **Note:** Prescribing happens on a patient's **Medications** page, in the **Medications** tab of the bottom dock in the [Patient Notes Workspace](/cms/clinical-care/patient-notes), and in a service's consult screen. See [Prescribing & Medications](/cms/clinical-care/prescribing). Your deployment must turn order writing on. It is off by default.
+> **Note:** Prescribing happens on a patient's **Medications** page, in the **Medications** tab of the bottom panel beside the [patient's notes](/cms/clinical-care/patient-notes), and in a service's consult screen. See [Prescribing & Medications](/cms/clinical-care/prescribing). Your deployment must turn order writing on. It is off by default.
 
 ### The allergy strip
 
-The top of the **Medications** tab shows the patient's allergies, with **high risk** on high-risk ones. Otherwise it says **No known drug allergies** with the date it was recorded, or **Allergy status not recorded**. Doctors and nurses can then select **No known drug allergies** in the strip.
+The top of the **Medications** tab shows the patient's allergies, with **high risk** on high-risk ones. Otherwise it says **No known drug allergies** with the date it was recorded, or **Allergy status not recorded**. Doctors and nurses can then select **No known drug allergies** in the strip, or **Record no known drug allergies** in the warning under a chosen medicine and in the signing window.
 
 ### Choosing a drug
 
@@ -129,7 +131,7 @@ When the check could not run, the only reason accepted is **Allergies checked ma
 ### Reviewing and signing
 
 1. Under **Unsigned medications**, select **Review and sign**. Medbot checks the drafts again ("Checking for allergy alerts…").
-2. The **Sign … orders?** dialog lists each draft with its alerts.
+2. The dialog, for example **Sign this prescription?** or **Sign these 3 prescriptions?**, lists each draft with its alerts.
    - A reason you gave while drafting shows as **Reason given while drafting**.
    - An alert with no reason yet asks you for one, in the same way as when drafting. This includes drafts a nurse left for you.
 3. Select **Sign**. The button may read **Sign and close visit**, **Sign and finish encounter** or **Sign and send to …** instead, depending on what you chose to do after signing. It stays off until every **Stop:** alert has a reason. The dialog says how many still need one, for example "1 alert needs a reason before you can sign."
@@ -140,11 +142,11 @@ Medbot checks again when you sign. If an alert appears that was not there before
 
 ### After signing
 
-A signed prescription with an overridden alert shows an **Allergy alert overridden** badge. You see it in the **Orders** card on the patient's **Encounters** page and in the encounter preview in the notes workspace. Hover over or select the badge to see the reason, any explanation, and who overrode the alert and when. A number on the badge shows when more than one alert was overridden.
+A signed prescription with an overridden alert shows an **Allergy alert overridden** badge. You see it in the **Orders** card on the patient's **Encounters** page. Receptionists do not see medication orders there. Hover over or select the badge to see the reason, any explanation, and who overrode the alert and when. A number on the badge shows when more than one alert was overridden.
 
 ## Medication safety report
 
-Clinic Admins open **Pharmacy → Medication safety** under the service's name (`/services/<service>/reports/medication-safety`) to see how allergy alerts are answered in that service, and which of its formulary's medications the safety checks cover. The old address `/reports/medication-safety` opens it in the service the CMS is set to. Other roles see "This action requires one of the following roles: admin."
+Clinic Admins open **Pharmacy → Medication safety** under the service's name (`/services/<service>/reports/medication-safety`) to see how allergy alerts are answered in that service, and which of its formulary's medications the safety checks cover. The old address `/reports/medication-safety` opens it in the service the CMS is set to. Other roles see "You don't have access to this page" with "This is for this role: Admin. Ask your clinic admin if you need it."
 
 The report covers the last 90 days. To change the period, set **From** and **To** and select **Apply**. Select **Last 90 days** to go back. A period can be up to 366 days. An alert is counted once it has an outcome, so alerts on drafts that are still open are left out.
 
@@ -164,7 +166,7 @@ In a Singapore organisation subscribed to the **Medical alerts and allergies** (
 ## Related
 
 - [Patient Records & Consent](/cms/clinical-care/patient-records): the chart overview and the patient-reported intake.
-- [Patient Notes Workspace](/cms/clinical-care/patient-notes): where prescriptions are drafted and signed.
+- [Patient Notes](/cms/clinical-care/patient-notes): where prescriptions are drafted and signed.
 - [Orders & Order Sets](/cms/clinical-care/orders-and-order-sets): the **Orders** card where signed prescriptions appear.
 - [Formulary](/cms/pharmacy/formulary): the medications that are checked.
 - [Allergies & Medical Alerts (CMIS)](/cms/smartcms/cmis): reporting allergies and medical alerts to MOH's national record.

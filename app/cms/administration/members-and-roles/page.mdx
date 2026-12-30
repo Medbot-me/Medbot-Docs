@@ -23,7 +23,7 @@ The full matrix of what each role can do lives in [Roles & Permissions](/cms/rol
 
 The same roles are used across Medbot. A person's role on a [Service](/cms/services) care team is their role in the organisation, not a separate service role, and it decides which service pages they see. Every role opens a service on its **Workstation** (see [Where the CMS opens](/cms/administration/switching#where-the-cms-opens)).
 
-A fifth role, `superuser`, exists for internal and testing accounts. It passes every role check. It is not a clinic role anyone should be given in normal use; on staging it can be created by [CSV seeding](/cms/administration/seed-data) for test accounts.
+A further role, `superuser`, exists for internal and testing accounts. It passes every role check. It is not a clinic role anyone should be given in normal use; on staging it can be created by [CSV seeding](/cms/administration/seed-data) for test accounts.
 
 `superuser` is also what a Medbot [support access](/cms/administration/platform-administration#support-access) session grants, for a limited time: while one lasts, the person shows in the staff list, and the membership ends by itself at the session's end.
 
@@ -42,7 +42,7 @@ An admin clicks **Add Staff** and, in the **Add staff member** dialog, enters:
 | --- | --- | --- |
 | `doctor` | **Medical License Number** (MCR number) | `M`, five digits and a letter, e.g. `M12345A` |
 | `nurse` | **Nursing Registration Number** (SNB number) | 4 to 15 letters or digits, e.g. `N123456` |
-| `admin`, `receptionist` | None | |
+| All other roles | None | |
 
 The number is checked as it is typed ("MCR number must look like M12345A."), and stored upper-case without spaces.
 
@@ -52,7 +52,7 @@ Adding a member creates their Practitioner record in the organisation's own pati
 
 **Add Staff** is only for people the organisation does not have yet. Adding someone already on the staff, or already invited, is refused with a message pointing to their row: give an existing member a second role with **Add another role** (below), not by adding them again.
 
-If the person already has a Medbot account under that email, with the address confirmed, they are linked immediately. Otherwise the membership waits, and they receive an invitation email that links to the CMS sign-in page with their address filled in. The membership is linked when they sign in with that email address and it is confirmed; an account whose email address was never confirmed cannot claim it. See [Join an Organisation](/cms/administration/join-an-organisation). To add many people at once, use [Seeding Staff & Patients](/cms/administration/seed-data). A new organisation's first administrator can also add people one at a time from **Invite a colleague** at the end of setup, under the same rules (see [Add your team](/cms/administration/create-organisation#add-your-team)).
+If the person already has a Medbot account under that email, with the address confirmed, they are linked immediately. Otherwise the membership waits, and they receive an invitation email. Its link asks them to check their name and choose a password, and links them to the membership. The link works once and lasts 7 days. Someone who signs in with that address without the link is linked once the address is confirmed; an account whose email address was never confirmed cannot claim it. See [Join an Organisation](/cms/administration/join-an-organisation). To add many people at once, use [Seeding Staff & Patients](/cms/administration/seed-data). A new organisation's first administrator can also add people one at a time from **Invite a colleague** during setup, under the same rules (see [Add your team](/cms/administration/create-organisation#add-your-team)).
 
 ## Changing a role, registration or status
 

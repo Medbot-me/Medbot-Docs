@@ -1,6 +1,6 @@
 # Patient Concerns & Shared Chats
 
-Patients use **Ask Medbot** in Medbot Health with or without a clinic. What reaches your clinic from those chats is decided by the patient, clinic by clinic, on **Sharing with your clinics**. This page covers what doctors and nurses see in the CMS, and the answers they approve for Ask Medbot to quote. For the patient's side, see [Ask Medbot](/patient/ask-medbot) and [Sharing with Your Clinics](/patient/clinic-sharing).
+Patients use **Ask Medbot** in Medbot Health with or without a clinic. What reaches your clinic from those chats is decided by the patient, clinic by clinic, on **Sharing with your clinics**. This page covers what your clinic's staff see in the CMS, and the answers they approve for Ask Medbot to quote. For the patient's side, see [Ask Medbot](/patient/ask-medbot) and [Sharing with Your Clinics](/patient/clinic-sharing).
 
 Nobody monitors patients' chats in real time, and patients are told so. None of this replaces your usual routes for urgent care.
 
@@ -8,8 +8,8 @@ Nobody monitors patients' chats in real time, and patients are told so. None of 
 
 | Idea | What it means |
 | --- | --- |
-| **Red flag** | A message Medbot's emergency screen caught. The patient gets fixed emergency advice, and every linked clinic is alerted. The patient cannot turn this off. |
-| **Concern** | Something worth a clinician's review that is not an emergency. By default it is forwarded to the doctors and nurses of each linked clinic, unless the patient turned that off for your clinic. |
+| **Red flag** | A message Medbot's emergency screen caught. The patient gets fixed emergency advice first. Medbot then alerts the service of a linked clinic that is best placed to help. The patient cannot turn this off; a service can choose not to take alerts. |
+| **Concern** | Something worth a clinician's review that is not an emergency. By default it is forwarded to a service at each linked clinic, unless the patient turned that off for your clinic. |
 | **Shared chats** | What the patient chose to let your clinic read of their chats: nothing, summaries and topics, chats from now on, or chats including past ones. Nothing by default. |
 | **Scanned result** | A lab report the patient scanned and checked themselves, shared with your clinic report by report. Never a verified result. |
 | **Approved answer** | An answer a doctor or nurse approved for Ask Medbot to quote word for word. |
@@ -19,19 +19,27 @@ Nobody monitors patients' chats in real time, and patients are told so. None of 
 
 | | Clinic Admin | Receptionist | Doctor | Nurse |
 | --- | --- | --- | --- | --- |
-| **Patient concerns** inbox | No | No | Yes | Yes |
-| **Shared by patient** tab on a chart | No | No | Yes | Yes |
+| Read and answer patient concerns | Yes | No | Yes | Yes |
+| **Shared by patient** section of a chart | No | No | Yes | Yes |
 | **Answer reports** | No | No | Yes | Yes |
 | **Approved answers**: see and write drafts | Yes | No | Yes | Yes |
 | **Approved answers**: approve and retire | No | No | Yes | Yes |
 
-Concerns, shared chats and answer reports hold the patient's own words, so only doctors and nurses read them, as the patient was told. The API refuses everyone else, including a superuser: "A superuser account cannot open this. Patients share with named staff at their clinic." Every read is recorded in the [audit log](/cms/clinical-care/patient-records#audit-log), naming the patients shown.
+Patient service associates and Allied health professionals also read and answer concerns. Shared chats, shared records and answer reports hold the patient's own words, so only doctors and nurses read them, as the patient was told. Everyone else is refused, including a superuser. Every read is recorded in the [audit log](/cms/clinical-care/patient-records#audit-log), naming the patients shown.
 
 ## Red flags
 
-A red flag goes to the clinic's inbox as an alert, as before. See [Where portal activity reaches staff](/cms/clinical-care/patient-portal#where-portal-activity-reaches-staff). It is sent to every clinic the patient has linked. If the alert cannot be delivered, the patient is told that nobody was alerted.
+The patient is always told first to call the emergency number or go to an emergency department. Medbot then decides which service to tell:
 
-After the emergency reply, the patient may be offered a history taking session about that warning sign (never for self-harm). If they complete it and send it to your clinic, it arrives in the same clinic inbox as a patient message headed "[AI encounter shared by the patient]". A note names the warning sign and says the patient was told to call emergency services or go to an emergency department, followed by the patient's summary and the full structured history. It is not a concern and does not appear under **Patient concerns**. See [Record what happened for your doctor](/patient/ask-medbot#record-what-happened-for-your-doctor).
+- It alerts the linked service best placed to help: one that is treating the patient now, or whose description covers the problem. If that is unclear, every linked service that takes alerts is told. If none fits, one of the patient's linked services is still told.
+- **Thoughts of self-harm** go to every linked clinic that takes alerts.
+- A service can turn alerts off in its settings. If none of the patient's linked services takes alerts, no clinic is told, and the patient is shown emergency care near them.
+
+[Which service an alert reaches](/cms/services/pre-visit-and-escalations#which-service-an-alert-reaches) covers the settings, including who gets the alert.
+
+Staff see the alert in two places: as a message in the [clinic inbox](/cms/clinical-care/messaging#the-clinic-inbox) for the front desk, and as an **Urgent** task on the service's **Escalations** tab, with a notification and an email to its clinicians. If the alert cannot be delivered, the patient is told that nobody was alerted.
+
+After the emergency reply, the patient may be offered a history taking session about that warning sign (never for self-harm). If they complete it and send it to your clinic, it arrives in the clinic inbox as a patient message headed "[AI encounter shared by the patient]". A note names the warning sign and says the patient was told to call emergency services or go to an emergency department, followed by the patient's summary and the full structured history. It is not a concern and does not appear under **Concerns patients shared**. See [Record what happened for your doctor](/patient/ask-medbot#record-what-happened-for-your-doctor).
 
 Two kinds of message are handled differently:
 
@@ -40,33 +48,37 @@ Two kinds of message are handled differently:
 
 ## Patient concerns
 
-**Patient concerns** (`/concerns`, under **Patients** in the sidebar) is the doctors' and nurses' inbox for concerns from patients' chats. Doctors and nurses also get an email when one arrives. The email holds nothing of the concern.
+Concerns are answered in the service they were sent to: open the service's **Workstation**, then the **Escalations** tab (`/services/<service>/workstation/escalations`). Under **Concerns patients shared**, **From patients** lists the open ones with a count, and **Closed** lists those closed in the last 30 days. The service's care team also gets a task in [Notifications](/cms/notifications) and an email. For a concern forwarded by default, the email holds nothing of the concern.
 
-A concern does not go to a service's inbox, the task list, the chart notes or the clinic's message threads, which administrators and receptionists read. A clinic with no doctor or nurse is not sent concerns.
+Each concern shows:
 
-Each concern card shows:
+- **Its state**: **New** with the time it arrived, **Reviewing** with the name of who took it, **Replied** with the outcome, or **Withdrawn by the patient**.
+- **How it arrived**: **Forwarded by default**, or **Patient chose to share**.
+- **The patient**: whether they are known to this clinic or new to it, and their next visit, or "No upcoming appointment at this clinic."
+- **Whether it is in scope** for the service.
+- **When to reply by**, or how long the reply is overdue. If no doctor or nurse is on the roster before then, it says so and names who is next.
 
-- **Patient**, and the status: **New**, **Taken**, **In review**, **Replied**, **Withdrawn** or **Expired**
-- **How it arrived**: **Forwarded by default**, or **Patient chose to share** (with the service, if they sent it to one)
-- **Summary**: a short summary written from the patient's own words, and their name, date of birth and phone number. A concern the patient chose to send also carries their medicines and allergies.
+Open a concern to read the summary, anything the patient added, what was **Shared with this service** and **Not shared**, and its **Timeline**. **Open the patient's page** goes to their page in the service.
 
 To deal with one:
 
-1. Select **Take this one**, so colleagues see it is yours. You see "You took this one."
-2. Choose an **Outcome**: book an appointment at this clinic, suggest another service, advise the emergency department, or no action needed. To suggest another service, choose it under **Service to suggest**. The patient sees it named and can choose to send their concern there.
-3. Write a **Reply to the patient**.
-4. Select **Send reply**. You see "Reply sent." The patient sees your reply on the concern in Medbot Health.
+1. Select **Take this one**, so colleagues see it is yours.
+2. Choose an **Outcome**: **Book an appointment at this clinic**, **Suggest another service**, **Advise the emergency department** or **No action needed**. **Seen at today's visit** is offered too when the patient has a visit today. To suggest another service, choose it under **Service to suggest**.
+3. Write a **Message to the patient**, or use **Call patient** when a phone number is on file.
+4. Select **Send outcome to patient**. The patient sees it on the concern in Medbot Health.
 
-If the patient withdraws a concern, the card says "The patient withdrew this on" the date, and "Do not contact them about it." Closed concerns are listed under **Closed**.
+[The Escalations inbox](/cms/services/pre-visit-and-escalations#the-escalations-inbox) covers this screen in full, including what booking does.
+
+If the patient withdraws a concern, it says "The patient withdrew sharing. Do not contact them about this concern."
 
 If the patient raises the same concern again within 7 days, Medbot adds what they said to the concern you already hold, while you have not replied.
 
 ## Shared by patient
 
-The **Shared by patient** tab on a patient's chart shows what that patient shared with your clinic:
+The **Shared by patient** section of a patient's chart shows what that patient shared with your clinic:
 
 - **Reported conditions**: the conditions the patient recorded in their medical history and shared. See [Reported conditions](#reported-conditions).
-- **Forwarded concerns**, as in the inbox. With none: "No open concerns for this patient."
+- **Reported allergies**: allergies the patient entered in the Medbot app and shared. See [Reported allergies](#reported-allergies).
 - **Chats**, at the level the patient chose. Each chat shows its summary and topics. Select **Open the chat** to read it, if the patient shared chats and not only summaries. Each message says whether the patient, a caregiver (with their relationship) or **Medbot (AI)** wrote it. When the patient shares no chats with your clinic, the section reads only **Not shared**. A chat the patient kept out does not appear.
 - **Scanned results**, each marked **Scanned result**. Values the patient added or changed are marked **Added by patient** or **Changed by patient, read as** the value first read from the paper. Select **View the original** or **Open the PDF** to see the document.
 - **Women's health log**, when the patient shares their [period log](/patient/womens-health) with your clinic. It is read only: **Periods**, each with its rough amount band and each logged day; a **Cycle summary** with cycle and period length and the predicted next period; **Raised checks** (marked **Patient says a doctor checked** when the patient said so); and **Screening** status. **Ovulation signs and pregnancy planning** appear only when the patient included them. Every estimate is a rough, rule-based estimate from what the patient logged, not a diagnosis. After the patient stops sharing, you see only the date they stopped.
@@ -74,7 +86,7 @@ The **Shared by patient** tab on a patient's chart shows what that patient share
 
 Every read of the women's health log or a diary entry is recorded in the audit log. Only doctors and nurses can read them.
 
-You only ever see messages from the date the patient's current choice started. If the patient lowers or withdraws their choice, the tab stops showing what it no longer covers.
+You only ever see messages from the date the patient's current choice started. If the patient lowers or withdraws their choice, the section stops showing what it no longer covers.
 
 A summary is written about thirty minutes after a shared chat goes quiet. "Not summarized yet. Open the chat to read it." means none is ready. "No summary could be written for this chat." means the summary failed its checks and none is kept.
 
@@ -84,7 +96,7 @@ Each condition shows the patient's own words, who reported it (marked **Patient-
 
 A doctor selects **Code / confirm** on a condition (**Code or confirm a reported condition**):
 
-1. Search **Search ICD-10-CM** ("A diagnosis or a code, for example diabetes or E11") and choose a code, or keep the patient's **Wording**.
+1. Search **Search ICD-10-CM** ("A diagnosis or a code, for example diabetes or E11") and choose a code, or clear the search and keep the patient's **Wording**. You must choose a code or clear the search before you save. ICD-10-CM is the US edition, and outside the US the window says so: the clinic's own problem list uses ICD-10-AM.
 2. Set the **Status** (**Active** or **Resolved**), the course, **Started** and, for a resolved condition, **Got better**.
 3. Tick **Confirm this diagnosis**. "A confirmed diagnosis is also added to this clinic's problem list, where it stays if the patient stops sharing."
 4. Select **Save**.
@@ -94,6 +106,12 @@ A doctor can also **Add a condition** the patient did not report. It is put on t
 A confirmed condition keeps its ICD-10-CM code on the problem list. The patient sees once, in their own medical history, that a clinician has reviewed it; the clinic's copy is not sent back to them a second time. See [Medical History](/patient/medical-history).
 
 Nurses read reported conditions; only doctors code, confirm, add or remove them.
+
+### Reported allergies
+
+Each allergy is shown as **Unconfirmed**, in the patient's own words. "Entered in the patient's Medbot app. Prescribing checks do not use these until you add them to the allergy list in this chart." Check it with the patient, then select **Add to allergy list**. The chart's [Allergies card](/cms/clinical-care/allergies-and-medication-safety#the-allergies-card) shows them too.
+
+If the patient has not shared their medical history, or agreed to share it before allergies were included, the section says so and what to ask them. If they reported that they have no known allergies, it says that no clinician has confirmed it.
 
 ## Approved answers
 

@@ -1,6 +1,6 @@
 # Platform Administration
 
-> **For Medbot platform administrators only.** These pages describe the Admin Panel in the Medbot web app, used by the Medbot team to run accounts, research teams, billing, AI and support. Everything about clinic organisations and patients (organisations, services, the directory, claims, requests, support access, caregiver access and the audit log) is in the [platform admin panel in Medbot CMS](/cms/administration/platform-administration). If you are a clinician or clinic staff member, you will not see it and can skip this section. Organisation admins manage their own organisation in [Medbot CMS](/docs/getting-started/organisations), under [Settings](/cms/administration/settings) and [Staff](/cms/administration/staff), instead.
+> **For Medbot platform administrators only.** These pages describe the Admin Panel in the Medbot web app, used by the Medbot team to run accounts, research teams, billing, AI and support. Everything about clinic organisations and patients (organisations, services, the directory, claims, requests, support access, caregiver access, care context prompts, clinics' billing accounts and the audit log) is in the [platform admin panel in Medbot CMS](/cms/administration/platform-administration). If you are a clinician or clinic staff member, you will not see it and can skip this section. Organisation admins manage their own organisation in [Medbot CMS](/docs/getting-started/organisations), under [Settings](/cms/administration/settings) and [Staff](/cms/administration/staff), instead.
 
 ## Opening the Admin Panel
 
@@ -21,15 +21,15 @@ Sections marked (superadmin) are shown to superadmins only.
 | | **User Management** (superadmin) | Users, their roles, their credits (**Top up credits**) and **Usage**. See [AI Usage & Credits](/docs/ai-usage#for-administrators) and [Changing a role](#changing-a-platform-role). |
 | | **Identity Cleanup** (superadmin) | Platform tool for cleaning up user identities. Find an account to **Reset two-step verification** (for someone who has lost their phone and backup codes, such as a patient or an organisation's only administrator) or, when it shows "Sign-in off: unused as staff for 60 days.", **Turn sign-in back on**. See [Resetting two-step verification](#resetting-two-step-verification). |
 | | **Teams** | Every research team, for support. See [Teams](#teams). |
-| Accounts | **Billing accounts** (superadmin) | Who pays, and on which plan. See [Billing & Support](/docs/admin/billing-and-support#billing-accounts). |
+| Accounts | **Billing accounts** (superadmin) | Medbot AI accounts: who pays, and on which plan. See [Billing & Support](/docs/admin/billing-and-support#billing-accounts). |
 | AI & content | **Templates**, **Tools**, **Agents** | Shared templates, tools and agents. |
 | | **Models**, **Audio Models**, **Realtime Models** | Which AI models are available to everyone. The platform administrator chooses these; users pick from what is listed. Language models run through the Vercel AI Gateway or AWS Bedrock: the direct OpenAI provider is retired (OpenAI models are reached through the gateway), and Claude Haiku 5.5 on the gateway became the platform default. Models that can read images show an **Images** badge. The default audio or realtime model cannot be deleted: set another model as the default first. Each page checks prices against the providers' published ones: see [Checking model prices](#checking-model-prices). On **Models**, **Use for food search** chooses the model for the food nutrition web search: see [The food search model](#the-food-search-model). |
 | | **Vision Tasks** | Which model reads photos and files for each image task, such as health-log photos and uploaded documents. See [Vision Tasks](/docs/admin/vision-tasks). |
-| | **Care Context Prompts**, **Sample Notes** | Prompts and sample notes used by care features. |
+| | **Sample Notes** | The sample notes kept for the platform, to read, edit or delete. |
 | Support | **Support Requests** | Requests sent from **Contact support**. See [Billing & Support](/docs/admin/billing-and-support#support-requests). |
 | | **Feedback** | Feedback and problem reports sent from the Medbot app on the web, the desktop and mobile apps and the contact form on ai.medbot.me, with a count of those assigned to you. See [Feedback Inbox](/docs/admin/feedback). |
 
-Patient channels, caregiver access, organisations, services, the directory, referral requests, claims and physician verifications are in the [platform admin panel in Medbot CMS](/cms/administration/platform-administration). The old addresses for them in the Medbot app redirect there. An organisation's **Features** card, for per-organisation switches, is on its page in that panel: see [Billing & Support](/docs/admin/billing-and-support#organisation-features).
+Patient channels, caregiver access, organisations, services, the directory, referral requests, claims, physician verifications and care context prompts are in the [platform admin panel in Medbot CMS](/cms/administration/platform-administration). The old addresses for them in the Medbot app redirect there. An organisation's **Features** card, for per-organisation switches, is on its page in that panel: see [Billing & Support](/docs/admin/billing-and-support#organisation-features).
 
 ## The food search model
 
@@ -78,8 +78,7 @@ An account whose sign-in was turned off after 60 days unused as staff shows "Sig
 Actions that cannot be undone ask first, naming what goes and what happens next. Select **Cancel** or **Go back** to keep things as they are.
 
 - **Deleting** a shared template, tool or agent, a sample note, or an audio or realtime model, for example "Delete &lt;name&gt;?": "The tool is removed for good. This cannot be undone." Deleting a feedback message is described in [Feedback Inbox](/docs/admin/feedback#spam-deleting-and-exporting).
-- **Resetting a care context prompt**: "Reset this prompt to the default?" The custom prompt and model choice for the slot are discarded and the shipped prompt is used.
-- **Billing and organisation features**: starting an invoiced subscription, changing its seats, attaching a clinic and switching an organisation feature off. See [Billing & Support](/docs/admin/billing-and-support).
+- **Billing and organisation features**: starting an invoiced subscription, changing its seats, attaching a team or a clinic, and switching an organisation feature off. See [Billing & Support](/docs/admin/billing-and-support).
 - **Taking over** a referral request another admin holds. See [Referral Requests](/docs/admin/referral-requests).
 
 ### Changing a platform role

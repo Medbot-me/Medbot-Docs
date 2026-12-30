@@ -14,7 +14,7 @@ Orders record the services, consumables and medications requested for a patient 
 | Open the Order sets page and build your own sets | Yes | No | Yes | Yes |
 | Edit, share, retire or delete a set someone else owns | Yes | No | No | No |
 
-A Receptionist who opens `/order-sets` sees "This action requires one of the following roles: admin, doctor, nurse." Receptionists can read the **Orders** card but have no **Apply order set** or **Cancel** buttons.
+A Receptionist who opens `/order-sets` sees "You don't have access to this page" with "This is for these roles: Admin, Doctor, Nurse. Ask your clinic admin if you need it." Receptionists can read the service and consumable orders on the **Orders** card, but not medication orders, and have no **Apply order set** or **Cancel** buttons.
 
 ## The Orders card
 
@@ -27,7 +27,7 @@ Orders come from three places:
 
 - **Apply order set** adds one order for each item in a set.
 - **Order service** on the [Vaccinations](/cms/clinical-care/vaccinations) page orders a vaccination service.
-- Medication orders for the encounter also appear in the list.
+- Medication orders for the encounter also appear in the list, except for Receptionists.
 
 The Orders card has no button to add a single service or consumable by hand.
 

@@ -2,7 +2,7 @@ import { ImageZoom } from "nextra/components";
 
 # Medical History
 
-The medical history quick start helps you add your long-term conditions, medicines, allergies and old documents to your health record. You can skip any step and come back later.
+The medical history quick start helps you add your conditions, medicines, allergies and old documents to your health record. You can skip any step and come back later.
 
 Everything you add is labelled as reported by you until a clinician confirms it.
 
@@ -11,7 +11,16 @@ Everything you add is labelled as reported by you until a clinician confirms it.
 - On Home, the **Add your medical history** card. It shows while your record has no conditions, medicines or allergies. Choose **Start**, or **Review and add** if items are waiting ("You have N items waiting for your review."), or **Not now**.
 - Or open the menu and select **Medical history** under **My health record**, or go to **Profile**, then **Preferences**, then **Medical history** (**Add or update**). That opens [your medical history](#your-medical-history).
 
-The first screen lists four steps: **Conditions**, **Medicines and allergies**, **Documents** and **Review**. Select **Start adding history**, or **Skip for now**. Use **Save and exit** on any step to stop.
+The card waits while you have [health questions](/patient/pre-visit-history) to answer for a visit.
+
+The first screen offers two ways to start. You can use both, and nothing is added until you have checked it.
+
+| Way | What you do |
+| --- | --- |
+| **Upload previous documents** | Best if you have paperwork, such as discharge summaries, clinic letters or test reports. Medbot reads them and lists what it finds for you to check. Two steps: **Documents** and **Review**. |
+| **Answer a few questions** | About 5 minutes, in five short steps: **Conditions**, **Other diagnoses**, **Medicines and allergies**, **Documents** and **Review**. |
+
+Not sure which? Start with documents. You can add anything they miss with the questions afterwards. Or select **Skip for now**. Use **Save and exit** on any step to stop.
 
 If you would rather have someone do it, see [Record Services](/patient/record-services).
 
@@ -36,7 +45,7 @@ Where a clinician coded a condition you reported, "Your words:" shows how you de
 From here you can:
 
 - Select **Add a condition**. See [Add a condition](#add-a-condition).
-- Select **Upload documents**. See [Step 3: Documents](#step-3-documents).
+- Select **Upload documents**. See [Documents](#step-3-documents).
 - Select **Check them** when "N items are waiting for you to check", to review what Medbot found in your documents.
 - Select **Mark as better now** on a condition you entered. It moves to **Past diagnoses** and is never deleted.
 - [Change or remove](#change-or-remove-what-you-entered) a condition, medicine, surgery or hospital stay you entered.
@@ -56,17 +65,34 @@ Select **Add a condition**.
 
 When it is added, you can attach photos or documents your doctor may find useful, such as a photo of a rash or a letter: up to 5 files, 10 MB each, JPEG, PNG, HEIC or PDF. You can also add or remove files later from the condition's own screen.
 
-## Step 1: Conditions
+## Add an allergy
+
+Open **Allergies** from the menu, or from **Results**, and select **Add an allergy**. Say what you are allergic to, a medicine, a food or anything else, and what happened. Then select **Add to my allergies**. It is kept as reported by you.
+
+Your clinic keeps its own allergy list, so tell your doctor about it at your next visit too.
+
+To correct an allergy you added, select **Remove** and add it again.
+
+## Conditions [#step-1-conditions]
 
 1. Under "Any long-term conditions?", search, or pick from common ones such as High blood pressure, Type 2 diabetes or Asthma.
 2. Add the year diagnosed (or Not sure), and mark it **Ongoing** or **Resolved**.
 3. Select **Add a past surgery or hospital stay** if needed.
 4. If none apply, select "I have no long-term conditions".
-5. Select **Next: medicines**.
+5. Select **Next: other diagnoses**.
 
 Conditions you add here are listed under **Long-term conditions**.
 
-## Step 2: Medicines and allergies
+## Other diagnoses
+
+Under "Any other diagnoses?", add anything a doctor has diagnosed that is not long-term:
+
+- **Happening now or recently**: short-term illnesses and injuries, such as an infection or a sprain.
+- **Diagnosed in the past**: conditions that were treated or went away.
+
+For each, say when it started and whether you still have it. If there is nothing to add, select **Nothing else to add**. Then select **Next: medicines**.
+
+## Medicines and allergies [#step-2-medicines-and-allergies]
 
 1. Under "Medicines you take", include supplements and traditional medicine.
 2. Photograph the labels, one photo per box or bottle. Names are kept exactly as printed and show **From label**. Or select **Type a medicine**. See [Typing a medicine](#typing-a-medicine).
@@ -87,7 +113,7 @@ Then fill in what you know:
 
 If you change the name after choosing a product, the strength and route that came with it are cleared.
 
-## Step 3: Documents
+## Documents [#step-3-documents]
 
 Select **Take a photo** or **Choose files**. Use PDF, JPG or PNG files. Medbot reads each one and shows how many items it found. If a file cannot be read, it tells you why, for example because it is too blurry or not a medical document.
 
@@ -97,7 +123,7 @@ When Medbot finds lab values in a document, it shows **Check N values**. Select 
 
 Nothing is added until you approve it on the next screen. The original files are kept under **Documents** in your record. Select **Next: review**.
 
-## Step 4: Review
+## Review [#step-4-review]
 
 On **Check before it is added**, untick anything that is wrong. If two documents show different doses, choose which you take now, or pick "Neither, or I'm not sure". Each item shows where it came from: you entered it, your label photo, or an uploaded document.
 
@@ -106,6 +132,10 @@ Select "Add N items to my record". Not sure what is right? Select "Ask the Medbo
 When done, you see "Added to your record" with links to your conditions, medicines and allergies. They also appear under **More from your record** on the [Results](/patient/results#more-from-your-record) tab.
 
 <ImageZoom src="/images/patient/medical-history/01-review-before-adding.png" alt="The Check before it is added screen listing a condition the patient entered, ready to add to their record" />
+
+## Can your clinic see this?
+
+A clinic sees the conditions and allergies you add only while you share your medical history with it. **Can your clinic see this?** is on **Medical history**, on **Allergies** and on the screen after you add something, with a switch for each clinic you are linked to. See [Share my medical history](/patient/clinic-sharing#share-my-medical-history).
 
 ## Change or remove what you entered
 
@@ -118,7 +148,7 @@ You cannot change or remove what a clinic recorded. It was written by the clinic
 
 ## A clinic's review
 
-If you turn on **Share my medical history** for a clinic under [Sharing with your clinics](/patient/clinic-sharing#share-my-medical-history), its doctors and nurses can see the conditions you entered. A doctor can code a condition, which gives it an official name and code, and confirm it, amend its wording or details, remove one that is a duplicate or not a medical condition, or add one. Every change is kept with who made it, and your own words are kept.
+If you turn on **Share my medical history** for a clinic under [Sharing with your clinics](/patient/clinic-sharing#share-my-medical-history), its doctors and nurses can see the conditions and allergies you entered. A doctor can code a condition, which gives it an official name and code, and confirm it, amend its wording or details, remove one that is a duplicate or not a medical condition, or add one. Every change is kept with who made it, and your own words are kept.
 
 When a doctor has reviewed something, you get a notification, **Your medical history was reviewed**. Your list shows:
 

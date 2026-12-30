@@ -63,7 +63,7 @@ Modules also add panels to screens staff already use, such as CHAS verification 
 ### How gating is enforced
 
 - **Sidebar.** A SmartCMS item shows only when the organisation is in Singapore, subscribes to a matching module, **and** the user's role is allowed. `superuser` does not bypass the module check.
-- **Pages.** Opening `/claims` or `/reports` outside Singapore answers **not found**. In a Singapore organisation without the module, the page says "You are not allowed to access this page" and "This feature is not enabled for your organisation. Ask an organisation admin to turn on the matching SmartCMS module in the organisation settings." The module is checked before the role.
+- **Pages.** Opening `/claims` or `/reports` outside Singapore answers **not found**. In a Singapore organisation without the module, the page says "You don't have access to this page" and "This feature is not switched on for your organisation. Ask your clinic admin to turn on the matching SmartCMS module in the organisation settings." The module is checked before the role.
 - **API.** SmartCMS endpoints refuse (403) any organisation outside Singapore or without the module, whatever the page decided.
 
 ## Changing modules or country

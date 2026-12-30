@@ -15,16 +15,21 @@ Doctors and nurses see the lists without any buttons. Receptionists cannot open 
 
 ## Billable services
 
-The page is titled **Services**. Its table shows **Service**, **Slug**, **Status**, and **Price**. A service with no price shows **Unpriced**.
+The table shows **Service**, **Category**, **Catalogue ID**, **Status**, and **Price**. A service with no price shows **Unpriced**.
 
 1. Select **Add service**.
-2. Enter a **Name** and a **Catalog slug** (lowercase letters, numbers, and hyphens; it fills in from the name). Add a SNOMED code, a description, and an expected consumable if you want. SNOMED is a standard clinical coding system.
-3. Select **Create service**.
+2. Enter a **Name** and choose the **Category**: **Consultation**, **Lab test**, **Imaging**, **Procedure** or **Other service**.
+3. Enter the **Price**, or leave it empty to set it later. The form says which bill category the service is totalled under, for example "On the bill under Consultation."
+4. Select **Create service**. It can be billed as soon as it is added and has a price.
+
+Under **Advanced** you can change the **Bill category** and the **Catalogue ID** (made from the name; it links the service to its price), and add a **SNOMED CT code**, a **Description** and the **Usual consumable**. SNOMED CT is a standard clinical coding system.
+
+If the service is added but its price is not saved, a message says so. Use **Set price** in the service's menu.
 
 Use the row's actions menu (**Actions for** the service) to choose:
 
-- **Edit** to change the name, description, or expected consumable.
-- **Set price** (or **Update price** once priced) to open the billable definition for that service with its slug filled in. See [Billable Catalog](/cms/billing/billable-catalog).
+- **Edit** to change the name, category, catalogue ID, description, or usual consumable.
+- **Set price** (or **Update price** once priced) to enter the price and its **Bill category**, then **Save price**. Bills already made do not change. A price that is a surcharge, discount or tax is changed in the [Billable Catalog](/cms/billing/billable-catalog).
 - **Retire** to take a service out of use. A retired service shows **Set Active** in the same menu.
 
 ## Devices and substances

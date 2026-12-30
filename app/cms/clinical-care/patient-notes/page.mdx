@@ -1,32 +1,39 @@
-# Patient Notes Workspace
+# Patient Notes
 
-The notes workspace is a full-page writing area attached to a patient's chart. It lists the notes filed for one patient and lets clinicians claim an existing note into the chart. Open it with **Notes** in the open patient's card in the sidebar, **New note** at the top of the chart's **Overview**, or **Write a note** (**Open notes** once one is written) on **Encounters**. You can also go to `/notes`, where you first search for the patient. There is no top-level **Notes** link in the sidebar.
+A patient's notes are written on their chart. The note editor sits in the middle of the chart, and the open note stays there while you look at the patient's results, medications or any other section beside it. Open it with **Notes** in the chart's left rail, **Add note** in the chart's **Actions** menu, or **Write a note** (**Open notes** once one is written) on **Encounters**. You can also go to `/notes`, where you first search for the patient. There is no top-level **Notes** link in the sidebar.
 
-> **Note:** The notes workspace is available only when your Medbot deployment has turned it on. If it is off, the **Notes** entry is missing and the page shows "not found".
+> **Note:** Notes are available only when your Medbot deployment has turned them on. If they are off, the **Notes** entry is missing, `/notes` shows "not found", and the middle of the chart shows the Overview instead.
 
 ## Who can do this
 
 | Task | Clinic Admin | Receptionist | Doctor | Nurse |
 | --- | --- | --- | --- | --- |
-| Open a patient's notes and read the list | Yes | Yes | Yes | Yes |
+| Open a patient's notes and read the list | Yes | No | Yes | Yes |
 | Claim an existing note into the chart | Yes | No | Yes | Yes |
 | Start a new note | Yes | No | Yes | Yes |
-| Remove or delete a note | Yes | No | Yes | Yes |
+| Remove a claimed note from the chart | Yes | No | Yes | Yes |
+| Delete a note | Yes | No | Yes | No |
 
-A Receptionist opens the workspace in read-only mode and does not see the buttons for changing notes. A Patient service associate and an Allied health professional can open the workspace, see the **Chart** tab, claim and write notes, as a Nurse can.
+A Patient service associate and an Allied health professional can open, claim and write notes, as a Nurse can. A Receptionist has no **Notes** section.
 
 ## Finding a patient's notes
 
 1. Go to `/notes`. There is no sidebar link for it. This opens a page that says "Search for a patient to view the notes claimed into their chart."
-2. Type in **Search patients by name...** and select the patient. From a patient's chart, select **Notes** in the open patient's card to go straight there.
+2. Type in **Search patients by name...** and select the patient. From a patient's chart, select **Notes** in the left rail to go straight there.
 
-The workspace is laid out as a workbench with three areas:
+Around the note are three areas:
 
-- On the left, the **Notes** dock, with the tabs **Notes**, **Chart**, **Templates** and **Resources**. Everyone except a Receptionist sees **Chart**.
-- In the centre, the note you are writing.
-- On the right, the **AI** dock, with the tabs **Chat** and **Agents**.
+- **The left pane** holds the chart's sections, opened from the left rail. Select **Notes** for the list of notes, or any other section, such as **Results** or **Medications**, to read it beside the note you are writing. See [The patient chart](/cms/clinical-care/patient-records#the-patient-chart).
+- **The right rail** holds the tools: **Chat**, **Agents**, **Templates**, **Resources** and, for those who write notes, **Record encounter**. It is closed until you choose one.
+- **The bottom panel** holds the visit's [orders and diagnoses](#orders-and-diagnoses). It is closed until you open it.
 
-The **Notes** tab lists the patient's notes under **Search notes**. An empty chart says "No notes in this patient's chart yet." Type in **Search notes** to filter the list by title. Each row shows the title and when it was last updated.
+**Notes** lists the patient's notes under **Search notes**: the notes written here and the ones written elsewhere, such as consult notes, ward round notes, remote review notes and AI encounter summaries. Type in **Search notes** to filter the list by title. Under each title are the kind of note, its author and service, and whether it is **Unsigned** or **Amended**. An empty chart says "No notes in this patient's chart yet."
+
+When a visit is under way, its note opens again by itself when you come back to **Notes**.
+
+### Notes you can only read
+
+Some notes open read-only, and a line above the note says why. A note still being written in a consult has an **Open consult** link, where you carry on writing it. A consultation note or progress note is amended on the chart's **Overview**: see [Amending a note](/cms/clinical-care/encounters#amending-a-note). Other notes are changed by their author or a Clinic Admin.
 
 ### Note templates
 
@@ -34,30 +41,30 @@ Your note templates are offered in three places in the note you are writing:
 
 - **The `/` menu.** Type `/` in the note and choose a template under **Templates**.
 - **An empty note.** A new, empty note shows a button for each template. Select one to fill the note with it.
-- **The Templates tab** in the **Notes** dock. Each template has **Insert**, which adds it where the cursor is, and **Copy**. A template with a smart phrase shows it under its title. **New** and **Manage** open the CMS **Templates** page (`/templates`) in a new browser tab.
+- **Templates** in the right rail. Each template has **Insert**, which adds it where the cursor is, and **Copy**. A template with a smart phrase shows it under its title. **New** and **Manage** open the CMS **Templates** page (`/templates`) in a new browser tab.
 
-The list holds your own templates under **My templates**, then the default templates you have not copied under **Defaults**. They are the same templates as on **Templates** (`/templates`) in the sidebar and on the [Templates](/docs/workspace/templates) page in Medbot web. A care service's consult editor offers the same list.
-
-A Receptionist, who opens the workspace read-only, can copy a template but not insert one.
+The list holds **My templates**, then **Organisation templates**, which your clinic shares with all its staff, then the default templates you have not copied. A care service's consult editor offers the same list. See [Templates in Medbot CMS](/docs/workspace/templates#templates-in-medbot-cms).
 
 ### Previewing a note or encounter
 
-Select the eye icon on a note (**Preview beside the open note**) to open it read-only in a second tab beside the note you are writing. Select **Open for editing** in the preview to switch to that note.
+Choose another note while you are writing one, and it opens read-only in a second tab beside yours. Select **Open for editing** in the preview to switch to that note, where you may change it. Only one preview is open at a time.
 
-The **Chart** tab shows the patient, their allergies, problems and medications, and their encounters. Select a past encounter to preview its orders and latest note in the centre. Only one preview is open at a time.
+### Recording the encounter
+
+**Record encounter** in the right rail records the consultation and drafts a note from it. The patient's consent is asked for first. See [Encounter Recording](/cms/services/encounter-recording).
 
 ### Orders and diagnoses
 
-A bottom dock holds tabs for the visit's clinical work. It starts collapsed, and a status line in its bar counts unsigned orders.
+The bottom panel holds tabs for the visit's clinical work. It starts closed, and a status line in its bar counts unsigned orders.
 
 - **Medications** and **Orders** draft and sign prescriptions and service orders for the open encounter. See [Prescribing & Medications](/cms/clinical-care/prescribing). Your deployment may leave them off, which is the default. Prescriptions drafted there are checked against the patient's allergies. See [Allergies & Medication Safety](/cms/clinical-care/allergies-and-medication-safety#allergy-alerts-when-prescribing).
 - **Diagnoses** codes the visit's diagnoses, in an organisation that codes them (Singapore). It is the same card, with the same data and **Save diagnoses** button, as the chart **Overview**'s, so claims and MOH reports still read them from one place. See [Coding the visit's diagnoses](/cms/clinical-care/encounters#coding-the-visits-diagnoses-singapore). Clinic Admins and Doctors edit it. Without an open visit, the tab says so.
 
-The dock's name follows what it holds: **Orders and diagnoses**, **Orders** or **Diagnoses**.
+The panel's name follows what it holds: **Orders and diagnoses**, **Orders** or **Diagnoses**.
 
 ## Typing into an empty editor
 
-On a patient with no note yet, you can simply start typing in the empty editor, in the body or the title. The first typing creates the note that **New** would, against the same open encounter and with the same default title, and then opens it in place. Text you type while it is being created is kept. If creating the note fails, the editor says "Could not create the note. Keep typing to try again." and keeps your text. With no open encounter, the editor is read-only and says "Start a visit to write a note."
+On a patient with no note yet, you can simply start typing in the empty editor, in the body or the title. The first typing creates the note that **New** would, against the same open encounter and with the same default title, and then opens it in place. Text you type while it is being created is kept. If creating the note fails, the editor says so, keeps your text and tries again. With no open encounter, the editor is read-only and says "Start a visit to write a note."
 
 ## Claiming an existing note
 
@@ -72,9 +79,15 @@ If claiming fails, the window shows the reason.
 
 ## Starting and removing notes
 
-Select **New** to start a note. It is available only while the patient has an open encounter. Otherwise the button is disabled and its tooltip says "This patient has no open encounter to note against." See [Encounters & Clinical Notes](/cms/clinical-care/encounters).
+Select **New** to start a note. It is available only while the patient has an open encounter. Otherwise the button is disabled and its tooltip says "Start a visit to write a note." See [Encounters & Clinical Notes](/cms/clinical-care/encounters). A new note is named after the service, or **Clinical note**, with the date.
 
-Use the three-dot **Note actions** menu on a row to choose **Remove from chart** (for a claimed note, which keeps the note itself) or **Delete note**.
+The note saves as you type. **Save now** saves at once. On a note written for a care service, **Finish note** marks it as done, and the service's AI assistants can then use it. Consult, remote review and ward round notes are finished by ending the consult, review or round instead.
+
+The **Note actions** menu (three dots), above the note and on its row in the list, has:
+
+- **Rename note**, above the note.
+- **Remove from chart**, for a claimed note. The note itself is kept.
+- **Delete note**, for Clinic Admins and Doctors.
 
 ## Related
 

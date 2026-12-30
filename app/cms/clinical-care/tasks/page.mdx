@@ -21,7 +21,7 @@ Only the person a ping was sent to can acknowledge it or mark it done. Nobody ca
 There are three places to start:
 
 - **Ping staff** on the [Notifications](/cms/notifications) page, or on a service's notifications page.
-- The **Ping staff** button on a patient's chart. The ping links to that patient.
+- **Ping staff** in the **Actions** menu of a patient's chart. The ping links to that patient.
 - The ping icon at the end of an order row in a patient's encounter. The ping names that order.
 
 1. Select **Ping staff**. From an order row, select the ping icon (**Ping about** the order).
@@ -63,11 +63,17 @@ The **Sent** list on the [Notifications](/cms/notifications) page shows the ping
 
 ## Service tasks
 
-The care services' tasks for you are in [Notifications](/cms/notifications), under **All** and under each service's tab: tasks assigned to you directly, and unclaimed tasks assigned to a role you hold in a service of this organisation. Each names its service and, when it is about one, the patient, and is marked **Overdue** once past its due date. Select **Review** to open the task card and act on it, for example **Complete**. A service's own notifications page lists all of its open tasks, whoever they are for.
+The care services' tasks for you are in [Notifications](/cms/notifications), under **All** and under each service's tab: tasks assigned to you directly, and unclaimed tasks assigned to a role you hold in a service of this organisation. Each names its service and, when it is about one, the patient, and is marked **Overdue** once past its due date. A warning sign that may be an emergency shows a red **Urgent** badge and is listed first. Select **Review** to open the task card and act on it, for example **Complete**. For a patient's warning sign, **Review** opens the service's [Escalations](/cms/services/pre-visit-and-escalations#the-escalations-inbox) tab, showing only that patient's tasks; **Show all tasks** brings back the rest. A service's own notifications page lists all of its open tasks, whoever they are for.
 
 The tasks come from the services' own work, such as [referrals](/cms/services/referrals) and [pre-visit check-ins and escalations](/cms/services/pre-visit-and-escalations). Task emails link to Notifications; older ones link to `/services/inbox`, which opens it.
 
 If a task disappears while the list is open, for example because someone else completed or cancelled it, acting on it shows the server's reason, and the list refreshes and drops it.
+
+### Warning signs and escalations
+
+A task raised by a patient has **Open chart** and **Book appointment**, so you can check their record or bring them in. When you resolve a task with a note, the note stays in the chart: the patient does not see it. To answer them, message them or book them an appointment.
+
+When nobody is rostered to take an escalation, others on the service are told instead, and it is marked **To you** for each of them.
 
 ### Redirecting a task to a doctor
 

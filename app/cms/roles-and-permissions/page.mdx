@@ -10,7 +10,7 @@ This page is the master list. Every **Who can do this** table on a feature page 
 
 **Clinic Admin** is the clinic's operational lead. A Clinic Admin manages staff, registers patients, books and edits appointments, manages clinic locations and rooms, runs a service's session, operates the reception queue, records and corrects vitals, records vaccinations, manages the formulary and catalog, composes documents, files and manages diagnostic results, manages the results review rota, publishes the roster, and manages attendance. In short, a Clinic Admin can act as a backstop for most workflows another role primarily owns.
 
-**Receptionist** runs the front desk. A Receptionist registers patients, updates contact details and communication consent, books and edits appointments, runs a service's session for the day, operates the reception queue, files and views diagnostic results, and views and prints existing patient documents. A Receptionist can build and adjust roster drafts, but only a Clinic Admin can publish a week.
+**Receptionist** runs the front desk. A Receptionist registers patients, updates contact details and communication consent, books and edits appointments, runs a service's session for the day, operates the reception queue, and files and views diagnostic results. A Receptionist does not read clinical notes, vitals, allergies, medications, patient documents or what a patient answers before a visit. A Receptionist can build and adjust roster drafts, but only a Clinic Admin can publish a week.
 
 **Doctor** and **Nurse** read patient, practitioner, and appointment data through their clinical workflows. Both record and correct vitals, record vaccinations, view the formulary, and view and print patient documents. Both compose letters and memos, file and view diagnostic results, and draft result explanations for patients. A Doctor can additionally compose referrals, issue medical certificates, sign off, reassign, or withdraw results, and approve, send, or withdraw result explanations. A Nurse cannot. Neither role registers patients, books appointments, nor manages staff, sessions, the queue, the formulary, the results rota, or roster publishing.
 
@@ -69,12 +69,12 @@ Each row is one task. A cell reads **Yes**, **View only**, or **No**. Notes belo
 | [Open a patient's Medications page](/cms/clinical-care/prescribing) | Yes | No | Yes | Yes |
 | [Draft or amend a prescription, stop or repeat a medicine](/cms/clinical-care/prescribing#writing-a-prescription) | Yes | No | Yes | Yes |
 | [Sign a prescription](/cms/clinical-care/prescribing#signing) | Yes | No | Yes | Authorised nurses only |
-| [Read clinical notes](/cms/clinical-care/encounters) | Yes | Yes | Yes | Yes |
+| [Read clinical notes](/cms/clinical-care/encounters) | Yes | No | Yes | Yes |
 | [Write a consultation note](/cms/clinical-care/encounters) | Yes | No | Yes | No |
 | [Write a progress note](/cms/clinical-care/encounters) | Yes | No | Yes | Yes |
 | [Amend or retract a consultation note](/cms/clinical-care/encounters) | Yes | No | Yes | No |
 | [Amend or retract a progress note](/cms/clinical-care/encounters) | Yes | No | Yes | Yes |
-| [See vitals and their history](/cms/clinical-care/vitals) | Yes | Yes | Yes | Yes |
+| [See vitals and their history](/cms/clinical-care/vitals) | Yes | No | Yes | Yes |
 | [Record vitals](/cms/clinical-care/vitals) | Yes | No | Yes | Yes |
 | [Correct a reading](/cms/clinical-care/vitals) | Yes | No | Yes | Yes |
 | [See a patient's allergies](/cms/clinical-care/allergies-and-medication-safety) | Yes | No | Yes | Yes |
@@ -86,7 +86,7 @@ Each row is one task. A cell reads **Yes**, **View only**, or **No**. Notes belo
 | [Record, edit or void a vaccination](/cms/clinical-care/vaccinations) | Yes | No | Yes | Yes |
 | [Order a vaccination service](/cms/clinical-care/vaccinations) | Yes | No | Yes | Yes |
 | [Register a vaccination service in the catalog](/cms/clinical-care/vaccinations) | Yes | No | No | No |
-| [See an encounter's orders](/cms/clinical-care/orders-and-order-sets) | Yes | Yes | Yes | Yes |
+| [See an encounter's orders](/cms/clinical-care/orders-and-order-sets) | Yes | Not medication orders | Yes | Yes |
 | [Apply an order set to an encounter](/cms/clinical-care/orders-and-order-sets) | Yes | No | Yes | Yes |
 | [Cancel an order](/cms/clinical-care/orders-and-order-sets) | Yes | No | Yes | Yes |
 | [Open the Order sets page and build your own sets](/cms/clinical-care/orders-and-order-sets) | Yes | No | Yes | Yes |
@@ -104,7 +104,7 @@ Each row is one task. A cell reads **Yes**, **View only**, or **No**. Notes belo
 | [Open and print an approved explanation](/cms/clinical-care/diagnostic-results#approving) | Yes | Yes | Yes | Yes |
 | [Edit explanation library wording](/cms/clinical-care/diagnostic-results#the-explanation-library) | Yes | No | Yes | No |
 | [Approve or retire library wording](/cms/clinical-care/diagnostic-results#the-explanation-library) | No | No | Yes | No |
-| [See documents, and download, print, or email them](/cms/clinical-care/documents-and-certificates) | Yes | Yes | Yes | Yes |
+| [See documents, and download, print, or email them](/cms/clinical-care/documents-and-certificates) | Yes | No | Yes | Yes |
 | [Compose a letter or memo](/cms/clinical-care/documents-and-certificates) | Yes | No | Yes | Yes |
 | [Compose a referral letter](/cms/clinical-care/documents-and-certificates) | Yes | No | Yes | No |
 | [Issue a medical certificate](/cms/clinical-care/documents-and-certificates) | No | No | Yes | No |
@@ -128,24 +128,25 @@ Each row is one task. A cell reads **Yes**, **View only**, or **No**. Notes belo
 | [Send a ping](/cms/clinical-care/tasks) | Yes | Yes | Yes | Yes |
 | [Receive, acknowledge, and finish pings](/cms/clinical-care/tasks) | Yes | Yes | Yes | Yes |
 | [See the pings you sent](/cms/clinical-care/tasks) | Yes | Yes | Yes | Yes |
-| [Open a patient's notes and read the list](/cms/clinical-care/patient-notes) | Yes | Yes | Yes | Yes |
+| [Open a patient's notes and read the list](/cms/clinical-care/patient-notes) | Yes | No | Yes | Yes |
 | [Claim an existing note into the chart](/cms/clinical-care/patient-notes) | Yes | No | Yes | Yes |
 | [Start a new note](/cms/clinical-care/patient-notes) | Yes | No | Yes | Yes |
-| [Remove or delete a note](/cms/clinical-care/patient-notes) | Yes | No | Yes | Yes |
+| [Remove a claimed note from the chart](/cms/clinical-care/patient-notes) | Yes | No | Yes | Yes |
+| [Delete a note](/cms/clinical-care/patient-notes) | Yes | No | Yes | No |
 | [Make a portal invite for an existing patient](/cms/clinical-care/patient-portal) | Yes | Yes | Yes | Yes |
 | [Invite a new patient to self-register](/cms/clinical-care/patient-portal) | Yes | Yes | No | No |
 | [Answer portal messages in the clinic inbox](/cms/clinical-care/patient-portal) | Yes | Yes | No | No |
-| [Read the Patient concerns inbox](/cms/clinical-care/patient-concerns#patient-concerns) | No | No | Yes | Yes |
-| [Read the Shared by patient tab](/cms/clinical-care/patient-concerns#shared-by-patient) | No | No | Yes | Yes |
+| [Read and answer patient concerns](/cms/clinical-care/patient-concerns#patient-concerns) | Yes | No | Yes | Yes |
+| [Read the Shared by patient section](/cms/clinical-care/patient-concerns#shared-by-patient) | No | No | Yes | Yes |
 | [Read answer reports](/cms/clinical-care/patient-concerns#answer-reports) | No | No | Yes | Yes |
 | [See and draft approved answers](/cms/clinical-care/patient-concerns#approved-answers) | Yes | No | Yes | Yes |
 | [Approve or retire an approved answer](/cms/clinical-care/patient-concerns#approved-answers) | No | No | Yes | Yes |
 
 A medical certificate prints the issuing doctor's MCR number, so only the Doctor role issues one. A Clinic Admin who is also a doctor switches to their Doctor role to issue it. A Clinic Admin can still void one.
 
-Concerns, shared chats and answer reports hold the patient's own words, so only doctors and nurses read them, and a Superuser account is refused too.
+Shared chats, shared records and answer reports hold the patient's own words, so only doctors and nurses read them, and a Superuser account is refused too.
 
-A Doctor sees only the patients assigned to them in the queue; a Nurse sees every patient at the location. Reading a chart, its vitals, and its notes is open to all four roles for a patient in the organisation.
+A Doctor sees only the patients assigned to them in the queue; a Nurse sees every patient at the location. All four roles can open the chart of a patient in the organisation. A Receptionist does not see its vitals, notes, allergies, medications or documents.
 
 ## Front desk and scheduling
 
@@ -155,7 +156,7 @@ A Doctor sees only the patients assigned to them in the queue; a Nurse sees ever
 | [Book a new appointment](/cms/front-desk/appointments) | Yes | Yes | No | No |
 | [Book with the agent](/cms/front-desk/appointments) | Yes | Yes | No | No |
 | [Edit or cancel an appointment](/cms/front-desk/appointments) | Yes | Yes | No | No |
-| [Answer a booking request](/cms/front-desk/appointments) | Yes | Yes | No | No |
+| [Answer a booking request](/cms/front-desk/appointments) | Yes | Yes | Only when the clinic sends requests to doctors | Only when the clinic sends requests to nurses |
 | [See today's queue](/cms/front-desk/reception-queue) | Yes | Yes | Own patients | Yes |
 | [Check a patient in](/cms/front-desk/reception-queue) | Yes | Yes | No | No |
 | [Call a patient to a room](/cms/front-desk/reception-queue) | Yes | Yes | No | No |
@@ -166,6 +167,7 @@ A Doctor sees only the patients assigned to them in the queue; a Nurse sees ever
 | [Cancel an appointment, mark a no-show, or reopen](/cms/front-desk/reception-queue) | Yes | Yes | No | No |
 | [Call a patient, use Did not come, return a patient from the Missed Queue](/cms/front-desk/reception-queue#when-a-called-patient-does-not-come) | Yes | Yes | Own patients | Nurse-led visits they lead |
 | [Record that a patient left before finishing](/cms/front-desk/reception-queue#when-a-patient-leaves) | Yes | Yes | No | No |
+| [Finish the visit of a patient the clinician has seen, from the queue](/cms/front-desk/reception-queue#finishing-a-visit-at-the-desk) | Yes | Yes | From the Workstation | From the Workstation |
 | [Add or edit a queue remark](/cms/front-desk/reception-queue#remarks) | Yes | Yes | Yes | Yes |
 | [Start an AI encounter from the queue](/cms/front-desk/reception-queue#starting-an-ai-encounter-and-finishing-the-visit) | No | No | Yes | Nurse-led visits they lead |
 | [Complete the visit and send the outcome](/cms/front-desk/reception-queue#starting-an-ai-encounter-and-finishing-the-visit) | No | No | Yes | Nurse-led visits they lead |
@@ -242,7 +244,7 @@ Each service has its own pharmacy pages: its formulary (chosen from the organisa
 | [Search and view medications](/cms/pharmacy/formulary) | Yes | No | View only | View only |
 | [Add, edit, retire, or delete a medication](/cms/pharmacy/formulary) | Yes | No | No | No |
 | [See ingredients, ATC classes, and safety coverage](/cms/pharmacy/formulary#ingredients-and-atc-classes) | Yes | No | View only | View only |
-| [Re-enrich a medication or pick its ingredients by hand](/cms/pharmacy/formulary#picking-ingredients-by-hand) | Yes | No | No | No |
+| [Look up a medication's ingredients again, or pick them by hand](/cms/pharmacy/formulary#picking-ingredients-by-hand) | Yes | No | No | No |
 | [Read the dosing rules](/cms/pharmacy/dosing-rules) | Yes | No | Yes | No |
 | [Create, edit, publish or retire a dosing rule, read the dose overrides log](/cms/pharmacy/dosing-rules#creating-a-rule-clinic-admin) | Yes | No | No | No |
 | [Keep your own version of a dosing rule](/cms/pharmacy/dosing-rules#your-own-version-doctor) | No | No | Yes | No |
@@ -256,7 +258,9 @@ Each service has its own pharmacy pages: its formulary (chosen from the organisa
 
 | Task | Clinic Admin | Receptionist | Doctor | Nurse |
 | --- | --- | --- | --- | --- |
-| [See the staff list](/cms/administration/staff) | Yes | No | No | No |
+| Work at [Org Level](/cms/administration/switching#choosing-a-service), across every service | Yes | No | No | No |
+| [See the organisation's staff list](/cms/administration/staff) | Yes | No | No | No |
+| See the **Staff** page of a service you work in | Yes | Yes | Yes | Yes |
 | [Add a staff member](/cms/administration/staff) | Yes | No | No | No |
 | [Authorise a nurse to prescribe, or end it](/cms/administration/staff#authorising-a-nurse-to-prescribe) | Yes | No | No | No |
 | [Change a role or registration number](/cms/administration/staff) | Yes | No | No | No |
@@ -296,7 +300,8 @@ Switching role is open to anyone who holds more than one active role in the orga
 | [Act for an absent author, review an entry's authorization](/cms/downtime/recovery#acting-for-an-absent-author) | Yes | No | No | No |
 | [Match walk-ins](/cms/downtime/recovery#matching-walk-ins) | Yes | Yes | No | No |
 | [Match visits started on a laptop](/cms/downtime/recovery#matching-visits) | Yes | Yes | Yes | Yes |
-| [Enter a note kept on paper, log a paper prescription](/cms/downtime/recovery#entering-a-note-kept-on-paper) | Yes | No | Yes | Yes |
+| [Enter a note kept on paper](/cms/downtime/recovery#entering-a-note-kept-on-paper) | Yes | No | Yes | Yes |
+| [Log a paper prescription](/cms/downtime/recovery) | Yes | No | Yes | Yes |
 | [End an outage](/cms/downtime/recovery#ending-an-outage) | Yes | No | Yes | No |
 | [See what an outage affected, close items, print the outage report](/cms/downtime/recovery#what-an-outage-affected) | Yes | No | No | No |
 
@@ -326,11 +331,17 @@ Some lab tasks follow rules of their own, whatever else a person holds:
 | --- | --- |
 | [Correct a returned test](/cms/laboratory/bench#start-correct-and-the-time-of-examination) and send it again | Anyone with **Perform tests**, not only the person who sent it |
 | [Verify or return a test](/cms/laboratory/reports-and-release#verify-or-return), or change its values while verifying | **Verify reports**, and never someone who sent that test for verification, at any send |
-| [Cancel a test](/cms/laboratory/bench#cancel-a-test), with a reason, until it is verified | Any lab staff member |
+| [Cancel a test](/cms/laboratory/bench#cancel-a-test) that is not started, with a reason | Any lab staff member |
+| Cancel a started test that is not verified, with a reason and a Signing PIN | **Perform tests** or **Lab admin** |
 | [Add a witness point](/cms/laboratory/setup#workflow-steps), and turn **Offer Scan label** on or off | **Lab admin** |
 | Choose the **Clinic for this report** in the Outbox when its new clinic was declined | **Lab admin** |
-| [Preview a report](/cms/laboratory/reports-and-release#preview-before-release), which its release needs first | Any lab staff member |
-| [Amend a released report](/cms/laboratory/reports-and-release#amendments) and issue the amended version with a Signing PIN, with no second verifier | **Amend released reports** |
+| [Preview a report](/cms/laboratory/reports-and-release#preview-before-release), which its release needs first | **Verify reports** or **Release reports** |
+| [Amend a released report](/cms/laboratory/reports-and-release#amendments) and issue the amended version with a Signing PIN, with no second verifier; after a preview, a holder of **Release reports** releases it | **Amend released reports** |
+| Withdraw an amendment that is not released yet | **Lab admin** |
+| [Undo a verification](/cms/laboratory/reports-and-release#after-verifying) before the report is released, with a reason and a Signing PIN | The person who verified the test, or **Lab admin** |
+| [Void a verified or released report](/cms/laboratory/reports-and-release#void-and-reissue-a-report), with a reason and a Signing PIN, and start its reissue | **Void results** |
+| [Download reports by period](/cms/laboratory/reports-and-release#download-reports-by-period) | **Export records** or **Lab admin** |
+| Open the lab's [Access log](/cms/laboratory/setup#access-log) | **Lab admin** |
 | Change the lab's [Idle lock](/cms/laboratory/setup#lab-settings) | **Lab admin** |
 
 ## Related

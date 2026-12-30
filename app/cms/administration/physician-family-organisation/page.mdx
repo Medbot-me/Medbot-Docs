@@ -2,9 +2,11 @@
 
 A **friends and family organisation** is a small Medbot CMS organisation of your own, for the health records of yourself, your family and your friends. Anyone signed in can have one, free on every [plan](/docs/plans-and-billing), with no time limit. Only you sign in to it. It is not a way to run a practice: a clinic uses an ordinary [organisation](/cms/administration/create-organisation).
 
+> **Made-up patients only, for now.** The CMS says so while you set the organisation up and on its card: "Use made-up patients only for now, not yourself, family or friends. Medbot is not ready for real health records, and will delete these organisations before it opens to clinics."
+
 This page is the reference. For a walkthrough with pictures, from signing up to a visit, a prescription and the patient's phone, see the use case [Managing Friends and Family Health Records](/cms/use-cases/friends-and-family).
 
-> **Availability.** Medbot switches friends and family organisations on for each deployment (off by default). The list of medicines that cannot be prescribed is a draft waiting for sign-off by Medbot's clinical lead. Where it is off, the page says "The friends and family organisation is not available yet."
+> **Availability.** Medbot switches friends and family organisations on for each deployment (off by default). The list of medicines that cannot be prescribed is a draft waiting for sign-off by Medbot's clinical lead. Where it is off, or where only a platform administrator sets organisations up, the choice to make one is not shown.
 
 ## At a glance
 
@@ -22,16 +24,16 @@ A family member or friend who wants to see their own record is [invited to the p
 There are three ways in:
 
 - **When you first sign in.** On **Welcome to Medbot CMS**, choose **Care for my family and friends**, then **Set up my friends and family organisation**.
-- **From Organisations** (`/organisations`, also **Manage organisations** in the [sidebar switcher](/cms/administration/switching#the-sidebar-switcher)). Fill in the **Friends and family organisation** card and select **Create my friends and family organisation**.
+- **When you already belong to an organisation.** Select **Create or join another organisation** in the [sidebar switcher](/cms/administration/switching#the-sidebar-switcher), on the welcome screen or under the list on **Organisations** (`/organisations`), and make the same choice.
 - **While you [create a clinic](/cms/administration/create-organisation#step-1-organisation-details).** Turn on **Also create a friends and family organisation** on the first step.
 
 Medbot names it after you, for example "Rachel's friends and family", and makes its service, "Rachel's family care", at the same time. The service is ready to use: there is no template to choose and nothing to publish.
 
-On a dedicated deployment, where only a platform administrator sets organisations up, the card says "Your administrator sets organisations up on this Medbot."
+In your list of organisations it keeps that name, labelled **Friends and family**. Inside it, the sidebar is headed with your name as your family and friends see it, for example "Dr Rachel Tan".
 
 ### Your role
 
-You say what you are when you create it: **No clinical role**, **Doctor** (with your MCR number), **Nurse** (with your SNB number) or **Allied health professional** (with your profession). Whatever you choose, you also run the organisation, as an admin would.
+You say what you are when you create it, under **What are you?**: **No clinical role**, **Doctor** (with your MCR number and, if you like, a **Phone number for pharmacists**), **Nurse** (with your SNB number) or **Allied health professional** (with your profession). Whatever you choose, you also run the organisation, as an admin would.
 
 - **Only a doctor prescribes.** Another role is told: "Only a doctor prescribes in a friends and family organisation, so there is nobody to sign this. If you are a doctor, choose Doctor and give your MCR number on the Organisations page."
 - **A nurse or an allied health professional keeps the problem list**, as a doctor does. With no clinical role you cannot.
@@ -62,28 +64,40 @@ The organisation follows the Singapore Medical Council's Ethical Code and Ethica
 
 ## The people you look after
 
-**Patients** opens on the **Patient list**, headed **Yourself, family and friends**, with a count such as "4 of 10 people". Its other tabs are **Caseload**, **AI agents**, **Health plans** and **Escalations**.
+**Patients** opens on the **Patient list**, headed **Yourself, family and friends**, with a count such as "4 of 10 people". Its other tabs are **Caseload**, **Health plans** and **Escalations**. **AI agents** is in the sidebar, above **AI content library**.
 
-Select **Add person** (or **Register yourself** and **Add family or a friend** on an empty list). Only two things are required: who they are to you (**Myself**, **Spouse or partner**, **Parent**, **Child**, **Sibling**, **Grandparent**, **Grandchild**, **Other family** or **Friend**) and a given name.
+Select **Add patient** (or **Register yourself**, then **Add patient**, under **Start here** on an empty list). Only two things are required: who they are to you (**Myself**, **Spouse or partner**, **Parent**, **Child**, **Sibling**, **Grandparent**, **Grandchild**, **Other family** or **Friend**) and a given name.
 
-- **Temporary ID.** Without an NRIC, FIN or passport number, the person gets a temporary ID that cannot be mistaken for one. Add the real one later with **Add ID and date of birth** on the chart; the chart stays the same. Medbot warns you if the number belongs to someone you already added.
+- **Temporary ID.** Without an NRIC, FIN or passport number, the person gets a temporary ID that cannot be mistaken for one. Add the real one later with **Edit personal details**, the pencil beside their age at the top of the chart; the chart stays the same. Medbot warns you if the number belongs to someone you already added.
+- **More details (optional)** opens the date of birth, sex, phone and email.
 - **Before a first prescription** you need both the identity number and the date of birth. Medbot asks for them when you sign.
+- **Someone who may be there already.** If the details match someone on your list, whatever their relationship, Medbot shows them first. Select **Open chart**, or **Add as a different patient** if they are someone else.
 - **Without a date of birth**, doses and ranges that depend on age are not checked.
 - Adding someone does not message them.
 
 There is no self-registration invite and no CSV loading here. The relationship is shown beside the name on the chart.
 
+### Taking someone out, and putting them back
+
+To free a place, open the menu on the person's row and select **Take out of friends and family**, then **Take out**. You cannot take yourself out.
+
+- Their whole record is kept.
+- If they use the patient app they stay connected. What they send still reaches you, until they disconnect.
+- **Taken out**, above the list, has everyone you took out. Their name opens the record, and **Put back** returns them while a place is free.
+
 ## Visits: the care category
 
-Every visit starts by asking for its **Care category**, and none starts without one:
+**Start visit**, on the person's row, in **Actions** or under **Visits** on the chart, asks for the **Care category**:
 
 - **Stable condition (routine continued care)**
 - **Minor condition**
 - **Urgent, no other doctor available in time**
 
-The category is kept with the visit and its note, and shown at the top of the chart while the visit is open. **End visit…**, in **Actions**, proposes next steps and a follow-up date read from your plan, and signs the visit's note.
+You can also type in the empty note, which starts the visit by itself. Choose the care category beside the note; the note cannot be signed without one.
 
-**Advise emergency care…**, in **Actions**, does not start a visit. It gives you words to read out and keeps a signed note of what was described, how you told them and when. Medbot contacts nobody.
+The category is kept with the visit and its note, and shown at the top of the chart while the visit is open. **End visit…**, in **Actions**, proposes next steps and a follow-up date read from your plan, and signs the visit's note if you have not signed it already.
+
+**Advise emergency care…**, in **Actions**, does not start a visit. It gives you words to read out and keeps a signed note, "Emergency care advised", of what was described, how you told them and when. Medbot contacts nobody. **Remind me to check on &lt;name&gt;** is off until you tick it. It then reminds you on the bell at the time you choose, an hour later unless you change it.
 
 ## Diagnoses
 
@@ -96,28 +110,32 @@ Every problem needs a diagnosis code here. Mental and behavioural disorders cann
   - dependence: opioids, opium-based cough suppressants, drugs used in addictive disorders, benzodiazepine antiepileptics, hypnotics and sedatives, psychostimulants, and anti-obesity products
   - psychiatric care: antipsychotics, anxiolytics, antidepressants, and their combinations
 - **Medicines with no class on record** are refused too, because they cannot be checked.
-- **Signing makes it active.** Nothing is prescribed until you sign.
+- **Signing makes it active.** Nothing is prescribed until you sign. If the identity number or date of birth is missing, the signing window says so, and **Add now** opens the details. **Keep the visit open** is already chosen for after signing.
 - **A slip for any pharmacy.** **Print prescription slip** prints your name, MCR number and phone number, and says: "Take this prescription to any pharmacy to have it filled. Nothing was dispensed with it." While your MCR is not verified it adds: "The prescriber's MCR has not been verified by Medbot. Pharmacist: please check the MCR number on the SMC register and confirm the prescriber's details before dispensing." You can print it again from the person's **Medications**.
 
 ## Inviting someone to the patient app
 
-In **Actions**, **Portal invite** emails an invitation, or creates a link to copy. It needs the person's given name, family name and own email address. The link works once, for one week. The patient app then calls you by name ("Connected to Dr Rachel Tan") rather than as a clinic, and has no **Appointments** tab when you are the only one connected.
+In **Actions**, **Portal invite** emails an invitation, or creates a link to copy. For someone already connected, it says so and offers no invite. It needs the person's given name, family name and own email address. The link works once, for one week. The patient app then calls you by name ("Connected to Dr Rachel Tan") rather than as a clinic, and has no **Appointments** tab when you are the only one connected.
 
-**Ask &lt;name&gt; some questions…** sends a set of health questions at any time, with no visit or appointment. The answers reach you once the person has checked and sent them. A request nobody opens closes after 14 days, and **Withdraw the questions** takes one back.
+**Ask &lt;name&gt; some questions…** sends a set of health questions at any time, with no visit or appointment. The answers reach you once the person has checked and sent them, and the bell says "&lt;name&gt; answered your health questions". A warning sign reaches you before that (see [below](#alerts-and-warning-signs)). A request nobody opens closes after 14 days, and **Withdraw the questions** takes one back.
+
+**Messages** on the person's chart shows what they write to you from the patient app, and you can answer there. If someone shares a report, the bell says "&lt;name&gt; shared a report with you", and it waits at the top of **Results** under **Shared with you, to file**.
 
 ## Alerts and warning signs
 
-If someone reports a warning sign to **Ask Medbot** or in their answers to your questions, Medbot tells them at once to call 995 or go to an emergency department, and tells you. The alert is in your **Inbox**, on the bell and under **Patients** → **Escalations**, with their words, what to do and their phone number.
+If someone reports a warning sign to **Ask Medbot** or in their answers to your questions, Medbot tells them at once to call 995 or go to an emergency department, and tells you. The alert is in your **Inbox**, on the bell and under **Patients** → **Escalations**, with their words, what to do and their phone number. A red line across the top of their chart shows it until you resolve it.
 
 - Nobody expects you to be watching, and the person is told so: "They may not see this straight away. Don't wait for them to call."
 - Symptoms saved in the health log are **not** sent to you. The log says so.
-- **Care and alerts**, in the service's settings, turns alerts off, limits them to what you are treating now, or leaves out people under 12, 16 or 18. The person is still told how to get help.
+- **Care and alerts**, in the settings, limits alerts to what you are treating now, or leaves out people under 12, 16 or 18.
+- **Send me an alert when one of my family or friends reports a warning sign**, in the same place, turns alerts off. Medbot then raises nothing with you by itself; messages, answers and reports that a person sends still reach you. The person is still told how to get help.
 
 ## The service and its settings
 
-The organisation has the one service made with it. "Its settings can be changed, but no other can be added." The gear beside its name opens **General**, **Modules**, **Patient agent**, **Health education**, **Health questions**, **Patient notifications**, **When a patient is added**, **Care and alerts** and **Configuration history**.
+The organisation has the one service made with it. "Its settings can be changed, but no other can be added." The gear beside your name in the sidebar opens the settings of both in one window:
 
-[Organisation settings](/cms/administration/settings) has **General**, **Plan**, **Features**, **AI policy**, **AI credits** and **Data location**.
+- **The organisation's**: **General**, **Note templates** (your own templates for notes and documents), **Plan**, **Features**, **AI policy**, **AI credits** and **Data location**. See [Organisation Settings](/cms/administration/settings).
+- **The service's**: **Service name**, **Modules**, **Patient agent**, **Health education**, **Health questions**, **Patient notifications**, **When a patient is added**, **Care and alerts** and **Configuration history**.
 
 ## What is not offered
 
@@ -130,6 +148,8 @@ The organisation has the one service made with it. "Its settings can be changed,
 | Stock and dispensing | "Prescriptions are filled at an outside pharmacy." |
 | Other staff, rosters and the queue | You are its only member. |
 | SmartCMS, the join code and CSV loading | Not shown in the settings. |
+
+An old link or bookmark to a page that is not offered opens **Patients** with a short message, such as "Friends and family has no billing."
 
 ## Related pages
 

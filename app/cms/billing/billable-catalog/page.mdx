@@ -1,33 +1,39 @@
 # Billable Catalog
 
-The billable catalog is the list of everything the clinic can charge for, with its price. Find it in the **CMS** tab, at **Billing → Catalog** (`/catalog`). Each entry is a charge item definition. Billing draws its line items from this list.
+The billable catalog is the list of everything the clinic can charge for, with its price. Find it in the **CMS** tab, at **Billing → Catalog** (`/catalog`). Each entry is a price for one billable item, called a charge item definition on some screens. Billing draws its line items from this list.
 
 ## Who can do this
 
 | Task | Clinic Admin | Receptionist | Doctor | Nurse |
 | --- | --- | --- | --- | --- |
 | See the catalog | Yes | Yes | No | No |
-| Create, import, or delete a charge item definition | Yes | No | No | No |
+| Add, import, or delete a price | Yes | No | No | No |
 | Manage vaccination services | Yes | No | No | No |
 
-Receptionists see the tables without the **New definition** and **Import CSV** buttons. Doctors and nurses cannot open the page.
+Receptionists see the tables without the **Add price** and **Import CSV** buttons. Doctors and nurses cannot open the page.
 
 ## Reading the table
 
 The table shows **Title**, **Identifier**, **Status**, **Code**, **Price**, **Version**, and **Last Updated**. Use the search box to find an entry by title. Prices read like "80.00 SGD (base)". A definition that is not **Active** is not offered when adding charge items to an account.
 
-## Adding a definition
+## Adding a price
 
-1. Select **New definition**.
-2. Fill in **Title** and **Billing Code**. The **Slug** fills in from the code or title. It is the lookup key other parts of the CMS use to find the price, it must be unique, and it never changes once assigned. Select **Edit manually** to type your own (lowercase letters, numbers, and hyphens).
-3. Choose a **Status**: **draft**, **active**, **retired**, or **unknown**. New definitions start as draft. Choose **active** to make one billable.
-4. Check the **Bill category**: **Consultation**, **Prescription**, **Investigation**, or **Others**. The form suggests one from the code system, the billing code, and the title. Change it if the suggestion is wrong. See [Bill categories](#bill-categories).
-5. Under **Pricing**, choose the **Type** (the default is **base**, which sets the price), enter the **Amount**, and choose the **Currency** (the default is **SGD**). The other choices are **MYR**, **AUD**, **USD**, **EUR**, **GBP**, and **CAD**.
-6. Select **Create**. If the slug is already used you see a message that the slug already exists.
+1. Select **Add price**. The dialog **Add a price** opens.
+2. For a vaccination, pick it under **Vaccination service**, and only the price is left to set. Otherwise leave **Not a vaccination**.
+3. Enter a **Name** and the **Price**. The price is in the currency your organisation bills in, for example **Price (SGD)**.
+4. Check the **Bill category**: **Consultation**, **Prescription**, **Investigation**, or **Others**. The form suggests one. Change it if the suggestion is wrong. See [Bill categories](#bill-categories).
+5. Select **Create**. The item can be billed at once.
 
-In Singapore, prices must be in SGD. Another currency is refused, for example "Prices here are in SGD; "USD" is not accepted." Enter prices with GST included. The bill works out the GST they contain. See [Reading the invoice](/cms/billing#reading-the-invoice).
+In Singapore, enter prices with GST included. The bill works out the GST they contain. See [Reading the invoice](/cms/billing#reading-the-invoice).
 
-The optional fields are **Version**, **Publisher**, **Identifier**, **Code System**, and **Description**. To base a definition on a vaccination service, pick it in **Vaccination service**.
+The other fields are under **Advanced**, and most prices do not need them:
+
+| Field | What it is |
+| --- | --- |
+| **Catalogue ID** | Links the price to the medicine, service or consumable with the same ID. It is made from the name, must be unique, and cannot be changed later. Select **Edit** to type your own (lowercase letters, numbers and hyphens), or **Make it from the name** to go back. |
+| **Status** | **Active** by default. **Draft (not used on bills)** keeps the price off bills. The other choices are **Retired** and **Unknown**. |
+| **Price type** | **Base** by default, which sets the price. The other choices are **Surcharge**, **Deduction**, **Discount**, **Tax** and **Informational**. |
+| **Billing code**, **Billing code system**, **Your own reference**, **Version**, **Publisher**, **Description** | Optional details for your own records. |
 
 ## Importing many definitions
 

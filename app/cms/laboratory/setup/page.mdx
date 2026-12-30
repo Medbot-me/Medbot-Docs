@@ -8,12 +8,12 @@ A lab is set up in three parts: an organisation admin creates the **laboratory s
 | --- | --- |
 | Create a laboratory service | An organisation admin, once Medbot has switched lab management on |
 | Finish the setup wizard and publish the service | The service's owner |
-| Add staff, set or reset Signing PINs, grant and revoke lab permissions, apply the lab director set | **Lab admin** |
+| Add staff, set or reset Signing PINs, grant and revoke lab permissions, apply the Lab admin preset, open the access log | **Lab admin** |
 | Appoint a lab admin | A lab admin (on the Permissions page), or an organisation admin or service admin of the service (in **Service admins**) |
-| Workflow steps, adding a witness point, witness methods, the label step, **Offer Scan label**, **Scan the label before editing a record** and the **Idle lock** | **Lab admin** |
-| Reference ranges, test catalog, report templates, Smart phrases, result entry, remark rules, the other lab settings | **Lab settings and catalog** (included with Lab admin) |
-| The release schedule and report delivery | **Set release schedule** |
+| Workflow steps, adding a witness point, witness methods, **Print specimen labels**, **Offer Scan label**, **Scan the label before editing a record**, the **Idle lock** and the longest export of lab lists | **Lab admin** |
+| Test catalog, test settings (reference ranges, result entry, remark rules), report templates, Smart phrases, the other lab settings, including the release schedule and report delivery | **Lab settings and catalog** (included with Lab admin) |
 | Clinic directory, its doctors and their sign-in | **Manage clinic directory** (included with Lab admin). Inviting a doctor at an address other than the directory's needs Lab admin. |
+| Read the test settings, lab settings, Smart phrases and clinic directory, and request a change to the clinic directory | Any lab staff member |
 
 ## Create a laboratory service
 
@@ -41,13 +41,15 @@ The template card reads "The andrology lab of an IVF centre: semen analysis and 
 - the test catalog, with **Semen analysis** and the **Sperm function test** (four assays) on the [shared worksheet](/cms/laboratory/result-entry), and the order form's other tests and packages listed but off. On the semen analysis, **Appearance** is Normal or Abnormal with a description when Abnormal, **Liquefaction** is Normal or Abnormal with no description, **Consistency** is Normal or Viscous, and **pH** is a number with one decimal, such as 7.8, or **&gt;7**
 - standard reference ranges, printed under the **Reference range** column header, remark rules (Oligo, Astheno and Terato, ending in "zoospermia", or Normozoospermia), and the assays' proceed rules
 - report templates for the semen analysis, the sperm function test and a combined report, signed by you as Medical Director: dates only in the header, one footer with who analysed and who verified, results below range in grey and bold, the lab's motility rule (see [Report templates](#report-templates)), and dates printed as 26NOV2026
-- the Smart phrases (reject reasons, attestation reasons, test not done reasons, semen analysis remarks, sperm function test comments and stop findings)
-- the andrology intake: Lab IDs with the prefix **AND**, no label printed at check-in, PDPA consent taken in the clinic's own system, no **Scan label**, and the transporter's signed declaration scanned
+- the Smart phrases (reject reasons, attestation reasons, test not done reasons, semen analysis remarks, sperm function test comments, stop findings and spillage remarks)
+- the andrology intake: Lab IDs with the prefix **AND**, handwritten specimen labels (**Print specimen labels** off), PDPA consent taken in the clinic's own system, and no **Scan label**
 - a synthetic directory of referring fertility clinics and their doctors.
 
-The template's only witness point, at **Receipt**, starts switched off, and no bench step is witnessed. To have the receipt witnessed, switch it on in [Workflow steps](#workflow-steps) or with **Witness at receipt** in [Lab settings](#lab-settings) (a receipt witness needs the label step on).
+Like any new lab, it starts in **Testing mode**, so nothing is sent to clinics or doctors until you turn that off. Check **Report delivery** in [Lab settings](#lab-settings) first: from this template it is set to **Email to the clinic**.
 
-You become the **lab director**: Lab admin plus the lab director permission set. The template adds no other staff: add them with [Add staff](#add-staff). Version 1 of the configuration takes effect a day before the lab is made, so a specimen collected earlier that day still finds its definitions and ranges. Embryology is not included.
+The template's only witness point, at **Receipt**, starts switched off, and no bench step is witnessed. To have the receipt witnessed, switch it on in [Workflow steps](#workflow-steps) or with **Witness at receipt** in [Lab settings](#lab-settings) (its **Witness label scan** needs **Print specimen labels** on).
+
+You become the lab's admin, with every lab permission. The template adds no other staff: add them with [Add staff](#add-staff). Version 1 of the configuration takes effect a day before the lab is made, so a specimen collected earlier that day still finds its definitions and ranges. Embryology is not included.
 
 A lab keeps the test definitions and report templates it was made with. When the template's worksheet rules or report layouts change, Medbot brings each existing lab onto them once:
 
@@ -71,7 +73,7 @@ A staging demo that Medbot prepares for a client can include an **Andrology Labo
 
 | Person | Lab work |
 | --- | --- |
-| Dr Kevin Sim | Lab admin and lab director, and every lab task: check-in, receipt, the bench, witnessing, verifying, release and amending released reports |
+| Dr Kevin Sim | Lab admin, with every lab task: check-in, receipt, the bench, witnessing, verifying, release, and amending and voiding reports |
 | Joanne Koh | Reception: checks patients in |
 | Siti Rahmah | Checks patients in, receives, performs, witnesses and verifies |
 | Nurul Aisyah | Receives, performs, witnesses and verifies |
@@ -86,9 +88,9 @@ The lab's Lab IDs start with **SAL** (for example SAL260011), where a lab made i
 | Bench | Received with no test started; worksheets in progress that someone else started, to continue; an abnormal semen analysis sent, including one stopped for too few sperm; one test canceled while the other carries on; every test of a specimen canceled |
 | Verification | Tests waiting for someone other than the person who sent them; tests sent with open problems; returned tests to correct; both tests waiting, or one waiting and the other in progress; a sperm function test ordered with only some assays; count rows that disagree |
 | Release | A semen analysis verified with its combined report waiting for the sperm function test; a report with one test (a semen analysis only, or the sperm function test canceled); reports waiting in the Outbox, one previewed and ready to release and one still to preview; released reports, including one previewed and released by different people |
-| Amendments | Reports amended once and twice, each amended version released in place of the one before |
+| Amendments | Reports amended once and twice, each amended version previewed and released in place of the one before |
 
-Report delivery is set to **PDF download only (pilot)**, so releasing a report downloads its PDF and nothing is emailed. If you would rather start every specimen at check-in, Medbot can make the lab empty, as a new lab is.
+Report delivery is set to **PDF download only (pilot)**, so releasing a report downloads its PDF and nothing is emailed. If you would rather start every specimen at check-in, Medbot can make the lab empty, as a new lab is. Medbot can also set the lab up with your own named team in place of the people above, with the same settings and patients.
 
 ## Service admins
 
@@ -104,33 +106,34 @@ Every appointment and revocation is in the audit log.
 
 ## The lab settings pages
 
-**Settings** in the **Lab** section opens the first setup page you may open; the others are shown as tabs. A change that takes something away, such as a permission or a witness point, asks for a reason.
+**Settings** in the **Lab** section opens the first settings page you may open; the others are shown as tabs. A change that takes something away, such as a permission or a witness point, asks for a reason.
 
 | Page | Address (`.../lab/settings/`) | Opens with |
 | --- | --- | --- |
 | **Lab permissions** | `permissions` | Lab admin |
+| **Access log** | `access-log` | Lab admin |
 | **Workflow steps** | `witness-points` | Lab admin |
-| **Reference ranges** | `reference-ranges` | Lab settings and catalog |
 | **Test catalog** | `catalog` | Lab settings and catalog |
+| **Test settings** | `test-settings` | Any lab staff member; changing needs Lab settings and catalog |
 | **Report templates** | `templates` | Lab settings and catalog |
-| **Smart phrases** | `lists` | Lab settings and catalog |
-| **Clinic directory** | `clinics` | Manage clinic directory |
-| **Lab settings** | `lab` | Lab settings and catalog, or Set release schedule |
+| **Smart phrases** | `lists` | Any lab staff member; changing needs Lab settings and catalog |
+| **Clinic directory** | `clinics` | Any lab staff member; changing needs Manage clinic directory |
+| **Lab settings** | `lab` | Any lab staff member; changing needs Lab settings and catalog, and some settings need Lab admin |
 
-A lab staff member without the permission a page needs sees "You do not have access to this page" and "Ask the lab admin to give you the permission it needs." Screens that refuse an action say why in the lab's own words, for example "You do not have the lab permission this needs."
+A page you may read but not change says so, for example "You don't have the Lab settings and catalog permission. A lab admin can change these settings."
 
 ### Lab permissions
 
-"Assigned by the lab admin to named staff." One row per lab staff member (**Person and role**), one column per [lab permission](/cms/laboratory#lab-permissions), an **Embryology** column (later phase) and a **Signing PIN** column. Tick or untick boxes, then **Save changes**; taking a permission away asks for the **Reason for the permissions taken away** ("One reason applies to every permission taken away in this save."). **Apply** with the lab director set (for example **Apply Lab director**) gives a person its permissions in one step. "Greyed boxes are included with Lab admin and cannot be changed on their own. Ticking Lab admin appoints the person, and clearing it ends the appointment, for the lab's service only."
+"Assigned by the lab admin to named staff." One row per lab staff member (**Person and role**), one column per [lab permission](/cms/laboratory#lab-permissions), an **Embryology** column (later phase) and a **Signing PIN** column. Tick or untick boxes, then **Save changes**; taking a permission away asks for the **Reason for the permissions taken away** ("One reason applies to every permission taken away in this save."). **Apply Lab admin** gives a person every lab permission and appoints them as lab admin in one step. "Greyed boxes are included with Lab admin and cannot be changed on their own. Ticking Lab admin appoints the person, and clearing it ends the appointment, for the lab's service only."
 
 The page also has:
 
-- **Rules the system enforces**: no one witnesses or verifies their own work, only holders of Release reports release the Outbox batch, release is never automatic, a released report is amended by a holder of Amend released reports, who issues the amended version with their Signing PIN and no second person verifies it, and changes apply at once.
+- **Rules the system enforces**: no one witnesses their own work or verifies a test they sent for verification; only holders of Release reports release the Outbox batch; release is automatic only when the lab turns on **Automatic release**; a released report is amended by a holder of Amend released reports, who issues the amended version with their Signing PIN and no second person verifies it; and changes apply at once, also to staff who are signed in.
 - **Medbot support access**: "Support sees your lab records only when you grant it, for a set time. Every session is logged." **Grant access**, or **Revoke access now**. Support can look but cannot change anything in a laboratory service.
 
 #### Add staff
 
-**Add staff** opens a dialog: "Choose a member of your organization to add to this lab. They get no permissions until you tick them in the table."
+**Add staff** opens a dialog: "Choose a member of your organization to add to this lab. They cannot open the lab until you tick at least one permission for them in the table and save."
 
 1. Choose the **Person** from the organisation's joined members. Someone who is not a member yet is first invited to the organisation (see [Staff](/cms/administration/staff)).
 2. Enter their **Staff code** ("Free format, up to 24 characters."), **Display name** and **Role title** (for example Lab staff (analyst)), and the optional **Registration number**.
@@ -142,23 +145,28 @@ The page also has:
 
 The **Signing PIN** column shows **PIN set** or **No PIN set** for each person, with **Set PIN** or **Reset PIN**:
 
-1. Enter the **New Signing PIN** ("4 to 8 digits. Tell the person the PIN in person; it signs from now on.") and **Repeat new Signing PIN**.
+1. Enter the **New Signing PIN** ("4 to 8 digits. Tell the person the PIN in person; it signs from now on.", or the exact number of digits when the lab has set a **Signing PIN length** in [Lab settings](#lab-settings)) and **Repeat new Signing PIN**.
 2. Enter **Your Signing PIN**, which "Confirms that you are making this change."
 3. Select **Set PIN** or **Reset PIN**.
 
 Resetting "Replaces the current PIN. A locked PIN is unlocked. The change is recorded with your name." A lab admin with no PIN yet sets their own first, without being asked for one: until then, changing someone else's PIN says "Set your own Signing PIN first. It confirms a change to someone else's PIN."
 
+When the lab changes its **Signing PIN length** in [Lab settings](#lab-settings), anyone whose PIN has another length sets a new one the next time they sign: "Your lab now uses &lt;n&gt;-digit PINs. Set a new PIN to continue."
+
 #### Lab admins
 
 **Lab admins** lists the lab's admins: "The lab admin is the lab's service admin: appointed for this service only, with a staff code. The last lab admin cannot be removed." Choose a staff member and select **Appoint lab admin**, or tick **Lab admin** in the table. A lab admin can hand the role to someone else in one save. If you end your own appointment, the page reloads with what you may still see.
+
+### Access log
+
+"Each time a staff member opens a screen that shows a patient's full ID number. The log cannot be changed." Each entry has **When**, **Staff**, **Screen** (**Patient overview**, **Report page**, **Verify** or **Lab record**), **Patient** and **Lab ID**, newest first, with **Show more** for older ones. Only a lab admin can open it.
 
 ### Workflow steps
 
 **Workflow step settings**: "Witness point changes apply to tests started after you save. Tests in progress keep their points." It lists the lab's **witness points**, where a second person witnesses, with, per point:
 
 - **Second person witnesses**: on or off. Switching a point off asks for a reason, for example "Single operator during the pilot week": "The point stays off for new specimens. The reason is logged."
-- **Witness label scan**: the witness scans the container label, which saves a photo of the label before **Confirm**.
-- **Container photo (optional)**.
+- **Witness label scan**: the witness scans the container label, which saves a photo of the label before **Confirm**. It needs **Print specimen labels** in [Lab settings](#lab-settings): "Needs Print specimen labels: turn it on in Lab settings first."
 
 A lab made from the IVF Andrology Laboratory template has one point, **Receipt**, switched off.
 
@@ -168,19 +176,54 @@ While no witness point is on, the **Witness methods** card of [Lab settings](#la
 
 Under **How the second person confirms**, the lab admin chooses the witness methods: **Signing PIN**, **Select staff name, draw a signature** ("Time-stamped when placed, then locked"), **Witness scans the container label**, **Allow "Attest without scan"** ("When a scan is not possible, the witness gives a quick reason"), witnessing on the **Same device**, and **Remote witnessing from another device**. One of PIN and signature has to stay on. **Rules that are not settings**: the performer can never witness a step, the second person confirms at the time at the bench (no witnessing later from a photo), and a saved entry is voided only by its author with a reason.
 
-Some combinations of settings and witness points are refused ("These settings and witness points cannot be used together."), with what to change: for example, "A receipt witness here needs a label to scan. Switch the receipt witness off, or keep the label step."
-
-### Reference ranges
-
-"Set by the lab admin. Each version is recorded with its basis." Each result field shows its current, scheduled and earlier versions. **New version** adds one with an effective date and time: "A new version applies only to results verified at or after its" effective time. A field can be **Text only, not flagged**. **Export versions** downloads them.
-
-A test with no ranges yet offers **Add the first version** instead, if it reports a number: "This test has no reference ranges yet. Fill in the parameters it reports a range for; an empty row is left out." Saving with no range filled in says "Fill in the range of at least one parameter."
+Some combinations of settings and witness points are refused ("These settings and witness points cannot be used together."), with what to change: for example, "The receipt witness label scan needs Print specimen labels. Turn on Print specimen labels, or turn off the label scan of the receipt witness."
 
 ### Test catalog
 
-"Tests and their result fields, set by the lab admin." Tests are switched **On** for the lab and **Orderable** at check-in. **Add result field** adds a field. A change stays a draft until you **Activate draft** with the date and time it takes effect, or **Discard draft**.
+"Tests and their result fields, set by the lab admin." Tests are switched **On** for the lab and **Orderable** at check-in. The sperm function test also lists its **Assays**, each with **Offered in this lab**: an assay switched off cannot be ordered at check-in or added to a specimen, and orders that already hold it keep it. **Add result field** adds a field. A change stays a draft until you **Activate draft** with the date and time it takes effect, or **Discard draft**.
 
 "Results already entered stay on the version they were entered" on. A version that takes effect at once moves the lab's open tests (received, in progress or returned) to it; a scheduled one moves each open test the next time it is started, amended or opened at the bench. The analyst then sees **Moved to the new worksheet** with any values to enter again (see [Semen Analysis & SFT Entry](/cms/laboratory/result-entry)).
+
+### Test settings
+
+"Pick a test and manage its settings. Lab-wide settings stay in Lab settings." Choose **Semen analysis** or **Sperm function test**, change what you need, then **Save changes**. Anyone in the lab can read the page.
+
+A **semen analysis** has these sections:
+
+- **Reference ranges**, **Result entry** and **Remark rules**, described below
+- **Highlighted results**: the rule that highlights the motility row, for reading only
+- **Days of abstinence**: the **Shortest / longest accepted days** (default 2 to 7). Outside the range, check-in and receipt offer to accept the specimen with the Suboptimal flag.
+- **Starting rows**: **Rows to start with (row replicate)**, 1 to 6 (default 2). "Staff can still add rows on the worksheet."
+- **Soft checks**: "Warns; doesn't block." Each is on or off: **Vitality below motility**, **A row's total or motile count substantially different from the other rows**, **Actual % does not add up to Motility after an override** and, under **Additional settings**, **Halo classes do not add up to 100**
+- **Form validation**: what the worksheet always checks, for reading only
+- **Late add limit**
+
+A **sperm function test** has:
+
+- **Reference ranges**
+- **Sperm function test: assays and proceed rules**: for each assay, the **Minimum concentration (million/ml)** and **Minimum motile concentration (million/ml)** it needs, and the **Not-done reason when below**. Which assays the lab offers is set in the [Test catalog](#test-catalog).
+- **Late add limit**
+
+**Late add limit** is "Warn when a test is added more than … minutes after the specimen was produced". Leave it empty for no limit. A semen analysis starts with no limit and a sperm function test with 60 minutes.
+
+#### Reference ranges
+
+Each test shows the version of its ranges in effect ("v1 in effect since …"), with the **Lower limit** and, where one is set, the **Upper limit** of each **Parameter**. A holder of **Lab settings and catalog** adds a **New version** with an effective date and time. **Versions** lists the scheduled and earlier ones: "A new version applies only to results verified at or after its effective time. Earlier reports keep the version they were verified with." A field can be **Text only, not flagged**. **Export versions** downloads them.
+
+A test with no ranges yet offers **Add the first version** instead, if it reports a number: "This test has no reference ranges yet. Fill in the parameters it reports a range for; an empty row is left out." Saving with no range filled in says "Fill in the range of at least one parameter."
+
+#### Result entry
+
+| Setting | What it does |
+| --- | --- |
+| **Actual % rounding** | **Round each part, then adjust the part with the largest ratio number**, or **Largest remainder**. |
+| **When two parts tie for the largest ratio** | **Not set: the analyst picks the split, recorded with the result**, **Adjust rapid first** or **Adjust slow first**. |
+
+#### Remark rules
+
+The rules draft the remark term of a semen analysis from the results, for example "Oligoasthenozoospermia". The section shows the version in force ("Active: v1"); **Edit rules** opens the editor and **Close rules** closes it. Each term has a prefix printed in order, its conditions on **Final Concentration, total**, **Total motility (a + b + c)**, **Progressive (a + b)** or **Normal forms** with a comparison and threshold, and **Conditions joined by** **AND** or **OR**; the rules also set the ending, the term **When no term applies** and **When sperm are seen but none are motile**.
+
+Changing the rules opens a **Draft**: edit it, check it in **Try the rules** with your own values or the **Worked examples**, then **Activate v2** or **Discard draft**. An active version is never edited. The **History** line lists each version, who made it and when.
 
 ### Report templates
 
@@ -193,17 +236,18 @@ Each template's card also has **How reports print**:
 - **Highlighted results**: **Grey, bold** (results below the lab range) or **Yellow**.
 - **Motility**: **Motility row, only when (a) + (b) + (c) and (a) + (b) are both below their limits**, or **Rows (a), (b) and (c), when either sum is low**. "The limits are the motility range rows (42 and 30 by default)."
 - **Grey abnormal appearance, consistency and liquefaction**: marks those rows when their result is anything but Normal.
-- **Dates on the report**: **Dates only, 26NOV2026**, **Dates only, 26112026**, or **Lab's format, with times**.
-- **When both tests are ordered**: **One combined report**. Each test is verified on its own. Where the lab allows partial reports, a verified test can still get its own report from the [Outbox](/cms/laboratory/reports-and-release#verified-waiting-for-the-other-test).
+- **Dates on the report**: **Lab-wide setting**, which follows **Dates on reports** in [Lab settings](#lab-settings), or this template's own choice of **Dates only, 26NOV2026** or **Dates only, 26112026**. Clinical times, such as the time of collection, still print.
+- **When both tests are ordered**: **One combined report**. Each test is verified on its own; see [One report or two](/cms/laboratory/reports-and-release#one-report-or-two).
 - **Decimals**: how many decimals each field prints, for example **Whole numbers**, **1 dp**, or, for a count, one precision on row replicate and another on full grid.
-- **Lab branding**: **None**, **Logo, top right** or **Watermark**, with **Upload logo** (a PNG or JPEG under 10 MB), **Replace logo** and **Remove**. The logo prints on report PDFs and previews.
+- **Lab branding**: **Lab letterhead (Lab settings)**, once a letterhead is saved in [Lab settings](#lab-settings), or **This template's own logo and footer**: **None**, **Logo, top right** or **Watermark**, with **Upload logo** (a PNG or JPEG under 10 MB), **Replace logo** and **Remove**. The logo prints on report PDFs and previews.
 
 ### Smart phrases
 
-"Smart phrases staff pick from. Changes apply as soon as you save." The page's address is `.../lab/settings/lists`.
+"Smart phrases staff pick from. Changes apply as soon as you save." The page's address is `.../lab/settings/lists`. Anyone in the lab can read the lists; changing them needs **Lab settings and catalog**.
 
 | List | Offered when |
 | --- | --- |
+| **Spillage remarks** | Reception accepts a spilled sample at receipt. |
 | **Reject reasons** | A specimen is rejected at receipt. |
 | **Attestation reasons** | A witness confirms without scanning the container label. |
 | **Test not done reasons** | An ordered test or assay is not performed. |
@@ -211,54 +255,43 @@ Each template's card also has **How reports print**:
 | **Sperm function test comments** | The analyst picks a phrase for the comment on a sperm function test. |
 | **Stop findings** | The count stops for too few sperm. |
 
-Add entries, reorder them with the arrows, **Deactivate** or **Reactivate** them, then save. **Other** is marked **Always offered**: it stays last, a new entry goes before it, and it cannot be deactivated. Choosing it needs the reason in words. At receipt, the reject reasons end with "Patient declined the suboptimal declaration" and the lab's **Other**.
+Add entries, reorder them with the arrows, **Deactivate** or **Reactivate** them, then save. A spillage remark has **Rename** and **Remove** instead. **Other** is marked **Always offered**: it stays last, a new entry goes before it, and it cannot be deactivated. Choosing it needs the reason in words. At receipt, the reject reasons end with "Patient declined the suboptimal declaration" and the lab's **Other**.
 
 ### Clinic directory
 
-The referring clinics, at `.../lab/settings/clinics`: "The only source of report emails. Only the lab admin can change an entry; other staff can send a change request. A clinic and a doctor can each have a second report email; which ones get a report is chosen at check-in."
+The referring clinics, at `.../lab/settings/clinics`: "The only source of report emails. Only the lab admin can change an entry; other staff can send a change request." A clinic can have two report emails, and a doctor one.
 
-- **Add clinic**: **Clinic name** and its **Report email**, typed twice (**Type the report email again to confirm**), and an optional **Second report email (optional)**, also typed twice (**Type the second email again to confirm**). A mismatch is refused before anything is saved. A clinic can be marked **Inactive: no longer offered at check-in**.
-- **Change requests**: any lab staff member can ask for a new clinic or a new report email, at check-in or from the Outbox (see [Check-in](/cms/laboratory/check-in-and-receipt#the-order-form)). Approve or decline each with a reason. A report for that clinic is held in the Outbox until the request is decided. A new report email that is already the clinic's second email is refused.
-- **Doctors**: open a clinic to **Add doctor** (**Doctor name**, **MCR number (optional)**, **Email (optional)**, **Second report email (optional)**), **Deactivate** or **Reactivate** a doctor. "To move a doctor to another clinic, deactivate the doctor here and add" them to the new clinic. Each doctor shows their lab results sign-in, with **Invite to sign in**, **Send a new invite**, **Withdraw invite** and **Disable login**; see [Referring Doctors](/cms/laboratory/referring-doctors).
+- **Add clinic**: **Clinic name**, **Report email 1**, typed twice (**Type the report email again to confirm**), and an optional **Report email 2 (optional)**, also typed twice (**Type the second email again to confirm**). A mismatch is refused before anything is saved. Mark the clinic **External** or **Internal**, and **Inactive: no longer offered at check-in** when it stops referring. Every report email of the clinic gets the clinic's reports.
+- **Request a change**: any lab staff member can ask for a **New report email for a clinic** or to **Add a clinic**, here, at check-in or from the Outbox (see [Check-in](/cms/laboratory/check-in-and-receipt#the-order-form)). "The directory stays as it is until a lab admin approves it."
+- **Change requests**: approve or decline each with a reason. Approving a new clinic asks you to type its **Report email** twice; a request that came without one shows **Email needed**. A report for that clinic is held in the Outbox until the request is decided. A new report email that is already the clinic's second email is refused.
+- **Doctors**: open a clinic to **Add doctor** (**Doctor name**, **MCR number (optional)**, **Email (optional)**), **Edit email**, **Deactivate** or **Reactivate** a doctor. "To move a doctor to another clinic, deactivate the doctor here and add" them to the new clinic. A doctor typed at check-in is marked **Added from a check-in**. The doctor's email can be ticked to get a report too, at check-in, on the verify page or in the Outbox. Each doctor shows their lab results sign-in, with **Invite to sign in**, **Send a new invite**, **Send again** (after an invitation email that failed), **Withdraw invite** and **Disable login**; see [Referring Doctors](/cms/laboratory/referring-doctors).
 - **Export directory** downloads the directory, with the second report emails.
 
 ### Lab settings
 
-**Lab settings** has the sections **General**, **Check-in**, **Result entry** and **Remark rules**. Change what you need, then save. "Only a person with Lab settings and catalog can change the settings outside the release schedule."
+**Lab settings** has the sections **General** and **Check-in**. Settings that belong to one test, such as the days of abstinence, are in [Test settings](#test-settings). Anyone in the lab can read the page. Change what you need, then save; the letterhead and the holidays save on their own. Settings marked Lab admin below say "Only a person with Lab admin can change this." to others.
 
 Settings an andrology lab rarely changes sit in a closed **Additional settings** section at the foot of their card; select it to open them. They keep their values while closed, and the section opens by itself when a setting in it needs attention.
 
 | Card | Settings |
 | --- | --- |
-| **Lab ID** | **Lab ID prefix**: 1 to 8 capital letters (default `LAB`). "The 2-digit year and a 4-digit number follow, no dash", for example `AND260001`; the next ID is shown. The number starts again each 1 January. |
-| **Days of abstinence** | The **Shortest accepted days** and **Longest accepted days** (default 2 to 7). "Outside the range, staff are offered "Accept with flag Suboptimal"." |
-| **Date format** | How dates print. Times use the lab's time zone, 24-hour clock; a date of birth always shows a four-digit year. |
-| **Release schedule** | **Batch release time** (default 08:45), **Release day** (**Next working day** or **Same day**), **Report delivery** (see below) and the **Working days**. Only a person with **Set release schedule** can change it. |
-| **Reports** | **Allow partial reports** (off by default): "On: a verified test can be released before the other tests on its specimen are verified, still after its own preview. Off: nothing is released while any test on the specimen is not verified." See [Verified, waiting for the other test](/cms/laboratory/reports-and-release#verified-waiting-for-the-other-test). |
-| **Sessions and late entries** | **Idle lock** (on by default) and **Lock after (minutes)** (1 to 240; 30 in a new lab): "Lab pages lock after this many minutes without activity. The person stays signed in and unlocks with their Signing PIN; unsaved work is kept." Off: "lab pages stay open however long they are left." Lab pages follow this setting instead of the CMS's 15-minute limit, longer or shorter; other CMS pages still lock after 15 minutes. Only a Lab admin can change it; others see "Only a person with Lab admin can change this." See [The Lab section](/cms/laboratory#the-lab-section). **Entered-later threshold (minutes)** (default 30: an entry made later than this after the event is marked "Entered later"). **Remote witness request expires (minutes)** (default 10; in **Additional settings** while no witness point is on). **Offer Scan label** (Lab admin; off by default): "Off: the lab header and the bench show no Scan label button; open specimens from the worklist. Witness steps that need a label scan still ask for one." **Scan the label before editing a record** (Lab admin) is greyed out until Offer Scan label is on ("Needs Scan label: turn on Offer Scan label first."); see [The Lab section](/cms/laboratory#the-lab-section). |
-| **Check-in and receipt** | **Ask for the referring doctor's registration number**; **Transporter declaration scan required**; **Suboptimal specimen declaration wording** (default "I still wish to proceed with sample submission."): "The patient signs this at receipt when the specimen is suboptimal." Under **Additional settings**: **PDPA consent**: **Off** (taken in the clinic's current system), **Tick** or **Signed on this device**; **Label step** (print a label and give the Lab ID at check-in; Lab admin); **Witness at receipt** (Lab admin; switching it off asks for a reason). The days of abstinence are recorded at check-in only, and the [container photo](/cms/laboratory/bench#container-photo) is taken at the bench when the specimen's first test starts, in every lab: neither has a setting. |
+| **Testing mode** | On in a new lab. "While on, Medbot sends no report, amendment or void emails and puts nothing in the doctors' portal." Turning it off asks "Turn off Testing mode?" and says what changes. See [Testing mode](/cms/laboratory/reports-and-release#testing-mode). |
+| **Lab ID** | **Lab ID prefix**: 1 to 8 capital letters (default `LAB`). The 2-digit year and a 4-digit number follow, for example `AND260001`; **Separator** puts a dash between them or none. **First number for &lt;year&gt;** lets a lab that goes live mid-year carry on from its own numbering, until the first Lab ID is given. The next ID is shown. Numbering restarts at 0001 each 1 January. |
+| **Signing PIN length** | **Not set** (any length from 4 to 8 digits) or an exact number of digits. "Staff set a new PIN at their next signing when this changes." |
+| **Date format** | How dates show on screen. Times use the lab's time zone, 24-hour clock; a date of birth always shows a four-digit year. |
+| **Release schedule** | **Automatic release** (off by default): "Previewed reports go out by themselves at the batch time." While it is off, a person releases them. **Batch release time** (default 08:45), **Release day** (**Next working day** or **Same day**), **Working days** and **Operating hours** (the batch time must fall within them); the **Next batch** is shown. **Holidays**: "Reports wait for the next working day."; **Edit holidays** adds or removes a **Date** with its **Name**. **Send later presets**: the choices in the Outbox's [Send later](/cms/laboratory/reports-and-release#send-later) menu. **Allow partial reports** is locked off. **Report delivery**: see below. |
+| **Report PDF password** | **Patient's date of birth, DDMMYYYY** (the default) or **Off**: "Report PDFs that leave the lab will open without a password." See [The PDF password](/cms/laboratory/reports-and-release#the-pdf-password). |
+| **Dates on reports** | **Dates only, 26NOV2026** (the default) or **Dates only, 26112026**. "Every report template uses this unless it overrides it." Clinical times such as the time of collection still print; the times of actions (verified, released, amended) do not. |
+| **Exports of lab lists** | **Most days in one export** (Lab admin): how many days one export of an [exception list](/cms/laboratory/reports-and-release#exception-lists) may cover for staff who are not lab admin, 1 to 366 (default 31). |
+| **Lab letterhead** | The **Lab logo** (PNG, JPEG or SVG under 2 MB, shown top right), the **Company or lab name**, **Company registration number**, address, **Website**, **Phone**, **Fax** and **Email**, with **Save letterhead**. It prints on generated order forms, and on reports whose [template](#report-templates) uses it. |
+| **Sessions and late entries** | **Idle lock** (on by default) and **Lock after (minutes)** (1 to 240; 30 in a new lab): "Lab pages lock after this many minutes without activity. The person stays signed in and unlocks with their Signing PIN; unsaved work is kept." Off: "lab pages stay open however long they are left." Lab pages follow this setting instead of the CMS's 15-minute limit, longer or shorter; other CMS pages still lock after 15 minutes. Only a Lab admin can change it; others see "Only a person with Lab admin can change this." See [The Lab section](/cms/laboratory#the-lab-section). **Entered-later threshold (minutes)** (default 30: an entry made later than this after the event is marked "Entered later"). **Remote witness request expires (minutes)** (default 10; in **Additional settings** while no witness point is on). **Offer Scan label** (Lab admin; off by default; needs **Print specimen labels**): "Off: the lab header and the bench show no Scan label button; open specimens from the worklist. Witness steps that need a label scan still ask for one." **Scan the label before editing a record** (Lab admin) is greyed out until Offer Scan label is on ("Needs Scan label: turn on Offer Scan label first."); see [The Lab section](/cms/laboratory#the-lab-section). |
+| **Check-in and receipt** | **Ask for the referring doctor's registration number**; **Suboptimal specimen declaration wording** (default "I still wish to proceed with sample submission."): "The patient signs this at receipt when the specimen is suboptimal." Under **Additional settings**: **PDPA consent**: **Off** (taken in the clinic's current system), **Tick** or **Signed on this device**; **Witness at receipt** (Lab admin; switching it off asks for a reason). The days of abstinence are recorded at check-in only, and the [container photo](/cms/laboratory/bench#container-photo) is taken at the bench when the specimen's first test starts, in every lab: the container photo has no setting, and the accepted days of abstinence are in [Test settings](#test-settings). |
 | **Witness methods** | **Signing PIN**, **Signature** and **Attest without scan**, with **Remote witnessing from another device** under **Additional settings**. Lab admin only; at least one of Signing PIN and signature must stay on. The card is shown only while a witness point is on, in [Workflow steps](#workflow-steps) or with **Witness at receipt**. |
-| **Specimen labels** | **Label width (mm)** and **Label height (mm)** (default 50 × 25 mm) |
+| **Specimen labels** | **Print specimen labels** (Lab admin): "Off: the lab handwrites specimen labels, so nothing asks for a label scan." It is on in an empty lab and off in the IVF Andrology Laboratory template. It cannot be turned off while **Offer Scan label** or a witness label scan still needs it. **Label width (mm)** and **Label height (mm)** (default 50 × 25 mm). |
 
-**Report delivery** is **Email to the clinic** or **PDF download only (pilot)**: "During the pilot nothing is emailed: staff download the PDF to compare with the clinic system." Changing it asks first ("From the next release, reports are not emailed to clinics. Staff download each PDF from the report."). The switch to PDF download is refused while reports are still queued or being sent. See [Pilot: PDF download only](/cms/laboratory/reports-and-release#pilot-pdf-download-only).
-
-#### Result entry
-
-| Setting | What it does |
-| --- | --- |
-| **Rows to start with (row replicate)** | How many count rows the semen analysis worksheet starts with, 1 to 6. |
-| **Actual % rounding** | **Round each part, then adjust the part with the largest ratio number**, or **Largest remainder**. |
-| **When two parts tie for the largest ratio** | **Not set: the analyst picks the split, recorded with the result**, **Adjust rapid first** or **Adjust slow first**. |
-| **Soft checks** | Warnings the worksheet raises, each on or off: **Vitality below motility**, **A row total substantially different from the other rows**, **Actual % does not add up to Motility after an override**, and, under **Additional settings**, **Halo classes do not add up to 100**. |
-| **Sperm function test: assays and proceed rules** | Per assay: **Runs in this lab**, the **Minimum total** and **Minimum motile** Final Concentration it needs, and the **Not-done reason when below**. |
+**Report delivery** is **Email to the clinic** or **PDF download only (pilot)**. An empty lab starts with PDF download only, and a lab from the IVF Andrology Laboratory template with email. "During the pilot nothing is emailed: staff download the PDF to compare with the clinic system." Changing it asks first ("From the next release, reports are not emailed to clinics. Staff download each PDF from the report."). The switch to PDF download is refused while reports are still queued or being sent. See [Pilot: PDF download only](/cms/laboratory/reports-and-release#pilot-pdf-download-only).
 
 **Phrase lists** shows the remark phrases, comment phrases, stop findings and not-done reasons, with **Edit in Smart phrases**.
-
-#### Remark rules
-
-**Remark rules · Semen analysis** drafts the remark term from the results, for example "Oligoasthenozoospermia". It shows the version in force (**Active: v1**, since a date). Each term has a prefix printed in order, its conditions on **Final Concentration, total**, **Total motility (a + b + c)**, **Progressive (a + b)** or **Normal forms** with a comparison and threshold, and **Conditions joined by** **AND** or **OR**; the rules also set the ending, the term **When no term applies** and **When sperm are seen but none are motile**.
-
-Changing the rules opens a **Draft**: edit it, check it in **Try the rules** with your own values or the **Worked examples**, then **Activate v2** or **Discard draft**. An active version is never edited. The **History** line lists each version, who made it and when.
 
 ## Related
 

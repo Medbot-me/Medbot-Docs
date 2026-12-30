@@ -1,18 +1,20 @@
 # Formulary
 
-The formulary is a service's list of medications. Find it under the service's name in the sidebar at **Pharmacy → Formulary** (`/services/<service>/formulary`). The old address `/formulary` opens the same page in the service the CMS is set to, or the service picker (**Where are you working today?**) when none is set. Each entry is a medication from RxNorm, the standard US drug naming system, so prescribing and stock use the same names and codes.
+The formulary is a service's list of medications. Find it under the service's name in the sidebar at **Pharmacy → Formulary** (`/services/<service>/formulary`). The old address `/formulary` opens the same page in the service the CMS is set to, or the service picker (**Where are you working today?**) when none is set. Each entry has one name and code, which prescribing and stock both use. In Singapore, medications are chosen from the Health Sciences Authority (HSA) register. Elsewhere, and for anything the register does not list, they come from RxNorm, the standard US drug naming system. You can also add a custom item.
+
+In a [friends and family organisation](/cms/administration/physician-family-organisation) this page is called **Medicines**, its button is **Add medicine**, and there is no stock. A medicine the doctor may not prescribe there is marked **Can’t be prescribed here**, with the reason on its detail page.
 
 ## The organisation's catalogue and each service's formulary
 
 A medication is defined once for the whole organisation, with its name, codes and price. Each service then picks the medications it carries, and its formulary lists only those. Prescribing in a service searches only its formulary, and signing a medicine the service does not carry sends it as an external prescription, to be dispensed elsewhere.
 
 - **Add from organisation catalogue** lists the organisation's medications this service does not carry yet. Choose one to add it. The medication itself is unchanged.
-- Adding a new medication from RxNorm adds it to the organisation's catalogue and to this service. If the organisation already has it, Medbot says so: use **Add from organisation catalogue** instead.
+- Adding a new medication adds it to the organisation's catalogue and to this service. If the organisation already has it, Medbot says so: use **Add from organisation catalogue** instead.
 - **Remove from this service**, in a row's menu, takes the medication off this service's formulary. Other services that carry it keep it.
 
 Each medication also records its active ingredients and ATC classes. Allergy and duplicate checks use them to recognize a medication. See [Ingredients and ATC classes](#ingredients-and-atc-classes).
 
-Prescribers choose from this list in the [prescribing form](/cms/clinical-care/prescribing). The form reads a medicine's strength from its name, for example "500MG" or "120MG/5ML", to show what a dose weighs and to work out doses by weight, so keep the strength in the name. A weight-based [dosing rule](/cms/pharmacy/dosing-rules) lists the oral liquid products it doses from this list.
+Prescribers choose from this list in the [prescribing form](/cms/clinical-care/prescribing). The form reads a medicine's strength from its name, for example "500 mg" or "120 mg/5 mL", to show what a dose weighs and to work out doses by weight, so keep the strength in the name. A weight-based [dosing rule](/cms/pharmacy/dosing-rules) lists the oral liquid products it doses from this list.
 
 ## Who can do this
 
@@ -21,38 +23,49 @@ Prescribers choose from this list in the [prescribing form](/cms/clinical-care/p
 | Search and view medications | Yes | No | View only | View only |
 | See ingredients, ATC classes, and safety coverage | Yes | No | View only | View only |
 | Add, edit, retire, or delete a medication | Yes | No | No | No |
-| Re-enrich a medication or pick its ingredients by hand | Yes | No | No | No |
+| Look up a medication's ingredients again, or pick them by hand | Yes | No | No | No |
 
 Doctors and nurses see the search box, the status filter, and the safety filter only. Receptionists cannot open the page.
 
 ## Finding a medication
 
-Type in **Search medications…** or use the status list (**All statuses**, **Active**, **Inactive**, **Entered in error**). The table shows **Medication**, **Code** (the RxNorm code), **Dose form**, and **Status**. Select a row to open its detail page.
+Type in **Search medications…** or use the status list (**All statuses**, **Active**, **Inactive**, **Entered in error**). The table shows **Medication**, **Code** (**RxNorm**, **HSA** or **Own**, for your organisation's own code, then the code itself), **Dose form**, and **Status**. Select a row to open its detail page.
+
+If the service has no medications yet, a Clinic Admin sees "No medications yet. Add the ones you prescribe."
 
 The detail page shows the name, code, status, dose form, manufacturer, and synonyms. Below them, the **Allergy and duplicate checks** card shows the medication's **Ingredients** and **ATC classes**.
 
 ## Adding a medication
 
-1. Select **Add medication**.
-2. Type at least three characters of a generic or brand name, for example lisinopril. Results come from the National Library of Medicine's RxNav service, grouped as **Generic drugs**, **Brand-name drugs**, **Generic packs**, and **Brand-name packs**, and show the code as **RxCUI**.
-3. Select a result.
-4. Under **Medication details**, check the **Name** and **Catalog Slug** (the lookup key, filled in for you) and enter the **Dispensable Unit** (for example tablet, capsule, or mL), which is required. Optionally set **Status**, **Dose form**, **Manufacturer reference**, and **Synonyms** (one per line).
-5. Select **Create medication**.
+1. Select **Add medication**. The dialog **Add a medication** opens.
+2. Type at least three characters of a generic or brand name, for example paracetamol or Panadol. The list names its source at the bottom.
+   - **In Singapore** the results come from the HSA register: **By generic name**, for example "Paracetamol 500 mg tablet" with the number of brands, and **Registered products**, each with its HSA licence number. If nothing fits, select **Search RxNorm (US names)**. **Back to the local register** returns.
+   - **Elsewhere** the results come from RxNorm: **Generic drugs**, **Brand-name drugs**, **Generic packs** and **Brand-name packs**, each with its **RxCUI**.
+3. Select a result. If the medicine is not listed at all, select **Add a custom item**.
+4. Check the **Name**, which staff search for and patients see. Keep its strength and form in it, for example "Paracetamol 500 mg tablet".
+5. Check the **Dispensing unit**, for example tablet or bottle. It is required, and is what stock and prices are counted in.
+6. Check the **Active ingredients**, if the form shows them. See below.
+7. Add the **Dose form** and **Other names** (one per line) if you want. Under **Advanced** are the **Catalogue ID** (made from the name; stock imports use it to find the item), **Status** and **Manufacturer record**.
+8. Select **Create medication**, or **Back to results** to choose another.
 
-The CMS then looks up the medication's ingredients and ATC classes from its RxNorm code and tells you the result, for example "Saved. Ingredients recorded: lisinopril." If the lookup fails, the medication is still saved, and the message offers a **Re-enrich** button to try again.
+If the search matches only the medicine's name, the list says so and asks you to check the strength and form. The HSA register search does not offer medicines that are merely spelled alike.
 
-A coded medication can be added only once. If you select one that is already in the formulary, the details show "An entry with this RxNorm code already exists in your formulary." and you cannot create it.
+**Active ingredients.** For a medicine chosen from RxNorm, the CMS looks up the ingredients and ATC classes from its code when you save, and tells you the result, for example "Saved. Ingredients recorded: lisinopril." If the lookup fails, the medication is still saved, and the message offers **Look up again**. For any other medicine, the form finds the active ingredients for you and lists them to check. Add by hand any it could not find. The names here are the US ones, for example acetaminophen for paracetamol. Without ingredients, the allergy and duplicate checks cannot see the item.
+
+**No standard code.** When no RxNorm or HSA code fits, the form says "No standard code was found for this item. It is saved with your organisation’s own code."
+
+**Duplicates.** A medication can be added only once to the organisation. If it already has the one you select, you cannot create it again: use **Add from organisation catalogue** to add it to this service. If only the name is the same, the form warns "Your formulary already has …" and you can still create it.
 
 ## Changing a medication
 
 Open the row's actions menu.
 
-- **Edit** changes details such as the name, catalog slug, dose form, or synonyms. The code cannot be changed. The editor also shows the medication's ingredients and ATC classes; see [Picking ingredients by hand](#picking-ingredients-by-hand).
-- **Re-enrich** looks up the ingredients and ATC classes again from the RxNorm code. It is offered only for a medication that has an RxNorm code.
+- **Edit** changes details such as the name, **Catalog slug** (the catalogue ID), dose form, or **Synonyms** (its other names). The code cannot be changed. The editor also shows the medication's ingredients and ATC classes; see [Picking ingredients by hand](#picking-ingredients-by-hand).
+- **Look up again** looks up the ingredients and ATC classes again from the RxNorm code. It is offered only for a medication that has an RxNorm code.
 - **Retire** marks the medication inactive so it is no longer offered. **Set Active** brings it back.
 - **Delete** removes it after you confirm **Delete item?** ("This action cannot be undone."). A medication with inventory lots on record cannot be deleted: "Retire it instead to keep movement history readable."
 
-A Clinic Admin can also select **Edit** at the top of the detail page, and **Re-enrich** on its **Allergy and duplicate checks** card.
+A Clinic Admin can also select **Edit** at the top of the detail page, and **Look up again** on its **Allergy and duplicate checks** card.
 
 ## Ingredients and ATC classes
 
@@ -60,11 +73,11 @@ Each medication's **Ingredients** are its active ingredients as RxNorm names the
 
 **ATC classes** come from the Anatomical Therapeutic Chemical classification, an international system that sorts medicines into groups by the body system they act on and how they work. Each class has a code and a name, for example J01CA, Penicillins with extended spectrum, for amoxicillin. Allergy checks also use them to recognize a medication as part of a drug group, such as penicillins.
 
-The CMS fills both in for you from the RxNorm code when a medication is added, when a Clinic Admin selects **Re-enrich**, and when an edited medication has no ingredients on record. On the detail page, a note under the ingredients says where they came from: **from RxNorm** or **picked by hand**. ATC classes are always **from RxNorm**, or **None on record**.
+The CMS fills both in for you from the RxNorm code when a medication is added, when a Clinic Admin selects **Look up again**, and when an edited medication has no ingredients on record. On the detail page, a note under the ingredients says where they came from: **from RxNorm** or **picked by hand**. ATC classes are always **from RxNorm**, or **None on record**.
 
-### Re-enrich
+### Look up again
 
-Select **Re-enrich** from the row's actions menu or on the detail page. The result appears as a message:
+Select **Look up again** from the row's actions menu or on the detail page. The result appears as a message:
 
 - "Ingredients updated: …" when something changed, or "Already up to date: …" when nothing did.
 - "Ingredients could not be looked up. Try again in a moment." when RxNorm could not be reached. A medication that already has ingredients keeps them.
@@ -93,7 +106,7 @@ To list every such medication, choose **Safety: can't be checked** in the safety
 | Reason | Fix (Clinic Admin) |
 | --- | --- |
 | **No RxNorm code** | Select **Edit** and pick its ingredients by hand. |
-| **No ingredients on record** | Select **Re-enrich** to look them up, or **Edit** to pick them by hand. |
+| **No ingredients on record** | Select **Look up again**, or **Edit** to pick them by hand. |
 
 When every medication with the chosen status has an ingredient, the list says "Every active item has an RxNorm ingredient. Nothing to fix."
 

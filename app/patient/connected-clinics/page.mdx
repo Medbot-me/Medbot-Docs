@@ -17,13 +17,15 @@ Each row on the Connected clinics list shows one of four states:
 | Status | What it means |
 | --- | --- |
 | **Awaiting confirmation** | The link exists but the patient has not consented yet. Nothing syncs until they do. |
-| **Syncing** | The link is active and that clinic's records are flowing into the health record. |
-| **No longer syncing** | The clinic discharged the patient; historical records stay in the health record. |
+| **Connected** | The link is active and that clinic's records are flowing into the health record. The row says when it was last updated. Just after connecting, it says **Syncing…** for a few minutes. |
+| **No longer connected** | The clinic discharged the patient; historical records stay in the health record. |
 | **Syncing stopped** | The patient stopped the sync themselves. |
 
 ## Consent
 
-A link created by a self-service connection or a clinic invite starts as **Awaiting confirmation**. The portal shows a consent card above the list explaining what the patient is agreeing to; confirming it moves the link to **Syncing**.
+A link created by a self-service connection or a clinic invite starts as **Awaiting confirmation**. The portal shows a consent card, **Connect** and the clinic's name, explaining what the patient is agreeing to. Selecting **Connect** moves the link to **Connected**, and the records appear within a few minutes. Someone who agreed when they accepted the clinic's invite is not asked again.
+
+**Choose what clinics can see**, on an active link, opens [Sharing with your clinics](/patient/clinic-sharing).
 
 An active link can be stopped at any time with **Stop syncing**. Stopping a sync ends future flow from that clinic; it does not delete records already in the health record.
 
@@ -35,7 +37,7 @@ Connections matter beyond Results: the [Chats](/patient/messages) tab grows one 
 
 ## What a clinic sees of yours
 
-Connecting a clinic brings its records to you. It does not let the clinic read what you do in Medbot Health. An urgent message from Ask Medbot goes to the linked clinics that look after that kind of problem, and concerns go to your linked clinics unless you turn that off. Anything more, such as your chats or the lab reports you scanned, the clinic sees only if you choose. See [Sharing with Your Clinics](/patient/clinic-sharing).
+Connecting a clinic brings its records to you. It does not let the clinic read what you do in Medbot Health. When a message to Ask Medbot looks urgent, Medbot tries to tell the linked clinic best able to deal with it. Concerns go to your linked clinics unless you turn that off. Anything more, such as your chats or the lab reports you scanned, the clinic sees only if you choose. See [Sharing with Your Clinics](/patient/clinic-sharing).
 
 ## Ask a clinic to see you
 

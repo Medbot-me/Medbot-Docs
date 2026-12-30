@@ -14,7 +14,7 @@ export default {
   kiosk: "Kiosk Self-Service",
   "encounter-recording": "Encounter Recording",
   workstation: "Workstation",
-  "pre-visit-and-escalations": "Pre-visit History & Escalations",
+  "pre-visit-and-escalations": "Health Questions & Escalations",
   "health-plans": "Health Plans",
   "ivf-cycles": "IVF Cycles (Preview)",
   appointments: "Appointments",

@@ -2,7 +2,28 @@
 
 **Medbot CMS** for desktop is one installed app for clinic laptops. While Medbot answers, it shows Medbot CMS, the same clinic app you use in a browser. When Medbot cannot be reached, it brings forward the **downtime workspace**, where you can keep looking up charts and recording care on the laptop. Staff do not have to remember to open a second program when the CMS stops working.
 
-> **Status: not yet available to download.** The app is built for macOS and Windows and is being tested on clinic hardware before its first release. It is not offered for download yet. Ask Medbot when it will be available for your clinic.
+> **Status: not yet released.** The app is built for macOS and Windows and is being tested on clinic hardware before its first release. Until then the [download page](#downloading-the-app) says it is not available. Ask Medbot when it will be available for your clinic.
+
+## Downloading the app
+
+The download page is `/download` in Medbot CMS. Anyone can open it, signed in or not. Get there from:
+
+- **Desktop app** in the account menu at the bottom of the sidebar,
+- **Desktop app** in the footer of the Medbot CMS website, or
+- the link in the **Enroll a device** dialog on [Downtime devices](/cms/downtime/devices#enrolling-a-laptop).
+
+While there is no release, the page says "The desktop app is not available to download from here at the moment. You can use Medbot CMS in your browser." Once there is one, it offers the installer for the computer you are on (**Download for macOS** or **Download for Windows**), with the version and its release date. **Other systems and installers** goes to the full list, with each file's size and its SHA-256 for checking the download.
+
+| System | What it needs | Installers |
+| --- | --- | --- |
+| **macOS** | macOS 13 or later, on Apple silicon or Intel | **Disk image (.dmg)** |
+| **Windows** | Windows 10 (22H2) or Windows 11, 64-bit | **Installer (.exe)**, or **Installer package (.msi), for IT-managed PCs** |
+
+There is no Linux version. After installing, sign in with your usual account. To use the laptop in an outage, an administrator also [enrolls it](/cms/downtime/devices#enrolling-a-laptop).
+
+### Updating
+
+The app does not update itself. **Check for updates** in the downtime workspace says whether a newer version is out and where to get it: "In Medbot CMS, choose Desktop app in your account menu." Opened inside the app, the download page also shows the version you are using. Download the newer version, quit Medbot CMS and install it over the old one. The laptop stays enrolled.
 
 ## Two windows in one app
 
@@ -10,7 +31,7 @@ The app has two windows and shows one at a time. Switching keeps the same positi
 
 | Window | What it shows |
 | --- | --- |
-| **Medbot CMS** | The hosted Medbot CMS. You sign in and work exactly as in a browser. Files you save, such as a medical certificate, a letter, an invoice or a timesheet, go to your **Downloads** folder and the folder opens with the file selected. |
+| **Medbot CMS** | The hosted Medbot CMS. You sign in and work exactly as in a browser. Files you save, such as a medical certificate, a letter, an invoice or a timesheet, go to your **Downloads** folder and the folder opens with the file selected. Where a browser offers to open a PDF in a new tab, such as a lab report template preview, the app offers to save it instead. |
 | **Downtime workspace** | The offline workspace of an enrolled laptop: chart lookup, printing and recording. See [Working During an Outage](/cms/downtime/working-offline). |
 
 When the app starts, it opens the Medbot CMS window, unless the laptop is already in downtime or has something only the downtime workspace can show. Only one copy of the app runs at a time: opening it again brings back the window it had.
@@ -25,7 +46,11 @@ The window shows Medbot CMS and the few pages the CMS's own sign-in needs:
 - The check that you are not a robot, which sign-in shows after several wrong passwords, works inside the window.
 - PDF previews the CMS makes, such as a document before you print it, open inside the window.
 
-Buying AI credits or changing the plan takes you to Stripe's checkout or billing pages. Those open in your default web browser, and the app's window stays where it was. So does any link the CMS opens in a new tab. The window itself refuses every other address outside Medbot CMS.
+Buying AI credits or changing the plan takes you to Stripe's checkout or billing pages. Those open in your default web browser, and the app's window stays where it was. So do stored PDF files, such as a lab report, a lab record or a scanned order form, and any link the CMS opens in a new tab. On a shared laptop, close the file in the browser when you have finished with it. The window itself refuses every other address outside Medbot CMS.
+
+### Microphone and camera
+
+Recording a consultation, dictation and the kiosk's voice check-in use the microphone. Scanning a QR code and taking a lab specimen photo use the camera. The first time, your computer asks whether **Medbot CMS** may use the device: allow it. If you refused, turn it on in the computer's own privacy settings. Only Medbot CMS pages can use them in this window.
 
 ## The tray icon
 
@@ -73,7 +98,7 @@ If the page says **This workstation cannot sign you in**, the laptop's downtime 
 
 ## Links that only work in the app
 
-The CMS has two links meant for the desktop app: one opens the downtime workspace, the other tries to reach the CMS again. Opened in a browser, they show **This link is for the Medbot CMS desktop app** and explain what to do instead.
+The CMS has a few links meant for the desktop app, such as the one that opens the downtime workspace and the one that tries to reach the CMS again. Opened in a browser, they show **This link is for the Medbot CMS desktop app** and explain what to do instead.
 
 ## Related
 

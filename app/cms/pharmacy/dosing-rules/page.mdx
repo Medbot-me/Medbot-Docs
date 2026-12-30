@@ -11,7 +11,7 @@ A dosing rule holds the limits for dosing one oral liquid medicine by the patien
 | Keep your own version of a rule's limits | No | No | Yes | No |
 | Read the **Dose overrides** log | Yes | No | No | No |
 
-A Receptionist or Nurse who opens `/dosing-rules` sees "This action requires one of the following roles: admin, doctor." The page is for the people who set the limits and the doctors who answer for the orders. A nurse who drafts a weight-based dose is held to the clinic's published rule in the prescribing form.
+A Receptionist or Nurse who opens `/dosing-rules` sees "You don't have access to this page" and "This is for these roles: Admin, Doctor. Ask your clinic admin if you need it." The page is for the people who set the limits and the doctors who answer for the orders. A nurse who drafts a weight-based dose is held to the clinic's published rule in the prescribing form.
 
 ## The list
 
@@ -24,6 +24,8 @@ The page lists one row for each medicine, with **Status**, the **Active** versio
 | **Retired** | New orders are no longer dosed by it. |
 
 Until a rule is published, every medicine is prescribed with a free-text dose.
+
+A rule also needs the patient's age. Without a date of birth no dose is worked out: "Age not recorded. Add a date of birth to dose by weight."
 
 ## Creating a rule (Clinic Admin)
 

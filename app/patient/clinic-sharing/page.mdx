@@ -12,11 +12,11 @@ If you have no clinic linked, the page says "You have no clinic linked, so nothi
 
 | Idea | What it means |
 | --- | --- |
-| **Urgent message** | A message Medbot's red-flag screen treats as an emergency. Medbot tells the linked clinic that is treating you for this now, or else the clinics that look after this kind of problem, and you are told who was told. If you mention self-harm, every linked clinic is told. This cannot be turned off. Thoughts of harming someone else are told to a clinic only if you choose. |
+| **Urgent message** | A message Medbot's red-flag screen treats as an emergency. Medbot tries to alert the linked clinic best able to deal with it, and tells you whether it did. If you mention self-harm, it tries every linked clinic. You cannot turn this off. A clinic can choose not to take alerts from Medbot. See [Red-flag screening](/patient/ask-medbot#red-flag-screening). Thoughts of harming someone else are told to a clinic only if you choose. |
 | **Concern** | Something Medbot noticed in your chat that a clinician should review, but that is not an emergency. On by default, per clinic. |
 | **Your chats** | How much of your Ask Medbot chats a clinic's doctors and nurses may read. **Nothing** by default. |
 | **Care program assistant** | Whether a clinic's care program assistant may see your whole record, not only what that clinic holds. Off by default. |
-| **Medical history** | Whether a clinic's doctors and nurses may see the conditions you entered in your [medical history](/patient/medical-history), and doctors may code or confirm them. Off by default. |
+| **Medical history** | Whether a clinic's doctors and nurses may see the conditions and allergies you entered in your [medical history](/patient/medical-history), and doctors may code or confirm the conditions. Off by default. |
 | **Scanned results** | Lab reports you scanned yourself. Each one is shared only if you say so, and only with the clinics you choose. |
 | **Women's health log** | Your period log. Off by default, per clinic. See [Women's health log](#womens-health-log). |
 | **Diary entries** | Entries from your private [mood diary](/patient/mood-diary), one at a time. Never shared unless you share an entry. |
@@ -58,15 +58,19 @@ Off unless you turn it on. It applies only to a clinic that runs a care program 
 
 ### Share my medical history
 
-> &lt;clinic&gt;'s doctors and nurses can see the conditions you entered, and doctors can code or confirm them. A condition a doctor confirms or adds is also kept in &lt;clinic&gt;'s own records. Every change is kept with who made it.
+> &lt;clinic&gt;'s doctors and nurses can see the conditions and allergies you entered, and doctors can code or confirm the conditions. A condition a doctor confirms or adds is also kept in &lt;clinic&gt;'s own records. Every change is kept with who made it.
 
 Off unless you turn it on. When it is on, the clinic can review what you reported, and you see its review in your [medical history](/patient/medical-history#a-clinics-review). Turning it off stops the clinic seeing your history from now on. What the clinic already holds in its own records stays with the clinic, including conditions its doctors confirmed or added. Any coding a doctor added stays on your entries, and you can change it.
+
+If you agreed to share before allergies were included, the card says "&lt;clinic&gt; can see your conditions, but not your allergies." Select **Share my allergies too** to add them.
+
+You can also turn this on where you add to your history. **Can your clinic see this?** is on your medical history and your allergies, with a switch for each clinic.
 
 ## Scanned results
 
 The **Scanned results** section lists the lab reports you scanned. See [Scanned Lab Reports](/patient/lab-reports).
 
-> Each scan is shared only if you say so, and only with that clinic. They see it marked as scanned and checked by you, with the original. It never counts as a verified result.
+> Each scan is shared only if you say so, and only with that clinic. They see it marked as scanned and checked by you, with the original. It does not count as a verified result on its own. A doctor caring for family and friends can check it and file a copy in your record there. That copy stays if you stop sharing.
 
 Tick **Share with &lt;clinic&gt;?** under a report to share it. If sharing failed, the report says so, with **Try again**. Deleting a report's original stops every share of it.
 
@@ -86,7 +90,7 @@ Your [mood diary](/patient/mood-diary) is never shared as a whole. You share one
 
 Each Ask Medbot conversation has a **Who can see this chat** card. It says, for each clinic, whether it sees nothing, a summary and its topics, or the chat and a summary, and from which date. It shows the summary the clinic can read, if one has been written.
 
-- Select **Don't share this chat** to keep that one chat from every clinic, whatever your clinic choices. A message in it that looks urgent is still treated as urgent, and the clinics that look after it are still told.
+- Select **Don't share this chat** to keep that one chat from every clinic, whatever your clinic choices. If a message in it looks urgent, Medbot still tries to alert a clinic.
 - Select **Share this chat again** to undo it.
 - **Manage sharing** opens this page.
 
@@ -94,9 +98,7 @@ Each Ask Medbot conversation has a **Who can see this chat** card. It says, for 
 
 Only you. A caregiver can read the page but not change it: "Only the patient, or a parent or guardian of a child without an account, can change this."
 
-The exception is a person who has no Medbot account of their own. For them, a parent or guardian the clinic has confirmed, or the person who created their profile, can choose, until the person turns 21. The page then says:
-
-> You are choosing for someone else. If they get their own account, these choices stop counting and they choose for themselves.
+The exception is a person who has no Medbot account of their own. For them, a parent or guardian the clinic has confirmed, or the person who created their profile, can choose, until the person turns 21. If the person gets their own account, these choices stop counting and they choose for themselves.
 
 When someone takes over their own record, every earlier choice resets to the defaults. See [Taking over your own record](/patient/family#taking-over-your-own-record).
 
