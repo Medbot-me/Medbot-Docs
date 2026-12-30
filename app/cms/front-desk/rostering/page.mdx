@@ -2,13 +2,13 @@ import { ImageZoom } from "nextra/components";
 
 # Rostering
 
-The roster is each care service's staff schedule. Find it at **Roster** under the service's name in the sidebar (`/services/<service>/roster`). It shows the service's own shifts and the shared front desk. The organisation has no roster of its own: the old address `/roster` opens the Roster of the service the CMS is set to, or the service picker when none is set. Receptionists and Clinic Admins build and change the week, and only a Clinic Admin can publish it. Everyone else sees their own week.
+The roster is each care service's staff schedule. Find it at **Roster** under the service's name in the sidebar (`/services/<service>/roster`). It shows the service's own shifts and front-desk shifts that cover all services. The organisation has no roster of its own: the old address `/roster` opens the Roster of the service the CMS is set to, or the service picker when none is set. Receptionists and Clinic Admins build and change the week, and only a Clinic Admin can publish it. Everyone else sees their own week.
 
 ## Who can do this
 
 | Task | Clinic Admin | Receptionist | Doctor | Nurse |
 | --- | --- | --- | --- | --- |
-| See the roster workspace (Overview, Issues, Sessions, Rules, Staff, Time off) | Yes | Yes | No | No |
+| See the roster workspace (Overview, Issues, Staff, Time off) | Yes | Yes | No | No |
 | See their own week and ask for time off | No | No | Yes | Yes |
 | Add, edit, or cancel a shift | Yes | Yes | No | No |
 | Assign or replace the staff member on a shift | Yes | Yes | No | No |
@@ -21,17 +21,17 @@ Patient service associates and Allied health professionals do not have the roste
 
 ## The roster workspace
 
-A Receptionist or Clinic Admin opens the roster on a row of tabs: **Overview**, **Issues**, **Sessions**, **Rules**, **Staff**, **Attendance** (Clinic Admin only) and **Time off**. **Issues** shows how many problems the week has, and **Time off** how many requests are waiting. A link to the roster with `?tab=attendance` (or another tab's name) opens that tab.
+A Receptionist or Clinic Admin opens the roster on a row of tabs: **Overview**, **Issues**, **Staff**, **Attendance** (Clinic Admin only) and **Time off**. **Issues** shows how many problems the week has, and **Time off** how many requests are waiting. A link to the roster with `?tab=attendance` (or another tab's name) opens that tab.
 
-On **Overview** and **Issues**, the bar under the tabs shows the week (weeks start on Monday): the arrows move a week, and **Today** returns to this week. Beside the week are **New recurrence**, a count of the week's draft shifts (for example "4 draft shifts") and **Publish week**. The calendar shows the service's shifts and the shared front desk. The whole location's week is still read, so double bookings and the draft count cover every service there.
-
-> **Note:** **Sessions**, **Rules**, staff qualifications and days on **Staff**, and **Time off** requests are kept only while the page is open in this release. They are not saved yet, so reloading the page clears them. Shifts, assignments and publishing are saved as before.
+On every tab but **Time off**, the bar under the tabs shows the week (weeks start on Monday): the arrows move a week, and **Today** returns to this week. On **Overview** and **Issues**, it also has **New recurrence**, a count of the week's draft shifts (for example "4 draft shifts") and **Publish week**. The calendar and the count cover the service's shifts and the front-desk shifts for all services. Shifts in the location's other services are still checked, so a double booking across services is caught.
 
 ### Overview
 
-**Overview** starts on the **Master calendar**: "All services and staff categories together". Each day shows each service's sessions and how many of each role are rostered against what the [Rules](#rules) ask for, or **No one rostered**. A day the clinic does not open reads **Clinic closed**. Select a service on a day to open its role view.
+**Overview** starts on the **Master calendar**: "All services and staff categories together". Each day shows, for each session, how many of the service's shifts have someone on them (for example **2/3**). Select it to see who is working by role, and to open that role's view. A public holiday is named under its date, with **Clinic closed** or **Clinic open**.
 
-The other views are one per role: **Doctors**, **Nurses** and **Receptionists**. "Counts are shortages and shifts to fix": each role's count is how many shifts are short of staff or need fixing. A role view is the week grid for that role, one row per session (**Morning**, **Afternoon**, **Evening**). A shift card shows its times, its service, and who works it, or **Unassigned**, with a warning when something on it is wrong, such as **Not qualified**.
+The other views are one per role: **Doctors**, **Nurses** and **Reception**. The number on each is how many of its shifts need fixing. A role view is the week grid for that role, one row per session (**Morning**, **Afternoon**, **Evening**). A shift card shows its times, its service, and who works it, or **Unassigned**, with a warning when something on it is wrong: **Not on staff**, **On leave** or **Double-booked**.
+
+The calendar lists the people on the service's staff, and anyone else who has a shift on it that week.
 
 <ImageZoom src="/images/cms/rostering/01-week-grid.png" alt="An earlier version of the Roster week grid with Doctors, Nurses, and Reception rows, and shifts with a staff name" />
 _A week of shifts with staff assigned (earlier layout)_
@@ -42,40 +42,30 @@ _A week of shifts with staff assigned (earlier layout)_
 
 | Heading | What it covers |
 | --- | --- |
-| **Must fix before publishing** | "Wrong person, leave or double booking": someone who is not qualified for the service, someone on approved leave, a shift in a session the service does not run, or someone booked in two places at once. |
-| **Short of staff** | "Sessions below the Rules", for example "Diabetes Clinic needs 1 more nurse". |
-| **Leave needs cover** | "Time off during rostered shifts". |
+| **Must fix before publishing** | "Wrong person, leave or double booking": someone who isn't on the service's staff, someone on approved leave, or someone booked in two places at once. |
+| **Short of staff** | Reads 0. Medbot does not record how many people a session needs. |
+| **Leave needs cover** | "Time off during rostered shifts": someone rostered has asked for time off, or their approved leave left shifts without cover. |
 | **Not rostered this week** | "Staff with no shifts at all". |
-| **Working requirements** | "Under or over their days", for example "Dr Tan rostered 3 of 4 days this week." |
+| **Working requirements** | Reads 0. Medbot does not record how many days a week a person should work. |
 
-Each issue has a button to fix it, for example opening the shift, adding a shift for the person who is not rostered, or opening the time-off request. On a service's roster, Issues checks every shift at the service's location, so a person working in another service there is not reported as unrostered and double bookings across services are caught.
-
-### Sessions
-
-**Sessions** sets the shape of the clinic day:
-
-- **Clinic sessions**: "The blocks of the day staff are rostered in. New shifts take their times from here." Each session has a **Name**, when it **Starts** and **Ends**, and its **Length**.
-- **Operating hours**: "Days the clinic opens and which sessions run on each."
-- **Services in each session**: "Choose a service, then the sessions it runs in. Shifts can only be added where a service runs."
-
-### Rules
-
-**Rules** sets **People needed per session**: for each service and session, how many doctors, nurses and receptionists it needs. Use the minus and plus buttons. Shortages on **Overview** and **Issues** are counted against these numbers.
+Select a heading to show only its issues. Each issue has a button to fix it: **Change staff**, **Fix shift**, **Find cover** or **Add shift**. Issues reads every shift at the service's location, so a person working in another service there is not reported as unrostered. With nothing wrong, the tab says "Nothing to fix here."
 
 ### Staff
 
-**Staff** lists each person with their **Role**, what they are **Qualified for**, how many days a week they should work, and how many days they work **This week**: "Services each person is qualified to work in, and how many days a week they should work. Only qualified staff can be picked for a service's shift." A person with nothing set shows **Not set**. Receptionists are qualified for **All services (front desk)**.
+**Staff** lists each person's **Role**, the services they are **On the staff of**, and the days they are rostered **This week**. Only a service's own staff can be picked for its shifts. Receptionists "Can also work shifts for all services". To add or remove someone, open the service's [Staff](/cms/services/care-team#members) page.
 
 ### Time off
 
-**Time off** lists the requests staff sent from **My availability**: "Sorted by the date the time off starts. Approving takes the person off the shifts it covers. A decision can be changed until the day before the day before the leave starts, giving at least 24 hours' notice." It opens on the pending requests.
+**Time off** lists the requests staff sent from **My availability**: "Sorted by the date the time off starts. Approving takes the person off the shifts it covers. A decision can be changed until the day before the day before the leave starts, giving at least 24 hours' notice." It opens on the pending requests; the filter also shows **Approved**, **Rejected** or **All**.
 
-Each request shows its dates, the part of the day, the person's remark, and **Shifts this leave affects**. Approve it, reject it, or arrange cover:
+Each request shows its dates, the part of the day and the person's remark. A pending request also says which shifts it takes the person off, or that they are not rostered then.
 
-- **Approve** takes the person off the shifts the leave covers ("Takes them off 2 shifts."). Where nothing changes, it says so: "They are not rostered then." or "Their shifts were already filled by someone else; nothing changes on the roster."
-- **Choose cover…** on an affected shift lists the people free and qualified to work it, or says "Nobody free and qualified". Once everything is covered the request reads **All covered**.
-- **Reject** keeps the person on their shifts. Cover arranged for a rejected request is cleared.
-- **Change decision** reverses an approval or a rejection, with a **Reason for the change**, until the last day it can still change; after that the request says "Changes closed on &lt;date&gt;".
+- **Approve** takes the person off the shifts the leave covers.
+- **Reject** keeps them on their shifts.
+- After approving, arrange cover under **Shifts this leave affects**. **Choose cover…** on a shift lists the people on the service's staff who are free then, or says "Nobody free on its staff". Choose someone and select **Assign**. Once every shift is covered it reads **All covered**. **Change cover…** picks someone else.
+- **Change decision** changes the request to **Approved**, **Rejected** or **Back to pending**, with a reason, until the date shown as "Decision can be changed until …". After that it says "Changes closed on &lt;date&gt;". Undoing an approval puts the person back on the shifts nobody else has taken.
+
+A Receptionist cannot decide their own request: they ask an administrator to. If the leave falls on a day whose [attendance](/cms/front-desk/attendance) is finalised, an administrator reopens that day first.
 
 ### Attendance
 
@@ -85,49 +75,53 @@ A Clinic Admin's **Attendance** tab is the week's attendance against the publish
 
 A doctor or nurse sees two tabs, with their name and role beside them:
 
-- **My roster**: "Your shifts this week", with **Shifts this week**, **Days rostered**, **Next shift**, **Confirmed** and **Requests waiting**. "Your shifts may still change until the roster admin publishes the week." Under it, the roster of everyone in the services you work in, with you highlighted, and **My requests** with what you are **Qualified for** and **Team leave**.
-- **My availability**: **Mark when you can't work**. Click the start date, then the end date (or send for one day), choose the **Part of day**, add a **Remark** (for example "Medical appointment"), and select **Send request**. "The roster admin approves or rejects each request." Your requests show as **Pending**, **Approved** or **Rejected**.
+- **My roster**: "Your shifts this week", with **Shifts this week**, **Days rostered**, **Next shift**, **Confirmed** and **Requests waiting**. "Your shifts may still change until the roster admin publishes the week." **Next shift** is your next published shift in any week. A shift that is not published yet is marked **Draft**. Choose **Only me**, or **My team** for everyone in the services you work in, with you highlighted. Under it are **My requests**, with **Mark unavailable**, the services you are **On the staff of**, and **Team leave**, which shows when a colleague is away but not why.
+- **My availability**: **Mark when you can't work**. Click the start date, then the end date (or send for one day). For a single day, choose the **Part of day**. Add a **Remark** if you like: "Only the people who run the roster see this. Leave out medical details." Select **Send request**. The roster admin approves or rejects each request, and your list shows the answer. Select **Withdraw** to take back a request that is still waiting.
+
+You can ask for time off from today up to a year ahead. A request that overlaps one you already have is refused. Receptionists and Clinic Admins have no form for their own time off.
 
 A person with no shifts at the location sees "You aren't on the roster at this location."
 
 ## Building a week of shifts
 
 1. On **Overview**, open a role view, then select **Shift** in a day's cell. A service's issue or a person on **Staff** can also open the dialog.
-2. In **Add shift** ("Assign someone to a service in a session"), check the **Date** and **Role**, and choose the **Session**: **Morning**, **Afternoon**, **Evening** or **Full day**. The **Start time** and **End time** follow the session set on [Sessions](#sessions).
+2. In **Add shift** ("Assign someone to a service in a session"), check the **Date** and **Role**, and choose the **Session**: **Morning**, **Afternoon**, **Evening** or **Full day**. The **Start time** and **End time** follow the location's opening hours on that day until you change them. A public holiday is named under the date.
 3. Choose the **Service** the shift is for (see [Which service a shift is for](#which-service-a-shift-is-for)).
-4. Choose the **Staff**, or leave it **Unassigned**. "Only staff qualified for the service are listed." The dialog warns when the person is already rostered then, on leave, or not qualified.
+4. Choose the **Staff**, or leave it **Unassigned**. "Only people on this service's staff are listed." The list says who is already rostered then, and someone on approved leave cannot be chosen.
 5. Add a **Label (optional)**, for example "Cover for Dr Tan", and select **Save**. A message says "Shift created".
 
 To change who works a shift, select the swap icon (**Assign staff**, or **Replace staff** once someone is on it), choose a **Staff member**, add a **Reason** if you like, and select **Assign**. A person cannot be put on two shifts that overlap, and the earlier names stay on the shift as a history. The pencil icon (**Edit shift**) changes a shift or cancels it.
 
 ## Recurring shift patterns
 
-Select **New recurrence** to make a repeating pattern in one step. Tick the **Days of week**, set the **Start time**, **End time**, **Role**, **Service** and **Session**, and choose **Starting from** and **For how many weeks**. You can choose who to **Assign to** and add a **Label**. Select **Generate shifts**. Running the same pattern again is safe, because it skips the dates that already have shifts.
+Select **New recurrence** to make a repeating pattern in one step. Tick the **Days of week**, set the **Start time**, **End time**, **Role**, **Service** and **Session**, and choose **Starting from** and **For how many weeks**. It starts from the week you are looking at, for 4 weeks unless you change that (up to 52). The times follow the session and the location's opening hours until you edit them. You can choose who to **Assign to** from the service's staff, and add a **Label**.
+
+No shift is added on a public holiday the clinic is closed for: the dialog names the date. Tick **Also add shifts on public holidays** to add them anyway. Select **Generate shifts**. A message says how many shifts were created, and how many could not be assigned because the person was already booked. Running the same pattern again is safe, because it skips the dates that already have shifts.
 
 ## The roster assistant
 
-Some Medbot deployments show a **Roster assistant** box above the calendar on **Overview** and **Issues**. It is not shown when the deployment has no assistant turned on. Type the change you want in plain words, for example "Dr Tan is working Thursdays 12 to 5pm for the next 4 weeks", and select **Preview**. The assistant lists what it would do and marks anything that deletes or cancels. Select **Apply** to run the changes, or **Discard** to drop them. Nothing changes until you select **Apply**.
+Some Medbot deployments show a **Roster assistant** box above the calendar on **Overview** and **Issues**. It is not shown when the deployment has no assistant turned on. Type the change you want in plain words, for example "Dr Tan is working Thursdays 12 to 5pm for the next 4 weeks", and select **Preview**. The assistant lists what it would do and marks anything that deletes or cancels. Lines with a warning sign have to be sorted out before you can apply; the others are for information. Select **Apply** to run the changes, or **Discard** to drop them. Nothing changes until you select **Apply**.
 
 ## Which service a shift is for
 
 A roster belongs to services. Every shift names the **Service** it is worked in, and a service's roster shows its shifts. A shift added on a service's roster belongs to that service, and check-in rotates among the service's doctors on duty. A shift is placed at that service's location. Archived services and other organisations' services cannot be chosen.
 
-The front desk is the one exception. A shift for the **Receptionist** role can instead be **All services (front desk)**: one shift for a receptionist who works every service at a location, shown on each service's roster with an **All services** badge. Doctors and nurses always have a service, because the rotation and the Workstation's "my patients" depend on it. If an older all-services shift belongs to a clinician, it shows **All services** until you save a change to it, which asks for a service.
+The front desk is the one exception. A shift for the **Receptionist** role can instead be for **All services at &lt;location&gt;**: one shift for a receptionist who works every service at a location, shown on each service's roster with an **All services** badge. Doctors and nurses always have a service, because the rotation and the Workstation's "my patients" depend on it. If an older all-services shift belongs to a clinician, it shows **All services** until you save a change to it, which asks for a service.
 
 The roster assistant follows the same rule: it gives a front-desk shift all services, and a clinician's shift your only service, or asks you to add it on the calendar when there are several.
 
 ## Publishing a week (Clinic Admin only)
 
-Select **Publish week** when the week is settled. It is greyed out while the week has no draft shifts. A message says how many shifts were published, for example "Published 3 shifts". Publishing does two things:
+Select **Publish week** when the week is settled. It is greyed out while the week has no draft shifts. A dialog says how many shifts it will publish: this service's drafts, and front-desk drafts that cover all services. "Draft shifts of other services are not published." Confirm, and a message says how many were published, for example "Published 3 shifts". Publishing does two things:
 
 - It turns the week's draft shifts into published shifts. Published shifts can start counting toward [Attendance](/cms/front-desk/attendance).
 - If the week includes today and a session is open, it marks the rostered staff as working in that session.
 
-Draft shifts do nothing until they are published. Publishing again publishes only the drafts added since. On a service's roster, the draft count and **Publish week** cover every shift at the service's location.
+Draft shifts do nothing until they are published. Publishing again publishes only the drafts added since. Each service's week is published from its own roster.
 
 ## How it fits together
 
-When a service starts today's session on its Workstation's **Session** tab, the staff rostered for that service today are put on duty. See [the Session tab](/cms/services/workstation#the-session-tab). Attendance is checked against published shifts.
+When a service starts today's session on its Workstation's **Session** tab, the staff rostered for that service today are put on duty. See [the Session tab](/cms/services/workstation#the-session-tab). Attendance is checked against published shifts. Published shifts can also fill in who covers each role on the service's Staff page: see [Coverage](/cms/services/care-team#coverage--rota).
 
 ## Related
 

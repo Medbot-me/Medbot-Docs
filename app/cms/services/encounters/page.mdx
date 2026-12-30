@@ -12,39 +12,43 @@ A patient completes an encounter either **remotely on the patient portal**, from
 
 ## Settings
 
-On the service's **Settings**, the **AI encounters** card sets up each kind the service offers. For each kind:
+Each kind has its own section in the service's settings: **Health questions** for history taking, and **Education and counselling** for the other two.
 
-- **Enabled**: whether the service offers this kind.
+**Health questions** has a switch that reads **Offered** or **Not offered**, and:
+
 - **Instructions**: anything specific to add to this encounter's conversation.
-- **References & protocols**: documents from the [content library](/cms/services/context-and-content#content-library) attached by default. Only processed documents can be chosen.
-- **Share the care team's latest note with the assistant**: folded into the assistant's context when the patient opens the encounter.
+- **From the content library**: documents from the [content library](/cms/services/context-and-content#content-library) attached by default. Only processed documents can be chosen.
+- **Share the latest staff note with the assistant**: folded into the assistant's context when the patient opens the encounter.
 - **Auto-attach relevant library documents**: searches the library when the encounter starts and attaches the best matches (up to three) alongside the defaults.
 - **Let the assistant search the service library** during the conversation.
-- For **History taking** only, a **Before a booked visit** block that offers the history to patients before their appointment. See [Pre-visit History & Escalations](/cms/services/pre-visit-and-escalations#offering-a-pre-visit-history).
+- **Before a booked visit**, which offers the questions to patients before their appointment. See [Health Questions & Escalations](/cms/services/pre-visit-and-escalations#offering-health-questions).
 
-Encounters no longer need an agent bound to them: the assistant is set up from these settings, the service context and the patient's own context.
+**Education and counselling** has one switch for both kinds, **Instructions for teaching and counselling**, and **Share the latest staff note with the agent**. What each session teaches from is set on its agent: a patient agent with the purpose **Health education** or **Financial counselling**, under [Agents](/cms/services/agents), whose materials every session it runs uses.
 
 ## Sending an encounter to a patient
 
-On the patient's page, **General** tab, the **AI encounters** card:
+On the patient's page in the service, open **AI encounters** in the left rail:
 
-1. Click **Start encounter**.
-2. In **Start an AI encounter**, choose the **Kind**, optionally say **Why this encounter (optional)** (it "gives the assistant a head start instead of asking the patient to explain from scratch"), and adjust the **References & protocols** (pre-ticked from Settings).
-3. Click **Send link**.
+1. Click **Start AI encounter** and choose the kind.
+2. Under **How the patient takes it**, choose **Send a link**.
+3. Optionally give the **Reason, shown to the patient** ("It also gives the assistant a head start"). For health education or financial counselling, choose the **Agent**; its materials are listed.
+4. Send it.
 
-The link goes out on the service's default channel (see [Channel](#channel-settings)). If sending fails, **Encounter started — link not sent** shows the link with a **Copy** button so you can pass it on yourself.
+The link goes out on the channel the patient agreed to be contacted on, and expires after 7 days. If sending fails, **AI encounter started, link not sent** shows the link with **Copy link** so you can pass it on yourself. The same dialog opens from the Patient list and the consult: see [Starting an AI encounter](/cms/clinical-care/encounters#starting-an-ai-encounter).
 
 The patient can also be sent an encounter by the [patient agent](/cms/services/patient-agent) with the **Hand over for a full encounter** tool.
 
 ## Following an encounter
 
-The card lists every encounter with its status (**Pending**, **Active**, **Completed**, **Abandoned**, **Cancelled** or **Expired**), who started it, whether it was **Shared by patient**, and its summary. On each row:
+**AI encounters** lists every encounter with its status (**Pending**, **Active**, **Completed**, **Abandoned**, **Cancelled** or **Expired**), who started it, whether it was **Shared by patient**, and its summary. One the patient has finished but not sent is marked **Not sent by the patient yet**, and its answers stay private until they send them. On each row:
 
 - the transcript icon opens the full conversation, which starts with any answers the patient tapped on the agent's [question cards](/cms/services/patient-agent#question-cards-kiosk) and the questions left unanswered, and ends with what was covered and the patient's feedback
 - **Cancel** stops an encounter that has not finished
 - **Resume on this device** reopens an in-clinic encounter on the current device
 
 A note that an AI encounter writes to the service's notes is shown with the author **Encounter agent**. When the patient answered question cards, the note starts with their answers.
+
+What a patient answered to health questions is shown to clinical staff only; other roles are told so in the dialog.
 
 ### What the assistant was told
 
@@ -53,7 +57,7 @@ The transcript dialog has a **What the assistant was told** panel, so staff can 
 - when the context snapshot was built
 - each reference, badged **Chosen** (picked when starting), **Default** (from Settings) or **Auto** (auto-attached)
 - the **Service context**
-- the **Care team plan for this patient**
+- the **Staff plan for this patient**
 
 ### The care plan context
 
@@ -73,13 +77,14 @@ It is kept to about 5,000 characters so the assistant stays focused.
 
 For a patient who is in the clinic, a staff member can run the encounter on a clinic device such as a tablet.
 
-1. On the patient's AI encounters card, click **Start here on this device**.
-2. In **Start an in-clinic encounter**, choose:
-   - **Kind**
+1. Under **AI encounters** on the patient's page, click **Start AI encounter**.
+2. Choose the kind, then **On this device** under **How the patient takes it**, and:
    - **Conversation mode**: **Text** or **Voice**
    - **Assistant look** (voice only): **Let the patient choose**, **Orb** or **Nurse** (an animated nurse in teal scrubs and a white coat, whose lips move as she speaks, labelled as an AI assistant)
-   - **Why this encounter** (optional), and the **References & protocols**
-3. Click **Hand over the device**.
+   - the **Reason, shown to the patient** (optional), and the **Agent** for education or counselling
+3. Start it and hand over the device. Use a booth or waiting-room tablet, not your own device.
+
+**At a clinic kiosk** leaves the session waiting at the service's kiosks for 12 hours instead: see [Kiosk Self-Service](/cms/services/kiosk#sending-a-session-to-the-kiosk).
 
 The device switches to a full-screen kiosk (`/kiosk/...`) with no staff app around it.
 
@@ -99,9 +104,9 @@ A clinic can also leave a device permanently in kiosk mode, where patients check
 
 ## Channel settings
 
-On **Settings**, the **Channel** card sets how this service reaches patients:
+In the service's settings, **Patient notifications** also has a **Channel** section, which sets how this service reaches patients:
 
 - **Default channel**: WhatsApp or SMS, for AI-encounter invites and appointment reminders. SMS is used automatically if WhatsApp is not configured or a send fails.
 - **Send appointment reminders** and **Hours before the appointment** (e.g. `24`). See [Appointments](/cms/services/appointments#reminders).
 
-The service's **Patient notifications** page controls the email, WhatsApp and SMS messages that tell patients something is waiting in the portal. See [Patient Notifications](/cms/services/patient-notifications).
+The rest of **Patient notifications** controls the email, WhatsApp and SMS messages that tell patients something is waiting in the portal. See [Patient Notifications](/cms/services/patient-notifications).

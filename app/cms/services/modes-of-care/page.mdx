@@ -19,7 +19,7 @@ The modules come in four groups:
 | | **Caseload and remote reviews** | Patients ranked by who needs attention, reviewed remotely between visits. |
 | | **Video consults** | Join links for booked video consults. Needs appointments. |
 | **Patients and AI** | **Patient agent** | Replies to patients' messages, for staff to approve first. See [Patient Agent](/cms/services/patient-agent). |
-| | **Pre-visit history** | A history taken before a visit, on the portal or the kiosk. Needs appointments, the queue or the kiosk. |
+| | **Health questions** | A history taken before a visit, on the portal or the kiosk. Needs appointments, the queue or the kiosk. See [Health Questions & Escalations](/cms/services/pre-visit-and-escalations). |
 | | **Health education** | Education sessions about a patient's condition and care. |
 | | **Financial counselling** | Conversations about costs and coverage. |
 | | **Kiosk** | In-clinic AI encounters, by text or voice. Needs a clinic location. See [Kiosk Self-Service](/cms/services/kiosk). |
@@ -29,12 +29,12 @@ The modules come in four groups:
 | | **Health plans** | Targets proposed to patients, and the plans patients send for review. See [Health Plans](/cms/services/health-plans). |
 | | **Results inbox** | Lab results reviewed and filed for this service. See [Diagnostic Results](/cms/clinical-care/diagnostic-results). |
 | | **Pharmacy (dispensary)** | The items it carries from the organisation's catalogue, stock, order sets and dosing rules. |
-| | **Care pathways** | Protocol-driven cycles, such as IVF. Only where the organisation has care pathways. See [IVF Cycles](/cms/services/ivf-cycles). |
+| | **Care pathways** | Treatment that runs in cycles to a set protocol, such as IVF. Most GP clinics leave this off. Off for a new organisation until care pathways are turned on for it. See [IVF Cycles](/cms/services/ivf-cycles). |
 | | **Lab worklist** | Specimens received, worked and reported. Made together with the service's lab, and never switched afterwards. See [Laboratory](#laboratory). |
 | **Team and admin** | **Roster** | Shifts and who is on duty. See [Rostering](/cms/front-desk/rostering). |
 | | **Patient billing** | Charges, invoices and payment before a visit closes. Prices come from the organisation's catalogue. Needs consults, appointments or the pharmacy. |
 
-Every service also has, whatever its modules, **Patients**, **Care team**, **Escalations**, **Content library**, **Agents** and **Configuration history**.
+Every service also has, whatever its modules, **Patients**, **Staff**, **Escalations**, **Content library**, **Agents** and **Configuration history**.
 
 A module that needs another shows it beside its name, for example **Needs Queue and check-in**. Turning a module on turns on what it needs, and turning one off turns off what can no longer stay on without it; the page says what else changed, for example "Visit steps turned off with Queue and check-in." A module that cannot be on in your organisation says why, for example "Queue and check-in needs a clinic location." or "Care pathways is not available to this organisation."
 
@@ -46,7 +46,7 @@ A Clinic Admin opens the service's settings (the gear beside its name in the sid
 
 1. Turn modules on or off. A changed module is marked **Not saved** until you save.
 2. Check **Runs like** and choose what the service **Opens on** (see below).
-3. Select **Save modules** ("Modules saved"), or **Discard changes**.
+3. Select **Save modules** ("Modules saved"), or **Discard changes**. The bar with both, and what else your changes turned on or off, stays in view at the bottom.
 
 The service's owner or an organisation admin can change these; anyone else sees them read only: "The service's owner or an organisation admin can change these." A module with live work under way may refuse to be turned off until that is dealt with, and says why: for example the queue while today's session is open, or admissions while patients are still admitted. Each save is recorded in the service's **Configuration history**.
 
@@ -99,7 +99,7 @@ A banner says how many patients on the ward have not been seen today.
 - **Transfer** on a row opens **Transfer or update**: change **Ward**, **Bed** or **Expected discharge** and click **Save**.
 - **Discharge** on a row asks **Discharged to** (for example Home, Transferred to another facility, Rehabilitation, Long-term care) and then **Discharge**.
 
-On the patient's page, the **General** tab shows an **Admission** card ("Not admitted" until the patient is admitted) with **Admit**, **Today's ward round** and **Draft discharge summary**. The draft summary is written for you to review in the notes before you discharge.
+On the patient's page, **In this service** shows an **Admission** card ("Not admitted" until the patient is admitted) with **Admit**, **Today's ward round** and **Draft discharge summary**. The draft summary is written for you to review in the notes before you discharge.
 
 ### Ward rounds
 
@@ -118,15 +118,15 @@ A **Wards** section lets you define the wards themselves; click **Save wards** t
 
 ## Remote
 
-A service with the **Caseload and remote reviews** module has a **Caseload** board, which ranks patients by how much attention they need. The **Show** filter offers **Needs attention**, **Scheduled today**, **Active sessions** and **All patients**.
+A service with the **Caseload and remote reviews** module has a **Caseload** board, which ranks patients by how much attention they need. The **Show** filter offers **Needs attention**, **Scheduled today**, **Active sessions** and **All patients**. The board opens on **Needs attention** when someone needs it, and on **All patients** otherwise.
 
-Columns: **Patient**, **Flags**, **Scheduled** (for example a video review with a clinician, or a visit), **Last contact** and **Last review** (**In progress** or **Reviewed**).
+Columns: **Patient**, **Flags**, **Scheduled** (for example a video review with a clinician, or a visit; with nothing today, their next appointment), **Last contact** and **Last review** (**In progress** or **Reviewed**).
 
 <ImageZoom src="/images/docs/services/modes-of-care/02-remote-caseload.png" alt="The Remote caseload with patients needing attention, their flags, scheduled contacts and the Start review and Message buttons" />
 
-Flags include **Escalation**, **Unanswered message**, **Session needs a person**, **Task overdue**, **Task due**, **Scheduled today**, **Waiting on patient**, **Review in progress** and **No contact for a while**.
+An open escalation is shown in words, with how soon it needs someone, for example **Emergency alert**, and links to the patient's tasks. Other flags include **Unanswered message**, **Session needs a person**, **Task overdue**, **Task due**, **Scheduled today**, **Waiting on patient**, **Review in progress** and **No contact for a while**.
 
-**Start review** (or **Resume review**) on a row opens the consult screen, titled **Remote review** (**Video consultation** when it belongs to an appointment). Click **End review** when finished. The **Unanswered message needs attention after (hours)** setting decides when an unanswered patient message raises a flag.
+**Start review** (or **Resume review**) on a row opens the consult screen, titled **Remote review** (**Video consultation** when it belongs to an appointment). **Join video** opens a booked video review's call in a new tab. Click **End review** when finished, to choose the next steps, a follow-up date or a referral to another service: see [Ending a consult](/cms/services/workstation#ending-the-consult). The **Unanswered message needs attention after (hours)** setting decides when an unanswered patient message raises a flag.
 
 ## Hybrid
 

@@ -19,12 +19,13 @@ The old addresses `/queue`, `/patients/queue` and `/workstation` open the Queue 
 | Record that a patient left before finishing | Yes | Yes | No | No |
 | Add or edit a remark on a row | Yes | Yes | Yes | Yes |
 | Route a patient to a stage | Yes | Yes | No | No |
-| Mark a visit **Completed** on the board | Yes | No | No | No |
+| Finish the visit of a patient the clinician has seen (**Done**) | Yes | Yes | From the Workstation | From the Workstation |
+| Mark a visit **Completed** in the **Workflow** list | Yes | No | No | No |
 | Take payment, void a payment, or mark the visit paid | Yes | Yes | No | No |
 | Assign or change the doctor | Yes | Yes | No | No |
 | Change who leads a visit | Yes | No | No | No |
 | Cancel an appointment, mark a no-show, or reopen | Yes | Yes | No | No |
-| Start an AI encounter or finish the visit, from the [Workstation](/cms/services/workstation#the-visit-panel) | No | No | Yes | Nurse-led visits they lead |
+| Start an AI encounter or end the consult, from the [Workstation](/cms/services/workstation#the-visit-panel) | No | No | Yes | Nurse-led visits they lead |
 | See the CHAS badge and select **Verify now** (Singapore) | Yes | Yes | Yes | Yes |
 
 A Patient service associate does the front desk's work on this page, as a Receptionist does, and runs a service's [session](/cms/services/workstation#the-session-tab) too. An Allied health professional sees every patient at the location, with sex, age, status and the Missed Queue, but has no check-in, calling, routing or payment controls. They can add remarks.
@@ -49,15 +50,19 @@ Each row shows the **Ticket**, the time, the **Patient**, **Sex**, **Age**, the 
 - **Sex and Age.** Age is the patient's age on the day of the visit: whole years from 18, and years and months below that, for example `81y` or `2y5m`. Below the widest screens these two columns are hidden and appear on one line under the patient's name, for example `M · 45y`.
 - **Remarks.** See [Remarks](#remarks).
 
-The board takes the width of the window, so every column and the row's actions fit from a 1280-pixel window up. The **Clinician** list wraps a long name instead of cutting it off. On a narrow screen some columns, including **Bill**, are hidden. Turn columns on or off from the **View** menu. On the reception board **NRIC / Passport** and **Reason** start hidden, and your **View** choices are remembered in this browser.
+The board takes the width of the window, so every column and the row's actions fit from a 1280-pixel window up. The **Clinician** list wraps a long name instead of cutting it off. On a narrow screen some columns, including **Bill**, are hidden. The row's actions stay at the right edge when the table scrolls sideways. Turn columns on or off from the **View** menu. On the reception board **NRIC / Passport** and **Reason** start hidden, and your **View** choices are remembered in this browser.
 
 | Status | What it means |
 | --- | --- |
-| **Scheduled** | Booked, not yet checked in. |
+| **Booked** | Booked, not yet checked in. |
 | **Waiting** | Checked in and waiting. |
 | **Consultation** | A consultation has been started for this appointment. |
+| **After consult** | The clinician has seen the patient, and the visit still has steps to do. |
+| **Waiting to pay** | The clinician has finished the visit, and its bill is still to be paid. |
 | **Done** | The visit is finished. |
-| **Cancelled** | Cancelled or marked as a no-show. |
+| **Left** | The patient left before the visit was finished. |
+| **Cancelled** | The appointment was cancelled. |
+| **No-show** | The patient did not come. |
 
 The page updates itself about every four seconds, and the line under the title shows when it last updated. Nobody needs to reload it. Select **Refresh** to update it at once.
 
@@ -130,7 +135,7 @@ When you bill the visit, the CHAS panel warns if the card is not verified, was v
 1. On a checked-in row, select **Call**.
 2. Choose a room in **Choose a room**, then select **Call**.
 
-A message such as "Called MAIN001 to Consult 1" appears, and the row shows **Called → Consult 1**. Only rooms set up for today's session are listed. The waiting room display shows the ticket and the room, and a room door screen shows the ticket for its own room. See [Patient-Facing Displays](/cms/front-desk/display-boards). The room label stays until you route the patient to another stage. A called patient's row offers **Call again**, to announce them again or to send them to another room. A doctor or a lead nurse can call their own patients from their own view in the same way.
+A message such as "Called MAIN001 to Consult 1" appears, and the row shows **Called → Consult 1**. The service's own rooms and the location's shared rooms are listed. If there are none, the dialog says so, and **Add rooms** opens the service's settings for an administrator. **Call** is there while the patient waits to be seen, and again after the consult when they still have a step to go to. The waiting room display shows the ticket and the room, and a room door screen shows the ticket for its own room. See [Patient-Facing Displays](/cms/front-desk/display-boards). The room label stays until you route the patient to another stage. A called patient's row offers **Call again**, to announce them again or to send them to another room. A doctor or a lead nurse can call their own patients from their own view in the same way.
 
 ## When a called patient does not come
 
@@ -171,11 +176,21 @@ Use the doctor menu on the row to change the doctor. A doctor chosen by hand sho
 
 The **Workflow** list on a checked-in row shows where the patient is, or **Not yet routed**, and moves them through the clinic: **Nurse**, **Doctor**, **Investigations**, **Dispensary**, **Completed**.
 
-Marking a visit **Completed** closes it, so only a Clinic Admin sees **Completed** in the menu. A receptionist routes the patient between the other stages, and the doctor, or the lead nurse of a nurse-led visit, finishes the visit from the [Workstation](/cms/services/workstation#the-visit-panel).
+Marking a visit **Completed** here closes it at any point, so only a Clinic Admin sees **Completed** in the menu. The front desk routes the patient between the other stages, and finishes a visit with **Done** once the clinician has seen the patient. A visit moves to **Payment** by itself when the clinician finishes it and its bill is still to be paid; it cannot be sent there by hand.
+
+## Finishing a visit at the desk
+
+Once the clinician has finished with the patient, the row has a **Done** button.
+
+1. Select **Done** on the row. **Finish &lt;patient&gt;'s visit?** opens: "They leave the queue, and any step not done yet is marked as skipped."
+2. If the visit is not marked paid, the window says so. Go back and take the payment first, or take it later: choose **All** in the status filter to find the visit.
+3. Select **Finish visit**.
+
+**Done** is refused while the consult has not ended: ask the clinician to end it. If the patient has gone home, record that they [left](#when-a-patient-leaves) instead.
 
 ## Taking payment
 
-Take payment from the **Bill** column. It has a button on rows that are **Waiting**, **Consultation**, or **Done**, so a patient can pay on the way out after the doctor has finished. **Done** rows are hidden by default; set the status filter to **All** to see them. The button reads **Take payment** until the visit is paid, then **✓ Paid**. Reception and Clinic Admins see an amber **Owes $X** instead if the visit was marked paid but now owes money (see [When the visit is marked paid](#when-the-visit-is-marked-paid)).
+Take payment from the **Bill** column. It has a button on every row of a patient who has arrived, so a patient can pay on the way out after the doctor has finished. A visit that is **Waiting to pay** stays on the list until it is paid or marked **Done**. **Done** rows are hidden by default; set the status filter to **All** to see them. The button reads **Not due yet** until the patient has been seen (select it to take a payment in advance), then **Take payment**, and **✓ Paid** once the visit is paid. If a payment has been taken but the visit is not marked paid, it shows the amount, for example **✓ $35.00 taken**. Reception and Clinic Admins see an amber **Owes $X** instead if the visit was marked paid but now owes money (see [When the visit is marked paid](#when-the-visit-is-marked-paid)).
 
 1. Select **Take payment** (or **✓ Paid**) on the patient's row. The **Payment from** dialog opens with the patient's name.
 2. Check what is owed. See [What the patient owes](#what-the-patient-owes).
@@ -211,7 +226,7 @@ In Singapore, **Claims today**, opened from the claims queue, shows the same fig
 
 Medbot marks the visit paid itself when the payments cover what is owed on an issued bill. Payments alone never mark a visit paid without a bill to compare them with.
 
-- **No bill yet.** A payment can be taken before the visit is billed, for example a deposit. It is kept, but the visit is not marked paid: "Payment recorded. This visit has no bill yet, so it is not marked paid. It can be marked paid once the bill is issued and the payments cover it."
+- **No bill yet.** A payment can be taken before the visit is billed, for example a deposit. It is kept with the visit, but the visit is not marked paid until its bill is issued in Billing and the payments cover it. If your clinic does not issue bills in Medbot, use **Done** on the queue when the visit is over.
 - **Bill could not be read.** The payment is kept and the paid status is left as it was. The dialog says so, for example "Payment recorded. The bill could not be read just now, so the visit is not marked paid: check it once the bill can be read." Open the dialog again later.
 - **Payments already cover the bill.** When the bill is issued after the patient paid, or the bill leaves nothing for the patient to pay (for example, a scheme pays it in full), the dialog says "The payments taken already cover the bill." or "Nothing is due on this bill." Select **Mark visit paid**. It is refused if the payments do not cover the bill, for example "The payments taken do not cover the bill: SGD 12.00 is still owed."
 
@@ -251,15 +266,17 @@ The dialog says "Payment voided." The payment stays in the list, struck through,
 ## Cancelling, marking a no-show, and reopening
 
 1. Select the ellipsis button on the row.
-2. Choose **Cancel appointment** or **Mark no-show**, then confirm.
+2. Choose **Cancel appointment**, or **Mark no-show** for a patient who has not arrived, then confirm. Once a patient has been seen, neither is offered.
 
-The patient leaves the active queue. To find the row again, set the status filter to **Show cancelled**. Select **Reopen** to put the patient back. A reopened patient gets a new ticket and a new place in the queue.
+When you cancel for a patient who has not arrived, the window says whether they will be told in their patient portal. Medbot sends no SMS or email about it, so if it cannot tell them, let them know yourself.
+
+The patient leaves the active queue. To find the row again, set the status filter to **Show cancelled**. Select **Reopen** to put the patient back and check them in. A patient who had already checked in keeps their ticket and arrival time if today's session is still open; otherwise they get a new ticket and a new place in the queue. Reopening does not tell the patient, so let them know yourself.
 
 ## When a patient leaves
 
-If a patient who has arrived goes home before the visit is finished, record it so their number leaves the queue and the display boards. Select **Patient left** on their row in the [Missed Queue](#the-missed-queue), or use **Patient left before finishing** on the patient's visit in the service's [Workstation](/cms/services/workstation). Choose a reason: **Could not wait any longer**, **Felt better and chose to leave**, **Will come back another day**, **Sent elsewhere for care**, or **Another reason** with your own words. Then select **Record that the patient left**. The steps the patient did not reach stay on the record as they were.
+If a patient who has arrived goes home before the visit is finished, record it so their number leaves the queue and the display boards. Select **Patient left** from the ellipsis menu on their row, or on their row in the [Missed Queue](#the-missed-queue), or use **Patient left before finishing** on the patient's visit in the service's [Workstation](/cms/services/workstation). Choose a reason: **Could not wait any longer**, **Felt better and chose to leave**, **Will come back another day**, **Sent elsewhere for care**, or **Another reason** with your own words. Then select **Record that the patient left**. The steps the patient did not reach stay on the record as they were.
 
-Finishing a patient's last step in the Workstation finishes the visit: it takes their number off the queue and the waiting-room screen, and shows the patient their visit summary.
+Finishing a patient's last step in the Workstation finishes the visit: it takes their number off the queue and the waiting-room screen, and shows the patient their visit summary. If the bill is still to be paid, the row stays on the front desk's list as **Waiting to pay**.
 
 ## What the doctor and nurse see
 
@@ -280,7 +297,7 @@ A visit booked to a nurse is nurse-led. See [Appointments](/cms/front-desk/appoi
 - **The lead nurse runs it** from the [Workstation board](/cms/services/workstation#the-board), and finishes it, as a doctor would.
 - **Whether a visit is nurse-led follows who took part.** If a doctor sees the patient, for example by opening the visit's encounter, signing an order or writing a note, the visit becomes doctor-led, and the nurse can no longer close it.
 - **Who can close it.** The lead nurse or any doctor closes a nurse-led visit, and a Clinic Admin can close any visit. Other nurses cannot. On another nurse's visit, closing it is greyed out with "Led by &lt;name&gt;. Only the lead nurse or a doctor can close this visit." A nurse who tries to close a doctor-led visit is refused with "This visit is led by a doctor. A nurse closes only a visit that she leads; ask the doctor or an administrator to close it."
-- **Marking it Completed on the board** follows the same rule. Only a Clinic Admin sees **Completed** in the **Workflow** list, and a receptionist cannot mark a visit completed.
+- **Marking it Completed on the board** follows the same rule. Only a Clinic Admin sees **Completed** in the **Workflow** list. The front desk's **Done** works on a nurse-led visit too, once the nurse has finished with the patient.
 
 In Singapore organisations, a scheme claim for a nurse-led visit is held for an administrator to review. See [Claims Workflow](/cms/smartcms/claims).
 
@@ -297,7 +314,7 @@ The new lead is the one who can close the visit. **Change lead** is greyed out w
 
 ## Starting an AI encounter and finishing the visit
 
-Clinicians do this from the Workstation, not from the reception table:
+Clinicians do this from the Workstation, not from the reception table (for the front desk, see [Finishing a visit at the desk](#finishing-a-visit-at-the-desk)):
 
 - **AI encounters.** A step the patient can do with the AI assistant has **Start AI encounter** in the visit panel, and the patient list's rows offer it too. See [Starting an AI encounter](/cms/clinical-care/encounters#starting-an-ai-encounter).
 - **Finishing.** **End consult** proposes the next steps from the note, and **Finish visit** in the visit panel takes the patient's number off the queue and the waiting-room screen and shows them their visit summary. See [The visit panel](/cms/services/workstation#the-visit-panel) and [Ending the consult](/cms/services/workstation#ending-the-consult).

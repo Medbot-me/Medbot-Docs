@@ -7,36 +7,46 @@ The **Worklist** is where the lab opens: every specimen, where each of its tests
 | Task | Permission |
 | --- | --- |
 | See the worklist and the Specimens and release view | Any lab staff member |
-| Open a test at the bench, start it and enter results | **Perform tests** |
-| Add or retake the container photo | **Perform tests** |
+| Open a test at the bench to look at it | Any lab staff member: "View only. Entering results needs Perform tests." |
+| Start a test and enter results | **Perform tests** |
+| Change a test's or assay's start time | The person who performed the test, before it is sent |
+| Take or retake the container photo | **Perform tests** |
 | Correct a returned test | **Perform tests**: anyone who holds it, not only the person who sent the test |
-| Cancel a test | Any lab staff member, until the test is verified |
+| Cancel a test that is not started | Any lab staff member |
+| Cancel a started test, until it is verified | **Perform tests**, or a lab admin |
+| Undo a cancel | **Undo cancel** |
+| Add a test to a specimen | **Add tests** |
+| Change the specimen comment on the worklist | **Check in patients**, **Receive specimens** or **Perform tests** |
 | Witness a bench step, where the lab witnesses one | **Witness**, and not the analyst |
 | Verify a test | **Verify reports**, and never anyone who sent the test for verification. See [Verification](/cms/laboratory/reports-and-release#review-and-verify). |
 
 ## The worklist
 
-**Worklist** (`/services/<service>/lab/worklist`) lists the patients with a test due, one row per specimen, under a line such as "3 tests on 2 specimens.": **Lab ID**, **Patient**, **Requested by** (doctor and clinic), **Received**, **Tests** and **Flag**, and one control for the row. A completed specimen leaves the worklist, and so does a specimen whose every test is canceled; a rejected one stays for the rest of the day. When there are more orders than fit, "Only the newest orders are listed. Find an older specimen under Lab patients." (or, where the lab offers Scan label, "Only the newest orders are listed. Open an older specimen with Scan label.").
+**Worklist** (`/services/<service>/lab/worklist`) lists the patients with a test due, one row per specimen, under a line with the date, the time and the count, such as "3 tests on 2 specimens.": **Lab ID**, **Patient**, **Requesting doctor** (with the clinic), **Received**, **Tests** and **Flags**, one control for the row and its **More actions** menu (**⋯**). A completed specimen leaves the worklist, and so does a specimen whose every test is canceled; a rejected one stays for the rest of the day. When there are more orders than fit, "Only the newest orders are listed. Find an older specimen under Lab patients." (or, where the lab offers Scan label, "Only the newest orders are listed. Open an older specimen with Scan label.").
+
+Find a specimen with the search box (patient name, ID number or Lab ID), and order the list with **Sort by**: **Received time**, **Lab ID** or **Patient name**. When filters hide some of the matches, a line says how many, with **Clear filters**. When nothing on the worklist matches, **Search all patients** runs the same search on the lab's **Patients** page.
 
 The list keeps itself up to date: it reads again every 15 seconds while its tab is in view, and at once when you come back to the tab, keeping your filters. "Updates automatically · last checked 09:18" says when it last read.
 
-The **Tests** cell says how many are done ("1 of 2 tests complete") and gives one line per test: its name, its state, **✓ Complete** once its bench work is finished (sent for verification or beyond, not done or canceled), and a marker meant for you alone:
+For a specimen with several tests, the **Tests** cell says how many are done ("1 of 2 tests complete"). It gives one line per test: its name, its state, **✓ Complete** once its bench work is finished (sent for verification or beyond, or not done), and a marker meant for you alone:
 
 - **To verify**: a test waiting for verification that you may verify.
 - **Returned to you**: a test you sent that the verifier returned.
 
-Under a test in progress, a line says whose draft it is, for example "Started by Lim Hui Min · saved 10:42 by you". Under a canceled test, who canceled it, when and why ("Canceled by &lt;name&gt; 10:05: &lt;reason&gt;").
+Under a test in progress, a line says whose draft it is, for example "Started by Lim Hui Min · saved 10:42 by you". Under a canceled test, who canceled it, when and why ("Canceled by &lt;name&gt; 10:05: &lt;reason&gt;"). "Report to preview" marks a specimen whose verified report waits for its [preview](/cms/laboratory/reports-and-release#preview-before-release).
+
+The **Flags** cell shows what needs care, such as **Suboptimal** with the days of abstinence, which opens [Edit check-in](/cms/laboratory/check-in-and-receipt#edit-check-in), or **Rejected** with the reason and who was told. It also holds the **Specimen comment**: select it, or **Add comment**, to read or change it (up to 1,000 characters). It can change until a report of the specimen is verified or the specimen is rejected.
 
 Filter the list with:
 
 - **Flag**: **Any**, or one chip for each flag present, such as **Suboptimal** (abstinence outside the lab's range), **QC or EQA**, or **Report held** (a report waiting for a [clinic directory change](/cms/laboratory/setup#clinic-directory)). The row is shown only when some specimen carries a flag.
-- **State**: **All** (for example **All 3 tests**), or one chip per [state](/cms/laboratory#specimen-and-test-states), each with its count. The counts are of tests: one specimen row can hold several.
+- **State**: **All** (for example **All 3 tests**), or one chip per [state](/cms/laboratory#specimen-and-test-states), each with its count. The counts are of tests: one specimen row can hold several. **To preview** shows the specimens whose verified report waits for a preview.
 
 Returned tests, incomplete check-ins, suboptimal specimens and reports waiting in the Outbox each have their chip, so filter by them to see what is waiting on someone.
 
 ### Incomplete check-ins
 
-A check-in marked incomplete is listed before it has a Lab ID: the **Lab ID** reads "Not given yet", each test ordered carries the **Check-in incomplete** chip with "Marked incomplete: &lt;reason&gt;", and the row offers **Continue check-in** to staff who check in. A specimen whose check-in is still incomplete carries the same chip and reason. See [Check-in & Receipt](/cms/laboratory/check-in-and-receipt).
+A check-in marked incomplete is listed before it has a Lab ID: the **Lab ID** reads "Not given yet", each test ordered carries the **Check-in incomplete** chip with "Check-in incomplete: &lt;reason&gt;", and the row offers **Continue check-in** to staff who check in. A specimen whose check-in is still incomplete carries the same chip and reason. See [Check-in & Receipt](/cms/laboratory/check-in-and-receipt).
 
 ### What each row offers
 
@@ -47,7 +57,7 @@ The row's control is worked out test by test for the person looking at it:
 | Received, not started | **Start**, with **Perform tests** |
 | In progress | **Continue**, with **Perform tests** |
 | Returned | **Correct**, with **Perform tests** |
-| Awaiting verification | **Verify**, with **Verify reports** if you never sent the test; otherwise, with **Perform tests**, view it at the bench (read only) |
+| Awaiting verification | **Verify**, with **Verify reports** if you never sent the test; otherwise view it at the bench (read only) |
 
 The row then shows one control:
 
@@ -59,24 +69,65 @@ The row then shows one control:
 
 ### Cancel a test
 
-A test can be canceled from the worklist until it is verified. A row with a menu ends it with **Cancel test** (one per test when the specimen has several); any other row has a **More actions** menu beside its button. The **Reason** is required ("Enter the reason for canceling."). **Cancel test** confirms; **Keep test** leaves it as it was. The same cancel is offered at the bench when no assay of a sperm function test was performed (see [When no assay is performed](/cms/laboratory/result-entry#when-no-assay-is-performed)).
+A test can be canceled from the worklist until it is verified:
+
+1. Open the row's **More actions** menu and select **Cancel a test**.
+2. If the specimen has several tests, choose one under **Which test?**
+3. Enter the **Reason** (required).
+4. If the test is started, enter **Your signing PIN**: "Work on this test has started, so the cancel is signed with your signing PIN." This needs **Perform tests**, or a lab admin. A test that is not started needs no PIN, and any lab staff member can cancel it.
+5. Select **Cancel test**, or **Keep test** to leave it as it was.
+
+A verified test cannot be canceled: someone with **Void results** can void the report instead. The same cancel is offered at the bench when no assay of a sperm function test was performed (see [When no assay is performed](/cms/laboratory/result-entry#when-no-assay-is-performed)).
 
 The reason prints on the report: the test reads **Canceled** with its reason. A canceled test counts as complete, so the report of the specimen's other test can still be issued, previewed and released. When every test of a specimen is canceled, the specimen leaves the worklist and cannot be received.
 
-A canceled test reads **Canceled**, shows who canceled it, when and why, and offers no actions. Its bench page says "Canceled. This test cannot be started or entered.", and the lab system refuses to start it, start an assay or save a draft for it.
+A canceled test reads **Canceled**, shows who canceled it, when and why, and offers no actions. Its bench page says "Canceled. This test cannot be started or entered.", and nothing can be started or saved for it. It cannot be added to the same specimen again: undo the cancel instead.
+
+### Undo a cancel
+
+A canceled test can be brought back until a report of the specimen is released. It needs the **Undo cancel** permission.
+
+1. Select **Undo cancel** in the row's **More actions** menu, or on the canceled test at the bench.
+2. Enter the **Reason** and **Your signing PIN**.
+3. Select **Undo cancel**, or **Keep canceled** to leave it.
+
+The test returns to where it stood when it was canceled, with its results. Its witness records stay too, but a witness request that was open when the test was canceled stays closed: ask for the witness again.
+
+### Add a test
+
+A test the doctor asks for later, or one missed at check-in, is added to the specimen without a new check-in. It needs **Add tests**, and is offered in the row's **More actions** menu, on the receipt page and in [Edit check-in](/cms/laboratory/check-in-and-receipt#edit-check-in), until a report of the specimen is released.
+
+1. Select **Add a test**. The dialog lists what is **Already on this specimen**.
+2. Choose the test or package. For a sperm function test already ordered, you can add assays while it is received, in progress or returned.
+3. Say why it is being added: it was on the order form but missed at check-in, or the doctor asked for it.
+4. Check the **Requesting doctor**, and attach the **New order form**: **Upload order form** or **Generate order form**.
+5. If the specimen is older than the lab's limit for that test, the dialog warns that results may be less reliable and asks you to check with the doctor. With **The doctor says go ahead**, record how the doctor decided. **The doctor does not want it** closes the dialog and adds nothing. A new lab starts with a limit of 60 minutes for the sperm function test and none for the semen analysis.
+6. Select **Add test**.
+
+If the specimen's report already waits in the Outbox, it leaves the Outbox until the new test is verified. A test that was canceled or voided on the specimen cannot be added to it again.
+
+### Patient overview
+
+**Patient overview** opens from the worklist's **More actions** menu, the receipt page, a completed check-in, the bench and the **Patients** page. Any lab staff member can read it. It lists every specimen of the patient in this lab, each with its tests and their states. **Show details** opens one:
+
+- **Order**: the requesting doctor, clinic, who is billed, the tests ordered, added and canceled, the check-in and each change made to it, and the order forms
+- **Specimen**: how it arrived, when it was produced and received, the days of abstinence and the acceptance
+- **Documents and photos**: declarations, signatures, order forms and container photos, each with **View**, then **Download**.
+
+**Open lab record** opens the patient's [lab record](/cms/laboratory/reports-and-release#the-lab-record).
 
 ### After a test is sent
 
-Sending a test brings you back to the worklist with "&lt;Lab ID&gt; sent for verification." When the specimen still has a test open at the bench, a **Sent for verification** dialog comes first ("&lt;Lab ID&gt; has another test not yet complete."): it lists each such test with its state and **Start &lt;test&gt;**, or **Open &lt;test&gt;** where the test is already started, is a sperm function test (started assay by assay), is returned, or the lab requires a label scan first. "Started by another analyst" marks a test someone else has started. If the start is refused, the button becomes **Open**. **Back to worklist**, or closing the dialog, goes to the worklist.
+Sending a test brings you back to the worklist with "&lt;Lab ID&gt; sent for verification." When the specimen still has a test open at the bench, a **Sent for verification** dialog (**Test canceled** after a cancel at the bench) comes first ("&lt;Lab ID&gt; has another test not yet complete."): it lists each such test with its state and **Start &lt;test&gt;**, or **Open &lt;test&gt;** where the test is already started, is a sperm function test (started assay by assay), is returned, or the lab requires a label scan first. "Started by another analyst" marks a test someone else has started. If the start is refused, the button becomes **Open**. **Back to worklist**, or closing the dialog, goes to the worklist.
 
 ### Specimens and release
 
 Select **Specimens and release** above the worklist (`.../lab/worklist?view=specimens`) to see "Every test from receipt to release", one row per test, newest specimen first. Tabs filter by **All**, **Not started**, **In progress**, **Waiting for verification**, **Verified, not released**, **Released** and **Rejected**, each with its count. Tests not done or canceled are listed under **All** only.
 
-Each row shows the **Lab ID**, **Patient**, **Requested by** and **Test**, its **Status** as five steps (**Received**, **Started**, **Sent for verification**, **Verified**, **Released**) with when the last one happened, and **Released to the clinician**:
+Each row shows the **Lab ID**, **Patient**, the doctor and clinic, and the **Test**, its **Status** as five steps (**Received**, **Started**, **Sent for verification**, **Verified**, **Released**) with when the last one happened, and **Released to the clinician**:
 
 - who released it, when and to whom, and for an amended report its version; during a [pilot](/cms/laboratory/reports-and-release#pilot-pdf-download-only), that it was not emailed and whether its PDF was downloaded; or
-- why it is not released yet: "In the Outbox, ready to release", "In the Outbox, releases &lt;when&gt;", "Held in the Outbox: &lt;reason&gt;", "Waits for the &lt;other test&gt; (combined report)", a QC or EQA sample, "Rejected, no report", "Test not done" or "Test canceled".
+- why it is not released yet: "In the Outbox", "In the Outbox, releases &lt;when&gt;", "Held in the Outbox: &lt;reason&gt;", "Waits for the &lt;other test&gt; (combined report)", a QC or EQA sample, "Rejected, no report", "Test not done" or "Test canceled".
 
 The row's button follows the same rule as the worklist: **Open** where the test has a next step for you (or opens at the bench read only), **View** of the report once the test is verified, otherwise **View** of the specimen's page.
 
@@ -84,22 +135,28 @@ The row's button follows the same rule as the worklist: **Open** where the test 
 
 ## The bench
 
-The bench page (`.../lab/specimens/<Lab ID>/tests/<test>`) opens one test of one specimen. Its header shows the patient (name, ID, sex and age), the **Lab ID**, **Produced · Abstinence**, when the specimen was **Received in lab** and the [container photo](#container-photo). Tabs list the **Tests on this specimen**, the semen analysis first, each with where it stands (for example **Not started**, "Started 09:10" or "1 of 3 assays started") and **✓** once complete; select a tab to switch test. The pen icon at the end of the tabs shows or hides the [scratch pad](#scratch-pad).
+The bench page (`.../lab/specimens/<Lab ID>/tests/<test>`) opens one test of one specimen. Its header shows the patient (name, ID, sex and age), the **Lab ID**, the **Abstinence**, the **Specimen comment** (read only here), a link to the [patient overview](#patient-overview) and the [container photo](#container-photo). Below it, one row gives the times: **Produced on site** (or **Collected or produced elsewhere**), **Received in lab**, **Started**, **Specimen age at start** and **Draft saved**, with who did each. Tabs list the **Tests on this specimen**, the semen analysis first, each with where it stands (for example **Not started**, **In progress** or "1 of 3 assays started") and **✓** once complete; select a tab to switch test. The pen icon at the end of the tabs shows or hides the [scratch pad](#scratch-pad).
 
 ### Container photo
 
-Each specimen needs one photo of its container, with the label facing the camera, before any of its tests or assays can start. It is taken here only: receipt never asks for it, and no lab setting turns it off. Until it has one, the header shows "Needed before the first test can start." and **Add photo**. **Start test**, **Start all assays**, **Start the rest** or **Start assay** opens the camera first: check the still, then **Retake** or **Use this photo**, and the test starts once the photo is saved. Later tests of the specimen find the photo and do not ask again.
+Each specimen needs one photo of its container, with the Lab ID showing, before any of its tests or assays can start. It is taken here only: receipt never asks for it, and no lab setting turns it off. Until it has one, the header shows "Needed before the first test can start." **Start test**, **Start all assays**, **Start the rest** or **Start assay** opens the camera first:
 
-Once taken, the header shows its thumbnail; select it to see the photo full size. The verifier sees it with "Taken at test start", when and by whom. **Retake** (in the header or the full-size view) replaces it until a test of the specimen is verified; after that it is "View only. The first test is verified." The verifier checks the photo against the label details.
+1. "Make sure &lt;Lab ID&gt; is written on the container and shows in the photo." Select **Take photo**.
+2. Check the still, then select **Use this photo**, or **Take again**.
+3. The photo is stamped with the date and time: "If the stamp covers the Lab ID, retake." Select **Done**, or **Retake**. The test starts after **Done**.
+
+Later tests of the specimen find the photo and do not ask again.
+
+Once taken, the header shows its thumbnail with when it was taken and by whom; select it to see the photo full size. **Retake** (in the header or the full-size view) takes a new one. Earlier photos are kept: step through them with **Older photo** and **Newer photo**. Once a test of the specimen is verified, the photo cannot be retaken unless the verification is undone; after release it can no longer change. The verifier checks the photo against the specimen's details.
 
 ### Start, correct and the time of examination
 
-Opening a test does not start it. On the shared worksheet, a test not yet started shows a card at the top of the worksheet with its name, **Not started** and **Start test** ("Start the test to enter its results. The start time is kept and can be edited afterwards."); the fields stay read only until you press it. **Start test** records the **time of examination** under your name ("Started 09:10 · &lt;name&gt;") and the **Specimen age** at that moment. A sperm function test is started with **Start all assays** or assay by assay instead (see [Sperm function test](/cms/laboratory/result-entry#sperm-function-test)).
+Opening a test does not start it. On the shared worksheet, a test not yet started shows a card at the top of the worksheet with its name, **Not started** and **Start test** ("Start the test to enter its results. The start time is kept and can be edited afterwards."); the fields stay read only until you press it. **Start test** records the **time of examination** under your name (**Started** in the header) and the **Specimen age at start**. A sperm function test is started with **Start all assays** or assay by assay instead (see [Sperm function test](/cms/laboratory/result-entry#sperm-function-test)).
 
-- **Edit time** changes the time of examination (**Save time**); it cannot be in the future, and the earlier time stays on the record. A time entered later than the lab's threshold is marked "Entered later".
+- **Edit time** changes the time of examination (**Save time**). Only the person who performed the test can change it, and only before the test is sent, or after it is returned. It cannot be in the future or earlier than when the specimen was received in the lab, and the earlier time stays on the record.
 - **Undo start** takes the start back while nothing is entered yet. Once a value is entered: "Values entered: edit the time instead".
-- When someone else saved the draft last, the strip says so: "Last saved 10:42 by &lt;name&gt;".
-- A test returned by the verifier shows "Returned by &lt;name&gt; &lt;time&gt;" and the reason. Select **Correct** to work on it again; the time of examination stays. Anyone with **Perform tests** may correct it. A change before the report is released is a correction; a released report is [amended](/cms/laboratory/reports-and-release#amendments) instead.
+- **Draft saved** in the header names the person who saved the draft last, when that was someone else.
+- A test returned by the verifier shows "Returned by &lt;name&gt; &lt;time&gt;" and the reason. Select **Correct** to work on it again; the time of examination stays. Anyone with **Perform tests** may correct it. If the verifier changed a value before returning it, the worksheet starts from the verifier's values and lists each change, from what to what and by whom. A draft from before the return is listed but not filled in: "Earlier draft, not filled in. Copy a value by hand if needed:". A change before the report is released is a correction; a released report is [amended](/cms/laboratory/reports-and-release#amendments) instead.
 
 If you may verify and someone else has already sent this test, the strip at **Correct** and the line above **Send for verification** warn you: "Once you send this test, you can no longer verify it; another verifier must."
 
@@ -107,9 +164,9 @@ If you may verify and someone else has already sent this test, the strip at **Co
 
 ### Drafts and two tablets
 
-What you enter is saved as a draft as you work ("Draft saved 09:42 · auto-save"), so a draft survives **Switch user**, the idle lock or a reload. **Save draft** beside **Send for verification** saves it at once (a sperm function test has a **Save** on each assay instead). If a save fails, the worksheet says so ("The draft was not saved. Check the connection and try again.") and **Send for verification** waits until the draft is saved ("Save the draft before sending.").
+What you enter is saved as a draft as you work, so a draft survives **Switch user**, the idle lock or a reload. The footer says where it stands: "Unsaved changes", "Saving…" or "All changes saved · auto-save". **Save draft** beside **Send for verification** saves it at once, and is off when there is nothing to save. If a save fails, the footer reads "Not saved. Check the connection; your entries are kept." and **Send for verification** waits until the draft is saved ("Save the draft before sending.").
 
-Two people can work on the same specimen from two tablets. When a colleague changes the test, **Changes from another tablet** says what they changed and when ("Your other entries are kept."); **Show changes** lists them. If you both changed the same field, choose yours or theirs before saving or sending: "Choose mine or theirs for the field changed on both tablets".
+Two people can work on the same specimen from two tablets. When a colleague changes the test, **Changes from another tablet** says what they changed and when ("Your other entries are kept."); **Show changes** lists them. If you both changed the same field, choose yours or theirs before saving or sending: "Choose mine or theirs for the field changed on both tablets". If a colleague's change arrives as you send, the test is not sent: "A colleague changed this worksheet. Check the values and send again."
 
 When the lab offers Scan label (**Offer Scan label** in [Lab settings](/cms/laboratory/setup#lab-settings), off by default) and its **Scan the label before editing a record** setting is also on, a test is read only until you scan its specimen's label: "Read-only draft. Scan the label of &lt;Lab ID&gt; to edit it." Scanning another label switches the editable record to that specimen. Without Scan label, every record opened can be edited.
 
@@ -136,10 +193,12 @@ Some problems must be fixed before the test can be sent:
 - a field changed on both tablets ("Choose mine or theirs for the field changed on both tablets");
 - a value the worksheet cannot read, for example "Check: pH.";
 - DNA fragmentation halos (no, small and medium) that add up to more than 100: "No halo, small and medium halo add to more than 100, so Big halo cannot be calculated. Correct the three halos.";
+- a value with more decimals than its field takes, for example "pH takes at most one decimal.";
+- a tie in the motility ratio with no part chosen (see [When the ratio ties](/cms/laboratory/result-entry#when-the-ratio-ties));
 - a test or assay marked Not done without a reason ("Choose a reason for each test not done.");
 - a voided step or receipt that has not been redone and witnessed.
 
-The others can be sent past: an empty field, a reading with more motile sperm than the total, a value with more decimals than the field takes, a ratio that does not add to 10, ratio or Actual % values when no motile sperm were seen, and an assay whose proceed check cannot decide yet. For these, Send opens **This worksheet has open problems** ("These are highlighted on the worksheet. Fix them, or send for verification as it is. The verifier will see them."), with the problems listed and a **Reason for sending anyway (optional)**, which the verifier reads beside them. **Go back and fix** returns to the worksheet; **Send anyway** sends the test with its open problems.
+The others can be sent past: an empty field, a reading with more motile sperm than the total, a ratio that does not add to 10, ratio or Actual % values when no motile sperm were seen, and an assay whose proceed check cannot decide yet. For these, Send opens **This worksheet has open problems** ("These are highlighted on the worksheet. Fix them, or send for verification as it is. The verifier will see them."), with the problems listed and a **Reason for sending anyway (optional)**, which the verifier reads beside them. **Go back and fix** returns to the worksheet; **Send anyway** sends the test with its open problems.
 
 A sperm function test whose ordered assays are all Not done is not sent: Send opens **No assay was performed** instead (see [Each assay](/cms/laboratory/result-entry#each-assay)).
 
@@ -149,7 +208,7 @@ The test moves to **Awaiting verification**, and its bench page becomes read onl
 
 ### Tests on the earlier worksheet
 
-A test whose lab has not moved to the shared worksheet opens the earlier semen analysis or sperm function worksheet instead. It has a **Save draft** button, count boxes with **Add count**, a **Tally counter** with **Enter percentages instead**, **Test not done** with a reason, and the **QC / EQA sample** marker ("Never released"), which marks a quality-control or external quality assessment sample whose reports are never released. Where the lab offers Scan label, **Scan another label** saves this draft and opens the scanned specimen's test.
+A test whose lab has not moved to the shared worksheet opens the earlier semen analysis or sperm function worksheet instead. It has count boxes with **Add count**, a **Tally counter** with **Enter percentages instead**, **Test not done** with a reason, and the **QC / EQA sample** marker ("Never released"), which marks a quality-control or external quality assessment sample whose reports are never released. Where the lab offers Scan label, **Scan another label** saves this draft and opens the scanned specimen's test.
 
 ## Related
 

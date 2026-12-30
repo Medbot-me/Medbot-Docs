@@ -2,6 +2,8 @@
 
 Billing turns the charges from a visit into an invoice. Find it at **Billing → Billing** (`/billing`). A billing account belongs to one patient. You add charge items to the account, then generate an invoice for one of the patient's visits.
 
+A [friends and family organisation](/cms/administration/physician-family-organisation) has no billing: **Billing** is not in its sidebar, and opening one of its pages by address takes you to the patient list with the message "Friends and family has no billing."
+
 ## Who can do this
 
 | Task | Clinic Admin | Receptionist | Doctor | Nurse |
@@ -13,7 +15,7 @@ Billing turns the charges from a visit into an invoice. Find it at **Billing →
 | Void an invoice or a draft | Yes | Yes | No | No |
 | Download or print an invoice | Yes | Yes | No | No |
 
-Doctors and nurses do not see **Billing** or the patient chart's **Accounts** section. If they open the page by address, it says the action requires the admin or receptionist role.
+Doctors and nurses do not see **Billing** or the patient chart's **Accounts** section. If they open the page by address, it says "You don't have access to this page" and names the roles it is for.
 
 ## Creating a billing account
 
@@ -130,11 +132,11 @@ Void an invoice to cancel it and free its charges so the visit can be billed aga
 5. To bill the visit again, tick **Correct the bill**: "Correct the bill: bill this visit again, and the new invoice replaces this one". When the bill has claims, the text adds ", with its claims resubmitted".
 6. Select **Void**, or **Keep invoice** to leave it as it is.
 
-The invoice's status becomes **cancelled** and its charges are billable again. Then use **Generate invoice** for the same visit. The new invoice gets a new receipt number and says "Corrects Invoice/…". On the **Invoices** tab the old invoice shows "Voided for correction" and the new one shows "Corrects …".
+The invoice's status becomes **Cancelled** and its charges are billable again. Then use **Generate invoice** for the same visit. The new invoice gets a new receipt number and says "Corrects Invoice/…". On the **Invoices** tab the old invoice shows "Voided for correction" and the new one shows "Corrects …".
 
 **Correct the bill** is offered only for an invoice that names a visit. A draft was never issued, so voiding it simply releases its charges and makes no claim changes.
 
-Only an issued or draft invoice can be voided. An invoice marked as paid (status **balanced**) has no void option.
+Only an issued or draft invoice can be voided. An invoice with the status **Paid** has no void option.
 
 ### What happens to the claims
 
@@ -144,13 +146,17 @@ When you void a bill that carries claims:
 - A **CHAS**, **Screen for Life**, or vaccination or CDS subsidy claim that was not sent yet is withdrawn.
 - One that was already sent cannot be cancelled by Medbot. It gets a note on the claims queue telling staff to cancel it in the MHCP portal, then resubmit the corrected claim.
 
-If SmartCMS cannot be told about the void, the invoice is still voided and you see: "The invoice is voided, but SmartCMS could not be told just now, so its claims are not cancelled yet. Cancel them from the claims queue."
+If SmartCMS cannot be told about the void, the invoice is still voided. A notice above the list says "The invoice is voided, but SmartCMS could not be told just now, so its claims are not cancelled yet." Then:
+
+- Cancel a Medisave claim with **Cancel with CPF** on the [Claims queue](/cms/smartcms/claims#5-the-claims-queue).
+- Discard a claim still held there.
+- Cancel a CHAS, vaccination or Screen for Life claim that was already sent in the MHCP portal.
 
 See [Voiding and correcting a bill](/cms/smartcms/claims#voiding-and-correcting-a-bill) in SmartCMS Claims for the full claim steps.
 
 ## Finding and reprinting invoices
 
-The **Invoices** tab lists each invoice with its **Invoice** number (the receipt number when it has one), **Patient**, **Date**, **Status**, and **Total**. Open **Actions for invoice** on a row to choose **Download PDF** or **Print**, or to void it. Select **Refresh** to reload the list.
+The **Invoices** tab lists each invoice with its **Invoice** number (the receipt number when it has one), **Patient**, **Date**, **Status** (**Draft**, **Issued**, **Paid**, **Cancelled** or **Entered in error**), and **Total**. Open **Actions for invoice** on a row to choose **Download PDF** or **Print**, or to void it. Select **Refresh** to reload the list.
 
 What the patient sees: a completed visit's invoice is also available to the patient in their portal. See [Visits in Medbot Health](/patient/visits).
 

@@ -18,13 +18,13 @@ Patient records are the list of everyone registered at your clinic and each pers
 | Reveal a masked NRIC, FIN or passport number | Yes | Yes | Yes | Yes |
 | Verify a patient's identity | Yes | Yes | No | Yes |
 
-Patient service associates and allied health professionals also open charts and reveal identity documents. A patient service associate can verify identity too. Sections such as vitals, coverage and medications are shown to them only where their role may read them.
+Patient service associates and allied health professionals also open charts and reveal identity documents. A patient service associate can verify identity too. Each section of a chart is shown only to the roles that may read it: receptionists, for example, do not see vitals, notes, allergies, medications or documents.
 
-Doctors and nurses who open `/patients/new` or `/patients/invite` see the message "This action requires one of the following roles: admin, receptionist."
+Doctors and nurses who open `/patients/new` or `/patients/invite` see "You don't have access to this page" with "This is for these roles: Admin, Receptionist. Ask your clinic admin if you need it."
 
 ## Finding a patient
 
-The list shows each patient's name, contact details, birth date, gender, address and status. Under each name is the masked NRIC, FIN or passport number (for example `S****345D`), so you can tell same-named patients apart; on a narrow screen their age and sex show there too.
+The list shows each patient's name, contact details, birth date, gender and status. Under each name is the masked NRIC, FIN or passport number (for example `S****345D`), so you can tell same-named patients apart; on a narrow screen their age and sex show there too.
 
 The search box ("Search name, NRIC/FIN, phone or DOB") takes any of these, in any combination, and every part must match:
 
@@ -34,7 +34,7 @@ The search box ("Search name, NRIC/FIN, phone or DOB") takes any of these, in an
 - a phone number, or at least four digits of one
 - a date of birth, day first (`14/03/1992`) or as `1992-03-14`
 
-For example "Tan Mei Lin 345D" or "14/03/1992 Tan". The last four characters of an NRIC or FIN are not enough on their own: add the name, phone number or date of birth, and if too many patients match, add more of the name or the date of birth. The page says so when that happens. The same search is used by the appointment booking and notes workspace patient pickers. Email addresses are not searched.
+For example "Tan Mei Lin 345D" or "14/03/1992 Tan". The last four characters of an NRIC or FIN are not enough on their own: add the name, phone number or date of birth, and if too many patients match, add more of the name or the date of birth. The page says so when that happens. The same search is used by the appointment booking and notes patient pickers. Email addresses are not searched.
 
 Use the status filter to show **Active**, **Inactive** or **Deceased** patients. The newest updates appear first, 20 patients per page.
 
@@ -47,53 +47,55 @@ The **Latest AI encounter** column shows each patient's most recent [AI encounte
 
 ## Registering a patient
 
-1. Select **Add Patient**.
-2. Choose the **Identifier type**: **NRIC**, **FIN** or **Passport**, then enter the number. The form says **Valid** when the number is acceptable, or explains why not.
-3. Enter **Given name**, **Family name** and **Date of birth**. These are required. **Sex** defaults to **Unknown**.
-4. Optionally add a phone number, an email address, the **Preferred contact channel** (**Phone** or **Email**), communication consent and an address.
-5. In a Singapore organisation that subscribes to SmartCMS, the form also asks for **Race**, **Residential status**, **Nationality** and **Country of birth**. Race and nationality are searchable lists with the common choices first: race shows **Main groups**, then **Detailed groups**, then **Other races** A to Z, and nationality shows **Singapore**, then **Southeast and East Asia**, then **Other nationalities** A to Z. Every code stays selectable, and the same lists are used when you edit a patient's demographics from the chart.
-6. Select **Register patient**. The new patient's chart opens.
+1. Select **Add patient**. The **Register patient** dialog opens.
+2. If you may scan clinic cards, the **Card** step comes first. Scan the patient's Medbot [clinic card](/cms/front-desk/clinic-card-check-in) and they share their details from their app, or select **Register by hand**.
+3. Choose the **Identifier type**: **NRIC**, **FIN** or **Passport**, then enter the number. The form says **Valid** when the number is acceptable, or explains why not.
+4. Enter **Given name**, **Family name** and **Date of birth**. These are required.
+5. Check **Name as written on their identity document** and choose the order that matches the document. The form starts with the family name first for an NRIC or FIN (unless the name has a word such as s/o, d/o, bin or binte), and the given name first for a passport. The clinic shows the name in this order everywhere, and you can [change it later](#name-order).
+6. Optionally choose **Sex (optional)**, which stays **Not recorded** until you do, and add a phone number, an email address, the **Preferred contact channel** (once there is a phone number or email), an address with **City** and **Postal code**, and **Communication consent (optional)**. Nothing in the consent grid is ticked to start with: tick only what the patient agreed to.
+7. In a Singapore organisation that subscribes to SmartCMS, the form also asks for **Race**, **Residential status**, **Nationality** and **Country of birth**. Race and nationality are searchable lists with the common choices first: race shows **Main groups**, then **Detailed groups**, then **Other races** A to Z, and nationality shows **Singapore**, then **Southeast and East Asia**, then **Other nationalities** A to Z. Every code stays selectable, and the same lists are used when you edit a patient's demographics from the chart.
+8. Select **Register patient**. The dialog says "&lt;name&gt; is registered." with **Register another** and **Done**.
 
-In a [friends and family organisation](/cms/administration/physician-family-organisation#the-people-you-look-after), the button is **Add person**, the form asks **Who is this person to you?** and needs only a given name, and **Invite to self-register** is not offered.
-
-<ImageZoom src="/images/cms/patient-records/02-register-patient-form.png" alt="The Register patient form with identifier type, names, date of birth, contact details, consent grid and address" />
-_The Register patient form_
+In a [friends and family organisation](/cms/administration/physician-family-organisation#the-people-you-look-after), the button is **Add patient**, the form asks **Who is this person to you?** and needs only a given name, and **Invite to self-register** is not offered.
 
 Rules the form enforces:
 
-- The identifier must match the selected type. A wrong check digit shows "Identifier doesn't match the selected type (NRIC)." and keeps **Register patient** disabled.
-- A patient with the same identifier can exist only once per clinic. Otherwise you see "A patient with this identifier already exists in this clinic," and the message notes that the patient may be archived and points you to the clinic's medical record system to view or restore them. Names are not compared. Search by name first (including the **Inactive** filter) to avoid a second record for the same person. If a matching patient is inactive, restore the existing record rather than registering a new one.
+- The identifier must match the selected type, and the message says what is wrong, for example "This NRIC isn't valid. Check the last letter." or "This is a FIN. Choose FIN as the identifier type." **Register patient** stays disabled until it is right.
+- A patient with the same identifier can exist only once per clinic. As soon as you type a number that is already registered you see "&lt;name&gt; is already registered with this number." with **Open chart**, and the message says when their record is deactivated. The match is recorded in that patient's audit log. Names are not compared, so search by name first (including the **Inactive** filter) to avoid a second record for the same person.
 - A Singapore mobile number has 8 digits and starts with 8 or 9. Other numbers start with a plus sign and have 8 to 15 digits. A number with seven or more zeros in a row is refused.
-- If consent could not be saved, the patient is still registered. A warning tells you to record consent again from the chart.
-
-<ImageZoom src="/images/cms/patient-records/03-duplicate-identifier.png" alt="The Register patient form showing the message that a patient with this identifier already exists" />
-_The duplicate identifier message_
+- If consent could not be saved, the patient is still registered. A warning, "Communication consent was not saved", tells you to record it on the patient's chart.
 
 ## The patient chart
 
-A chart (`/patients/<id>`) is one workspace. The app's header names the patient, with their sex, age, birth date, MRN and phone number where recorded and the identity document (masked, see [National ID numbers on the chart](#national-id-numbers-on-the-chart)). Under it:
-
-- **A strip** shows the patient's status when it is not active, allergy alerts such as "Allergy: Penicillin", **Encounter in progress** with a link when one is under way, and any other names ("Also known as"). Its buttons are **Portal invite**, **Add note**, **Start Encounter**, **Ping staff** (a [staff ping](/cms/clinical-care/tasks)) and, for the front desk and nurses, **Verify identity** (see [Verifying a patient's identity](#verifying-a-patients-identity)).
-- **The rail** down the left lists the patient's **Services** first, with a count, then the chart's sections your role may open: **Overview**, **Details**, **Problem list**, **Medications**, **Accounts**, **Encounters**, **AI encounters**, **Notes**, **Results**, **Photos**, **Vaccinations**, **Documents** and **Messages**, and for some roles **Shared by patient** and **Audit log**. Choosing a section opens it in the pane beside the rail, titled with its name, and moves to its address, so links, Back and Forward keep the rail in step. **Services** lists the patient's services in the pane ("Not in any service." when there are none), each opening the patient's page in that service.
-- **The centre** keeps the chart Overview, described below, beside whichever section is open.
-
-**Problem list** and **Medications** are for clinical staff: see [The problem list](#the-problem-list) and [Prescribing & Medications](/cms/clinical-care/prescribing). **AI encounters** lists the patient's [AI encounters across services](/cms/clinical-care/encounters#ai-encounters-across-services). **Notes** appears only when your deployment has turned the [notes workspace](/cms/clinical-care/patient-notes) on; the notes workspace has no rail, so there the patient's sections are a card in the sidebar instead. **Photos** holds [clinical photos](/cms/clinical-care/clinical-photos). **Accounts** is visible to Clinic Admins and Receptionists only. **Audit log** is visible to Clinic Admins only (see [Audit log](#audit-log)). On a phone the rail opens over the page, and the sections are also a row of tabs above it.
+A chart (`/patients/<id>`) is one workspace. The app's header names the patient, with their sex, age, birth date, MRN and phone number where recorded and the identity document (masked, see [National ID numbers on the chart](#national-id-numbers-on-the-chart)). At the right of the header, **Actions** opens a menu of what you can do for the patient.
 
 ### The patient workspace
 
-The **Overview** section in the pane holds the patient's allergies, problems, medications, results and earlier encounters, then **Vitals** (the latest of each measure), **Vaccinations**, **Documents**, **Photos** and **Contact and consent**, each expanding in place. A section is shown only to the roles its chart page admits, and one that fails to load says so. A link with `?section=vitals` (or vaccinations, documents, photos, contact) opens the pane with that section expanded.
+Under the header:
+
+- **A strip** shows the patient's status when it is not active, allergy alerts such as "Allergy: Penicillin", **Encounter in progress** with a link when one is under way, any other names ("Also known as") and, for the front desk and nurses, **Verify identity** (see [Verifying a patient's identity](#verifying-a-patients-identity)).
+- **The left rail** lists the patient's **Services** first, with a count, then the chart's sections your role may open: **Overview**, **Details**, **Problem list**, **Medications**, **Accounts**, **Encounters**, **AI encounters**, **Notes**, **Results**, **Photos**, **Vaccinations**, **Documents** and **Messages**, and for some roles **Shared by patient** and **Audit log**. Choosing a section opens it in the pane beside the rail and moves to its address, so links, Back and Forward keep the rail in step. **Services** lists the patient's services in the pane ("Not in any service." when there are none), each opening the patient's page in that service.
+- **The middle** holds the [note editor](/cms/clinical-care/patient-notes) for the roles that read notes: Clinic Admins, doctors, nurses, patient service associates and allied health professionals. The open note stays in place while you move between sections. For receptionists, and where your deployment has not turned notes on, the middle is the chart's Overview instead.
+- **The right rail** and **the bottom panel**, both closed to start with, come with the note editor. The right rail has **Chat**, **Agents**, **Templates**, **Resources** and **Record encounter**. The bottom panel has **Medications** and **Orders**, where your deployment has turned chart orders on, and **Diagnoses** in Singapore. See [Patient Notes](/cms/clinical-care/patient-notes).
+
+A chart opens with the left pane filling the view, unless you came to it for a note. Make the pane smaller, or close it, to see the note or the Overview behind it.
+
+**Problem list** and **Medications** are for clinical staff: see [The problem list](#the-problem-list) and [Prescribing & Medications](/cms/clinical-care/prescribing). **AI encounters** lists the patient's [AI encounters across services](/cms/clinical-care/encounters#ai-encounters-across-services). **Notes** appears only when your deployment has turned [notes](/cms/clinical-care/patient-notes) on. **Photos** holds [clinical photos](/cms/clinical-care/clinical-photos). **Accounts** is visible to Clinic Admins and Receptionists only, **Documents** to Clinic Admins, Doctors and Nurses, and **Audit log** to Clinic Admins (see [Audit log](#audit-log)). On a phone the rail opens over the page, and the sections are also a row of tabs above it.
 
 A front-desk section, such as **Details** or **Accounts**, opened while this browser holds another patient (see [Working on one patient at a time](#working-on-one-patient-at-a-time)) shows on its own, under a row of section tabs, without the clinical strip and overview.
 
-Each section's own buttons sit at the top of its pane; on a phone they are a bar along the bottom of the screen, in place of the app's bottom bar.
+### The Actions menu
 
-| Button | What it does | Who sees it |
+| Action | What it does | Who sees it |
 | --- | --- | --- |
-| **Portal invite** | Makes a one-time link that, once the patient signs in to the patient app, links their account to this chart. See [Patient Portal](/cms/clinical-care/patient-portal). | Everyone |
-| **Add note** | Opens the [notes workspace](/cms/clinical-care/patient-notes). | Clinic Admins, Doctors and Nurses |
-| **Start Encounter** | Starts an encounter in the patient's service (see below), or a visit for a patient in no service. See [Encounters & Clinical Notes](/cms/clinical-care/encounters#starting-an-encounter). | Clinic Admins, Doctors, Nurses and Allied health professionals, while no encounter is in progress |
+| **Continue encounter** | Opens the consult under way in one of the patient's services, or the **Encounters** section. | Everyone who may start an encounter, while one is in progress |
+| **Start encounter** | Starts an encounter in the patient's service (see below). It reads **Start another encounter** while one is in progress. See [Encounters & Clinical Notes](/cms/clinical-care/encounters#starting-an-encounter). | Every role except Receptionist |
+| **Start encounter with options…** | The same, after you choose details such as the class, priority and reason. | The same roles, for a patient in one service |
+| **Add note** | Opens the chart's **Notes**. | Clinic Admins, Doctors, Nurses, Patient service associates and Allied health professionals |
+| **Ping staff** | Sends a [staff ping](/cms/clinical-care/tasks) about the patient. | Clinic Admins, Receptionists, Doctors and Nurses can send one |
+| **Portal invite** | Invites the patient to connect their Medbot account to this chart. See [Patient Portal](/cms/clinical-care/patient-portal). | Clinic Admins, Receptionists, Doctors and Nurses can send one |
 
-**Start Encounter** belongs to a service. With one service it starts there straight away; with several it asks which (**Service**), listing only the patient's services that you may open. If the patient waits in a service's queue today, the button reads **Start consult** and opens that visit's consult instead of a second encounter. A patient in no service keeps the chart's own encounter dialog.
+**Start encounter** belongs to a service. With one service it starts there straight away; with several, the **Start encounter** dialog asks which **Service**, listing only the patient's services that you may open. If the patient waits in a service's queue today, it opens that visit's consult instead of a second encounter. For a patient in no service it opens the chart's own encounter dialog.
 
 ### The Overview
 
@@ -106,20 +108,17 @@ Each section's own buttons sit at the top of its pane; on a phone they are a bar
 | Card | What it shows |
 | --- | --- |
 | **Allergies** | Drug allergies and intolerances, or "No known drug allergies". Not shown to Receptionists. See [Allergies & Medication Safety](/cms/clinical-care/allergies-and-medication-safety) |
-| **Patient-reported intake** | Answers from a self-registration, only for patients who registered themselves. Shown under **Allergies** |
-| **Problem list** and **Medications** | The patient's problems, with a count of active ones (see [The problem list](#the-problem-list)), and their medicines, with a filter between active and all. Shown to doctors, nurses, Clinic Admins and clinical staff in the other roles. Each medicine has a menu to amend, stop or repeat it, which opens the [Medications page](/cms/clinical-care/prescribing) with the form filled in, where your deployment lets you write orders. If a list cannot be loaded, the card says so ("Do not assume this patient has no problems.") with **Try again**, never an empty list |
-| **Vitals** | See [Vitals](/cms/clinical-care/vitals). Shown only to the roles that may read vitals |
+| **Patient-reported intake** | Answers from a self-registration, only for patients who registered themselves. Shown under **Allergies**. The front desk sees the registration details, but the health answers are shown to clinical staff only |
+| **Problem list** and **Medications** | The patient's problems, with a count of active ones (see [The problem list](#the-problem-list)), and their medicines, with a filter between active and all. Shown to doctors, nurses, Clinic Admins and clinical staff in the other roles. Each medicine has a menu to amend, stop or repeat it, which opens the prescribing form filled in, where your deployment lets you write orders: in the bottom panel during an encounter, otherwise on the [Medications page](/cms/clinical-care/prescribing). If a list cannot be loaded, the card says so ("Do not assume this patient has no problems.") with **Try again**, never an empty list |
+| **Vitals** | See [Vitals](/cms/clinical-care/vitals). Shown to Clinic Admins, Doctors and Nurses |
 | **Diagnoses (ICD-10-AM)** | Singapore only. See [Coding the visit's diagnoses](/cms/clinical-care/encounters#coding-the-visits-diagnoses-singapore) |
 | **Recent results** | The patient's three latest results, each with when it was received and **Awaiting review** or who reviewed it. Select one to open it on **Results**, or **All results**. See [Diagnostic Results](/cms/clinical-care/diagnostic-results) |
-| **Clinical notes** | See [Encounters & Clinical Notes](/cms/clinical-care/encounters#clinical-notes) |
+| **Clinical notes** | See [Encounters & Clinical Notes](/cms/clinical-care/encounters#clinical-notes). Not shown to Receptionists |
 | **Contact** | Phone and email with a **Preferred** badge, and the addresses on file, plus **Caregivers**, **Messaging numbers** and **Edit contact**. See [Caregiver access](/cms/clinical-care/patient-portal#caregiver-access) |
 | **Communication consent** | Consent by purpose and channel, plus **Edit consent** |
-| **Demographics and identifiers** | Birth date, gender, and marital status, preferred language and date of death when recorded, the masked **Identity document** when the patient has an NRIC, FIN or passport, then the clinic's own identifiers, such as the MRN, in full |
+| **Demographics and identifiers** | The patient's name with **Change order** (see [Name order](#name-order)), birth date, sex, and marital status, preferred language and date of death when recorded, the masked **Identity document** when the patient has an NRIC, FIN or passport, then the clinic's own identifiers, such as the MRN, in full |
 
 **Messaging numbers** shows the numbers the patient's care services message them on, their own and any guardian's.
-
-<ImageZoom src="/images/cms/patient-records/04-chart-overview.png" alt="A patient chart overview with demographics, contact, address, identifiers, consent, vitals and clinical notes cards" />
-_A patient chart overview_
 
 ## Working on one patient at a time
 
@@ -148,11 +147,11 @@ The **Problem list** section of a chart (`/patients/<id>/problems`) is the clini
 - **Active** and **Past** problems. Each shows its name, its code (for example "ICD-10-AM J44.9 · Since 2019"), any comment, and who added or confirmed it and when.
 - **Diagnosed at visits**: the diagnoses coded at this clinic's visits, one row each, marked **On problem list** when they are already there. A doctor can **Add &lt;diagnosis&gt; to the problem list**.
 
-Doctors add, edit and remove problems; the other clinical roles read the list. The notes workspace's **Chart** tab and the consult screen's Patient section show the same list.
+Doctors add, edit and remove problems; the other clinical roles read the list. The consult screen's Patient section shows the same list.
 
 To add a problem, select **Add problem**:
 
-1. Search **Diagnosis code (ICD-10-AM)** ("Code or name, e.g. J44 or asthma") and choose a match, or describe the problem in your own words under **Problem, in your words**. A code not on MOH's lists is offered as **Not on MOH's lists** ("Use this code and name the problem."), and one on MOH's lists with no title held as **On MOH's lists, no title held**.
+1. Search **Diagnosis code (ICD-10-AM)** ("Code or name, e.g. J44 or asthma") and choose a match, or describe the problem in your own words under **Problem, in your words**. A code not on MOH's lists is offered as **Not on MOH's lists** ("Use this code and name the problem."), and one on MOH's lists with no title held as **On MOH's lists, no title held**. A code with no title of its own may offer its category's: **Use "&lt;title&gt;" as the name**. Once you have typed a search, choose a code or clear the search; the problem is not saved with a half-typed one.
 2. Check the **Name on the chart** (the code's title unless you change it).
 3. Choose the **Status**: **Active**, **Inactive** or **Resolved**.
 4. Optionally enter **Started (optional)** and, for a problem that is not active, **Resolved (optional)** or **Inactive since (optional)**: a year, with or without a month. A date first recorded as free text (such as "since childhood") stays unless you enter a year.
@@ -179,7 +178,7 @@ A medical certificate downloaded or printed from **Documents** names the patient
 
 Patients edit their own name and date of birth in their Medbot account. Until someone checks them against an identity document, they are shown as not verified. Identity change requests are retired.
 
-For a patient whose chart is linked to a Medbot account, Clinic Admins, receptionists, patient service associates and nurses see **Verify identity** in the workspace header (**Identity verified** once done):
+For a patient whose chart is linked to a Medbot account, Clinic Admins, receptionists, patient service associates and nurses see **Verify identity** in the strip under the header (**Identity verified** once done):
 
 1. Check the patient's original NRIC, FIN card or passport against **Their Medbot account** (shown beside **This chart**). If the chart differs from their account, verifying confirms the account; correct the chart separately.
 2. Choose the **Document**.
@@ -190,11 +189,15 @@ Scanning a patient's clinic card at the desk also verifies them. A Medbot platfo
 
 ## Editing contact details
 
-1. On **Overview**, select **Edit contact**.
+1. On **Overview** or **Details**, select **Edit contact**.
 2. Change **Phone**, **Email** or **Preferred channel**. Clearing a field removes that entry.
 3. Select **Save contact**.
 
 Invalid numbers are refused with "Invalid phone number." or "Invalid email address." If a colleague saved the chart after you opened it, you see "This record changed since you opened it. Please refresh and try again." Refresh the chart and repeat the change.
+
+### Name order
+
+Some documents write the family name first and others last. To change how a patient's name is shown everywhere in the clinic, select **Change order** beside **Name** on **Overview** or **Details**, choose the order in **Name order**, then **Save order**. Clinic Admins, receptionists, doctors and nurses can change it.
 
 ## Communication consent
 
@@ -226,24 +229,21 @@ _Sending a registration link_
 
 What the patient sees: a registration form on the patient app. See [Patient Portal](/cms/clinical-care/patient-portal).
 
-When the patient submits the form, their chart shows the **Patient-reported intake** card labeled **Unverified**. It lists drug allergies, reported health conditions, current treatment and medications, and hospitalization history. These answers are patient-reported and not checked against clinical records. Confirm allergies, conditions and medications with the patient before you rely on them. Until a drug allergy is recorded, the **Allergies** card also shows the reported allergies, and doctors and nurses can select **Record this allergy**. See [Allergies & Medication Safety](/cms/clinical-care/allergies-and-medication-safety#allergies-the-patient-reported-at-registration).
-
-<ImageZoom src="/images/cms/patient-records/08-patient-reported-intake.png" alt="The Patient-reported intake card on a chart with an Unverified badge, allergies and conditions" />
-_The Patient-reported intake card_
+When the patient submits the form, their chart shows the **Patient-reported intake** card labeled **Unverified**. It lists drug allergies, reported health conditions, current treatment and medications, and hospitalization history. Receptionists see the registration details without the health answers. These answers are patient-reported and not checked against clinical records. Confirm allergies, conditions and medications with the patient before you rely on them. Until a drug allergy is recorded, the **Allergies** card also shows the reported allergies, and doctors and nurses can select **Record this allergy**. See [Allergies & Medication Safety](/cms/clinical-care/allergies-and-medication-safety#allergies-the-patient-reported-at-registration).
 
 ## Deactivating a patient
 
 1. On the Patient list, select the actions menu (three dots) on the patient's row.
 2. Select **Deactivate patient**, then **Deactivate**.
 
-The patient's history stays intact and the status becomes **Inactive**. An inactive patient can no longer be selected for care: **Start Encounter** is disabled. Use the **Inactive** filter to find them. The CMS has no button to reactivate a patient; if someone was deactivated in error, restore the record in the clinic's medical record system rather than registering them again (which the app refuses as a duplicate).
+The patient's history stays intact and the status becomes **Inactive**. An inactive patient can no longer be selected for care, and the chart's own **Start encounter** is disabled. Use the **Inactive** filter to find them. The CMS has no button to reactivate a patient; if someone was deactivated in error, restore the record in the clinic's medical record system rather than registering them again (which the app refuses as a duplicate).
 
 <ImageZoom src="/images/cms/patient-records/06-deactivate-patient.png" alt="The Deactivate patient record confirmation dialog" />
 _The deactivate confirmation_
 
 ## Audit log
 
-A Clinic Admin can see who read, changed, sent or approved anything in a patient's record. Open **Audit log** in the chart sidebar. For every other role the section does not exist.
+A Clinic Admin can see who read, changed, sent or approved anything in a patient's record. Open **Audit log** in the chart's left rail. For every other role the section does not exist.
 
 The list shows chart reads, record changes, messages sent and approvals, newest first, with the time, who did it, the action, the resource and the outcome. When an event carries one, columns show the plan version and the service configuration version in force. Filter by **Action** (for example `chart.read`) and a **From** and **To** date, then **Apply**, or **Clear**. Older events load with **Load older events**.
 

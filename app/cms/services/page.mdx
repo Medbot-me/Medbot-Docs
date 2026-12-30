@@ -2,7 +2,7 @@
 
 ## What is a Service?
 
-A **Service** is a named care pathway run by an organisation in Medbot CMS. It is the container for everything needed to run one: its **staff** drawn from the organisation's members, a **cohort** of patients, its own **clinic location**, **queue** and daily **session**, an **SOP and Instructions** text and a **content library** that every AI agent draws on, **service agents**, AI **encounters** patients complete on the patient portal, **referrals** coming in, and a **Workstation** for running the service's day.
+A **Service** is a named care pathway run by an organisation in Medbot CMS. It is the container for everything needed to run one: its **staff** drawn from the organisation's members, a **patient list** (its cohort), its own **clinic location**, **queue** and daily **session**, an **SOP and Instructions** text and a **content library** that every AI agent draws on, **service agents**, AI **encounters** patients complete on the patient portal, **referrals** coming in, and a **Workstation** for running the service's day.
 
 Examples of a service: "Colorectal SOC: Referral to Discharge", "Post-op Cardiac Rehab", "Diabetes Management: Primary Care".
 
@@ -28,10 +28,10 @@ Services belong to an organisation. In Medbot CMS:
 | **Service** | The top-level container: name, specialty, setting, **modules** and status (`draft` or `published`). |
 | **Modules** | What the service runs: appointments, a queue, admissions, a caseload, consults, a results inbox, a pharmacy, a patient agent and so on. They decide what the sidebar and the Workstation show, and what the service **Runs like**. See [Service Modules](/cms/services/modes-of-care). |
 | **Staff** | The organisation members who staff the service (called the care team before). Each joins with the role or roles they already hold in the organisation (Admin, Doctor, Nurse, Receptionist and so on). There are no service-specific roles. |
-| **Clinic location** | Where the service sees patients. Every service has its own, chosen when it is created and changed in its settings. One service is the organisation's **default clinic**. |
+| **Clinic location** | Where the service sees patients. Every service has its own, chosen when it is created and changed in its settings. A service that runs a queue also has its own rooms there. One service is the organisation's **Default service**. |
 | **Queue and session** | A service that runs a queue gives checked-in patients a queue number and calls them from its Workstation. It has one **session** a day: who is on duty, their rooms, and whether check-in is open. Only services have queues and sessions. |
 | **Coverage** | Who is covering a role right now (for a rota with leave), so Medbot can notify "whoever is the covering Nurse today" rather than a named person. |
-| **Cohort** | The patients enrolled in this service, taken from the organisation's patient directory. A patient can be in several services' cohorts. |
+| **Cohort** | The patients in this service, shown on its **Patient list** and taken from the organisation's patient directory. A patient can be in several services. |
 | **SOP and Instructions** | Plain-language description of how the service runs, who does what and when to escalate. Medbot turns it into the agent context every agent run is given. |
 | **AI content library** | Reference material and counselling protocols the service's agents and AI encounters can draw on. |
 | **Service agent** | An AI agent scoped to this service, with an **audience** (Staff, Patient or Onboarding), tools and markdown instructions. Every service starts with four default agents. |
@@ -43,7 +43,7 @@ Services belong to an organisation. In Medbot CMS:
 
 ## What you can do with a Service
 
-1. **Set it up** through a guided seven-step wizard: care team, SOP and Instructions, referral criteria, agents, settings, content library, patients.
+1. **Set it up** through a guided four-step wizard: staff, how the service runs, the patient agent, then patients and publishing.
 2. **Take referrals**: record them, screen them against the service's criteria and offer the patient a slot. See [Referrals](/cms/services/referrals).
 3. **Manage a cohort**: add patients from the organisation's directory (they get an enrolment notice), track tasks, notes and messages per patient, and open any patient's page.
 4. **Author and run service agents** for staff, for patients, or for onboarding, on demand or on a schedule, and link library workflows to them as subagents.
@@ -51,7 +51,7 @@ Services belong to an organisation. In Medbot CMS:
 6. **Record a consult** for up to an hour and review an AI-drafted clinical note section by section before adding it.
 7. **Run the day** from the Workstation: start the service's session, run its queue, follow the ward census or the remote caseload, with the AI encounters patients do before and during a visit and an inbox for concerns patients raise.
 8. **Let patients chat with a patient agent** in the patient portal, with safety screening built in.
-9. **Run an appointment book** against the care team's published availability. Patients can book themselves in the portal, and every booking appears on the clinic schedule.
+9. **Run an appointment book** against the staff's published availability. Patients can book themselves in the portal, and every booking appears on the clinic schedule.
 10. **Notify patients** by email, WhatsApp or SMS when something is waiting in the portal. See [Patient Notifications](/cms/services/patient-notifications).
 
 ## Who can see a service
@@ -89,7 +89,7 @@ Anyone else gets "not found". The owner edits the service's details, finishes it
 - Building AI agents: [Service Agents](/cms/services/agents) and [Patient Agent](/cms/services/patient-agent).
 - Structured conversations with patients: [AI Encounters](/cms/services/encounters) and [Kiosk Self-Service](/cms/services/kiosk).
 - Recording consults: [Encounter Recording](/cms/services/encounter-recording).
-- Running the day: [Workstation](/cms/services/workstation), [Service Modules](/cms/services/modes-of-care), and [Pre-visit History & Escalations](/cms/services/pre-visit-and-escalations).
+- Running the day: [Workstation](/cms/services/workstation), [Service Modules](/cms/services/modes-of-care), and [Health Questions & Escalations](/cms/services/pre-visit-and-escalations).
 - Patients' own goals: [Health Plans](/cms/services/health-plans).
 - Booking: [Appointments](/cms/services/appointments).
 - Messaging patients: [Patient Notifications](/cms/services/patient-notifications).

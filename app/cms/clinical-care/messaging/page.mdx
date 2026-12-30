@@ -13,7 +13,7 @@ Medbot CMS has two places for patient messages. The **Inbox** (`/inbox`) holds c
 | Read a patient's Messages section | Yes | Yes | Yes | Yes |
 | Send a message from a patient's chart | Yes | No | Yes | No |
 
-A Doctor or Nurse who opens `/inbox` sees a message that the page needs the admin or receptionist role. The clinic inbox is for front desk messages, never for an individual clinician.
+A Doctor or Nurse who opens `/inbox` sees "You don't have access to this page" with "This is for these roles: Admin, Receptionist. Ask your clinic admin if you need it." The clinic inbox is for front desk messages, never for an individual clinician.
 
 ## The clinic inbox
 
@@ -30,11 +30,13 @@ Select **Close thread** when a conversation is finished. It leaves the list. If 
 
 You can reply only while a thread is open. If a patient record was deleted, the thread shows **record gone** and a warning that the record no longer exists. Replying is disabled. Select **Close thread** instead.
 
-A patient can also reach this inbox through Ask Medbot when it spots a red flag. Medbot then hands the concern to the staff instead of answering. If the patient is connected to several clinics, every one of them gets it.
+A patient can also reach this inbox through Ask Medbot when it spots a red flag. Medbot gives the patient emergency advice, then alerts the linked service best placed to help, and the message appears here, labelled **Medbot**. That service's clinicians get an urgent task as well. If the patient is connected to several clinics, not all of them are told. See [Red flags](/cms/clinical-care/patient-concerns#red-flags).
 
 ## Messaging a patient from their chart
 
-Open the patient, then **Messages**. The section shows how a new message would go out, for example "New messages go out by Email to name@example.com." Below it is a table of messages sent, with **Type**, **Channel**, **Status**, **Sent**, and **Message**.
+Open the patient, then **Messages**. If the patient has written to the clinic, Clinic Admins and Receptionists first see **Messages from the patient**, newest first, with **Answer in the inbox**, which opens that patient in the clinic inbox.
+
+The section then shows how a new message would go out, for example "New messages go out by Email to name@example.com." Below it is a table of messages sent, with **Type**, **Channel**, **Status**, **Sent**, and **Message**.
 
 1. Select **New message**.
 2. Enter a **Subject** (optional, up to 120 characters).

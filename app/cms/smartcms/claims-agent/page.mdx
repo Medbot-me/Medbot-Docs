@@ -22,7 +22,7 @@ An admin sets how far an agent may go on the **SmartCMS** settings page, in the 
 | **Prepare only: a person submits** | Agents prepare claims and reports. They wait in the **Claims** queue as **Waiting for review** until a person submits them. |
 | **Auto-submit routine claims** | Agents may also submit what they prepare. |
 
-**Auto-submit** is offered only once a location is approved for production for CHAS, Medisave or Screen for Life claims, and Medbot refuses to save it otherwise. Even then, an agent may submit only CHAS and Medisave claims, NIR notifications and migrant worker reports, and never a claim held with problems.
+**Auto-submit** is offered only once a location is approved for production for CHAS, Medisave or Screen for Life claims, and Medbot refuses to save it otherwise. Even then, an agent may submit only CHAS and Medisave claims, NIR notifications and migrant worker reports, and never a claim held with problems. A claim that was once held for review stays with a person, even after its problems are fixed: see [Claims only a person can submit](/cms/smartcms/claims#claims-only-a-person-can-submit).
 
 Auto-submit is also checked each time an agent acts, not only when the policy is saved. A claim is submitted automatically only where **its own module** is in production at **that** location. Anywhere else the policy acts as **Prepare only**, and the claim waits for a person. So a location still in UAT never auto-submits because another location, or another module, of the same organisation is in production, and a saved **Auto-submit** stops acting if its location leaves production. NIR notifications and migrant worker reports are not claims, so this check does not hold them back.
 
@@ -34,7 +34,7 @@ Each clinic location can override the organisation's policy with **Agent policy 
 - **Reports** for completed visits: National Immunisation Registry notifications, disease notifications (DEROM), chronic disease indicators (CIDC) and migrant worker health reports. DEROM and CIDC always wait for a doctor to confirm them in [Reports](/cms/smartcms/reports).
 - **Notes for staff** for anything it could not prepare, and why. They appear under **Notes for staff** on the **Claims** page. Take each one up by hand, then select **Resolve**.
 
-The agent never prepares the same claim twice. If a claim already exists for a bill, it reports it as already there.
+The agent never prepares the same claim twice. If a claim already exists for a bill, it reports it as already there. Nor does it make again a claim, CIDC report, migrant worker report or NIR notification that a person discarded.
 
 ## The Claims agent card
 

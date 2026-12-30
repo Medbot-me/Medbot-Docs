@@ -115,6 +115,7 @@ For an organisation that subscribes to NIR, the list gains an **NIR** column. A 
 | **Sending to NIR** | Waiting to send, or being sent. |
 | **Notified NIR** | NIR has the record. |
 | **Not sent: notify NIR directly** | Given here without an SDD product. Medbot cannot send it. Notify NIR yourself, or add the SDD product. |
+| **Ready to send: submit, or discard if NIR was told** | It could not be sent before because a product code was missing, and now it can. Submit it, or discard it if you have already told NIR directly. |
 | **Prepared by agent: submit or discard** | The claims agent prepared it. Someone must submit or discard it. |
 | **Not confirmed: resend** | Medbot cannot tell whether NIR received it. Resend it. |
 | **Not sent: check and resend** | Sending failed. Check the record and resend. |
@@ -123,6 +124,8 @@ For an organisation that subscribes to NIR, the list gains an **NIR** column. A 
 | **Discarded: not sent to NIR** or **Expired: not sent to NIR** | It was never sent. |
 
 **Resend**, **Submit**, **Discard** and **Mark corrected** are on [Reports](/cms/smartcms/reports).
+
+If Medbot could not pass a saved vaccination on, a warning says that the vaccination is saved but NIR has not been told of it yet. In a few minutes, open the record with **Edit** and save it again. If this happens when you void a dose that NIR already has, it still counts there: correct it with NIR directly.
 
 ## Related
 

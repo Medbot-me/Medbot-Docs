@@ -1,22 +1,40 @@
-import { ImageZoom } from "nextra/components";
-
 # Templates
 
-Templates are pieces of text you reuse in your notes, such as a standard examination or a handover layout. Open **Templates** in the sidebar to manage them.
+Templates are pieces of text you reuse in your notes, such as a standard examination or a handover layout. Open **Templates** in the sidebar to manage them. The page has two tabs: **Note templates** and **Letters and documents**.
 
-Your templates are the same in Medbot CMS: its **Templates** page shows the same **Workspace Templates** and **Document Templates**, and its note editors offer your templates too.
+Your own templates follow your account: the **Templates** page in Medbot CMS shows them too, beside the ones your organisation shares. See [Templates in Medbot CMS](#templates-in-medbot-cms).
 
-<ImageZoom src="/images/docs/workspace/06-templates.png" alt="The Templates page with the Workspace Templates and Document Templates tabs" />
+## Note templates
 
-## Workspace templates
+**My templates** lists your templates, with each one's smart phrase and **Who sees it**: **Only me** or **Everyone on Medbot (library)**. The row menu has **Edit** and **Delete**. Deleting a template does not change notes already written with it.
 
-The **Workspace Templates** tab lists your templates.
+- **Load default templates** adds Medbot's ready-made note templates to your own. Tick the ones you want (or **Select all**) and select **Add templates**. One whose smart phrase you already use is left out.
+- **New personal template** opens a form.
 
-- **Load default templates** opens a list of Medbot's starter templates. Tick the ones you want (or **Select all**) and select **Load Templates**. The same button is on the **Templates** tab of the notes panel in the workspace.
-- **Create New Template** opens a form. Enter a title ("Enter template title"), a smart phrase ("Enter template smart phrase") and the template text, then select **Create Template**.
+To create a template:
 
-To use one while writing, open the **Templates** tab of the notes panel in the [workspace](/docs/workspace), or choose **Templates** in the [command palette](/docs/workspace/editor#command-palette).
+1. Enter the **Template Name** and the **Template Smart Phrase**, a short word of letters only that you type to insert it. If another of your templates uses the phrase, the form says so: choose another.
+2. Write the **Template Content**, with the same formatting buttons as a note. Start a line with `##` and a space for a heading.
+3. Leave **Share in the Medbot library (everyone on Medbot)** unticked to keep it to yourself. Ticked, anyone using Medbot, in any organisation, can find and copy it, and sees your name as its author: leave out anything about your clinic or a patient.
+4. Select **Create Template**.
 
-## Document templates
+### Using a template in a note
 
-The **Document Templates** tab holds templates for generated documents such as referral letters, handoffs, discharge summaries and instruction sheets. Select **New template** to create one. These are used by [service](/cms/services) workflows.
+- Type a full stop and the smart phrase, then press space or `Enter`. For a template with the phrase `exam`, type `.exam`.
+- Or open the **Templates** tab of the notes panel in the [workspace](/docs/workspace) and select it. If you have no templates yet, the tab offers **Load default templates**.
+- Or choose **Templates** in the [command palette](/docs/workspace/editor#command-palette).
+
+## Letters and documents
+
+The **Letters and documents** tab holds layouts for documents Medbot drafts for you, such as referral letters, handoffs, discharge summaries and instruction sheets. They are not offered while writing a note. Select **New template** to create one. [Service](/cms/services) workflows use them.
+
+## Templates in Medbot CMS
+
+In Medbot CMS, **Note templates** has two lists: your organisation's templates, which everyone on its staff can use, and **My templates**.
+
+- Anyone can select **Copy to my templates** in an organisation template's row menu, to have a copy of their own to change.
+- Only Clinic Admins add, change or delete the organisation's templates. They have **Load default templates**, **Add from my templates** and **New organisation template**, and **Copy to** the organisation in the row menu of their own. **Load default templates** starts with the suitable ones ticked: ward notes are listed separately, under **For inpatient wards**, when none of the organisation's services admits patients.
+- A copy is separate from the original: changing one later does not change the other.
+- If your own template and the organisation's use the same smart phrase, typing it inserts yours.
+
+A [friends and family organisation](/cms/administration/physician-family-organisation) has one person in it, so it shows **My templates** only.

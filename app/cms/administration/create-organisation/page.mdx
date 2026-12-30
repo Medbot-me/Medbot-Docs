@@ -2,9 +2,19 @@
 
 Any signed-in user can create an organisation, except one whose account is only a patient's (see [How many you can create](#how-many-you-can-create)). The creator becomes its first **administrator** automatically.
 
-Reach the form from `/organisations/new`: from **Set up a new healthcare organisation** on the [first-sign-in screen](/cms/getting-started#if-you-have-no-organisation-yet), or from **Create organisation** on the [organisations screen](/cms/administration/switching#the-organisations-screen), the [welcome screen](/cms/administration/switching#the-welcome-screen) or the [sidebar switcher](/cms/administration/switching#the-sidebar-switcher).
+Choose **Set up a new healthcare organisation** to open the form (`/organisations/new`). The choice is on the [first-sign-in screen](/cms/getting-started#if-you-have-no-organisation-yet). If you already belong to an organisation, select **Create or join another organisation** first, on the [organisations screen](/cms/administration/switching#the-organisations-screen), the [welcome screen](/cms/administration/switching#the-welcome-screen) or the [sidebar switcher](/cms/administration/switching#the-sidebar-switcher).
 
-Setting up an organisation is part of the first-sign-in flow: the form, and the services and team steps after it, fill the screen with your setup progress on a panel beside them (**Organisation details**, **Singapore integrations** for Singapore only, **Public profile**, **Set up services**, **Add your team**). Only trying Medbot out? Ask Medbot for a [demo on staging](/cms/services/demo-services#trying-medbot-with-a-demo) instead.
+Setting up an organisation fills the screen from the first page to the last, with your progress on a panel beside it:
+
+1. **Organisation details**
+2. **Singapore integrations** (Singapore only)
+3. **Public profile**
+4. **Set up services**
+5. **Clinic location and rooms**, used if your service runs a queue
+6. **Add your team**
+7. **Choose where to start**
+
+Only trying Medbot out? Ask Medbot for a [demo on staging](/cms/services/demo-services#trying-medbot-with-a-demo) instead.
 
 > **Nothing to connect.** Medbot makes the organisation's own patient records store as it creates the organisation. The form asks for no server, client ID or secret, and there is no choice between hosting it with Medbot or bringing your own. If this Medbot deployment cannot make organisations just now, the page says **New organisations cannot be set up right now** with the reason, and a **Back** button.
 
@@ -26,7 +36,7 @@ Anyone who wants a small CMS only for the health records of themselves, their fa
 
 ## The wizard
 
-The form is a short wizard, headed "Set up a new healthcare organisation · step N of M" above the step's name. The number of steps depends on the country: three for Singapore, two elsewhere. **Back** returns to the step before, or from the first step to the first-sign-in screen.
+The form is a short wizard. "Set up your healthcare organisation · step N of M" stands above the title of every page, and counts the pages after the form too: seven steps for Singapore, six elsewhere. **Back** returns to the step before, or from the first step to the choices for creating or joining an organisation.
 
 ### Step 1: Organisation details
 
@@ -48,7 +58,7 @@ Shown only when the country is Singapore: "Choose the national services this org
 
 Choosing a module does not connect anything by itself: each clinic location still needs its HE code and Synapxe's approval.
 
-### Last step: Public profile
+### Public profile
 
 "What patients see about &lt;organisation&gt;. Nothing here is required, and you can change it later in Organisation settings."
 
@@ -61,7 +71,7 @@ The same settings are under [Public profile](/cms/administration/settings#public
 
 ### Creating it
 
-On the last step the button reads **Create &lt;organisation name&gt;**. **Skip for now** creates the organisation without a public profile. If the server refuses, for example because you are past your limit, the form shows **Could not create organisation** with the reason.
+On the public profile step the button reads **Create &lt;organisation name&gt;**. **Skip for now** creates the organisation without a public profile. If the server refuses, for example because you are past your limit, the form shows **Could not create organisation** with the reason.
 
 ## What happens on submit
 
@@ -82,7 +92,7 @@ The API refuses SmartCMS modules for any country other than Singapore.
 
 ## After creating
 
-The new organisation becomes the current one, and a few optional steps follow. All can be done later.
+The new organisation becomes the current one, and the remaining steps follow. All can be done later.
 
 ### Set up your first service
 
@@ -90,7 +100,7 @@ The new organisation becomes the current one, and a few optional steps follow. A
 
 1. Under **Start from**, choose **Basic service** ("Only the essentials. You choose the care setting, specialty and everything after.") or one of the specialised templates.
 2. Under **Service details**, enter or check the **Service name**, **How it runs** (Walk-in clinic, Booked clinic, Telehealth service, Health education programme or Inpatient ward), the **Specialty**, and **Where care happens** (optional). A template fills these in ("Filled from the &lt;template&gt; template. You can change any of it."), and your changes are saved onto the service it makes.
-3. **AI settings** is optional and starts closed, marked **Recommended defaults**: "Medbot applies these unless you change them, here or later in the service's settings." Open it to change the **Patient agent in the portal** and who it **Hands over to**, **Pre-visit history**, **Education and counselling**, the **Fit check when a patient is added**, and **Agent messages to patients** (whether routine replies are sent as drafted, or staff approve each). Once changed it reads **Changed**.
+3. **AI settings** is optional and starts closed, marked **Recommended defaults**: "Medbot applies these unless you change them, here or later in the service's settings." Open it to change the **Patient agent in the portal** and who it **Hands over to**, **Health questions**, **Education and counselling**, the **Fit check when a patient is added**, and **Agent messages to patients** (whether routine replies are sent as drafted, or staff approve each). Once changed it reads **Changed**.
 4. For a care service, fill in **What this service offers**: describe in your own words what the service offers and who it is for. "Medbot reads this to decide which patients' warning signs and Ask Medbot referrals reach your service". You can change it, and who gets alerts, in the service's settings.
 5. Select **Create service**, or **Skip for now**.
 
@@ -98,19 +108,26 @@ The new organisation becomes the current one, and a few optional steps follow. A
 
 ### Clinic location and rooms
 
-Where the first service runs a queue, `/onboarding/rooms` asks for the rooms patients are called to. It suggests **Consult 1**, **Consult 2** and **Triage**, each with a short code. Change them, use **Add another room**, and select **Add 3 rooms and continue**, or **Skip for now**. You can add more later under [Clinic locations](/cms/administration/settings#clinic-locations).
+Where the first service runs a queue, `/onboarding/rooms` asks for the rooms its patients are seen in: "When a patient's turn comes, &lt;service&gt;'s queue calls them to a room." It suggests **Consult 1**, **Consult 2** and **Triage**, each with a short code. Change them, use **Add another room**, and select **Add 3 rooms and continue**, or **Skip for now**. The rooms belong to this service. You can change its location and rooms later in the service's settings, under **Location and rooms**.
+
+If no service runs a queue, this step is left out and the progress panel says "Not needed: no service runs a queue".
 
 ### Add your team
 
-`/onboarding/team` reads "&lt;Organisation&gt; is ready": "You're its administrator. Add the people you work with now, or do it later from Staff."
+`/onboarding/team` asks you to add the people you work with. You can skip it and do it later from **Staff**.
 
-- **Invite a colleague**: enter their **Email**, **First name**, **Last name** and **Role**, with the role's registration number (the MCR number for a doctor, the SNB number for a nurse) and, for a doctor in a Singapore organisation, **NRIC or FIN (optional)**. Select **Send invitation**. The same rules apply as for **Add Staff** on [Staff](/cms/administration/staff#adding-a-staff-member). Each person appears in a list below, marked **Invited** if they have no Medbot account yet (they are linked when they sign in with that address) or **Added** if they have one. The role you chose stays selected for the next person. Each colleague also joins the staff of the service you just made: "They also join &lt;service&gt;'s staff, so you don't need to add them there." If someone could not be added to it, a message says so, and you can add them from the service's **Staff** page. If the service was made but could not be published, this step says "&lt;service&gt; was made but could not be published yet. Finish it from its setup."
+- **Invite a colleague**: enter their **Email**, **First name**, **Last name** and **Role**, with the role's registration number (the MCR number for a doctor, the SNB number for a nurse) and, for a doctor in a Singapore organisation, **NRIC or FIN (optional)**. Select **Send invitation**. The same rules apply as for **Add Staff** on [Staff](/cms/administration/staff#adding-a-staff-member). Each person appears in a list below, marked **Invited** until they accept, or **Joined** if they already have a Medbot account with that address. On an **Invited** row, **Resend** sends the invitation again and **Edit** corrects their details. The role you chose stays selected for the next person. Each colleague also joins the staff of the service you just made: "They also join &lt;service&gt;'s staff, so you don't need to add them there." If someone could not be added to it, a message says so, and you can add them from the service's **Staff** page. If the service was made but could not be published, this step says "&lt;service&gt; was made but could not be published yet. Finish it from its setup."
 - **Or load staff and patients from a CSV**: the same panel as on the organisation's seed page. See [Seeding Staff & Patients](/cms/administration/seed-data).
-- **Connect SmartCMS**, if you chose any Singapore integrations: "You chose &lt;number&gt; Singapore integrations. Each location needs its HE code and Synapxe's approval before it connects." **Open SmartCMS** goes to the organisation's SmartCMS page. See [Singapore Registration](/cms/smartcms/registration) and [SmartCMS Settings](/cms/smartcms/settings).
+
+The button at the bottom reads **Skip for now** until someone is on the list, then **Continue**.
 
 ### Choose where to start
 
-The team step ends with **Choose where to start**, once the organisation has a service:
+`/onboarding/start` is the last page: "&lt;Organisation&gt; is ready, and you're its administrator."
+
+If you chose any Singapore integrations, **Connect SmartCMS** comes first: "Each location needs its HE code and Synapxe's approval before it connects." **Open SmartCMS** goes to the organisation's SmartCMS page. See [Singapore Registration](/cms/smartcms/registration) and [SmartCMS Settings](/cms/smartcms/settings).
+
+Then choose where to begin:
 
 1. Under **Service**, choose the service to open.
 2. Under **Open the CMS as**, choose a role. Each shows its home page:
@@ -126,12 +143,12 @@ The team step ends with **Choose where to start**, once the organisation has a s
 
 "A preview shows another role's pages and home. You keep your admin access, and what you change is recorded as you." See [Previewing another role](/cms/administration/switching#previewing-another-role).
 
-With no service yet, the step ends with **Enter &lt;organisation&gt;** instead.
+With no service yet, the page ends with **Enter &lt;organisation&gt;** instead. **Back to your team** returns to the step before.
 
 ### From there
 
 - add the rest of the staff from `/staff`: see [Members & Roles](/cms/administration/members-and-roles)
 - hand out the join code to new hires: see [Join an Organisation](/cms/administration/join-an-organisation)
-- add clinic locations and rooms under [Clinic locations](/cms/administration/settings#clinic-locations), and everything else as [Getting Started](/cms/getting-started) describes
+- add clinic locations and their opening hours under [Clinic locations](/cms/administration/settings#clinic-locations), and everything else as [Getting Started](/cms/getting-started) describes
 
 There is no separate "make me an admin" step. The first admin is whoever created the organisation; every admin after that is one an existing admin added.

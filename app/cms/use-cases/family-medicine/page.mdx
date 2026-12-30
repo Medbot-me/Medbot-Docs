@@ -68,13 +68,13 @@ This first service is published as soon as it is made. A service you add later, 
 
 ### 3. Add rooms
 
-The queue calls each patient to a room. **Clinic location and rooms** suggests **Consult 1**, **Consult 2** and **Triage**, each with a short code. Change them to match your clinic and select **Add 3 rooms and continue**.
+The queue calls each patient to a room. **Clinic location and rooms** suggests **Consult 1**, **Consult 2** and **Triage**, each with a short code. Change them to match your clinic and select **Add 3 rooms and continue**. The rooms belong to this service: change them later in its settings, under **Location and rooms**.
 
 <ImageZoom src="/images/cms/use-cases/family-medicine/03-rooms.png" alt="Clinic location and rooms with Consult 1, Consult 2 and Triage" />
 
 ### 4. Invite your team
 
-On **Add your team**, enter each colleague's **Email**, name and **Role**, and select **Send invitation**. They join the service's staff as well.
+On **Add your team**, enter each colleague's **Email**, name and **Role**, and select **Send invitation**. They join the service's staff as well, and get an email with a link that lasts 7 days.
 
 - Enter a doctor's **Medical License Number** (the MCR number). Without it they cannot issue medical certificates.
 - Enter a nurse's registration number.
@@ -82,7 +82,7 @@ On **Add your team**, enter each colleague's **Email**, name and **Role**, and s
 
 <ImageZoom src="/images/cms/use-cases/family-medicine/04-team.png" alt="Add your team: email, name, role and medical license number, with Send invitation" />
 
-**Choose where to start** then opens the service. To add a licence number to someone already on the team, go to **Org Level** → **Staff**, open **Actions** on their row and choose **Edit registration**. See [Staff](/cms/administration/staff).
+Select **Continue** when everyone is listed. **Choose where to start** then opens the service. To add a licence number to someone already on the team, go to **Org Level** → **Staff**, open **Actions** on their row and choose **Edit registration**. See [Staff](/cms/administration/staff).
 
 ### 5. Add medicines
 
@@ -113,9 +113,12 @@ For **Availability**, select **Add availability**, choose the **Staff member**, 
 
 Select the gear beside the service's name.
 
+- **Location and rooms**: where the service is, and the rooms its queue calls patients to.
 - **Queue and sessions**: the ticket prefix, when the session closes, whether it starts at the first check-in, whether new patients are shared among the doctors on duty, and **Self check-in**. Select **Save queue settings**.
 - **What this service offers**: your description, the age groups you do not see, and whether and how you are alerted to warning signs.
 - **Modules**: turn off what you do not use, for example the pharmacy if you do not dispense. See [Service Modules](/cms/services/modes-of-care).
+
+Set each location's **Opening hours** at **Org Level** → the gear → **Clinic locations**. See [Opening hours](/cms/administration/settings#opening-hours).
 
 If you charge for visits, set your prices first: go to **Org Level** → **Billing** → **Billable services** and select **Add service**. See [Billing](/cms/billing).
 
@@ -157,7 +160,7 @@ Sign in as **Melissa Tan**, the nurse.
 
 <ImageZoom src="/images/cms/use-cases/family-medicine/06-visit-steps.png" width={480} alt="Marcus Lee's visit steps: Registration done, then Vitals, Investigations, Consult, Health education and Follow-up appointment" />
 
-2. Under **Vitals**, select **Start vitals**, then **Record vitals**.
+2. Under **Vitals**, select **Start vitals**. **Record vitals** opens.
 3. Enter what you measured and leave the rest blank. Medbot marks each value as normal, high or low, and works out the BMI. Marcus's temperature, 38.4 °C, shows **High**.
 4. Select **Save vitals**. The step completes itself, and the doctor sees the values in the consult.
 
@@ -240,7 +243,7 @@ Nothing starts until the patient accepts it in the patient app. They can pause a
 
 <ImageZoom src="/images/cms/use-cases/family-medicine/16-red-flag.png" width={520} alt="The Escalations card for Rajesh with an urgent red flag for exertional chest tightness, Acknowledge and Resolve" />
 
-His answers are also a draft history on his chart, marked as an unsigned draft by Medbot. Check it with him before you rely on it. See [Pre-visit History & Escalations](/cms/services/pre-visit-and-escalations).
+His answers are also a draft history on his chart, marked as an unsigned draft by Medbot. Check it with him before you rely on it. See [Health Questions & Escalations](/cms/services/pre-visit-and-escalations).
 
 > A template's red flags catch some warning signs, not all. They do not replace asking the patient, and nobody watches the patient app between visits unless your clinic arranges it.
 
@@ -266,7 +269,7 @@ See [Diagnostic Results](/cms/clinical-care/diagnostic-results).
 
 <ImageZoom src="/images/cms/use-cases/family-medicine/20-portal-request.png" width={360} alt="Booking at Kallang Family Clinic on a phone: service, preferred date, time of day and reason" />
 
-**The clinic answers.** The front desk opens **Patients** → **Appointments** → **Booking requests**.
+**The clinic answers.** The front desk opens **Booking requests** in the sidebar. An administrator finds it at **Org Level** → **Patients** → **Appointments**.
 
 1. Find the patient's record and select **Link record**, or **Register from this request** for someone new. Check that it is the right person before you link.
 2. Set the exact date and time, and the **Assigned clinician**.

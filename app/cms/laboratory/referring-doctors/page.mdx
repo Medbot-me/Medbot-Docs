@@ -1,6 +1,6 @@
 # Referring Doctors
 
-Released lab reports are emailed to the report emails chosen for the order: the clinic's, and the clinic's or the doctor's second email where the lab has one. A referring doctor can also sign in to see their clinic's released results online, open each report and its PDF, and follow one patient's results over time. The lab invites each doctor from its [clinic directory](/cms/laboratory/setup#clinic-directory).
+Released lab reports are emailed to the report emails chosen for the order: every report email of the clinic, and the doctor's own email where it is chosen. A referring doctor can also sign in to see their clinic's released results online, open each report and its PDF, and follow one patient's results over time. The lab invites each doctor from its [clinic directory](/cms/laboratory/setup#clinic-directory).
 
 ## Who can do this
 
@@ -17,10 +17,13 @@ In **Clinic directory** (`.../lab/settings/clinics`), open the clinic. Each doct
 | State | Actions |
 | --- | --- |
 | **No login**, **Invite expired**, **Invite withdrawn**, **Disabled** | **Invite to sign in** |
+| **Invite email failed** | **Send again** |
 | **Invited** | **Send a new invite**, **Withdraw invite** |
 | **Active** | **Disable login**, with a reason |
 
 **Invite to sign in** sends to the doctor's directory email (**Email to invite**, then **Send invite**). If the directory has no email for the doctor, add one or type one to invite. The invitation email, "&lt;Lab&gt;: sign in to see your lab results", asks the doctor to register or sign in with that address and accept the invitation. "The link works for 7 days and once only."
+
+If the email cannot be sent, the row says "The invitation email could not be sent. Check the address and send again." An invitation sent earlier keeps working meanwhile.
 
 A doctor who is no longer active in the directory cannot be invited. A doctor who moves to another clinic is deactivated in the old clinic and added, and invited again, in the new one.
 
@@ -37,14 +40,15 @@ An invitation that has expired, was withdrawn or was already used cannot be acce
 
 **Lab results** (`/lab-results`) shows "Showing released results of &lt;your clinic&gt;."
 
-- **Released results** lists your clinic's released reports. **All** or **New**: a report is new until you open or download it ("Nothing new. Every released result has been opened."). The count beside **New** covers every new report, not only those on the page shown, and **New** pages through new reports only. An amended report is marked **Amended (v&lt;n&gt;)**, and a report that an amendment replaced is marked **Replaced**. **Older results** loads more.
+- **Released results** lists your clinic's released reports. **All** or **New**: a report is new until you open or download it ("Nothing new. Every released result has been opened."). The count beside **New** covers every new report, not only those on the page shown, and **New** pages through new reports only. Each report is listed once, in its current version. An amended report is marked **Amended (v&lt;n&gt;)**, a voided one **Voided**, and one issued again after a void **Reissued after void**. **Older results** loads more.
 - **Search** by NRIC or FIN, passport, name or Lab ID ("No released result of your clinic matches that search").
-- A report opens with its values, its PDF to download, and its **Versions**. An amended report reads, for example, "Amended (v2). This report replaces version 1.", with its **Addendum** and **Reason** and **View version 1**. A replaced report says which amended version replaced it and when, with a link to that version.
-- **Patient results over time** opens the patient's trend: a table, with **Show graph** for a graph. The note above it reads, for example, "Oldest to newest. Highlighted figures are below normal parameters. Cells marked Amended were changed in an amended version (v2) of that report; the link opens the version history." It names the direction of the highlighted figures the table holds (below, above, or "outside normal parameters (below or above)"), and mentions amended cells only when there are any, with the real version number of each such report, for example "(v2, v3)". A cell reads **Not done** when the test or assay was ordered but not done or was canceled, and **Not ordered** when it was never ordered.
+- A report opens with its values, its PDF to download, and its **Versions**. The downloaded PDF opens with the patient's date of birth as eight digits, DDMMYYYY, unless the lab has turned the password off. An amended report reads, for example, "Amended (v2). This report replaces version 1.", with its **Addendum** and **Reason** and **View version 1**. A replaced version says which amended or reissued version replaced it and when, with a link to that version.
+- A **voided** report stays in the list: "This report was voided by the lab. Do not use its results." Its PDF is marked **VOIDED**, and its results are left out of the patient's results over time.
+- **Patient results over time** opens the patient's trend: a table, with **Show graph** for a graph. The note above it reads, for example, "Oldest to newest. Highlighted figures are abnormal or outside normal limits. Cells marked Amended were changed in an amended version (v2) of that report; the link opens the version history." It mentions amended cells only when there are any, with the real version number of each such report, for example "(v2, v3)". A cell reads **Not done** when the test or assay was ordered but not done or was canceled, and **Not ordered** when it was never ordered.
 
 Dates and times, on the list, the report, the trend and the patient's details, follow the date format and time zone of the lab that released the report.
 
-You see only the released results of your own clinic. Every list, search, open, trend and download is logged by the lab.
+You see only the released results of your own clinic. Reports a lab releases while it is trying Medbot out in [Testing mode](/cms/laboratory/reports-and-release#testing-mode) are not shown. Every list, search, open, trend and download is logged by the lab.
 
 ## Related
 

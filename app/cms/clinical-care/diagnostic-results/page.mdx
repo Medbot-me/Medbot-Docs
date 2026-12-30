@@ -45,10 +45,12 @@ Unreviewed results are listed critical first, then abnormal, then the oldest fir
 
 A result filed from a service's pages belongs to that service, and the service's inbox lists its own results. A result filed before results were split by service belongs to every service at its clinic location, so it shows in each of them. The critical-result banner covers the services you work on.
 
+If you can open more than one service, buttons above the views switch between **This service** and **All my services**, with a count. **All my services** lists the results of every service you can open, with a **Service** column. Each result stays filed to its own service, and that service's rota says who reviews it. **Review rota** and **File result** are not shown there: switch back to **This service** to use them.
+
 <ImageZoom src="/images/cms/diagnostic-results/01-results-inbox.png" alt="The Results inbox as Clinic Admin, showing two results that need review, one marked Critical and one Abnormal" />
 _The results inbox, with the critical result at the top_
 
-Select a row to open the result. The window shows the dates, who ordered the test, who it is routed to, the values, and the summary. Select **Open report** to view the attached report.
+Select a row to open the result. The window shows the dates, who ordered the test, who it is routed to, the values, and the summary. A flag such as **High** sits beside its value. Where a result is routed to nobody, **Routed to** says "No doctor assigned. Any doctor can sign it off." Select **Open report** to view the attached report.
 
 ## Results on the patient's chart
 
@@ -104,13 +106,18 @@ The **Overall interpretation** starts as **Derive from values**. If you also cho
 Only a doctor can sign off, because it is a clinical decision recorded under the doctor's name.
 
 1. Open the result and select **Sign off**.
-2. Under **What should happen next?**, choose **No action needed**, **Inform patient**, **Recall patient**, **Repeat / further test**, or **Refer**.
-3. For anything other than **No action needed**, choose **How urgent?** and, if you like, **Within (days)**. Then describe what the patient should be told or booked for.
+2. Under **What should happen next?**, choose one:
+   - **No action needed**.
+   - **Discussed with the patient at the visit**: the patient already knows the result, so no follow-up is made.
+   - **Inform patient**, **Recall patient**, **Repeat / further test** or **Refer**.
+3. For the last four, choose **How urgent?** and, if you like, **Within (days)**. The due date is shown below. Then describe what the patient should be told or booked for.
 4. Optionally, write **What the patient will read (optional)**. The patient sees it as "What this means".
 5. Select **Sign off**.
 
 <ImageZoom src="/images/cms/diagnostic-results/05-sign-off.png" alt="The Sign off window for an HbA1c result, with Recall patient chosen, Urgent selected, and notes for staff and for the patient" />
 _Signing off with a recall_
+
+What is chosen to start with depends on the result. In a consult or review it is **Discussed with the patient at the visit**. Elsewhere, a normal result starts on **No action needed**, and an abnormal or unflagged one starts with nothing chosen, so you must choose what happens next.
 
 | Urgency | Default due date |
 | --- | --- |
@@ -120,7 +127,7 @@ _Signing off with a recall_
 
 You can enter up to 365 days. Notes can be up to 2,000 characters. Your own note is for the clinic and is never shown to the patient.
 
-Any choice except **No action needed** creates a follow-up, shown on the result and on the patient's chart. A follow-up starts as **Open** with its due date.
+Any choice except **No action needed** and **Discussed with the patient at the visit** creates a follow-up, shown on the result and on the patient's chart. A follow-up starts as **Open** with its due date.
 
 If your account has no linked clinical profile, sign-off is refused. Ask a Clinic Admin to fix your account.
 

@@ -2,13 +2,13 @@ import { ImageZoom } from "nextra/components";
 
 # Documents & Certificates
 
-A patient's **Documents** section lists their letters, memos, referral letters, and medical certificates. Open it from the patient's chart, in the sidebar under the patient's name. Voided documents stay in the list, marked **Voided**, so the history is kept.
+A patient's **Documents** section lists their letters, memos, referral letters, and medical certificates. Open **Documents** in the left rail of the patient's chart. Voided documents stay in the list, marked **Voided**, so the history is kept.
 
 ## Who can do this
 
 | Task | Clinic Admin | Receptionist | Doctor | Nurse |
 | --- | --- | --- | --- | --- |
-| See documents, and download, print, or email them | Yes | Yes | Yes | Yes |
+| See documents, and download, print, or email them | Yes | No | Yes | Yes |
 | Compose a letter or memo | Yes | No | Yes | Yes |
 | Compose a referral letter | Yes | No | Yes | No |
 | Issue a medical certificate | No | No | Yes | No |
@@ -25,10 +25,10 @@ _The Documents section_
 ## Composing a letter, memo, or referral
 
 1. Select **Compose letter/memo**.
-2. Choose the **Type**: **Letter** (for the patient or a third party), **Memo** (an internal note filed against the record), or **Referral Letter** (to another physician or specialist). Nurses see only **Letter** and **Memo**.
+2. Choose the **Type**: **Letter** (for the patient or a third party), **Memo** (an internal note filed against the record), or **Referral Letter** (a referral to another doctor or specialist). Nurses see only **Letter** and **Memo**.
 3. For a referral, enter the **Specialty**, for example "Hematology". It is required. You can also enter who it is **Referred to (optional)**.
 4. For a letter, you can enter **To (optional)** and **Recipient email (optional)**.
-5. Enter the **Subject** and the **Body**.
+5. Enter the **Subject** and the **Body**. Leave a blank line between paragraphs, start a line with `- ` for a bullet, and put `**` on each side of words to make them bold. The letter shows and prints them that way.
 6. Select **Compose letter**, or **Compose referral letter**.
 
 The button stays disabled until the required fields are filled. Medbot confirms with a message such as "Letter composed." The document then appears in the list with its author and date.
@@ -40,7 +40,7 @@ _Composing a referral letter_
 
 A [friends and family organisation](/cms/administration/physician-family-organisation) cannot issue medical certificates: the option is not offered there.
 
-1. Select **Issue medical certificate**.
+1. Select **Issue medical certificate**, in **Documents** or in the consult you are leading. A certificate issued in a consult is linked to that visit, and is kept in **Documents** like the others.
 2. Choose the **Leave type**: **Outpatient Medical Leave** (not fit for work or school), **Light Duty** (fit for light duties only), or **Hospitalization Leave** (admitted or hospitalized). No other types exist.
 3. Enter the **Start date** and **End date**. The end date must be on or after the start date.
 4. Check **Number of days**. Medbot counts both the first and last day, so 25 to 27 September is 3 days. You do not enter it.
@@ -93,6 +93,8 @@ In Singapore, where the organisation contributes referrals to NEHR, referral let
 - The Documents card has an **NEHR** column with each referral letter's status. Opening a referral letter shows **National record (NEHR)**.
 - Voiding a referral letter that NEHR has, or may have, sends a cancellation, and the button reads **Void and cancel in NEHR**.
 
+If a letter is saved but Medbot could not pass it on, a warning says it is not sent to NEHR or to the **Referrals** page of a service here. In a few minutes, void that letter first, then compose a new one. Where the organisation does not contribute to NEHR, the warning says to add the referral on the receiving service's **Referrals** page with **Add referral** instead.
+
 See [SmartCMS Reports: On the patient's Documents](/cms/smartcms/reports#on-the-patients-documents) and [While a referral is written](/cms/smartcms/reports#while-a-referral-is-written).
 
 ## Checking a document
@@ -103,7 +105,7 @@ It never shows a letter's text or a certificate's comments, because these can ca
 
 ## Result explanations
 
-When a doctor approves a [result explanation](/cms/clinical-care/diagnostic-results#explaining-results-to-the-patient), its PDF is added to the patient's **Documents** as a **Result explanation**. Any staff member can select it, then **Open PDF** or **Print**. Doctors and nurses also see **View the explanation**. A result explanation cannot be voided from Documents. A doctor withdraws it from the explanation page, and it then shows as **Withdrawn** and can no longer be opened or printed. A version replaced by a revision is hidden.
+When a doctor approves a [result explanation](/cms/clinical-care/diagnostic-results#explaining-results-to-the-patient), its PDF is added to the patient's **Documents** as a **Result explanation**. Anyone who can see documents can select it, then **Open PDF** or **Print**. Doctors and nurses also see **View the explanation**. A result explanation cannot be voided from Documents. A doctor withdraws it from the explanation page, and it then shows as **Withdrawn** and can no longer be opened or printed. A version replaced by a revision is hidden.
 
 ## What the patient sees
 

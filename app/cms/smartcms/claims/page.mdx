@@ -79,6 +79,10 @@ If verification fails, the badge says why, for example:
 
 A card verified more than 30 days ago, or in an earlier year than the visit, is flagged as stale. MHCP is asked again when the bill is issued, and **Verify now** checks it straight away.
 
+The badge shows MHCP's newest answer. A claim is judged on MHCP's answer for the **year of the visit**, so a December visit billed in January is claimed on December's card.
+
+Medbot uses only a patient's current identity numbers. An NRIC or FIN on the chart that is no longer in use does not count: a patient with no other number is treated as having none.
+
 ## 2. Code the diagnoses
 
 CHAS, Medisave, Screen for Life and the national reports all need the visit's diagnoses coded in **ICD-10-AM**. On the patient chart's **Overview**, the **Diagnoses (ICD-10-AM)** card covers the current visit. See [Encounters & Clinical Notes](/cms/clinical-care/encounters).
@@ -100,6 +104,8 @@ To release one, a doctor selects **Release to patient's record…**, reads "Rele
 In the patient's own record, visit diagnoses appear once each, under their own heading, not as ongoing problems. Payer records (the CHAS card and its balances, Medisave payer details, claims and CPF answers) are never copied to the patient's own record.
 
 Coding a notifiable disease prepares a disease notification. A visit with a chronic diagnosis gets a CIDC report once it is completed or billed. Both wait for a doctor in [Reports](/cms/smartcms/reports).
+
+If Medbot could not prepare the disease notification, the diagnoses are still saved and a message says so: "The diagnoses are saved, but SmartCMS could not be told just now, so the MOH notification for … is not prepared. In a few minutes, remove … and save, then add it again and save."
 
 ### Screenings and vaccinations
 
@@ -123,7 +129,31 @@ Below the charges, the dialog shows a panel for each claim the visit can carry. 
 | **Diagnoses (ICD-10-AM)** | Filled in from the diagnoses coded at the visit. |
 | **Referred to (optional)** | Where the patient was referred, if anywhere. |
 
-PHPC also asks for the **Patient type** and any justification MHCP requires. The charges are grouped by their **Bill category** from the [Billable Catalog](/cms/billing/billable-catalog).
+PHPC also asks for the **Patient type** and any justification MHCP requires.
+
+**PHPC Haze** cannot be claimed for a visit from **12 November 2026**, when MOH stopped the scheme. Medbot goes by the visit date, so a visit up to 11 November 2026 can still be claimed. For a later visit it says "A visit on … cannot be claimed under PHPC Haze: MOH stopped the scheme from 12 November 2026." If an issued bill already carries such a claim, void the bill and issue it again without the subsidy. The **PHPC Flu Subsidy Scheme** is not affected.
+
+The charges are grouped by their **Bill category** from the [Billable Catalog](/cms/billing/billable-catalog).
+
+#### Diagnoses for CHAS Chronic
+
+A CHAS Chronic claim is held if one of its diagnoses or complications is not on Medbot's list for the visit date. The list is MHCP's list of 2020, with these diagnoses added:
+
+| Visits from | Diagnoses added |
+| --- | --- |
+| **1 July 2022** | Chronic hepatitis B (`B18.1`, `Z22.51`), allergic rhinitis (`J30.4`), gout (`M10.99`) |
+| **1 January 2027** | Hypothyroidism (`E03.9`), hyperthyroidism (`E05.0`, `E05.9`), transient ischaemic attack (`G45.9`), osteopenia (`M85.99`) |
+
+> **To be confirmed.** MOH named these conditions without giving codes. The codes are Medbot's reading, and Synapxe has not confirmed them, so MHCP may reject a claim that uses one. A rejected claim can be corrected and [resubmitted](#resubmitting-a-rejected-claim).
+
+A held claim says which case it is:
+
+| Problem on the claim | What to do |
+| --- | --- |
+| "Medbot has CHAS Chronic cover for … starting on …, after this visit." | The visit was before the date in the table above, so it cannot be claimed as CHAS Chronic for this diagnosis. |
+| "… is on Medbot’s list as a CHAS acute diagnosis, not a chronic one. …" | Check that the visit was for a chronic condition. If it was, follow the next row. |
+| "… is not on Medbot’s list of CHAS chronic diagnoses for …. …" (or "chronic complications of …") | Medbot cannot tell whether MHCP takes the code. Do not change the diagnosis to make the claim pass. If the list is not updated in time, send the claim to MHCP another way before its deadline. |
+| "MHCP’s list of 2020 has … as a complication of … only for visits before …. …" | Ask the doctor which current code describes the condition. |
 
 ### Screen for Life, vaccination and CDS subsidies
 
@@ -136,7 +166,17 @@ PHPC also asks for the **Patient type** and any justification MHCP requires. The
 2. Under **Check a payer**, enter the payer's NRIC and who the payer is (the patient or a family member).
 3. Confirm that the patient and payer signed the once-off Medisave consent form (MCAF(S)). The consent must be dated on the visit day.
 4. Select **Check Medisave**. Medbot shows the payer's balance.
-5. Choose the **Chronic condition** and enter how much **Medisave pays**. The list offers the conditions CPF accepts on the visit date. For visits from 1 November 2026 it includes **Hypothyroidism** and **Hyperthyroidism**, each as **(Visit)** or **(Complex)**. Medbot caps it: "Medisave can pay at most $X of this bill: the payer can claim $Y, and the patient pays $Z after the bill's subsidies."
+5. Choose the **Chronic condition** and enter how much **Medisave pays**. The list offers the conditions CPF accepts on the visit date. For visits from **1 January 2027** it includes **Hypothyroidism** and **Hyperthyroidism**, each as **(Visit)** or **(Complex)**. Medbot caps it: "Medisave can pay at most $X of this bill: the payer can claim $Y, and the patient pays $Z after the bill's subsidies."
+
+> **To be confirmed.** CPF has not confirmed the codes and the start date Medbot uses for the two thyroid conditions.
+
+**Diagnosis warnings.** The claim lists a diagnosis of the condition you chose first, and carries at most three diagnoses. An amber warning under **Chronic condition** tells you when the visit's diagnoses may not suit the condition. You can still issue the bill:
+
+- "No diagnosis coded at the visit is on MOH’s list for this condition. The claim would carry …."
+- "… may not go with this condition on one Medisave claim."
+- "… are the same condition, and CPF takes one diagnosis of each."
+
+Each ends "CPF may refuse the claim. Check the condition chosen here. Only the doctor changes a diagnosis, and only if it is wrong." The warnings come from MOH's list of 2022, not from CPF, so CPF may decide otherwise. For visits from 1 January 2027, a transient ischaemic attack counts as stroke, and osteopenia as osteoporosis.
 
 **Flexi-Medisave.** When the payer is the patient or their spouse, tick "Also check Flexi-Medisave, so part of the amount can be claimed from it. Needs the clinic enabled for the scheme at MCAF." before **Check Medisave**. The check then shows **Flexi-Medisave available**, and the bill offers **Of which Flexi-Medisave $**: the part of the Medisave amount to take from Flexi-Medisave, at most the figure shown. Leave it blank for an ordinary Medisave claim. The claim is held if the Flexi part is more than the payer's Flexi figure or than the Medisave amount. Flexi-Medisave is not offered for a child, parent or grandparent payer.
 
@@ -166,6 +206,17 @@ A claim with gaps is **held** as **Waiting for review**, with each problem liste
 
 Fix the cause, then select **Re-prepare** on the claim. If any one Screen for Life claim on a visit is held, the visit's whole Screen for Life batch waits.
 
+### Claims only a person can submit
+
+Some claims wait as **Waiting for review** until a Clinic Admin or Receptionist selects **Submit**, even with nothing left to fix. The nightly run, the claims agent and AI assistants cannot send them:
+
+- **A claim that was once held for review.** Re-preparing it clears the problem, but a person still submits it.
+- **The claim on a later bill for the same visit**, when the earlier bill's claim was held.
+
+A claim staff **discarded** is not prepared again on its own for that bill. To claim it after all, void the bill and issue it again.
+
+If you discard one of a visit's Screen for Life claims, Medbot corrects the number of claims in the batch for those still waiting. If others in the batch were already sent, a note under **Notes for staff** asks you to check the visit's claims in the MHCP portal. A note also appears when a missing Screen for Life claim could not join a batch already sent.
+
 ### Claims on a nurse-led visit
 
 The schemes read the attending doctor's MCR number, and a visit led by a nurse has none. So a CHAS, PHPC, Screen for Life, vaccination, CDS or Medisave claim on a nurse-led visit is prepared but **held for an administrator**, as **Waiting for review**, with the problem "This scheme requires the attending doctor's MCR number, which a nurse-led visit does not have." Nothing is sent until someone acts on it.
@@ -177,7 +228,7 @@ The hold is not released in the background. Medbot reads the visit again wheneve
 
 A held CHAS claim keeps its 30-day [claim deadline](/cms/smartcms/outages#deadlines) while it waits, and the deadline alerts say it is held as nurse-led. Both the hold and the decision are audited.
 
-A daily check at 02:30 (Singapore time) picks up any issued bill from the past week whose claims were not prepared. Where the agent policy is on, the nightly [claims agent](/cms/smartcms/claims-agent) run also prepares any vaccination or CDS subsidy claim that was missed, including on bills already paid.
+A daily check at 02:30 (Singapore time) picks up any issued bill from the past week that is missing any of its claims, and prepares them. It leaves alone a bill with a claim that staff discarded. Where the agent policy is on, the nightly [claims agent](/cms/smartcms/claims-agent) run also prepares any vaccination or CDS subsidy claim that was missed, including on bills already paid.
 
 ## 5. The Claims queue
 
@@ -238,7 +289,7 @@ Each row's actions are in its **⋯** menu.
 | --- | --- |
 | **Submit** | A prepared claim with no problems. |
 | **Submit all prepared: … at …** | Every prepared claim for one module at one location. Held claims are left for review: "… claim(s) held with issues were left for review." |
-| **Re-prepare** | A held CHAS claim, after you fix the cause. The result says it is ready to submit, or still held and why. Not offered on a resubmission. |
+| **Re-prepare** | A held CHAS claim, after you fix the cause. The result says it is ready to submit, or still held and why. A claim keeps its old reason until you re-prepare it. Not offered on a resubmission. |
 | **Submit (check visit)** | A claim held only because its visit is nurse-led. Medbot reads the visit again and sends the claim if a doctor has taken part since. See [Claims on a nurse-led visit](#claims-on-a-nurse-led-visit). |
 | **Submit as nurse-led** | The same claim, when the visit is still nurse-led. Clinic Admins only. |
 | **Discard** | Any claim not yet sent. You are asked "Why is this claim being discarded?" |
@@ -392,6 +443,8 @@ To settle a message:
 2. Select **Match**. CPF's answer is applied to the claim as if it had matched when collected, and the claim's status in the queue changes. The card says "Matched to HRN …. CPF’s answer now shows on the claim." for a moment, then leaves the list.
 3. Or select **Dismiss** if the message is not for a claim sent from Medbot. Confirm "Dismiss this message? Only if the claim wasn’t sent from Medbot. It won’t be linked to any claim." with **Dismiss**, or select **Keep it**. The card says "Dismissed. It won’t show here again." The message is kept, but leaves the list.
 
+A message can also appear here although it does belong to a claim: when Medbot could not apply CPF's answer after five tries. Check the choices under **Choose the claim it answers** before you dismiss a message.
+
 Medbot refuses a match that cannot be right, for example "The claim was sent from another clinic location." or "Choose a Medisave claim that has been sent to CPF." If the answer cannot be applied, the message stays on the list: "CPF’s answer could not be applied to the claim, so the message is still unmatched. Try again shortly." If Medbot cannot be reached at all: "Medbot couldn’t be reached, so nothing was changed. Check your connection." Each of these errors shows on the card with **Try again**. If the section itself cannot load, it says "CPF's unmatched messages could not be loaded." with **Try again**, and the payments still show. Every match and dismissal is audited.
 
 ## 7. Corrections
@@ -431,14 +484,15 @@ The new claim appears as its own row marked **Resubmission 1**. The rejected cla
 - Each rejection is either appealed or resubmitted, not both. **Resubmit** is not offered while an appeal is under way: "An appeal for this claim is in progress; wait for MHCP’s answer."
 - Only a rejected or refused claim can be resubmitted: "Only a claim MHCP rejected can be resubmitted; MHCP has no cancellation for any other."
 - A claim MHCP refused as a duplicate is not resubmitted: "MHCP already holds a claim for this visit (claim …), so this one was not accepted. Check that claim instead of resubmitting."
+- If the claim on the corrected bill was discarded: "The claim the bill now chooses was discarded; issue the bill again to claim it."
 - If the visit's bill no longer carries the claim: "The visit’s bill no longer carries this claim. Correct the bill with the claim on it, then resubmit." If the visit has no issued bill: "The visit has no issued bill. Bill the visit again with the correction, then resubmit."
 
 ### Amending or cancelling a Medisave claim
 
-- **Cancel with CPF.** Once a Medisave claim is queued, CPF is sent a cancellation under the same reference and refunds what it deducted. A claim not yet sent is simply withdrawn.
-- **Amend.** Once CPF approves a claim, **Amend the Medisave claim** lets you change how much **Medisave pays** and, optionally, the **Chronic condition**. Select **Send amendment**. Only one amendment can be in progress at a time.
+- **Cancel with CPF.** Once a Medisave claim is queued, CPF is sent a cancellation under the same reference and refunds what it deducted. A claim not yet sent is simply withdrawn. If the cancellation certainly failed, select **Cancel with CPF** on the claim again. Medbot does not send a second one while the first may still count: "The cancellation is already with CPF." or "The cancellation failed, but CPF may still hold an earlier send of it. Check with CPF."
+- **Amend.** Once CPF approves a claim, **Amend the Medisave claim** lets you change how much **Medisave pays** and, optionally, the **Chronic condition**, from those CPF accepts on the visit date. Select **Send amendment**. Only one amendment can be in progress at a time. An amendment that changes nothing is refused: "The amendment changes nothing CPF approved."
 
-Both ask whose error it was: **The clinic's error** or **The patient's error**. The queue labels these rows **Amendment** and **Cancellation**.
+Both ask whose error it was: **The clinic's error** or **The patient's error**. The queue labels these rows **Amendment** and **Cancellation**. A failed cancellation leaves **Needs attention** once you send it again, and comes back if the later one is discarded.
 
 ### Voiding and correcting a bill
 
@@ -450,7 +504,10 @@ Choose **Correct the bill** to bill the visit again. The new invoice replaces th
 - A CHAS, Screen for Life, vaccination or CDS claim not yet sent is withdrawn.
 - A claim already sent to MHCP cannot be withdrawn by Medbot. A note for staff says to cancel it in the MHCP portal, then resubmit the corrected claim. Once MHCP reports it cancelled, the corrected bill can be claimed.
 - A claim MHCP rejected needs no cancellation. Once the corrected bill is issued, a Clinic Admin selects **Resubmit** on the rejected claim (see [Resubmitting a rejected claim](#resubmitting-a-rejected-claim)), then resolves the note.
+- If a claim on the voided bill had been held for review, the corrected bill's claim waits for staff to select **Submit**. See [Claims only a person can submit](#claims-only-a-person-can-submit).
 - Billing a visit again never changes a claim that has already been sent. The corrected bill reaches MHCP only through a new claim.
+
+If SmartCMS could not be told at that moment, a notice above the invoices says the old bill's claims are not cancelled yet and what to do with each. See [Billing](/cms/billing#voiding-and-correcting-a-bill).
 
 The Invoices table marks the new invoice "Corrects …" and the old one "Voided for correction". An invoice marked as paid cannot be voided. See [Billing](/cms/billing#voiding-and-correcting-a-bill).
 

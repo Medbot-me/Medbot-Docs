@@ -44,8 +44,8 @@ A receptionist does not see **Reports** at all. A nurse sees only the NIR sectio
 | Situation | What you see |
 | --- | --- |
 | Your organisation is not in Singapore | Page not found. SmartCMS does not exist outside Singapore. |
-| A Singapore organisation that subscribes to none of the report modules | "You are not allowed to access this page" and "This feature is not enabled for your organisation. Ask an organisation admin to turn on the matching SmartCMS module in the organisation settings.", with **Go to home**. |
-| Your role cannot view any subscribed section | "This action requires one of the following roles:" followed by the roles that can. |
+| A Singapore organisation that subscribes to none of the report modules | "You don't have access to this page" and "This feature is not switched on for your organisation. Ask your clinic admin to turn on the matching SmartCMS module in the organisation settings.", with **Go to Home**. |
+| Your role cannot view any subscribed section | "You don't have access to this page", then "This is for these roles:" with the roles that can, and "Ask your clinic admin if you need it." |
 | A report that belongs to another organisation | Page not found. |
 
 A form at `/reports/derom/[id]`, `/reports/cidc/[id]` or `/reports/mwh/[id]` follows the same rules for its own module.
@@ -54,7 +54,7 @@ A form at `/reports/derom/[id]`, `/reports/cidc/[id]` or `/reports/mwh/[id]` fol
 
 | Module | Sent | Waits for |
 | --- | --- | --- |
-| NIR | Automatically, when the vaccination is recorded | Nobody, unless an agent prepared it or Medbot holds it |
+| NIR | Automatically, when the vaccination is recorded | Nobody, unless an agent prepared it, or Medbot held it for a missing product code |
 | NEHR referral letters | Automatically, when the letter is issued | A doctor, only when the letter may need the patient's consent |
 | DEROM | When a doctor confirms it | Always a doctor |
 | CIDC | When a doctor confirms it | Always a doctor |
@@ -62,6 +62,10 @@ A form at `/reports/derom/[id]`, `/reports/cidc/[id]` or `/reports/mwh/[id]` fol
 | CMIS | When a doctor confirms an allergy report, or records or closes an alert | Always a doctor, never an agent |
 
 **DEROM and CIDC always wait for a doctor**, even when the [claims agent](/cms/smartcms/claims-agent) prepares them, and even under the **Auto-submit routine claims** policy. Under that policy an agent may send NIR notifications, and an MW Health report only when MOM's own check already accepts it. Under **Prepare only**, an agent's NIR notification waits on this page for staff to submit it.
+
+A CIDC report, MW Health report or NIR notification that a person **discards** is not prepared again for that visit or vaccination, not even by an agent.
+
+**Current identity numbers only.** Reports use the patient's current NRIC, or FIN if there is no NRIC. NIR and NEHR also accept a current passport number. A number on the chart that is no longer in use is not sent: a patient with no other number is treated as having none.
 
 Medbot never discards a report waiting for a doctor on its own. Prepared claims an agent leaves untouched for a week are cancelled, but reports never are.
 
@@ -77,12 +81,15 @@ Medbot never discards a report waiting for a doctor on its own. Prepared claims 
 
 When a vaccination given at the clinic is recorded with an SDD product code, Medbot notifies NIR without review. Columns: **Patient**, **Vaccine**, **Given**, **Status**, **NIR reference** (NIR's acknowledgement number) and **Actions**. The same status also appears in the **NIR** column of the patient's vaccination list (see [Vaccinations](/cms/clinical-care/vaccinations)).
 
+If SmartCMS cannot be told when you save the vaccination, the record is still saved and a warning says NIR is not told yet. In a few minutes, open the record with **Edit** and save it again. If you were voiding the record, check here whether NIR already has the dose: if it does, correct it with NIR directly.
+
 | Status | What it means | Action |
 | --- | --- | --- |
 | **Notified NIR** | NIR has the record. | None |
 | **Sending to NIR** | Queued, sending, or waiting to try again. | None |
 | **Prepared by agent: submit or discard** | An agent prepared it under **Prepare only**. | **Submit**, or **Discard** with a reason |
 | **Not sent: notify NIR directly** | The vaccine has no SDD product code, so Medbot cannot notify NIR of it. The row explains: "No NIR mapping for this vaccine (no SDD product code): Medbot cannot notify NIR of it. If it is notifiable, notify NIR directly, then discard this." | **Notified NIR directly** |
+| **Ready to send: submit, or discard if NIR was told** | It was held because the vaccine had no product code, and now it can be sent. It waits for staff, because someone may have told NIR directly meanwhile. | **Submit**, or **Discard** with a reason |
 | **Not confirmed: resend** | NIR's answer was lost. | **Resend** |
 | **Not sent: check and resend** | NIR refused it. The error code is shown under the status. | **Resend** |
 | **Edited after sending: correct in NIR** | The vaccination was changed after NIR had it. | **Mark corrected** |
@@ -94,7 +101,7 @@ When a vaccination given at the clinic is recorded with an SDD product code, Med
 
 - **Resend** is safe: NIR answers a record it already has with the original acknowledgement.
 - Medbot cannot send corrections to NIR yet. Make the change with NIR directly, then select **Mark corrected**.
-- **Discard** asks "Why is this notification being discarded?". **Notified NIR directly** asks "How was NIR notified (e.g. NIR portal, date)?".
+- **Discard** asks "Why is this notification being discarded?" and warns "It is not sent to NIR, and Medbot will not prepare it again: if NIR still has to be told, notify NIR directly." **Notified NIR directly** asks "How was NIR notified (e.g. NIR portal, date)?".
 
 ## Disease notifications (DEROM)
 
@@ -220,7 +227,7 @@ If CIDC would refuse the report, the form lists why under "CIDC would refuse the
 
 - **Save**: keeps your changes. You see "Report saved."
 - **Confirm and send**: asks "Confirm the report and send it to MOH’s CIDC?", or, with unsaved changes, "Save your changes, confirm the report and send it to MOH’s CIDC?". You become the reporting doctor. You see "Report confirmed." If the saved report still has problems, nothing is sent: "Your changes were saved, but CIDC would refuse the report: fix what is listed above."
-- **Discard**: asks "Why is this report discarded?".
+- **Discard**: opens **Discard this report?** ("Nothing is sent to CIDC, and Medbot will not prepare a report for this visit again. The reason is recorded.") and asks "Why is this report discarded?".
 
 ### Once CIDC holds the report
 
@@ -229,13 +236,15 @@ The form says "CIDC holds this report. Medbot keeps no copy once it is sent; an 
 - **Send an update**: prepares a new update, prefilled again from the visit, and opens it to complete and confirm. You see "Update prepared."
 - **Delete from CIDC**: asks "Why is the report being deleted from CIDC?" and sends the deletion at once. You see "Deletion sent."
 
+An update or a deletion that has not been sent can be discarded too. **Discard this update?** and **Discard this deletion?** both say that CIDC keeps the report it already has. A doctor can start another update, or delete the report, later.
+
 Only the report CIDC currently holds can be updated or deleted, and only when nothing else for it is under way.
 
 ## MW Health consult reports
 
 "Prepared when a migrant worker's visit is completed. A doctor completes and submits each one to MOM."
 
-A patient counts as a migrant worker when their record has a FIN or a work pass type.
+A patient counts as a migrant worker when their record has a current FIN or a work pass type.
 
 ### The list
 
@@ -257,7 +266,7 @@ The form at `/reports/mwh/[id]` is prefilled from the visit, in sections **Consu
 
 - **Save draft**: you see "Draft saved."
 - **Submit to MOM**: asks "Send this report to MOM? MOM keeps no way to amend or withdraw it." You see "Report queued for MOM."
-- **Discard**: asks "Why is no report needed for this visit?".
+- **Discard**: asks "Why is no report needed for this visit?" and says "No report is sent to MOM for this visit, and Medbot will not prepare one again. The reason is recorded."
 
 An admin sees "Only a doctor completes and submits this report." Once sent: "The report has been sent; the record that was sent is kept in the SmartCMS evidence log."
 
@@ -267,6 +276,7 @@ An admin sees "Only a doctor completes and submits this report." Once sent: "The
 
 - **Issuing** a referral letter (see [Documents & Certificates](/cms/clinical-care/documents-and-certificates)) sends it to NEHR automatically.
 - **Voiding** a letter NEHR has, or may have, sends a cancellation. A letter voided before it was sent is simply not sent.
+- **If SmartCMS cannot be told at that moment**, the letter is still saved or voided, and a warning says what to do. For a letter just issued: in a few minutes, void it, then compose a new one. For a letter just voided: check here whether NEHR has it. If it does, it still counts there, so tell the doctor it was sent to, and contact support to have it cancelled in NEHR.
 - **Every day at 00:15** Singapore time, Medbot sends the previous day's reconciliation file for every connected location, even one that sent nothing.
 
 Above the list, a line gives the last daily reconciliation and its status, for example "Last daily reconciliation: …, file accepted."

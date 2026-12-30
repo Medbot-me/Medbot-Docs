@@ -11,7 +11,7 @@ export default {
   "clinical-photos": "Clinical Photos",
   messaging: "Clinic Messaging",
   tasks: "Tasks & Staff Pings",
-  "patient-notes": "Patient Notes Workspace",
+  "patient-notes": "Patient Notes",
   "patient-portal": "Patient Portal",
   "patient-concerns": "Patient Concerns & Shared Chats",
 };

@@ -2,7 +2,7 @@ import { ImageZoom } from "nextra/components";
 
 # Service Agents
 
-Service agents are AI agents you author for one service, on its **Agents** page (`/services/<service>/agents`, under the service's name in the sidebar, for Clinic Admins, Doctors and Nurses). The page has three tabs: **Agents**, **Agent runs** and **Daily agent schedules**. An agent is never a person: it works for, or alongside, the care team, and it always receives the [service context](/cms/services/context-and-content), the relevant care team and patient context, the tools you give it, and any subagents you link to it.
+Service agents are AI agents you author for one service, on its **Agents** page (`/services/<service>/agents`, under the service's name in the sidebar, for Clinic Admins, Doctors and Nurses). The page has three tabs: **Agents**, **Agent runs** and **Daily agent schedules**. An agent is never a person: it works for, or alongside, the care team, and it always receives the [service context](/cms/services/context-and-content), the relevant staff and patient context, the tools you give it, and any subagents you link to it.
 
 ## Audiences
 
@@ -12,7 +12,7 @@ Every agent has an **audience**, which decides who it serves and which tools it 
 | --- | --- | --- |
 | **Staff** | Work on behalf of the care team: chasing patients, preparing summaries, requesting reviews. | On demand, scheduled once, or daily. |
 | **Patient** | A patient-facing conversational agent in the patient portal. Badged **Patient-facing**. | Only in reply to a patient's message, once bound in Settings. See [Patient Agent](/cms/services/patient-agent). |
-| **Onboarding** | Assess each patient as they join the cohort. Badged **Runs on add**. | Automatically when a patient is added, once bound in Settings. Can also be run on demand. |
+| **Onboarding** | Assess each patient as they are added to the service. Badged **Runs on add**. | Automatically when a patient is added, once bound in Settings. Can also be run on demand. |
 
 ## Default agents
 
@@ -20,7 +20,7 @@ Every service is created with four default agents, shown as **Default agents** c
 
 | Agent | When it runs |
 | --- | --- |
-| **Onboarding** | When a patient is added to the cohort. |
+| **Onboarding** | When a patient is added to the service. |
 | **Health education** | When the care team runs it, or on a schedule. |
 | **Financial counselling** | When the care team runs it, or on a schedule. |
 | **Patient agent** | Chats with patients in the patient portal. |
@@ -107,16 +107,16 @@ An agent can have up to 10 subagents, and a Patient agent cannot use **Every run
 
 ## The onboarding agent
 
-The **Onboarding** default agent is already bound in **Settings → On patient added**. Each time a patient is added to the cohort, it reviews them against the service and raises a task **only when the patient clearly looks out of scope**, so staff are not flooded with a task per patient. It does not message the patient: Medbot sends the single [enrolment notice](/cms/services/patients#what-happens-when-a-patient-is-added) itself.
+The **Onboarding** default agent is already bound under **When a patient is added** in the service's settings. Each time a patient is added to the service, it reviews them against the service and raises a task **only when the patient clearly looks out of scope**, so staff are not flooded with a task per patient. It does not message the patient: Medbot sends the single [enrolment notice](/cms/services/patients#what-happens-when-a-patient-is-added) itself.
 
-Rewrite its instructions for your service, switch it off, or bind a different onboarding agent from **Settings → On patient added** ("Assess the patient with the onboarding agent"). The bound agent carries a **Bound** badge.
+Rewrite its instructions for your service, switch it off, or bind a different onboarding agent from **When a patient is added** ("Assess the patient with the onboarding agent"). The bound agent carries a **Bound** badge.
 
 ## Running a staff agent
 
 Each staff (and onboarding) agent's row has a **Run** button:
 
-1. **Who to run against**: the whole cohort, or selected patients.
-2. **When**: **Run now**, **Schedule for later** (a date and time), or **Repeat daily** (a time of day in UTC, until you cancel it).
+1. **Who to run against**: **All patients** of the service, or selected patients.
+2. **When**: **Run now**, **Schedule for later** (a date and time), or **Repeat daily** (a time of day in Singapore time, until you cancel it).
 3. Click **Run now**, **Schedule run** or **Start daily schedule**.
 
 A run over more than one patient is a [bulk send](/cms/administration/settings#bulk-sends), and counts towards the organisation's limit of patients reached by bulk send in any 24 hours (500 unless Medbot changed it). A run over more than 100 patients waits for an organisation admin to approve it: it shows as **awaiting approval**, and its latest run reads "Waiting for an organisation admin to approve it". It can be cancelled while it waits. If an admin rejects it, it is cancelled: "An organisation admin did not approve this run." A run that would go over the limit fails with the reason, for example "Your organisation has reached its limit of 500 patients in 24 hours for bulk sends. Try again later, or ask Medbot support to review the limit."
@@ -127,9 +127,9 @@ A patient agent has no Run button, since it only ever replies to a patient. It h
 
 The Agents page's other two tabs:
 
-- **Agent runs**: every run against this service's cohort, manual or scheduled. A run in which every patient failed shows as failed, and can be run again.
+- **Agent runs**: every run against this service's patients, manual or scheduled. A run in which every patient failed shows as failed, and can be run again.
 - **Daily agent schedules**: every active daily schedule, with its agent and time. Cancel one here.
 
 ## Service agents and the Agents library
 
-Service agents belong to one service. They are separate from the organisation's **Agents** (**Agents** at Org Level in Medbot CMS, `/agents`), the agent library where agents are built, validated and refined before a service agent calls them as subagents, and from your personal agents in the Medbot web app. Agents there can be personal or shared with the whole organisation, and a personal, public or default agent can be copied into the organisation.
+Service agents belong to one service. They are separate from the organisation's **Agent library** (at Org Level in Medbot CMS, `/agents`) where agents are built, validated and refined before a service agent calls them as subagents, and from your personal agents in the Medbot web app. Agents there can be personal or shared with the whole organisation, and a personal, public or default agent can be copied into the organisation.

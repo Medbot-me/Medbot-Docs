@@ -2,17 +2,17 @@
 
 > **Note:** Only Medbot platform **admins** and **superadmins** see these screens. No clinic role, including Clinic Admin, gives access.
 
-The platform admin panel is where Medbot operations staff look after every organisation on Medbot: its services, the directory and referrals, requests that need a decision, support access to a clinic, and the platform's own status. It is in Medbot CMS at `/admin`. Accounts, research teams, billing accounts and AI settings are in the [Admin Panel in the Medbot web app](/docs/admin), which the panel's sidebar links to as **Web admin console**.
+The platform admin panel is where Medbot operations staff look after every organisation on Medbot: its services, the directory and referrals, requests that need a decision, support access to a clinic, and the platform's own status. It is in Medbot CMS at `/admin`. Research teams, AI models, and Medbot AI's accounts and billing accounts are in the [Admin Panel in the Medbot web app](/docs/admin), which the panel's sidebar links to as **Web admin console**.
 
-A platform role (**admin** or **superadmin**) is held on the user account. It is separate from any organisation role and gives no access to a clinic's patients by itself. Platform roles are changed in the web console's **User Management**, not here. A platform administrator always signs in with [two-step verification](/cms/getting-started#two-step-verification), whatever their organisations' dates. A clinic does not need a platform administrator to set itself up: see [Create an Organisation](/cms/administration/create-organisation).
+A platform role (**admin** or **superadmin**) is held on the user account. It is separate from any organisation role and gives no access to a clinic's patients by itself. A superadmin changes platform roles, under [Users](#accounts) here or in the web console's **User Management**. A platform administrator always signs in with [two-step verification](/cms/getting-started#two-step-verification), whatever their organisations' dates. A clinic does not need a platform administrator to set itself up: see [Create an Organisation](/cms/administration/create-organisation).
 
-Open the panel from **Platform → Platform admin** in the sidebar. The panel has its own sidebar with four sections, and **Back to clinic workspace** leaves it. If someone without a platform role opens these addresses, the page says **404 | This page could not be found.** The screens are hidden on purpose.
+Open the panel from **Platform → Platform admin** in the sidebar. The panel has its own sidebar with five sections, and **Back to &lt;organisation&gt;** leaves it. If someone without a platform role opens these addresses, the page says **404 | This page could not be found.** A Clinic Admin who opens the panel's **Audit log** address is told instead where their own organisation keeps its audit logs: under **Staff**, open a person's menu and choose **Audit log**, or open a patient's chart and choose **Audit log**.
 
 No patient data is shown anywhere in the panel, only counts and states.
 
 ## What an admin and a superadmin can do
 
-Both roles open every screen. The difference is who decides:
+Both roles open every screen except [Accounts](#accounts) and [Identity verification](#identity-verification), which are for superadmins. The other difference is who decides:
 
 | What | Admin | Superadmin |
 | --- | --- | --- |
@@ -23,6 +23,8 @@ Both roles open every screen. The difference is who decides:
 | Organisations, services, directory | View | View |
 | Offboard or reactivate an organisation, remove its health records, feature switches, AI credits | No | Yes |
 | Support access | Ask, and wait for approval | Start, and approve others' |
+| Users, identity cleanup, billing accounts | No | Yes |
+| Care context prompts | Edit | Edit |
 
 Items that need a superadmin carry a **Superadmin** badge, and an admin sees **Escalate** where a superadmin would see **Review**.
 
@@ -42,9 +44,9 @@ Items that need a superadmin carry a **Superadmin** badge, and an admin sees **E
 
 ## Feedback inbox
 
-Every Medbot app has a way to send feedback or report a problem. Staff send it from **Send feedback** in the CMS account menu: see [Sending feedback](/cms/getting-started#sending-feedback). Messages from Medbot CMS, the patient portal and the patient mobile app come to this inbox, **Feedback** (`/admin/feedback`). Messages from the Medbot web, desktop and mobile apps go to the web console's own inbox: see the [Admin Panel](/docs/admin). Old bug reports were copied in as problem reports, and an old `BR-` reference still finds its report in search.
+Every Medbot app has a way to send feedback or report a problem. Staff send it from **Send feedback** near the bottom of the CMS sidebar: see [Sending feedback](/cms/getting-started#sending-feedback). Messages from Medbot CMS, the patient portal and the patient mobile app come to this inbox, **Feedback** (`/admin/feedback`). Messages from the Medbot web, desktop and mobile apps go to the web console's own inbox: see the [Admin Panel](/docs/admin). Old bug reports were copied in as problem reports, and an old `BR-` reference still finds its report in search.
 
-Each kind of message is also emailed to its team's inbox: problem reports to support, account, billing, care, privacy and partnership topics to their own inboxes, **Something suspicious** (from **Report something suspicious**) to Medbot's security inbox, and everything else to the general one.
+Each kind of message is also emailed to its team's inbox: problem reports to support, account, billing, care, privacy and partnership topics to their own inboxes, **Something suspicious** (from **Report something suspicious**, or **Something suspicious** in the patient app's **Help and feedback**) to Medbot's security inbox, and everything else to the general one.
 
 ### Working the inbox
 
@@ -91,6 +93,14 @@ A superadmin also has these buttons:
 - **Referral requests** (`/admin/directory/interests`): patients' requests to be referred. See [Referral Requests](/docs/admin/referral-requests).
 
 Organisation claims are under **Requests → Organisation claims** (`/admin/requests/claims`): see [Claims Review](/docs/admin/claims). Physician verifications are under `/admin/requests/physician-verifications`: see [Billing & Support](/docs/admin/billing-and-support#physician-verifications).
+
+## Accounts
+
+For superadmins only.
+
+- **Users** (`/admin/users`): every account on this platform, with its roles, credits and AI usage. Search, sort and choose the usage period. A superadmin can change a platform role, top up credits or delete an account.
+- **Identity cleanup** (`/admin/identities`): find an account by email or user id. Wipe a duplicate or stale one for good, reset its two-step verification, or turn its sign-in back on after 60 unused days.
+- **Billing accounts** (`/admin/billing-accounts`): every Medbot CMS billing account, which is who pays for clinics and on which plan. Filter by plan, or search by owner email or name, and open one to change it. Medbot AI's billing accounts are in the web console. See [Billing & Support](/docs/admin/billing-and-support#billing-accounts).
 
 ## Patients and access
 
@@ -149,13 +159,15 @@ Open **Patient channels** (`/admin/channels`) for patient messaging channels acr
 
 - **Food nutrition** (`/admin/food-nutrition`): the food and drink values Medbot uses to estimate a patient's meal before showing the numbers. They come from Health Promotion Board food composition data, Open Food Facts and, for an item found in neither, a web search limited to trusted sites. A value found on the web starts under **Needs review**; it is used meanwhile, and patients are told it has not been checked yet. Open one to see its source page and citation, correct its values (per serving or per 100 g or ml), its serving size and the **Citation shown to patients**, add a **Note**, and approve or reject it. A rejected value is never used again; the item falls back to Medbot's own estimate. The **Approved** and **Rejected** tabs list what has been reviewed.
 
+- **Care context prompts** (`/admin/care-context`): the prompts and models used to write a care service's context for patients and for care team members. Open one to edit its **System prompt** and choose its model; new context uses it from then on. **Load shipped prompt** puts the original text in the form, and **Reset to default** discards your version for good.
+
 ## Service notices
 
 From **System status**, an admin can publish a **Service notice**: a banner at the top of the CMS for signed-in staff. Choose the kind (**Degraded service**, **Outage** or **Planned maintenance**), who sees it under **Shown to** (**All organisations**, **Organisations in one country**, **Hosted organisations only** or **One organisation**), and the **Message**; a preview shows how staff will see it. Staff see a new notice on their next page, and **End** removes it.
 
 ## Related
 
-- [Admin Panel in the Medbot web app](/docs/admin): users, teams, billing accounts, AI and support.
+- [Admin Panel in the Medbot web app](/docs/admin): Medbot AI's users, teams, billing accounts, AI models and support.
 - [Create an Organisation](/cms/administration/create-organisation): how a clinic sets itself up.
 - [Seeding Staff & Patients](/cms/administration/seed-data): how a new organisation's staff and patients are brought in.
 - [Roles & Permissions](/cms/roles-and-permissions): clinic roles, which are separate from platform roles.

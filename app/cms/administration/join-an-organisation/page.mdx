@@ -6,23 +6,26 @@ A new hire who is not creating a clinic needs to get into an existing one. There
 
 An admin adds the person from `/staff` with their email, name, role, and, for clinical roles, their registration number. (Admins can also invite many people at once by [seeding from a CSV file](/cms/administration/seed-data).) That files a membership waiting on that email address.
 
-If the person already has a Medbot sign-in with that email address, and the address is confirmed, they are linked at once. Otherwise Medbot emails them an invitation, "You have been invited to &lt;organisation&gt; on Medbot.", asking them to sign in or create their account with that address and verify it with the code Medbot emails them. Its **Continue to Medbot** link opens, with their email address filled in:
+If the person already has a Medbot sign-in with that email address, and the address is confirmed, they are linked at once. Otherwise Medbot emails them an invitation with a link.
 
-- the CMS **registration form** (`/sign-up`) for someone with no Medbot account yet, or
-- the CMS **sign-in page** (`/login`) for someone who already has one.
+1. The person opens the link in the email. The page is headed **Join &lt;organisation&gt;**.
+2. They check their **Given name** and **Family name**. **Email** is the address the invitation was sent to and cannot be changed here.
+3. They choose a **Password**, enter it again under **Confirm password**, and select **Accept invitation**.
 
-Their account is linked to the waiting membership as soon as that email address is **verified**. A new account gets a verification code by email when it registers, and confirming it is the last part of signing in (see [Getting Started](/cms/getting-started#confirm-your-email)). Verifying in any Medbot app counts. Nothing further is needed from either side. If the person was invited by more than one organisation, every waiting membership is linked at once. Only a verified address claims an invitation, so nobody can register with a colleague's email and take their place.
+They are signed in and linked to the organisation. They need no verification code, because the link reached them at that address.
 
-Until they first enter it, the welcome screen shows the organisation marked **Invitation linked**, with "You join as &lt;Role&gt;" and **Enter &lt;organisation&gt;**. See [If you were invited](/cms/getting-started#if-you-were-invited).
+- **The address already has a Medbot account.** The page says so. They select **Sign in** and use that account to accept.
+- **Someone else is signed in on this browser.** The page says "You are signed in with another account". **Sign out and accept the invitation** carries on.
+- **"This invitation link no longer works".** A link works once and lasts 7 days, and a resent invitation replaces the one before. They ask the administrator to resend it, from the person's row on [Staff](/cms/administration/staff).
 
-The invitation does not expire, and the person can register or sign in without it. If the email never arrived, they can open the CMS and select **Set up your clinic** (to register) or **Sign in**, using the invited address.
+Someone who registers or signs in without the link, using the invited address, is linked too, once that address is **verified** with the code Medbot emails them (see [Getting Started](/cms/getting-started#confirm-your-email)). If more than one organisation invited them, every waiting membership is linked at once. Only a verified address claims an invitation.
 
 ## Route 2: you request access with a join code
 
 For a hire who signs up before anyone invites them, or whose invite has not arrived yet. It also works for someone who already belongs to one organisation and needs to join another.
 
 1. An admin gives them the organisation's **join code**, a short code from the [organisation's settings](/cms/administration/settings#join-code).
-2. The new user signs in and chooses **Join my healthcare organisation** on **Welcome to Medbot CMS** (`/onboarding`), where a user with no organisation lands. It is also opened by **Create or join another healthcare organisation** on the [welcome screen](/cms/administration/switching#the-welcome-screen) and in the [sidebar switcher](/cms/administration/switching#the-sidebar-switcher). An account whose email is not verified yet is asked to confirm it first.
+2. The new user signs in and chooses **Join my healthcare organisation** on **Welcome to Medbot CMS** (`/onboarding`), where a user with no organisation lands. Someone who already belongs to an organisation selects **Create or join another organisation** first, on the [welcome screen](/cms/administration/switching#the-welcome-screen), the [organisations screen](/cms/administration/switching#the-organisations-screen) or in the [sidebar switcher](/cms/administration/switching#the-sidebar-switcher). An account whose email is not verified yet is asked to confirm it first.
 3. They enter the **Join code** and select **Request access**. The form says: "If your healthcare organisation already invited &lt;email&gt;, the code links your account straight away. Otherwise your request goes to their administrator."
 
 What happens next depends on what the backend finds:
@@ -37,8 +40,6 @@ What happens next depends on what the backend finds:
 **Filing a request never grants access on its own.** It queues work for an admin.
 
 An account made by signing up in the [patient app](/patient), and on no clinic's staff, cannot ask to join with a code. Ask the clinic to invite its email address instead ([Route 1](#route-1-the-admin-invites-you-by-email)): the invitation is linked when that account signs in, and from then on it works as a staff account.
-
-The **Join with a code** card on the [organisations screen](/cms/administration/switching#the-organisations-screen) files the same request, with a **Message (optional)** for the admin, through **Request to join**. It is open when you belong to no organisation; otherwise select **Enter it here**.
 
 A join code gets a person into an organisation; it does not give someone who is already a member a second role there. For that, an admin uses **Add another role** on the person's row in [Staff](/cms/administration/staff#giving-someone-another-role).
 
@@ -57,7 +58,7 @@ Naming the organisation up front is deliberate. Blindly searching every organisa
 
 ## Resolving requests (admins)
 
-Pending access requests appear above the staff table on `/staff`, each showing the requester's name, email, and any message they sent. An admin has two actions:
+Pending access requests appear above the staff table on `/staff`, each showing the requester's name and email. An admin has two actions:
 
 - **Add as staff** opens the add-staff dialog pre-filled from the request. Once the member is created, the request is cleared automatically. As with **Add Staff**, someone already on the staff is refused with a message saying what to do instead (see [Staff](/cms/administration/staff#adding-a-staff-member)).
 - **Deny** dismisses the request without adding anyone.

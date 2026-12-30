@@ -26,7 +26,20 @@ Staff are not invited to a service by email: add them to the organisation first,
 
 Coverage says **who is covering a role at a point in time**. Several behaviours, such as patient agent escalations, address "whoever is covering the Nurse role right now" rather than a named person, so a day off does not leave notifications with nowhere to go.
 
-Add an entry from the **Coverage / rota** card: **Organisation member**, **Role**, **Starts**, and optionally **Ends**, then **Add coverage**.
+The **Coverage / rota** card lists who covers each role by clinic day. The first days are open; select **Open all &lt;N&gt; days** for the rest, or choose a role in the filter. Each entry says where it came from: **From roster** or **Added by hand**. **Not on staff** marks someone who is no longer on the service's staff.
+
+### Fill coverage from the roster
+
+1. Select **Fill coverage from roster**.
+2. Choose the dates in **From** and **To**, and under **Fill for** choose every role or one of Doctor, Nurse and Receptionist.
+3. Select **Preview**. It lists what will be filled in by role, any shifts left out and why (for example nobody is assigned, or the person is not on this service's staff), and the bookable or opening hours no doctor covers.
+4. Select **Fill coverage**.
+
+It "uses the published shifts of this service's staff. Coverage you added yourself stays as it is, and wins where the two overlap." If the roster changes afterwards, the card says so and marks the entries **Roster changed**: fill again to update them.
+
+### Add coverage by hand
+
+Choose the **Staff member**, **Starts**, and optionally **Ends**, then **Add coverage**. Only the service's own staff are listed. The role is the person's own; someone with two roles is listed once for each. Deleting an entry asks you to confirm.
 
 ## Availability
 
@@ -36,11 +49,19 @@ Times are in **clinic time**: your organisation's timezone, or Singapore time if
 
 1. Click **Add availability**.
 2. Pick a **Staff member**.
-3. Pick a **Day of week**, and set **Start (clinic time)** and **End (clinic time)**.
+3. Tick one or more **Days**, and set the start and end under **Times (clinic time)**. **Add another time** adds a second window, for example after lunch. Every day you tick gets the same times.
 4. Set the **Slot length (minutes)**, between 5 and 480, e.g. 30.
-5. Click **Add**.
+5. Click **Add**. Times that overlap the person's other bookable times are refused.
 
-The table shows **Member**, **Role**, **Day**, **Window (clinic time)**, **Slot**, **Active** and **Actions**. Toggle a window's **Active** switch to take it offline temporarily (for leave) without losing it, or delete it with the trash icon. If nobody has any availability, patients cannot book, and the card says so.
+The table shows **Member**, **Role**, **Day**, **Window (clinic time)**, **Slot**, **Active** and **Actions**. Toggle a window's **Active** switch to stop bookings for a while without losing it, or delete it with the trash icon. Appointments already booked stay as they are. If nobody has any availability, patients cannot book, and the card says so.
+
+### Leave, the roster and public holidays
+
+Under the table, Medbot checks the bookable times against the published roster and approved leave for the next two weeks:
+
+- Someone on approved leave is not offered for booking then. You do not need to switch their times off.
+- Times with no published shift can still be booked. **Check these before &lt;date&gt;** names the people, times and weeks affected, and "Bookable from &lt;date&gt; with no published shift" says where the published roster ends.
+- **Public holidays** lists the coming holidays. No times are offered on a day marked **Closed**. A Clinic Admin can select **Open that day** (or **Close that day**), which applies to every service in the organisation. Appointments already booked stay as they are.
 
 ### "Not bookable — fix in Members"
 

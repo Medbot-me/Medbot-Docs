@@ -2,11 +2,11 @@
 
 Settings for one organisation live at `/organisations/[id]/settings`. For the organisation you are signed in to, select the gear beside the organisation's name in the sidebar (at Org Level), or the **Organisation settings** command in [Search](/cms/overview#commands). `/organisation-settings` also goes there, and old organisation settings links from Medbot web redirect to it. For any other organisation you administer, use the **Settings** link beside it on the [organisations screen](/cms#the-organisations-screen).
 
-Only an **administrator of that organisation** can open it. A non-admin member sees "Only an administrator of &lt;name&gt; can manage its settings"; a non-member gets a plain "not found". The app does not distinguish an organisation you cannot see from one that does not exist.
+Only an **administrator of that organisation** can open it. Another member of staff sees "You don't have access to this page" and which role can open it; a non-member gets a plain "not found". The app does not distinguish an organisation you cannot see from one that does not exist.
 
 The page works on the organisation named in its own URL rather than the one you currently have selected, so an admin of several can manage any of them without [switching](/cms/administration/switching) first.
 
-The settings open as a window over the page you were on, with a searchable menu of sections down the side and one section shown at a time; edits in one section survive while you look at another. **Open as a page** opens the same menu as the full page at the address above, and on a phone the menu comes first, then the section. A link such as `#integrations` opens the matching section. The sections are described below. In a [friends and family organisation](/cms/administration/physician-family-organisation), **Integrations**, **Join code**, **Two-step verification** and **Seed data** are not shown.
+The settings open as a window over the page you were on, with a searchable menu of sections down the side and one section shown at a time; edits in one section survive while you look at another. **Open as a page** opens the same menu as the full page at the address above, and in a narrow window a **Setting** picker takes the menu's place. A link such as `#integrations` opens the matching section. The sections are described below. A [friends and family organisation](/cms/administration/physician-family-organisation#the-service-and-its-settings) shows fewer of these, and adds the settings of its one service.
 
 Your own name and appearance are not here: they are under **Settings** in your account menu (see [Getting Started](/cms/getting-started#4-your-settings)). Which AI providers and regions the organisation's AI may use is on its own page, [AI Policy](/cms/administration/ai-policy).
 
@@ -68,7 +68,7 @@ Country-specific national services, at `#integrations`.
 
 Singapore organisations only, at `#registration`: the organisation's **UEN** and **GST** registration, saved with **Save registration**, and the details of each clinic location.
 
-Under **Clinic locations**, one location is shown at a time. If the organisation has more than one, choose it from the **Clinic** dropdown. The choice is kept in the page address as `?location=<id>`, so a link can open a given clinic, for example the **Edit codes** link on the SmartCMS tab. Unsaved edits survive switching between clinics.
+Under **Clinic locations** there, one location is shown at a time. If the organisation has more than one, choose it from the **Clinic** dropdown. The choice is kept in the page address as `?location=<id>`, so a link can open a given clinic, for example the **Edit codes** link on the SmartCMS tab. Unsaved edits survive switching between clinics.
 
 Each location has its **HE code**, **Hospital Code**, **Contact email** and **Contact phone**, saved together with its own **Save**. Replacing an HE code or Hospital Code that is already set asks for confirmation first, because it switches SmartCMS services at that location off. The dialog is titled, for example, "Change the HE code of Main Clinic?" and its button is **Change the code**. Setting a code for the first time needs no confirmation.
 
@@ -76,12 +76,25 @@ See [Singapore Registration](/cms/smartcms/registration) for the formats and wha
 
 ## Clinic locations
 
-"Where your organisation sees patients: the default clinic, then each location with its services and rooms. A service's location is set in its own settings." Shown when the page is for the organisation you are signed in to.
+"Where your organisation sees patients: the default service, then each location with its opening hours and the services there with their rooms. A service's location and rooms are set in its own settings." Shown when the page is for the organisation you are signed in to.
 
-- **Default clinic**: choose one of the organisation's services. "Its location is the default location, used wherever nothing names one, such as bookings and check-ins made outside a service." The first service becomes the default clinic.
-- Each location lists its **Services** (with the **Default clinic** badge on the default one) and its **Rooms**. With no service there yet: "No service runs here yet. Choose this location in a service's settings."
-- Under **Rooms**, enter a **Name** (for example "Consult 1") and a **Code** (for example "c1"), and select **Add room** ("Room added"). **Deactivate** takes a room out of use, and **Reactivate** brings it back. Which rooms are available today, and who works in each, is set on a service's [Session tab](/cms/services/workstation#the-session-tab).
+- **Default service**: choose one of the organisation's services. "Bookings and check-ins made outside a service go to this service. Its location is the organisation's default location." The first service becomes the default, and its location carries the **Default location** badge.
+- Each location lists the **services** there, with the **Default service** badge on the default one, and the rooms each service holds. **Location and rooms** beside a service opens its settings, which is where you add, rename or deactivate its rooms.
+- Rooms that no service holds are listed under the location too: "Every service with a queue here can call patients to them." **Deactivate** takes one out of use, and **Reactivate** brings it back.
+- Which rooms are available today, and who works in each, is set on a service's [Session tab](/cms/services/workstation#the-session-tab).
+- **Opening hours**: see [below](#opening-hours).
 - **Add location** adds "another branch or outlet": a **Name**, a **Code** (made from the name if you leave it) and an optional **Address**. Select **Create location** ("Clinic location created"). Staff without location assignments can work at every location.
+
+### Opening hours
+
+Each location has its own **Opening hours**. Until you set them, the location says "Not set. Patients can ask for a morning, afternoon or evening on any day."
+
+1. Select **Set opening hours**, or **Change** if they are set.
+2. Tick each day the location opens, and enter its opening and closing times. **Add break** splits a day in two, for example for lunch, and **Remove break** joins it again.
+3. Tick **Closed on public holidays** if it is.
+4. Select **Save opening hours**.
+
+"The times of day a patient can ask for follow these hours. The times they can book directly are still each service's bookable hours."
 
 ## Join code
 
@@ -93,7 +106,7 @@ The full flow around this code is described in [Join an Organisation](/cms/admin
 
 ## Queue
 
-Organisation-wide defaults for the queue, shown when the page is for the organisation you are signed in to. **Requeue places** (1 to 20) is how many ready patients a requeued patient goes behind, **Keep remarks for (months)** (1 to 48) is how long staff remarks on the queue and their edit history are kept before they are deleted. A service can set its own requeue places in its Workstation settings, and a doctor their own in Settings. See [Reception Queue](/cms/front-desk/reception-queue).
+Organisation-wide defaults for the queue, shown when the page is for the organisation you are signed in to. **Requeue places** (1 to 20) is how many ready patients a requeued patient goes behind, **Keep remarks for (months)** (1 to 48) is how long staff remarks on the queue and their edit history are kept before they are deleted. A service can set its own requeue places in its settings, under **Queue and sessions**, and a doctor their own in Settings. See [Reception Queue](/cms/front-desk/reception-queue).
 
 ## One patient at a time
 
@@ -111,7 +124,7 @@ The organisation's **Medbot CMS** plan, with **Past due** or **Cancelled** besid
 | Source | Meaning |
 | --- | --- |
 | **Billed to a Medbot billing account** | The clinic is attached to a billing account and takes its plan. Shows **Seats billed** and **Seats in use** too. |
-| **Follows the owner's own plan** | A [friends and family organisation](/cms/administration/physician-family-organisation), which follows its owner's own account. |
+| **Follows your own plan** | A [friends and family organisation](/cms/administration/physician-family-organisation). It is free and follows your own plan: **See your plan** opens it. |
 | **Legacy: not attached to a billing account** | An organisation from before plans, with no limits. |
 
 Below that: **Current period ends** and the CMS plan's one limit, **Clinic organisations**. "To change the plan or its seats, contact Medbot." On a dedicated deployment: "Billing is by agreement with your organisation."
@@ -126,7 +139,7 @@ The Medbot CMS plans, as the [pricing page](https://medbot.me/pricing) shows the
 
 ## Features
 
-Per-organisation features that Medbot switches, for example **Care pathway engine**, each with whether it is on and whether that is the default or Medbot's choice. Read-only here: "To change a feature, contact Medbot."
+Per-organisation features that Medbot switches, for example **Care pathway engine**, which is off for a new organisation until Medbot turns it on. Each shows whether it is on and whether that is the default or Medbot's choice. Read-only here: "To change a feature, contact Medbot."
 
 ## AI credits
 

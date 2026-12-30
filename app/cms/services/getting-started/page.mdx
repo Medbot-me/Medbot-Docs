@@ -4,11 +4,11 @@
 
 In Medbot CMS, open the context switcher at the top of the sidebar and select **All services** (or **Choose a service** in the sidebar, when no service is set). The **Services** list shows each service's name, specialty, setting, what it **Runs like** (see [Service Modules](/cms/services/modes-of-care#runs-like)) and status, with a **Continue setup** link next to any of your own drafts.
 
-Click **New Service**. Administrators can also select **New service** in the context switcher. The **New service** page says: "Describe what you run. Medbot suggests the modules to turn on, and you check them before anything is created." It has four steps: **Describe**, **A few questions**, **Modules** and **Name and create**. Starting from a template skips the first two.
+Click **New Service**. Administrators can also select **New service** in the context switcher. The **New service** page says: "Describe what you run. Medbot suggests the modules to turn on, and you check them before anything is created." It has four steps: **Describe**, **A few questions**, **Modules** and **Name and create**. Starting from a template skips the first two, and a service that runs a queue has a fifth, **Rooms**, when its location has no shared rooms.
 
 ### Describe
 
-Under **Tell us about the service**, write a **Description**: "Who it is for, how patients reach you, where you see them, and what you want Medbot to help with." **Or try** fills in an example, such as a walk-in family clinic with a dispensary. Select **Suggest modules**. Medbot reads the description (this uses AI credits) and picks the modules from what it found. If it cannot read it, it asks every question instead. **Answer the questions instead** skips the description.
+Under **Tell us about the service**, write a **Description**: "Who it is for, how patients reach you, where you see them, and what you want Medbot to help with." **Or try** fills in an example, such as a walk-in family clinic with a dispensary. Select **Suggest modules**. Medbot reads the description (this uses AI credits) and picks the modules from what it found. If it cannot read it, it asks every question instead. **Answer the questions instead** skips the description. "Medbot also keeps this as the service's description, which decides which patients' warning signs and Ask Medbot referrals reach it. You can edit it in setup."
 
 **Or start from a template**, beside it, offers two operating models (**Telehealth service** and **Health education programme**) and a specialty template, with **See all templates** for the rest. See [Templates](#templates).
 
@@ -42,7 +42,13 @@ A summary line repeats what the service runs like, what it opens on and its modu
 - four default agents: **Onboarding**, **Health education**, **Financial counselling** and **Patient agent** (see [Service Agents](/cms/services/agents#default-agents))
 - default AI encounter settings
 
-and you go straight into the setup wizard. The organisation's first service becomes its **default clinic** (see [Organisation Settings](/cms/administration/settings)). A service created from a template skips the wizard and opens its page as a draft, with a **Finish setting up** card listing what is left; see [Finish setting up](/cms/services/demo-services#finish-setting-up).
+and you go straight into the setup wizard. The organisation's first service becomes its **Default service** (see [Organisation Settings](/cms/administration/settings)). A service created from a template skips the wizard and opens its page as a draft, with a **Finish setting up** card listing what is left; see [Finish setting up](/cms/services/demo-services#finish-setting-up).
+
+### Rooms
+
+A service with the **Queue and check-in** module then goes to **Rooms**, unless its location already shares rooms with every service, or your role cannot add rooms (Clinic Admins and Receptionists can): "When a patient's turn comes, its queue calls them to one of its rooms. Add the rooms it sees patients in. You can change them later in its settings → Location and rooms."
+
+**Consult 1**, **Consult 2** and **Triage** are filled in to start with. Change the names and codes, add or remove rows, then select **Add &lt;N&gt; rooms and continue**. Each code is used once at a location.
 
 ### Templates
 
@@ -67,7 +73,7 @@ When someone sets up a new organisation in the first-sign-in flow (see [Getting 
 3. For a care service, fill in **What this service offers**: describe in your own words what the service offers and who it is for. "Medbot reads this to decide which patients' warning signs and Ask Medbot referrals reach your service". You can change it, and who gets alerts, in the service's settings.
 4. Click **Create service**, or **Skip for now**.
 
-The service is made and **published**, so your team and patients can use it straight away, and the flow goes on to its team step. Each colleague you invite there also joins the first service's staff: "They also join &lt;service&gt;'s staff, so you don't need to add them there." If someone could not be added, a message says they were not added to the service's staff, and you can add them from the service's **Staff** page. If the service was made but could not be published, the team step says "&lt;service&gt; was made but could not be published yet. Finish it from its setup."
+The service is made and **published**, so your team and patients can use it straight away. If it runs a queue, the next step is its **clinic location and rooms**, with three rooms filled in to start from. The flow then goes on to its team step, which is optional. Each colleague you invite there also joins the first service's staff: "They also join &lt;service&gt;'s staff, so you don't need to add them there." If someone could not be added, a message says they were not added to the service's staff, and you can add them from the service's **Staff** page. If the service was made but could not be published, the team step says "&lt;service&gt; was made but could not be published yet. Finish it from its setup."
 
 Opening the setup wizard of a service that is already published offers only **Done** at its last step.
 
@@ -75,7 +81,7 @@ This step can also make a **laboratory**: a **Basic service** with the **Laborat
 
 ## 2. Walk through the setup wizard
 
-The wizard has four steps, shown as a list you can jump between freely, each with a one-line status such as "Just you so far" or "Using defaults". Medbot has filled in a working default for each, so you can publish at any point and come back; select **Finish later** to leave. Only the service's owner (or a Medbot platform administrator) can open the wizard. A service made from a template is further along: its wizard says the template filled in how the service runs and its patient agent, and what is left is the staff and the patients.
+The wizard has four steps, shown as a list you can jump between freely, each with a one-line status such as "Just you so far" or "Description needed". Medbot has filled in a working default for everything but the description of what the service offers, so once that is written you can publish at any point and come back; select **Finish later** to leave. Only the service's owner (or a Medbot platform administrator) can open the wizard. A service made from a template is further along: its wizard says the template filled in how the service runs and its patient agent, and what is left is the staff and the patients.
 
 ### Step 1: Staff
 
@@ -94,19 +100,19 @@ Plain-language rules every agent in this service follows, each starting from a d
 
 - **Chat in the patient portal**: whether enrolled patients can chat with the service's patient agent in the patient portal (on by default), and how it hands over. See [Patient Agent](/cms/services/patient-agent).
 - **Education and counselling**: the service's content library, where one set of references and education materials is added once, with the settings for the education encounter. See [Service Context & Content](/cms/services/context-and-content#content-library) and [AI Encounters](/cms/services/encounters#settings).
-- **Pre-visit history**: the questions patients answer before a booked visit, and where any red flags go. See [Pre-visit History & Escalations](/cms/services/pre-visit-and-escalations).
+- **Health questions**: the questions patients answer before a booked visit, and where any red flags go. See [Health Questions & Escalations](/cms/services/pre-visit-and-escalations).
 
 Agent instructions, models and subagents are on the service's **Agents** page; setup does not need them. See [Service Agents](/cms/services/agents).
 
 ### Step 4: Patients and publish
 
-**What patients will get** summarises the staff, protocols, patient agent, education, pre-visit history and the notice sent when a patient is added, so you can check it before anyone is enrolled. **Add patients** adds them to the cohort from the organisation's patient directory; each gets the enrolment notice as soon as they are added. This step is deliberately **last**, so everything else is in place before real patients start receiving notices. See [Patients & Cohort](/cms/services/patients).
+**What patients will get** lists, in plain sentences, what reaches a patient: the notice when they are added, any questions they are asked when they join, the chat in the patient portal, health questions before a visit and health education. Check it before anyone is enrolled. **Add patients** adds people from your organisation's patients, and **Register a new patient** adds someone who is not there yet; each gets the enrolment notice as soon as they are added. This step is deliberately **last**, so everything else is in place before real patients start receiving notices. See [Patients & Cohort](/cms/services/patients).
 
 Select **Publish service** to publish (from `draft` to `published`), or **Keep as draft**. A service that is already published says so and offers only **Done**. Every step remains editable afterwards. Earlier links to the seven-step wizard's steps open the step that now holds their content.
 
 ## 3. Continue setup later
 
-If you left the wizard, the **Services** list shows a **Continue setup** link next to your own drafts, and a service made from a template shows a **Finish setting up** card on its page, with **Publish service**.
+If you left the wizard, the **Services** list shows a **Continue setup** link next to your own drafts. While a service is a draft, its page shows its owner a **Finish setting up** card, listing what is left, with **Publish service**; **Setup** in the sidebar opens it. See [Finish setting up](/cms/services/demo-services#finish-setting-up). A laboratory's **Setup** opens its wizard instead.
 
 ## 4. The service page
 
@@ -116,14 +122,14 @@ The sidebar lists only the pages your role uses. **Patients** comes first: it is
 
 | Sidebar item | Shown to | What it holds |
 | --- | --- | --- |
-| **Setup** | The owner, while the service is a draft | The setup wizard. |
+| **Setup** | The owner, while the service is a draft | The service's own page, with the **Finish setting up** card, in place of **Overview**. |
 | **Patients** | Everyone on the service | The service's [Workstation](/cms/services/workstation): today's queue (or census, or caseload), the **Patient list**, **Appointments**, **Referrals**, the **Session** and the other views its modules give it. |
-| **Overview** | Clinic Admins | A **Notifications** card for this service, then the **Patient agent** summary card. **SOP and instructions** and **Referral intake criteria** sit side by side, closed until you select **Open** (**Hide** closes them again), each with a one-line summary such as "3 sections · 412 words." or "Nothing written yet." When the patient agent is on, the summary card shows **Turns (7 days)**, **Pending drafts**, **Open escalations**, **Upcoming appointments** and **Waiting on a patient's choice**. |
+| **Overview** | Clinic Admins | A **Notifications** card for this service, then the **Patient agent** summary card. **SOP and instructions** and **Referral intake criteria** sit side by side, closed until you select **Open** (**Hide** closes them again), each with a one-line summary such as "3 sections · 412 words." An SOP nobody has saved says "Not saved yet: it opens on the default SOP, which the agents use once it is saved." When the patient agent is on, the summary card shows **Turns (7 days)**, **Pending drafts**, **Open escalations**, **Upcoming appointments** and **Waiting on a patient's choice**. |
 | **Staff** | Clinic Admins, Doctors, Nurses and Receptionists | The service's staff, **Coverage / rota** and **Availability**. See [Staff](/cms/services/care-team). |
 | **Roster** | Clinic Admins, Doctors, Nurses and Receptionists | The service's roster, with the **Roster** module. See [Rostering](/cms/front-desk/rostering). |
 | **Results** | Every role | The service's results inbox, with the **Results inbox** module. See [Diagnostic Results](/cms/clinical-care/diagnostic-results). |
 | **Pharmacy** | Clinic Admins, Doctors and Nurses | With the **Pharmacy (dispensary)** module: the service's **Formulary**, **Inventory**, **Stock**, **Order sets**, **Medication safety**, **Dosing rules** and **Dose overrides**, each for the roles it admits. See [Pharmacy & Inventory](/cms/pharmacy/formulary). |
-| **Agents** | Clinic Admins | **Agent runs**, **Daily agent schedules**, the **Default agents** cards and the **Agents** table. See [Service Agents](/cms/services/agents). |
+| **Agents** | Clinic Admins, Doctors and Nurses | **Agent runs**, **Daily agent schedules**, the **Default agents** cards and the **Agents** table. See [Service Agents](/cms/services/agents). |
 | **AI content library** | Clinic Admins, Doctors and Nurses | The service's documents and pictures, with **Add content**. See [Service Context & Content](/cms/services/context-and-content#content-library). |
 
 ### Service settings
@@ -132,24 +138,27 @@ Clinic Admins open the service's settings from the gear beside its name in the s
 
 | Section | What it holds |
 | --- | --- |
-| **General** | The name, specialty and setting (the owner edits them; others also see what it **Runs like**), and the service's **Clinic location**. |
+| **General** | The name, specialty and setting (the owner edits them; others also see what it **Runs like**). |
+| **Location and rooms** | The service's **Clinic location**, and, with the **Queue and check-in** module, the rooms its queue calls patients to. See [Location and rooms](#location-and-rooms). |
 | **Queue and sessions** | For a service with the **Queue and check-in** module: the queue prefix, when the session starts and closes, how new patients are shared among doctors, and **Self check-in**. See [Queue and sessions settings](/cms/services/workstation#queue-and-sessions-settings). |
 | **Modules** | "Turn on what this service uses. Switching one turns on what it needs and off what needs it." The service's modules, what it **Runs like** and what it **Opens on**. See [Service Modules](/cms/services/modes-of-care#changing-a-services-modules). |
 | **Service admins** | "People who administer this service only, not the rest of the organisation." **Appoint a service admin** from the organisation's staff, or **Revoke** one with a reason. Shown only to organisation admins and the service's own admins. See [Service admins](/cms/roles-and-permissions#service-admins). |
 | **Patient agent** | The assistant enrolled patients talk to in the patient portal, and which of its messages wait for staff. See [Patient Agent](/cms/services/patient-agent). |
 | **Education and counselling** | What the patient agent teaches and explains, from the AI content library. See [AI Encounters](/cms/services/encounters#settings). |
-| **Pre-visit history** | The questions patients answer before a booked visit, and the warning signs checked on every answer. See [Pre-visit History & Escalations](/cms/services/pre-visit-and-escalations). |
+| **Health questions** | The questions patients answer before a booked visit, and the warning signs checked on every answer. See [Health Questions & Escalations](/cms/services/pre-visit-and-escalations). |
 | **Patient notifications** | Which events tell patients, over which channel, and the **Channel** for invitations and appointment reminders. See [Patient Notifications](/cms/services/patient-notifications). |
 | **When a patient is added** | The note from staff in the enrolment notice, and the onboarding agent. See [Patients & Cohort](/cms/services/patients#what-happens-when-a-patient-is-added). |
-| **What this service looks after** | The conditions and symptoms that decide which red-flag alerts and Ask Medbot referrals reach the service. |
+| **What this service offers** | The description that decides which red-flag alerts and Ask Medbot referrals reach the service, the patients you don't see, and who gets the alerts. See [Which service an alert reaches](/cms/services/pre-visit-and-escalations#which-service-an-alert-reaches). |
 | **Configuration history** | Every change to the service's agent prompts, approval policy, red-flag rules and content, with who made it and when. |
 | **Delete service** | The owner only. See [Deleting a service](#5-deleting-a-service). |
 
 An administrator previewing the CMS as another role sees that role's sidebar. See [Choosing & Switching](/cms/administration/switching).
 
-### Service features
+### Location and rooms
 
-The **Features** section, with its switches for **Appointments**, **Roster**, **Lab results** and **Pharmacy (dispensary)**, has been replaced by **Modules**, which covers those and more. See [Service Modules](/cms/services/modes-of-care).
+Choose the **Clinic location** the service sees patients at. With the **Queue and check-in** module, **Rooms at &lt;location&gt;** lists the service's own rooms. Clinic Admins and Receptionists can add a room with its name and code (**Add room**), **Rename** it, or **Deactivate** one no longer used and **Reactivate** it later. **Shared rooms** lists the rooms every service at the location can use, which are kept with the clinic location in [Organisation Settings](/cms/administration/settings).
+
+Rooms belong to a location: after moving the service to another one, add rooms there.
 
 ### Role home pages
 
@@ -165,5 +174,5 @@ Older addresses (`/services/<service>/queue`, `/services/<service>/appointments`
 
 ## 5. Deleting a service
 
-The owner can delete a service from the **Delete service** section of its settings. This permanently removes it with its staff, roles, agents, cohort membership, encounter notes and message history. It cannot be undone. Patients stay in the organisation's patient directory.
+The owner can delete a service from the **Delete service** section of its settings. This permanently removes it with its staff, roles, agents, patient list, encounter notes and message history. It cannot be undone. Patients stay in the organisation's patient directory.
 

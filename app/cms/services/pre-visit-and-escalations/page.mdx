@@ -1,16 +1,16 @@
 import { ImageZoom } from "nextra/components";
 
-# Pre-visit History & Escalations
+# Health Questions & Escalations
 
 Three related features help a service hear from patients before and between visits:
 
-- **Pre-visit history**: the patient answers an AI history before a booked visit, and the clinician starts the consult with it.
+- **Health questions**: the patient answers questions about their health before a booked visit, and the clinician starts the consult with the answers.
 - **Red-flag rules**: warning signs specific to your service that are checked while a patient answers.
 - **Concerns from patients not booked here**: a patient who talks to Ask Medbot about a worrying symptom can choose to share a short summary with a service that takes that kind of concern.
 
-## Offering a pre-visit history
+## Offering health questions
 
-Pre-visit history is a [History taking](/cms/services/encounters) encounter. On the service's **Settings**, in the **AI encounters** card, the **History taking** kind has a **Before a booked visit** block:
+Health questions are a [History taking](/cms/services/encounters) encounter, with the **Health questions** module on. In the service's settings, **Health questions** has a **Before a booked visit** block:
 
 - **Offer it on the patient portal when a visit is booked**: the patient answers before the visit and chooses whether to send it.
 - **Text a link to patients without a portal account**: sent once, when the visit is booked.
@@ -21,7 +21,7 @@ Pre-visit history is a [History taking](/cms/services/encounters) encounter. On 
 
 ## Red-flag rules
 
-The **Red-flag rules** card on **Settings** holds "warning signs specific to this service, checked on every answer in a history-taking encounter after Medbot's own emergency rules". A match pauses a pre-visit history and tells the patient how to get urgent help. Medbot's own emergency rules always apply, even with no rules of your own.
+**Red-flag rules**, also under **Health questions** in the service's settings, holds "warning signs specific to this service, checked on every answer in a history-taking encounter after Medbot's own emergency rules". A match pauses the questions and tells the patient how to get urgent help. Medbot's own emergency rules always apply, even with no rules of your own.
 
 Only the service's owner or an organisation admin can change red-flag rules.
 
@@ -34,16 +34,30 @@ Only the service's owner or an organisation admin can change red-flag rules.
 
 Each rule shows **Matched N times**. Remove one with **Remove this rule**.
 
+## Which service an alert reaches
+
+When a patient linked to your organisation reports a warning sign in the patient portal, they are always told first to call the emergency number or go to an emergency department. Medbot then decides which of the services they are linked to should be told, by reading each service's description. If none fits, one of the patient's linked services is still told, and the alert says why it came to you.
+
+**What this service offers**, in the service's settings, sets what reaches your service. The service's owner or a Clinic Admin can change it:
+
+- **The description**: "Medbot reads this to decide which patients' warning signs and Ask Medbot referrals reach your service, and patients may see it when they choose where to go. Name the problems you treat." It is needed before you publish.
+- **Patients you don't see**: Medbot won't alert you about, or suggest your service to, these patients.
+- **Send us alerts when a linked patient reports a warning sign**: turned off, the service gets no alerts, and Medbot does not pass concerns on to it. Patients are told to call the emergency number or go to an emergency department, and are shown other places that can help.
+- What to be alerted about: the problems described above and anything you are treating the patient for, or only patients you are treating now.
+- **Who gets the alert**: **Doctors and nurses on staff** or **The on-call contact only**.
+- **Someone watches for alerts at set times**: choose the days, the hours and the time zone. "Outside these times, patients are told no one is watching now." Off, nobody is promised to be watching.
+- **Accept referrals from Ask Medbot for these problems, including from patients not booked here**: see [Concerns from patients not booked here](#concerns-from-patients-not-booked-here).
+
 ## The Pre-visit board
 
-In an Outpatient or Hybrid service, pre-visit histories are listed with the service's other AI encounters on the Workstation's **AI encounters** tab: set **Kind** to **History taking** to see only them. See [The AI encounters tab](/cms/services/workstation#the-ai-encounters-tab). Filter **Needs attention** by **Red flag** or **Unsigned draft note** to find the histories to act on first.
+In an Outpatient or Hybrid service, health questions are listed with the service's other AI encounters on the Workstation's **AI encounters** tab: set **Kind** to **History taking** to see only them. See [The AI encounters tab](/cms/services/workstation#the-ai-encounters-tab). Filter **Needs attention** by **Red flag** or **Unsigned draft note** to find the ones to act on first.
 
-A history's **Status** follows it from offered to finished: not started, in progress, finished and sent, added to the consult, cancelled or expired. A red-flag badge shows the rule that matched and whether it is not acknowledged, acknowledged, resolved, or the patient chose not to alert.
+**Status** follows each one from offered to finished: not started, in progress, finished and sent, added to the consult, cancelled or expired. A red-flag badge shows the rule that matched and whether it is not acknowledged, acknowledged, resolved, or the patient chose not to alert.
 
 History-taking rows keep their actions:
 
-- **Open note** (once the patient has sent it).
-- **Offer at kiosk**, which adds the history to the service's kiosks for that patient.
+- **Open note** (once the patient has sent it), for clinical staff. Receptionists see that the questions were answered and any red flag, not the answers.
+- **Offer at kiosk**, which adds the questions to the service's kiosks for that patient.
 - **Cancel**, for one the patient has not finished.
 
 ### Reading the note
@@ -52,30 +66,33 @@ The note is marked **Draft by Medbot · Unsigned**, with the warning that it is 
 
 Click **Discard the draft** then **Discard draft** to drop it (or **Keep it**). The footer reminds you it was "Also saved in the patient's own health record" and that discarding it here never touches their copy.
 
-In the consult screen, the **Pre-visit history** section lets you **Add to note** or **Open full note**.
+In the consult screen, the answers show in a section beside the note, with **Add to note** and **Open full note**.
 
 ## Concerns from patients not booked here
 
-When Ask Medbot notices a symptom a clinician should review, the patient can choose to share a short summary with a service that takes them. A service opts in on **Settings**, in the **Concerns from patients not booked here** card. Only the service owner or a clinic admin can change it.
+When Ask Medbot notices a symptom a clinician should review, the patient can choose to share a short summary with a service that takes them. A service opts in under **What this service offers** in its settings:
 
-- **Accept escalations from patients not booked here**: lists the service in the patient portal when Medbot notices a concerning symptom in a chat and the patient consents to share it.
-- **Concerns this service takes**: e.g. "Chest pain, palpitations, breathlessness on exertion".
-- **Reply promise shown to patients**: how many hours you promise to reply within.
+- **Accept referrals from Ask Medbot for these problems, including from patients not booked here**: "Your service appears in the patient's list of places to send a referral. Your team reviews each one before offering a time." The service's description says which problems it takes.
+- **Reply promise shown to patients**: how soon you promise to reply.
 
-Click **Save**.
+Select **Save**. Concerns from patients already in the service can also arrive without this, when the patient's own sharing setting forwards them by default.
 
 ### The Escalations inbox
 
-The Workstation's **Escalations** tab (every service has one) starts with **Tasks to resolve**: "What the service's agents and sessions handed to the care team: escalations, reviews after a session and other follow-ups." Each task can be taken and resolved from there, as in [Notifications](/cms/notifications). "Nothing to resolve." shows when there are none. A task assigned to a role also reaches the organisation's Clinic Admins.
+The Workstation's **Escalations** tab (every service has one) starts with **Tasks to resolve**: "What the service's agents and sessions handed to the care team: escalations, reviews after a session and other follow-ups." Each task can be resolved from there, as in [Notifications](/cms/notifications). **Resolve with a note** keeps the note in the patient's chart, where the patient does not see it; an alert a patient raised also has **Book appointment** and **Open chart**. Opened for one patient, the tab says so and offers **Show all tasks**. "Nothing to resolve." shows when there are none. A task assigned to a role also reaches the organisation's Clinic Admins.
 
-Below it, **Concerns patients shared** has two lists: **From patients** (with a count) and **Closed** (the last 30 days). Each item shows the patient, whether they are known to this clinic or new to it, whether the concern is **In scope** or outside the service's scope, and your reply promise ("Reply by …", or "Reply overdue since …").
+Below it, **Concerns patients shared** has two lists: **From patients** (with a count) and **Closed** (the last 30 days). The clinical roles read and answer them; a receptionist sees "Concerns patients share are for the clinical team. A doctor or nurse on this service answers them."
 
-Open an item to see a timeline: the patient consented and sent it from Ask Medbot, anything they added, who took it, and the outcome. If the patient withdraws it, the item says not to contact them about this concern.
+Each item shows the concern, the patient, whether they are known to this clinic or new to it, whether it is **In scope** or outside the service's scope, whether the patient chose to share it or it was **Forwarded by default**, and the patient's next visit, if they have one. It also shows your reply promise ("Reply by …", or "Reply overdue since …"). When no doctor or nurse is on the roster before the reply is due, it says so and names who is next on the roster.
+
+Open an item to see the summary, what was and was not shared, **Open the patient's page**, and a timeline: how it reached you from Ask Medbot, anything the patient added, who took it, and the outcome. If the patient withdraws it, the item says not to contact them about this concern.
 
 <ImageZoom src="/images/docs/services/pre-visit-and-escalations/02-escalations-inbox.png" alt="The Escalations inbox with one new concern from a patient selected, showing it is in scope and the summary the patient agreed to share" />
 
 1. Click **Take this one**.
-2. Choose an **Outcome**: **Book an appointment at this clinic**, **Suggest another service**, **Advise the emergency department** or **No action needed**.
+2. Choose an **Outcome**: **Book an appointment at this clinic**, **Suggest another service**, **Advise the emergency department**, **No action needed** or, when the patient has a visit today, **Seen at today's visit**.
 3. For **Suggest another service**, pick the service (the list only includes services that take escalations).
-4. Write a message to the patient.
+4. Write a **Message to the patient**. **Call patient** is there when a phone number is on file.
 5. Click **Send outcome to patient**.
+
+With **Book an appointment at this clinic**, a patient linked to your clinic is added to the service's **Referrals**, where reception offers them a time. A patient who is not linked yet is asked to send a request to be seen, which arrives in **Referrals** for reception to accept.

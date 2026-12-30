@@ -16,24 +16,26 @@ This use case follows **Dr Rachel Tan**, who looks after their mother, Mei Hua, 
 
 The [Friends & Family Organisation](/cms/administration/physician-family-organisation) page lists every rule and setting.
 
-> **Availability.** Medbot switches friends and family organisations on for each deployment. The list of medicines that cannot be prescribed there is still a draft waiting for sign-off by Medbot's clinical lead. Where it is off, the page says "The friends and family organisation is not available yet."
+> **Made-up patients only, for now.** The CMS says: "Use made-up patients only for now, not yourself, family or friends. Medbot is not ready for real health records, and will delete these organisations before it opens to clinics." Follow this guide with made-up names, as its pictures do.
+
+> **Availability.** Medbot switches friends and family organisations on for each deployment. The list of medicines that cannot be prescribed there is still a draft waiting for sign-off by Medbot's clinical lead. Where it is off, the choice to make one is not shown.
 
 ## Before you start
 
 - **A Medbot sign-in.** You need no other organisation. If you also work in a clinic on Medbot, this one is separate, and you switch between them in the [context switcher](/cms/administration/switching).
 - **If you are a doctor**, your MCR number, and a phone number pharmacists can call.
 - **For each person**, a name is enough to start. You need their NRIC, FIN or passport number and their date of birth before their first prescription, and their own email address to invite them to the patient app.
-- **Their agreement.** You are about to keep someone's health record. Ask them first.
+- **Their agreement.** Once real people's records may be kept here, ask each person before you start.
 
 ## Step 1: Create your organisation
 
 1. Sign in to Medbot CMS. On **Welcome to Medbot CMS**, choose **Care for my family and friends**, then **Set up my friends and family organisation**.
 
-   Already in an organisation? Open **Organisations** from the context switcher and use the **Friends and family organisation** card. Setting up a clinic? The first step offers **Also create a friends and family organisation**.
+   Already in an organisation? Select **Create or join another organisation** in the context switcher, and make the same choice. Setting up a clinic? The first step offers **Also create a friends and family organisation**.
 
 <ImageZoom src="/images/cms/use-cases/friends-and-family/01-welcome.png" alt="Welcome to Medbot CMS with four choices, and Care for my family and friends selected" />
 
-2. Under **What are you?**, choose **Doctor**, **Nurse**, **Allied health professional** or **No clinical role**. It shapes what you document. Every choice runs the organisation; only a doctor prescribes.
+2. Under **What are you?**, choose **Doctor**, **Nurse**, **Allied health professional** or **No clinical role**. Every choice runs the organisation. "Only doctors can prescribe. You can change this later."
 3. As a doctor, enter your **MCR number** and, if you like, a **Phone number for pharmacists**, which is printed on your prescription slips.
 4. Select **Create my organisation**.
 
@@ -45,13 +47,11 @@ Medbot makes "Rachel's friends and family", with one ready-made service, "Rachel
 
 ## Step 2: Add yourself, family and friends
 
-**Patients** starts with two steps: **Register yourself** and **Add family or a friend**.
+**Patients** opens with **Start here** and two steps: **Register yourself** and **Add patient**.
 
-<ImageZoom src="/images/cms/use-cases/friends-and-family/03-patients-empty.png" alt="The empty Patients page with Start here: Register yourself, then Add family or a friend, and 0 of 10 people" />
-
-1. Select **Add family or a friend** (later, **Add person**).
+1. Select **Add patient**.
 2. Under **Who is this person to you?**, choose **Myself**, **Spouse or partner**, **Parent**, **Child**, **Sibling**, **Grandparent**, **Grandchild**, **Other family** or **Friend**.
-3. Enter their **Given name**. Everything else is optional, but each field is useful:
+3. Enter their **Given name**. Everything else is optional, but each field is useful. Date of birth, sex, phone and email are under **More details (optional)**.
 
    | Field | Why it helps |
    | --- | --- |
@@ -60,19 +60,15 @@ Medbot makes "Rachel's friends and family", with one ready-made service, "Rachel
    | **Phone** | For calling them, and shown to you with an alert. |
    | **NRIC, FIN or passport number** | Needed before their first prescription. Until then they have a temporary ID. |
 
-4. Select **Add person**. "Adding someone does not message them." You can then add another person or open the chart.
+4. Select **Add patient**. Adding someone does not message them. Medbot says what is still needed before their first prescription, and offers **Add another** and **Open chart**.
 
-<ImageZoom src="/images/cms/use-cases/friends-and-family/04-add-person.png" width={520} alt="Add yourself, family or a friend, filled in for Mei Hua Tan, a parent, with a phone number and email" />
+If someone who looks like the same person is already there, Medbot shows them. Select **Open chart** if it is them, or **Add as a different patient** if not.
 
-The **Patient list** shows who each person is to you, how to reach them, and **Start encounter** for each.
-
-<ImageZoom src="/images/cms/use-cases/friends-and-family/05-patient-list.png" alt="The Patient list with a friend, a child, a parent and yourself, and 4 of 10 people" />
+The **Patient list** shows who each person is to you, how to reach them, and **Start visit** for each. To free a place, open the menu beside **Start visit** and select **Take out of friends and family**. The record is kept, and **Put back** under **Taken out** brings the person back.
 
 ## Step 3: Start each chart
 
-Open **Mei Hua Tan** from the list. The badge beside the name says **Parent**, and the temporary ID stays until you select **Add ID and date of birth**. The parts of the chart are listed down the left, the note is in the middle, and **Medications** and **Orders** are below it. **Actions** holds everything you can do for this person.
-
-<ImageZoom src="/images/cms/use-cases/friends-and-family/06-chart.png" alt="Mei Hua Tan's chart with the Parent badge, a temporary ID and the Actions menu open" />
+Open **Mei Hua Tan** from the list. The badge beside the name says **Parent**, and the temporary ID stays until you add the real one with **Edit personal details**, the pencil at the top of the chart. The parts of the chart are listed down the left, the note is in the middle, and **Medications** and **Orders** are below it. **Actions** holds everything you can do for this person.
 
 Open **Overview**. **Start this chart** lists the three things worth recording first:
 
@@ -84,15 +80,17 @@ Open **Overview**. **Start this chart** lists the three things worth recording f
 
 There are no appointments. You start a visit when you see the person, in the room or by phone.
 
-1. Select **Start encounter**, on the list or in **Actions**.
+1. Select **Start visit**, on the list or in **Actions**.
 2. Choose the **Care category**: **Stable condition (routine continued care)**, **Minor condition** or **Urgent, no other doctor available in time**. A visit cannot start without one.
 3. Select **Start visit**.
 
+You can also type straight into the empty note, and choose the care category beside it.
+
 <ImageZoom src="/images/cms/use-cases/friends-and-family/07-start-a-visit.png" width={520} alt="Start a visit, with the care category and a link to Advise emergency care" />
 
-The chart shows **Visit open** with the category. Write the note, dictate it, or use **Record encounter** to have Medbot draft it from the conversation (this uses AI credits; ask them first). Select **Sign note** when it is right.
+The chart shows **Visit open** with the category. Write the note, dictate it, or use **Record visit** to have Medbot draft it from the conversation (this uses AI credits; ask them first). Select **Sign note** when it is right.
 
-> **Is it an emergency?** Select **Advise emergency care** instead, in this dialog or in **Actions**. No visit starts. It gives you the words to read out ("This could be an emergency. Call 995 for an ambulance now."), then keeps a signed note of what they described, how you told them and when. Medbot contacts nobody: you, or someone with them, makes the call.
+> **Is it an emergency?** Select **Advise emergency care** instead, in this dialog or in **Actions**. No visit starts. It gives you the words to read out ("This could be an emergency. Call 995 for an ambulance now."), then keeps a signed note of what they described, how you told them and when. Medbot contacts nobody: you, or someone with them, makes the call. Tick **Remind me to check on Mei Hua Tan** for a reminder an hour later, or at a time you choose.
 
 <ImageZoom src="/images/cms/use-cases/friends-and-family/18-advise-emergency-care.png" width={520} alt="Advise emergency care: the words to read out, what they described, how and when they were told" />
 
@@ -100,13 +98,13 @@ The chart shows **Visit open** with the category. Write the note, dictate it, or
 
 Doctors only, during an open visit.
 
-1. **Put the medicine on your list, once.** Select **Medicines** in the sidebar, then **Add medication**, search by generic or brand name in the Health Sciences Authority register, choose it and save it.
+1. **Put the medicine on your list, once.** Select **Medicines** in the sidebar, then **Add medicine**, search by generic or brand name in the Health Sciences Authority register, choose it and save it.
 
 <ImageZoom src="/images/cms/use-cases/friends-and-family/08-add-medicine.png" width={520} alt="Add a medication, with amlodipine found by generic name and as registered products" />
 
 2. **Draft it.** In **Medications**, below the note, search for the medicine and enter the dose, **Frequency** and **Duration**. Select **Add to drafts**.
-3. **Sign it.** Select **Review and sign**. Medbot lists each medicine with any warning, such as an allergy. If the identity number or date of birth is missing, it asks for them now.
-4. Choose whether to finish the encounter or keep it open, then sign.
+3. **Sign it.** Select **Review and sign**. Medbot lists each medicine with any warning, such as an allergy. If the identity number or date of birth is missing, select **Add now** and fill them in.
+4. **Keep the visit open** is already chosen, so that you can finish the note and plan a follow-up. Select **Sign**.
 5. **Print the slip.** Select **Print prescription slip** and give it to them. Any pharmacy can fill it.
 
 <ImageZoom src="/images/cms/use-cases/friends-and-family/10-prescription-slip.png" alt="A prescription slip for amlodipine 5 mg, with a boxed note asking the pharmacist to check the prescriber's MCR number" />
@@ -123,7 +121,7 @@ In **Actions**, select **End visit…**. Medbot reads your plan and suggests wha
 - **Health education** sends a session to their patient app.
 - **Propose a health plan next** takes you to targets such as blood pressure at home, for them to accept.
 
-Ending the visit signs its note in your name. If there is more to write, select **Back to the visit**.
+Ending the visit signs its note in your name, unless you have signed it already. If there is more to write, select **Back to the visit**.
 
 <ImageZoom src="/images/cms/use-cases/friends-and-family/11-end-visit.png" width={520} alt="End visit: next steps for Mei Hua Tan, with a follow-up date read from the plan" />
 
@@ -148,7 +146,7 @@ You do not need a visit to find out how someone is doing.
 
 <ImageZoom src="/images/cms/use-cases/friends-and-family/13-ask-questions.png" width={520} alt="Ask Mei Hua some questions, with the subject and a preview of the first message" />
 
-On Mei Hua's phone, **Home** shows **Waiting for your answers**. Medbot asks the questions one at a time and writes the answers down. They reach you only once Mei Hua has checked them and tapped **Send**.
+On Mei Hua's phone, **Home** shows **Waiting for your answers**. Medbot asks the questions one at a time and writes the answers down. Mei Hua can change an answer before sending. The answers reach you only once Mei Hua has checked them and tapped **Send**, and the bell then says "Mei Hua Tan answered your health questions". A [warning sign](#if-someone-reports-a-warning-sign) reaches you at once.
 
 <ImageZoom src="/images/cms/use-cases/friends-and-family/14-portal-home.png" width={360} alt="Mei Hua's home screen with Health questions from Dr Rachel Tan and Answer the questions" />
 
@@ -162,7 +160,7 @@ Medbot does not expect you to be on watch. It tells the person how to get help a
 
 <ImageZoom src="/images/cms/use-cases/friends-and-family/15-portal-warning-sign.png" width={360} alt="Ask Medbot on a phone answering a report of chest pain with Call 995 for an ambulance and a note that Dr Rachel Tan was told" />
 
-**What you see.** The bell and your **Inbox** show "Chest pain (emergency): Mei Hua Tan". **Patients** → **Escalations** has the same task with what they wrote, what to do and their phone number.
+**What you see.** The bell and your **Inbox** show "Chest pain (emergency): Mei Hua Tan". **Patients** → **Escalations** has the same task with what they wrote, what to do and their phone number. A red line on their chart shows it too, with **Open alert**.
 
 1. Call them. If it may be an emergency, have them call 995.
 2. Select **Resolve**, or **Resolve with a note** to record what you did.
@@ -171,7 +169,7 @@ Medbot does not expect you to be on watch. It tells the person how to get help a
 
 > **The health log is different.** A symptom saved with **Log something** is not sent to you. The page tells them so, gives the emergency number, and asks them to message you if something worries them. Make sure the people you look after know this.
 
-**Turning alerts off, or narrowing them.** Select the gear beside the service's name, then **Care and alerts**. Describe what you help with, tick any age group you do not look after, and choose whether you are alerted about everything you described or only what you are treating now. With alerts off, the person is still told to call 995 or go to an emergency department.
+**Turning alerts off, or narrowing them.** Select the gear beside your name in the sidebar, then **Care and alerts**. **Send me an alert when one of my family or friends reports a warning sign** turns alerts on or off. Describe what you help with, tick any age group you do not look after, and choose whether you are alerted about everything you described or only what you are treating now. With alerts off, the person is still told to call 995 or go to an emergency department.
 
 <ImageZoom src="/images/cms/use-cases/friends-and-family/17-care-and-alerts.png" alt="Care and alerts settings: what you help with, people you don't look after, and which warning signs alert you" />
 
@@ -183,7 +181,7 @@ When someone hands you a lab report:
 2. Choose the person, attach the report and check the values.
 3. Read it, then select **Sign off** and say what should happen next.
 
-A report the person shares from their patient app is on their own chart: **More** → **Results**, under **Shared by the patient**. Select **File this report** to file it. Until then it is not a result on the chart.
+When a person shares a report from their patient app, the bell says "Mei Hua Tan shared a report with you", and it waits on **Results** under **Shared with you, to file**. Open it, check the values against the report, and select **File this report**. Until then it is not a result on the chart.
 
 ## Everyday use
 
@@ -194,18 +192,18 @@ A report the person shares from their patient app is on their own chart: **More*
 | Read and answer messages | The person's chart → **Messages** |
 | Set targets such as blood pressure at home | The person's chart → **Health plan** |
 | Reprint a prescription slip | The person's chart → **Medications** |
-| Correct a name, ID or date of birth | The person's chart → **Edit personal details** |
+| Correct a name, ID or date of birth | The person's chart → **Edit personal details** (the pencil) |
+| Take someone out, or put them back | **Patients** → **Patient list** |
 | Change what you are, or check your MCR status | **Organisations** → **Change** |
 
 ## Troubleshooting
 
-- **"The friends and family organisation is not available yet."** It is not switched on for this deployment. Ask Medbot.
-- **"Your administrator sets organisations up on this Medbot."** On a dedicated deployment only an administrator can create one.
+- **Care for my family and friends is not offered.** It is not switched on for this deployment, or you already have one: look in your list of organisations. Otherwise ask Medbot.
 - **A medicine is not in the prescribing search.** Add it to **Medicines** first.
 - **You cannot sign a prescription.** Check that you chose **Doctor** and gave an MCR number, that a visit is open with a care category, and that the person has an identity number and a date of birth.
 - **Portal invite is refused.** Add the person's family name and an email address that is their own.
 - **There is no medical certificate, appointment or invoice.** A friends and family organisation has none of these. For a medical certificate, the person needs to see another doctor.
-- **You need an eleventh person.** The limit is 10. For a practice, [create a clinic](/cms/administration/create-organisation) and follow the [Family Medicine](/cms/use-cases/family-medicine) use case.
+- **You need an eleventh person.** The limit is 10, yourself included. Take someone out to free a place. For a practice, [create a clinic](/cms/administration/create-organisation) and follow the [Family Medicine](/cms/use-cases/family-medicine) use case.
 
 ## Related pages
 

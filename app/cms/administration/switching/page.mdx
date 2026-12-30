@@ -10,17 +10,18 @@ All three are chosen from one place, the [switcher](#the-sidebar-switcher) at th
 
 ## The welcome screen
 
-Every fresh sign-in starts at **Welcome back** (`/welcome`): "Choose the organisation, role and service to sign in to." This happens even for someone who belongs to only one organisation.
+A fresh sign-in starts at `/welcome`, headed **Welcome back**, or **Welcome** on your first visit from this browser: "Choose the organisation, role and service to sign in to." You go straight in, with nothing to choose, only when you belong to one organisation, hold one role there other than Clinic Admin, and work in no more than one service.
 
 - Each organisation you belong to is listed once. The one you used last is selected and carries a **Last used** badge.
 - **Sign in as**: if you hold more than one role in the selected organisation, each role is listed with its icon and what it opens, in the same order and with the same summary as the **Working as** menu. None is preselected: you choose the role every time, and the session starts in it, whatever role you used last. Someone with one role there sees no such step.
-- The services you can open **in the chosen role**, each with what it opens on, and **Org Level** ("No service. Patients, billing and claims"). A service whose staff you are not on is not offered to a Doctor or Nurse, though the same person may see it as Clinic Admin.
-- The button reads **Choose a role to sign in** until a role is picked, then **Sign in to &lt;service&gt; as &lt;Role&gt;**. You go to the page you were trying to reach or, by default, your home page in that service.
-- **Create or join another healthcare organisation** is under the list, and **Sign out** at the top.
+- **Sign in to**: the services you can open **in the chosen role**, each with what it opens on, for example "Opens on Queue". The service you are rostered in today is selected first and says "On your roster today."; otherwise the one you used last. A service whose staff you are not on is not offered to a Doctor or Nurse, though the same person may see it as Clinic Admin.
+- **Org Level** ("No service. Patients, billing and claims") is offered to a Clinic Admin only.
+- Someone who is not a Clinic Admin and is on no service's staff reads "You haven't been added to a service yet. Ask your clinic admin."
+- A [friends and family organisation](/cms/administration/physician-family-organisation) is labelled **Friends and family** and has no role or service to choose.
+- The button reads **Choose a role to sign in** until a role is picked, then **Sign in to &lt;service&gt; as &lt;Role&gt;**, or **Sign in to &lt;service&gt;** if you hold one role. You go to the page you were trying to reach or, by default, your home page in that service.
+- **Create or join another organisation** is under the list, and **Sign out** at the top.
 
 Until you choose, any staff page redirects to the welcome screen and then returns you to that page. The organisations screen, the first-sign-in screens, sign-in, patient-facing displays and public pages do not need a choice.
-
-Someone who has never entered any of their organisations, because an invitation was linked when they verified their email, sees the welcome screen as **Invitation linked** instead, with **Enter &lt;organisation&gt;** on each card. See [Getting Started](/cms/getting-started#if-you-were-invited).
 
 A signed-in user with **no memberships** at all is sent to **Welcome to Medbot CMS** (`/onboarding`) instead, to set up an organisation, join one with a code, claim a listing, or make one for the records of family and friends. See [Getting Started](/cms/getting-started#if-you-have-no-organisation-yet).
 
@@ -32,14 +33,14 @@ The choice is tied to **this sign-in session**. Signing out and back in, a secon
 
 ## Choosing a service
 
-When a page needs a service and none is set (for example an old organisation queue or roster link), **Where are you working today?** (`/choose-service`) asks which care service to work in: "Choose a service. The CMS opens on the home page for your role there."
+When a page needs a service and none is set (for example an old organisation queue or roster link), **Where are you working today?** (`/choose-service`) asks which care service to work in: "Choose a service, and the CMS opens on the home page for your role there"
 
 - Each service you can open is a card, marked **Published** or **Draft**. The one you used last in this organisation is selected and marked **Last used**.
-- Beside the button, "Opens on Patients. You can change service at any time from the top of the sidebar."
+- Beside the button, "Opens on Queue. You can change service at any time from the top of the sidebar."
 - Select **Open &lt;service&gt;**. The CMS opens on your role's home page there.
-- **Open Org Level** works with no service: the CMS opens on the organisation's **Patients** page, on its patient list, with billing and claims. **Switch organisation** opens the organisations screen.
+- **Open Org Level**, for a Clinic Admin only, works with no service: the CMS opens on the organisation's **Patients** page, on its patient list, with billing and claims. **Switch organisation** opens the organisations screen.
 
-With one service, or none, there is nothing to choose and the screen is skipped.
+With one service there is nothing to choose and the screen is skipped, as it is for a Clinic Admin with none. Anyone else who is on no service's staff reads **No service yet**: ask your Clinic Admin to add you to one.
 
 The service you choose is remembered in this browser, for each organisation, until you sign out. The CMS uses it only while it is still a service you may open there; otherwise it uses the organisation's only service, if it has exactly one.
 
@@ -47,19 +48,21 @@ The service you choose is remembered in this browser, for each organisation, unt
 
 Opening the CMS (`/`) goes to your home page in the service you are working in: the service's **Workstation**, shown as **Patients** in the sidebar, for every role.
 
-With no service chosen, it goes to **Where are you working today?** when you can open several services, and to the organisation's **Patients** page when you can open none. **Open Org Level** on that screen, or **Org Level** in the [sidebar switcher](#the-sidebar-switcher), sets no service: the CMS then opens on the organisation's Patients page, on its patient list. The queue, roster, results and pharmacy are each service's own, so Org Level has none of them; their old organisation addresses open the same page in the service you are set to, or this screen when none is set. See [Getting Started](/cms/getting-started#your-home-page).
+With no service chosen, it goes to **Where are you working today?**, or, for a Clinic Admin of an organisation with no services, to the organisation's **Patients** page. A Clinic Admin can also choose **Open Org Level** on that screen, or **Org Level** in the [sidebar switcher](#the-sidebar-switcher), which sets no service: the CMS then opens on the organisation's Patients page, on its patient list. The queue, roster, results and pharmacy are each service's own, so Org Level has none of them; their old organisation addresses open the same page in the service you are set to, or this screen when none is set. See [Getting Started](/cms/getting-started#your-home-page).
 
 ## The sidebar switcher
 
-The switcher sits in the sidebar header for everyone, including people with a single organisation. It shows the current organisation's name and, under it, the service and the role you are working as (for example "Diabetes review · Doctor", or "Org Level · Doctor" when no service is chosen), with "(preview)" after a role you are [previewing](#previewing-another-role). With the sidebar collapsed, only the organisation's initials show.
+The switcher sits in the sidebar header for everyone, including people with a single organisation. It shows the current organisation's name and, under it, the service and the role you are working as (for example "Diabetes review · Doctor", or "Org Level · Clinic Admin" when a Clinic Admin works with no service), with "(preview)" after a role you are [previewing](#previewing-another-role). With the sidebar collapsed, only the organisation's initials show.
 
-Opening it shows the **Organisation** and **Service** columns. Nothing opens until you choose a role: pointing at an organisation, **Org Level** or a service (by hovering, focusing or clicking it) shows a third column, **Role**, with the roles that can open it, and choosing a role opens that role's home page there.
+Opening it shows the **Organisation** and **Service** columns. If only one role of yours can open a service, clicking the service opens it straight away. **Org Level** always opens straight away. Otherwise, pointing at an organisation or a service (by hovering, focusing or clicking it) shows a third column, **Role**, and choosing a role there opens that role's home page. A Clinic Admin always sees the **Role** column for a service, because it also holds the roles to preview.
+
+A [friends and family organisation](/cms/administration/physician-family-organisation) opens at once when you click it. It has no **Service** or **Role** column.
 
 | Column | Lists | Pointing at or clicking one | Links |
 | --- | --- | --- | --- |
-| **Organisation** | Your organisations, each once with your role there; an organisation where you hold several roles is marked › with them all, for example "Admin, Doctor" | Shows the roles you hold there in the **Role** column, each marked **Your role** with what it opens, for example "Home: Workstation". Choosing one switches to that organisation as that role, then asks for the [service](#choosing-a-service) | **Manage organisations** (the organisations screen) and **Create or join another organisation** (see [Create an Organisation](/cms/administration/create-organisation) and [Join an Organisation](/cms/administration/join-an-organisation)) |
-| **Service** | **Org Level** ("No service. Patients, billing, claims") first, then **Care services**: the organisation's services your current role can open, marked **Published** or **Draft**; "No care services you can open yet." when there are none | Shows the roles that can open it in the **Role** column. Choosing one opens that role's home page in the service, or, for **Org Level**, the pages that belong to no one service | **All services**, and **New service** for a Clinic Admin |
-| **Role** | Shown once an organisation, Org Level or a service is pointed at: your roles, marked **Your role**, and for a Clinic Admin the roles to preview, marked **Preview**. Each shows its home page | Switches to that role, or starts or ends a preview, in the place pointed at, and opens its home page | |
+| **Organisation** | Your organisations, each once with your role there; an organisation where you hold several roles is marked › with them all, for example "Admin, Doctor" | Shows the roles you hold there in the **Role** column, each marked **Your role** with what it opens, for example "Home: Patients". Choosing one switches to that organisation as that role, then asks for the [service](#choosing-a-service) | **Manage organisations** (the organisations screen) and **Create or join another organisation** (see [Create an Organisation](/cms/administration/create-organisation) and [Join an Organisation](/cms/administration/join-an-organisation)) |
+| **Service** | **Org Level** ("No service. Patients, billing, claims") first, for a Clinic Admin only, then **Care services**: the organisation's services your current role can open, marked **Published** or **Draft**; "No care services you can open yet." when there are none | Opens it, or, where several roles can, shows them in the **Role** column. **Org Level** opens the pages that belong to no one service | **All services**, and **New service** for a Clinic Admin |
+| **Role** | Shown once an organisation or a service with several roles is pointed at: your roles, marked **Your role**, and for a Clinic Admin the roles to preview, marked **Preview**. Each shows its home page | Switches to that role, or starts or ends a preview, in the place pointed at, and opens its home page | |
 
 The current organisation, service and role each carry a check mark. Choosing the place and role you are already in reopens its home page. Pointing at one of the links (**Manage organisations**, **Create or join another organisation**, **All services**, **New service**) hides the **Role** column again, since they have no role to choose.
 
@@ -67,14 +70,15 @@ Choosing a different organisation re-renders the entire app under it: the queue,
 
 ## The organisations screen
 
-**Organisations** (`/organisations`), "Every organisation you belong to.", lists each organisation once, with every role you hold there, a **Current** badge on the active one, a **Switch to this** button on the others (where you hold several roles, it opens an **Open as** menu of them), and a **Settings** link where that role is Clinic Admin. At the top are **Claim an existing organisation** and **Create organisation**.
+**Organisations** (`/organisations`) lists each organisation once, with every role you hold there, a **Current** badge on the active one, a **Switch to this** button on the others (where you hold several roles, it opens an **Open as** menu of them), and a **Settings** link where that role is Clinic Admin.
 
-Above the list, where they apply:
+Also on the page, where they apply:
 
 - after a claim is verified, a banner: "&lt;organisation&gt; is on Medbot, with you as its first admin." with **Open it**
-- the **Friends and family organisation** card; see [Friends & Family Organisation](/cms/administration/physician-family-organisation)
-- **Your claims**, each with its status; see [Claim an Organisation](/docs/getting-started/claim-an-organisation)
-- **Join with a code**, to request access with an organisation's join code; see [Join an Organisation](/cms/administration/join-an-organisation#route-2-you-request-access-with-a-join-code)
+- your **Friends and family organisation** card; see [Friends & Family Organisation](/cms/administration/physician-family-organisation)
+- **Your claims**, each with its status, and **Finish setup** on a verified one; see [Claim an Organisation](/docs/getting-started/claim-an-organisation)
+
+**Create or join another organisation**, under the list, opens the choices to [create an organisation](/cms/administration/create-organisation), [join one with a code](/cms/administration/join-an-organisation#route-2-you-request-access-with-a-join-code), claim a listing, or make a friends and family organisation.
 
 A link to `/organisations?select=<organisation>` switches straight into that organisation if you are a member. Where you hold several roles there, it shows **Open as &lt;Role&gt;** for each instead.
 

@@ -19,14 +19,14 @@ A doctor or nurse who opens the booking page sees a message that says which role
 
 ## Finding appointments
 
-The list shows every appointment with the patient, practitioner, date, time, duration, service, and status. Narrow it with the patient search box, the practitioner filter, and the date filter. All three apply together. Select **Clear date** to remove the date filter.
+The list shows every appointment with the patient, practitioner, date, time, duration, service, and status. A video visit is marked **Teleconsult**; doctors and nurses who may host one have a **Video** column with **Join** while its room is open. The line above the list counts the appointments, with cancelled ones apart. Narrow the list with the patient search box, the practitioner filter, and the date filter. All three apply together. Select **Clear date** to remove the date filter.
 
 | Status | What it means |
 | --- | --- |
 | **Booked** | Confirmed and upcoming. |
 | **Arrived** | The patient has checked in. |
-| **Fulfilled** | The visit is finished. |
-| **Cancelled** | Cancelled. |
+| **Done** | The visit is finished. |
+| **Cancelled by patient** or **Cancelled by clinic** | Cancelled, with the reason under it when one was given. **Cancelled** alone means nobody was recorded. |
 | **No-show** | The patient did not come. |
 
 Times are always shown in Singapore time, whatever the time zone of your computer.
@@ -35,18 +35,19 @@ Times are always shown in Singapore time, whatever the time zone of your compute
 
 1. Select **New Appointment**.
 2. Search for the patient and select them. Their details appear below the search box.
-3. Choose the **Service**: one of your organisation's services that takes appointments (an inpatient service does not). With only one, it is chosen for you; with none, the form says "No service takes appointments yet".
-4. Choose the **Clinic location**, the **Date**, and the **Time**. Times run from 8:00 AM to 5:30 PM in half hour steps.
-5. Choose the **Duration**: 15, 30, 45, 60, or 90 minutes.
-6. Choose the **Practitioner**. Only doctors and nurses who can work at the chosen location are listed, doctors first. A nurse is shown with **(nurse-led visit)** after their name. See [the Session tab](/cms/services/workstation#the-session-tab) and [Nurse-led visits](#nurse-led-visits).
-7. Choose the **Service type**. You can also choose a **Reason** and add **Notes**.
-8. Select **Book appointment**.
+3. Choose the **Service**: one of your organisation's services that takes appointments (an inpatient service does not). With only one, it is chosen for you; with none, the form says "No service takes appointments yet". A service seen remotely is marked **(teleconsult)**, and its visits are booked as video visits.
+4. Choose the **Clinic location**, then the **Clinician**. The list holds the service's own doctors and nurses who can work at that location. When it has none, everyone who can be booked there is listed, and the form says so. A nurse is shown with **(nurse-led visit)** after their name. See [the Session tab](/cms/services/workstation#the-session-tab) and [Nurse-led visits](#nurse-led-visits).
+5. Choose the **Date** and the **Time**. The times listed are the clinician's open times in the service that day, or everyone's until you choose one. Choose **Other time…** to enter any other time.
+6. Check the **Duration**. It starts on the clinician's usual appointment length in the service.
+7. Choose the **Service type**. You can also choose a **Visit category** and fill in **Reason and notes**.
+8. Where the service sends its [health questions](/cms/services/pre-visit-and-escalations) before a visit, **Send &lt;patient&gt; the Health questions** is ticked. Untick it to leave them out of this booking. They are sent only when the visit is at least 2 hours away.
+9. Select **Book appointment**.
 
-You return to the appointment list. The new appointment shows as **Booked**.
+You return to the appointment list on the day you booked. The new appointment shows as **Booked**, and the patient is told in their patient portal if they have one connected. For a teleconsult, choose **Send join link** from the appointment's menu.
 
 ### Nurse-led visits
 
-Book a nurse as the **Practitioner** for a visit that a nurse runs without a doctor. The nurse leads the visit:
+Choose a nurse as the **Clinician** for a visit that a nurse runs without a doctor. The nurse leads the visit:
 
 - At check-in the visit stays with the nurse. No doctor is rotated onto it. See [Reception Queue](/cms/front-desk/reception-queue#nurse-led-visits).
 - The lead nurse runs the visit from the [Workstation](/cms/services/workstation) and finishes it.
@@ -67,26 +68,26 @@ Select **Use agent** to book by describing the visit in words. The agent looks u
 
 Patients can ask for a visit from the [patient portal](/patient/visits) and from a clinic's page in [Find care](/patient/find-care). A request is not a booking. It waits in **Booking requests** (`/patients/appointments/requests`) until staff answer it. A request to change an existing appointment is marked **Change of time**, and one to book a past visit again **Book again**.
 
-1. Select **Booking requests**. The page counts the requests waiting.
-2. Read the **Requested date**, the **Time preference**, and the **Reason**.
-3. Under **Exact appointment time**, set the **Date**, **Time**, and **Duration**, and choose the **Assigned clinician**. Choose the **Service** too, unless the patient already asked about one (it is chosen for you) or your organisation has only one. A request to change the time of an existing appointment keeps that appointment's service. As when booking, a nurse is listed with **(nurse-led visit)**.
+1. Select **Booking requests**. The page counts the requests waiting. Opened from a service's Workstation, it shows that service's requests; **Show every service** lists them all.
+2. Read the **Requested date**, the **Time preference**, and the **Reason**. The patient's age and masked ID number tell two patients of the same name apart, and a request to move or repeat a visit shows that appointment.
+3. Under **Exact appointment time**, set the **Date**, **Time** (from the open times, or **Other time…**), and **Duration**, and choose the **Assigned clinician**. Choose the **Service** too, unless the patient already asked about one (it is chosen for you) or your organisation has only one. A request to change the time of an existing appointment keeps that appointment's service. As when booking, a nurse is listed with **(nurse-led visit)**.
 4. Choose one of the answers below.
 
 | Answer | What it does |
 | --- | --- |
-| **Accept and book** | Books the appointment at the time you set. |
+| **Accept and book** (**Accept and move** for a change of time) | Books the appointment at the time you set, or moves the existing one to it. |
 | **Counter-propose** | Offers the patient a different time. Fill in the time and the clinician first. A note is optional. |
 | **Reject** | Declines the request. A **Review note** is required. |
 
 What the patient sees: after **Counter-propose**, the patient's request shows **Clinic proposed a new time**, your note, and the buttons **Accept proposed time** and **Decline proposed time**. When the patient accepts, the appointment appears in your list as **Booked** and the request leaves **Booking requests**. The request card does not update by itself, so reload the page to see it go.
 
-> **Note:** An appointment made from an accepted counter-proposal currently shows **Your doctor** as its practitioner, not the doctor's name.
+Accepting a request tells the patient in their portal, and adds them to the service's patient list if they are not on it yet.
 
 ### Requests that need a service
 
 When booking, a patient chooses what they need: one of the services the clinic offers, or **I'm not sure**. A request sent with **I'm not sure** reaches the organisation without a service, and an administrator places it.
 
-- A Clinic Admin's **Booking requests** has two tabs: **By service** and **Needs a service** (`?queue=needs-service`). Other roles see one list.
+- A Clinic Admin's **Booking requests** has two tabs: **By service** and **Needs a service** (`?queue=needs-service`). It opens on **Needs a service** when only that tab has requests. Other roles see one list.
 - Each active Clinic Admin is emailed once when such a request arrives. The email names the clinic and links to the tab; it never names the patient or repeats their note. The request also shows in [Notifications](/cms/notifications) as **Task · Request needs a service**, with **Assign a service**.
 - To place it, choose the **Service** and the time, and select **Counter-propose**. The request then carries the service and moves to **By service**.
 
@@ -94,22 +95,22 @@ When booking, a patient chooses what they need: one of the services the clinic o
 
 An organisation listed in Find care can take bookings there (see [Public profile](/cms/administration/settings#public-profile)). A patient the clinic already knows books as from the portal. A patient the clinic does not know sends an appointment request with the service, a preferred date and time of day, and a reason, and agrees to share their details.
 
-Such a request is marked **New patient, from Find care**, with what the patient told Medbot. Before you can confirm a time, **Find or add the patient record**: "This patient asked from Find care before your clinic knew them. Link their record to confirm a time; it connects their Medbot account to it, with the consent they gave when asking." The patient's **Name**, **Date of birth**, **Phone** and **Email** are shown. Find their record, or add one, and select **Link record**. Then accept or propose a time as for any request. You can reject the request before linking.
+Such a request is marked **New patient, from Find care**, with what the patient told Medbot. Before you can confirm a time, **Find or add the patient record**: "This patient asked from Find care before your clinic knew them. Link their record to confirm a time; it connects their Medbot account to it, with the consent they gave when asking." The patient's **Name**, **Date of birth**, **Phone** and **Email** are shown. Find their record and select **Link record**, or select **Register from this request** to register them, for roles that may. The registration form is filled in from the request: check the details against the patient's identity document and add its number. Saving links the new record. Then accept or propose a time as for any request. You can reject the request before linking.
 
 Who answers these requests is set in **Appointment requests go to**, under the Public profile: Receptionists, Nurses or Doctors. Admins and receptionists can always act on them. Self-referrals with a history from Ask Medbot still arrive in Referrals, not here.
 
 ## Editing and cancelling
 
-Select the three dot button at the end of an appointment row, then choose **Edit** or **Cancel appointment**.
+Select the three dot button at the end of an appointment row, then choose **Edit**, **Send join link** (for a teleconsult) or **Cancel appointment**.
 
-**Edit** opens a form with the **Date**, **Time**, **Duration**, **Practitioner**, **Service type**, **Reason**, and **Notes**. You cannot change the patient, the location or the service: to move an appointment to another service, cancel it and book a new one. Select **Save changes**.
+**Edit** opens a form with the same date, time, duration, clinician, **Service type**, **Visit category** and **Reason and notes** as a booking. The time the appointment has now is marked **current time**. You cannot change the patient, the location or the service: to move an appointment to another service, cancel it and book a new one. Select **Save changes**. When the time changes, the patient is told in their patient portal.
 
 <ImageZoom src="/images/cms/appointments/04-edit-appointment.png" alt="The Edit appointment form over the appointment list, showing date, time, duration, practitioner, service type, reason, and notes" />
 _Editing an appointment_
 
-**Cancel appointment** asks you to confirm. The appointment shows as **Cancelled**. A cancelled appointment can be reopened from the [Reception Queue](/cms/front-desk/reception-queue).
+**Cancel appointment** asks you to confirm, and says whether the patient will be told in their patient portal. When they will, you can add a message to them. Medbot sends no SMS or email: when it says it can't tell the patient, let them know yourself. The appointment shows as **Cancelled by clinic**. A cancelled appointment can be reopened from the [Reception Queue](/cms/front-desk/reception-queue).
 
-Cancelled, no-show, and fulfilled appointments have no menu, so they cannot be edited or cancelled.
+Cancelled, no-show, and finished appointments have no menu, so they cannot be edited or cancelled.
 
 ## Related
 

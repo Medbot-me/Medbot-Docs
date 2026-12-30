@@ -10,7 +10,7 @@ An encounter is the record of one visit. Doctors and nurses attach vitals, notes
 | --- | --- | --- | --- | --- |
 | See a patient's encounters | Yes | Yes | Yes | Yes |
 | Start an encounter | Yes | No | Yes | Yes |
-| Read clinical notes | Yes | Yes | Yes | Yes |
+| Read clinical notes | Yes | No | Yes | Yes |
 | Write a consultation note | Yes | No | Yes | No |
 | Write a progress note | Yes | No | Yes | Yes |
 | Amend or retract a consultation note | Yes | No | Yes | No |
@@ -19,21 +19,23 @@ An encounter is the record of one visit. Doctors and nurses attach vitals, notes
 | Order a Screen for Life screening (Singapore) | Yes | No | Yes | Yes |
 | Record a developmental screening (Singapore) | Yes | No | Yes | No |
 
-On the chart, **Start Encounter** is shown to Clinic Admins, Doctors and Nurses, and only while the patient has no encounter in progress. A Patient service associate and an Allied health professional can also start encounters, through the consult kinds they lead (see [Starting a consult from the patient list](#starting-a-consult-from-the-patient-list)). The Patient list's actions menu offers consults only to the roles that lead one: a Receptionist has none. A Receptionist who reaches the form some other way sees "Something went wrong while starting the encounter." Ask a Doctor, Nurse or Clinic Admin to start it.
+On the chart, **Start encounter** is in the **Actions** menu for every role except Receptionist. Patient service associates and Allied health professionals can also start encounters, and read clinical notes. The Patient list's actions menu offers consults only to the roles that lead one (see [Starting a consult from the patient list](#starting-a-consult-from-the-patient-list)): a Receptionist has none.
 
 Staff-led consults and assistant-led AI encounters are different things. A **consult** is an encounter a member of staff leads. An **AI encounter** is a conversation an assistant has with the patient, for a history before a visit, health education, or financial counselling.
 
 ## Starting an encounter
 
-**Start Encounter** on a chart belongs to a service. For a patient in one or more care services:
+Open the chart's **Actions** menu, at the right of the header, and select **Start encounter**. It belongs to a service. For a patient in one or more care services:
 
-- With one service, it starts the encounter there straight away, as the service's mode calls for (see [Starting an encounter from the Workstation](/cms/services/workstation#starting-an-encounter-from-the-workstation)).
+- With one service, it starts the encounter there straight away, as the service's mode calls for (see [Starting an encounter from the Workstation](/cms/services/workstation#starting-an-encounter-from-the-workstation)). **Start encounter with options…** lets you choose details such as the class, priority and reason first.
 - With several, it asks which **Service**, listing only the patient's services that you may open.
-- If the patient waits in a service's queue today, the button reads **Start consult** and opens that visit's consult instead of a second encounter.
+- If the patient waits in a service's queue today, it opens that visit's consult instead of a second encounter.
 
-For a patient in no service, **Start Encounter** opens the chart's own dialog:
+While an encounter is in progress, the menu leads with **Continue encounter**, which opens the consult under way, or the **Encounters** section. A patient of care services can still have **Start another encounter**.
 
-1. On the chart's **Overview** or **Encounters**, select **Start Encounter** (on a phone, in the bar at the bottom of the screen). Or start a [consult from the Patient list](#starting-a-consult-from-the-patient-list).
+For a patient in no service, **Start encounter** opens the chart's own dialog:
+
+1. Select **Start encounter** in **Actions**, or **Start Encounter** on **Encounters** (on a phone, in the bar at the bottom of the screen). Or start a [consult from the Patient list](#starting-a-consult-from-the-patient-list).
 2. Choose the **Encounter class**: **Ambulatory** (the default), **Emergency**, **Virtual**, **Home Health** or **Inpatient**.
 3. Choose the **Status**: **Planned**, **Arrived**, **Triaged** or **In Progress** (the default).
 4. Choose the **Priority**: **Routine** (the default), **Urgent**, **ASAP** or **STAT**.
@@ -47,11 +49,11 @@ In a [friends and family organisation](/cms/administration/physician-family-orga
 <ImageZoom src="/images/cms/encounters/01-start-encounter-dialog.png" alt="The Start Encounter dialog with encounter class, status, priority and reason for visit" />
 _The Start Encounter dialog_
 
-You cannot start an encounter for an inactive patient. The button is disabled and the app says "Cannot start an encounter for an inactive patient."
+You cannot start an encounter for an inactive patient. The app says "Cannot start an encounter for an inactive patient."
 
 ### Starting a consult from the patient list
 
-The actions menu on each row of the **Patient list** leads with **Consult, led by you**: the consult kinds your role leads. Choosing one starts a consult in one click, as an ambulatory encounter that is in progress with routine priority, and opens the patient's [notes workspace](/cms/clinical-care/patient-notes) to write in. The kinds are:
+The actions menu on each row of the **Patient list** leads with **Consult, led by you**: the consult kinds your role leads. Choosing one starts a consult in one click, as an ambulatory encounter that is in progress with routine priority, and opens the patient's [notes](/cms/clinical-care/patient-notes) to write in. The kinds are:
 
 | Role | Consult kinds it can lead |
 | --- | --- |
@@ -59,7 +61,7 @@ The actions menu on each row of the **Patient list** leads with **Consult, led b
 | Patient service associate | **Financial counselling** |
 | Allied health professional | **Health education**, and the one their profession names: **Diet counselling** (dietitian), **Physiotherapy** (physiotherapist) or **Pharmacy counselling** (pharmacist) |
 
-In a [friends and family organisation](/cms/administration/physician-family-organisation#visits-the-care-category) each row has **Start encounter**, which opens **Start a visit** and asks for the care category. An inactive patient's consults are greyed out.
+In a [friends and family organisation](/cms/administration/physician-family-organisation#visits-the-care-category) each row has **Start visit**, which opens **Start a visit** and asks for the care category. An inactive patient's consults are greyed out.
 
 ### Which encounter counts as current
 
@@ -79,21 +81,20 @@ The encounter records who leads the visit:
 - When a Clinic Admin or Nurse starts it, the clinician booked on the queue appointment leads it: a doctor, or a nurse for a nurse-led visit.
 - When no clinician is booked and a nurse starts it, that nurse leads it.
 
+When a nurse starts a visit that someone else leads, the encounter also says "started by" with the nurse's name.
+
 A doctor who opens a visit someone else started is added to it as having seen the patient. That makes a nurse-led visit doctor-led.
 
 Visits from the queue finish from the Workstation: **End consult** and **Finish visit** in the [visit panel](/cms/services/workstation#the-visit-panel). The chart has no control to finish an encounter.
-
-<ImageZoom src="/images/cms/encounters/04-encounters-page.png" alt="The Encounters page with a table of encounters and the Orders card" />
-_The Encounters page_
 
 ## Starting an AI encounter
 
 An AI encounter is led by an assistant, not by staff. One **Start AI encounter** window starts it from every place that offers it: the patient list, a service's patient page and Workstation queue, a visit panel, and the reception queue's **Start AI encounter** button.
 
 1. Choose the **Kind**: **History taking** ("Collects the story before the consult and flags red-flag answers"), **Health education** ("Explains the condition and plan using your approved content") or **Financial counselling** ("Walks through estimated costs, subsidies and payment options"). A service offers the kinds it has turned on. The general clinic offers health education and financial counselling. A kind the patient already has open is not offered again.
-2. Choose **How the patient takes it**: **Send a link** (the patient opens it on their own phone, in the patient portal) or **On this device** (hand a tablet or kiosk to the patient now, in the clinic). **On this device** is offered inside a care service only. For it, choose the **Conversation mode**, **Text** or **Voice**, and for voice the **Assistant look**: **Let the patient choose**, **Orb** or **Nurse** (a photographed nurse, labelled as an AI assistant).
+2. Choose **How the patient takes it**: **Send a link** (the patient opens it on their own phone, in the patient portal), **On this device** (hand a tablet to the patient now, in the clinic) or **At a clinic kiosk** (the patient signs in at one of the service's kiosks and picks it there: see [Kiosk Self-Service](/cms/services/kiosk#sending-a-session-to-the-kiosk)). Only **Send a link** is offered outside a care service. For **On this device**, choose the **Conversation mode**, **Text** or **Voice**, and for voice the **Assistant look**: **Let the patient choose**, **Orb** or **Nurse** (a photographed nurse, labelled as an AI assistant).
 3. Enter a **Reason, shown to the patient**, such as "Starting insulin, from today's consult". It is optional, and gives the assistant a head start.
-4. Inside a service, tick the **References and protocols** to attach. They start ticked from the kind's defaults in the service's settings.
+4. Inside a service that has a patient agent for the kind, choose the **Agent**. It teaches from its own materials, which are listed and are the same for every patient. Otherwise, tick the **References and protocols** to attach: they start ticked from the kind's defaults in the service's settings.
 5. Select **Send link** or **Hand over the device**. A link goes on the channel the patient agreed to be contacted on and expires after 7 days. If the link could not be sent, the window says "AI encounter started, link not sent" and gives the link to copy.
 
 From the patient list you can also send one to several patients. Choose a care service in the sidebar, tick the patients, and select **Start AI encounter for n patients**. Patients without a phone number are skipped, and every outcome is listed.
@@ -110,32 +111,34 @@ A patient's chart has an **AI encounters** section (`/patients/[id]/ai-encounter
 
 ## The Encounters page
 
-**Encounters** leads with the encounter in progress, then the patient's other encounters. Its buttons, at the top right (on a phone, at the bottom of the screen), are **Go to billing** for Clinic Admins and Receptionists, and **Start Encounter** while no encounter is in progress.
+**Encounters** leads with the encounter in progress, then the patient's other encounters. Its buttons, at the top right (on a phone, at the bottom of the screen), are **Go to billing** for Clinic Admins and Receptionists, and **Start Encounter** while no encounter is in progress, for the roles that can start one.
 
 ### The encounter in progress
 
 The current encounter is shown as a panel with what it is for, its status, its class, when it started, its clinician and service provider, and a short id such as `ENC-1A2B3C`. Inside it:
 
-- **Vitals in this encounter**: the readings taken in it, with **Record vitals** for Clinic Admins, Doctors and Nurses. "No vitals recorded yet." until there are some. See [Vitals](/cms/clinical-care/vitals).
-- **Clinical note**: the latest note written in it, with its author and time, and how many notes it has. **Write a note**, or **Open notes** once one is written, opens the [notes workspace](/cms/clinical-care/patient-notes).
+- **Vitals in this encounter**: the readings taken in it, with **Record vitals**. "No vitals recorded yet." until there are some. Clinic Admins, Doctors and Nurses see it. See [Vitals](/cms/clinical-care/vitals).
+- **Clinical note**: the latest note written in it, with its author and time, and how many notes it has. **Write a note**, or **Open notes** once one is written, opens the patient's [notes](/cms/clinical-care/patient-notes). Receptionists do not see this part.
+
+**Add photos** takes [clinical photos](/cms/clinical-care/clinical-photos) for this encounter.
 
 Without one, the page says **No encounter in progress**: "Start one to record vitals, notes and orders against it." for those who can, otherwise "A doctor or nurse starts one when the patient is seen."
 
 The **Orders** card follows. It is described in [Orders & Order Sets](/cms/clinical-care/orders-and-order-sets).
 
-The chart header on every section also shows **Encounter in progress**, with **Open** to come here.
+The strip under the chart's header on every section also shows **Encounter in progress**, a link to it.
 
 ### Past encounters
 
-**Past encounters** lists the patient's other encounters, newest first, with the **Date** (and times), **Encounter**, **Class**, **Clinician**, how many **Notes** were written in it, and its **Status**. Chips above it narrow the list to one class, with a count on each, or **All**. Ten show at a time: **Show more** adds ten more. With none, it says "No other encounters."
+**Past encounters** lists the patient's other encounters, newest first, with the **Date** (and times), **Encounter**, **Class**, **Clinician**, how many **Notes** were written in it (not shown to Receptionists), and its **Status**. Chips above it narrow the list to one class, with a count on each, or **All**. Ten show at a time: **Show more** adds ten more. With none, it says "No other encounters."
 
-Clinic Admins, Doctors and Nurses see **Record vitals** on any past encounter that is still open.
+Clinic Admins, Doctors and Nurses see **Record vitals** on any past encounter that is still open. **Add photos** adds clinical photos to a past encounter.
 
-Clinical photos can be linked to an encounter when they are uploaded. They are listed in the chart's **Photos** section, not on this page. See [Clinical Photos](/cms/clinical-care/clinical-photos).
+Photos linked to an encounter are listed in the chart's **Photos** section, not on this page. See [Clinical Photos](/cms/clinical-care/clinical-photos).
 
 ## Clinical notes
 
-The **Clinical notes** card, in the right-hand column of **Overview**, lists notes grouped by encounter, newest first. Each note shows its type, author and time. There are two types:
+The **Clinical notes** card, in the right-hand column of **Overview**, lists notes grouped by encounter, newest first. Receptionists do not see it. Each note shows its type, author and time. There are two types:
 
 - **Consultation Note**: the physician's note for the consultation. Doctors and Clinic Admins write these.
 - **Progress Note**: a procedure performed or health education given. Doctors, Nurses and Clinic Admins write these.
@@ -164,8 +167,6 @@ Select **Retract**, enter a **Reason for retracting**, then select **Confirm ret
 <ImageZoom src="/images/cms/encounters/03-retract-note.png" alt="A note being retracted with the reason field and the Confirm retraction button" />
 _Retracting a note_
 
-Receptionists can read notes but cannot write, amend or retract them.
-
 ## Coding the visit's diagnoses (Singapore)
 
 The **Diagnoses (ICD-10-AM)** card sits in the left-hand column of the chart **Overview**, under **Vitals**. It covers the current encounter only. It appears for a Singapore organisation that subscribes to CHAS, CDMP, SFL, DEROM, CIDC or MW_HEALTH. Without a current encounter it is not shown. It says: "This visit's coded diagnoses. Claims and MOH reports take them from here."
@@ -173,7 +174,7 @@ The **Diagnoses (ICD-10-AM)** card sits in the left-hand column of the chart **O
 1. Under **Add a diagnosis**, type in **Search by code or name, e.g. J06.9 or diabetes** and choose a match. A well-formed code that is not on MOH's lists is offered as **Not on MOH's lists**, and a code on MOH's lists that has no title held as **On MOH's lists, no title held**.
 2. Medbot fills in the CDMP conditions the diagnosis suggests. Remove any that do not apply, or choose **Add** beside **CDMP:** to add one.
 3. To add a complication, type in **Add a complication of …** under that diagnosis.
-4. Select **Save diagnoses**. You see "Diagnoses saved." **Discard** drops your unsaved changes.
+4. Select **Save diagnoses**. You see "Diagnoses saved." **Discard** drops your unsaved changes. If the MOH notification for a notifiable disease could not be prepared, a message says so: the diagnoses are still saved. In a few minutes, remove that diagnosis and save, then add it again and save.
 
 A visit has at most 20 diagnoses and 10 complications. Remove a diagnosis or complication with its **×** button.
 
